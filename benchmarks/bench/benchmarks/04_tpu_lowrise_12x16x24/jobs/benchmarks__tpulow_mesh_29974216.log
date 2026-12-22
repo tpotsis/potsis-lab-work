@@ -1,0 +1,44 @@
+
+The following have been reloaded with a version change:
+  1) ipykernel/2026a => ipykernel/2023b
+  2) python/3.13.2 => python/3.11.5
+  3) scipy-stack/2026a => scipy-stack/2023b
+
+target + 0 surrounding buildings
+numberOfSubdomains 8;
+--> FOAM IOWarning :
+    Found [v1012] 'convertToMeters' entry instead of 'scale' in dictionary "system/blockMeshDict"
+
+    This keyword is 156 months old.
+
+CA00_45 snap:     cells:            1588944
+    Mesh non-orthogonality Max: 85.90489 average: 4.5339156
+ ***Max skewness = 10.269187, 12 highly skew faces detected which may impair the quality of the results
+Failed 1 mesh checks.
+castellatedMesh false;
+snap            false;
+addLayers       true;
+CA00_45 layers:     cells:            2107956
+    Mesh non-orthogonality Max: 89.243843 average: 5.1611405
+ ***Max skewness = 10.952099, 10 highly skew faces detected which may impair the quality of the results
+Failed 1 mesh checks.
+mesh ready in /scratch/potsis/potsis-lab/benchmarks/benchmarks/04_tpu_lowrise_12x16x24/runs/mesh_CA00_45_29974216/constant/polyMesh
+target + 26 surrounding buildings
+numberOfSubdomains 8;
+--> FOAM IOWarning :
+    Found [v1012] 'convertToMeters' entry instead of 'scale' in dictionary "system/blockMeshDict"
+
+    This keyword is 156 months old.
+
+CA03_90 snap:     cells:            7286464
+    Mesh non-orthogonality Max: 87.358603 average: 3.7726968
+ ***Max skewness = 10.108296, 488 highly skew faces detected which may impair the quality of the results
+Failed 1 mesh checks.
+castellatedMesh false;
+snap            false;
+addLayers       true;
+CA03_90 layers:     cells:            7904457
+    Mesh non-orthogonality Max: 87.358603 average: 4.8976613
+ ***Max skewness = 10.108296, 490 highly skew faces detected which may impair the quality of the results
+Failed 2 mesh checks.
+mesh ready in /scratch/potsis/potsis-lab/benchmarks/benchmarks/04_tpu_lowrise_12x16x24/runs/mesh_CA03_90_29974216/constant/polyMesh

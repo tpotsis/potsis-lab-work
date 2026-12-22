@@ -1,0 +1,105 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -constant
+Date   : Dec 21 2026
+Time   : 19:56:12
+Host   : rc32107
+PID    : 3174287
+I/O    : uncollated
+Case   : /scratch/potsis/potsis-lab/loads/mesh112/cases_cle/TPU112_D23_0deg
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = constant
+
+Check mesh...
+
+Time = constant
+
+Mesh stats 
+    points:           2538999
+    faces:            7411834
+    internal faces:   7278440
+    cells:            2436700
+    faces per cell:   6.0287577
+    boundary patches: 7
+    point zones:      1
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     2412258
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     24442
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            6   2050
+            9   21436
+           12   946
+           15   10
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology
+                   inlet     7800     7991  ok (non-closed singly connected)
+                  outlet     7800     7991  ok (non-closed singly connected)
+              bottomWall    34064    34650  ok (non-closed singly connected)
+                  topSym    28210    28558  ok (non-closed singly connected)
+                 leftSym    13020    13298  ok (non-closed singly connected)
+                rightSym    13020    13298  ok (non-closed singly connected)
+                building    29480    29550  ok (non-closed singly connected)
+                    ".*"   133394   133566      ok (closed singly connected)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+               PointZone  PointsBoundingBox
+            frozenPoints       0(1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking geometry...
+    Overall domain bounding box (0 -2.05 0) (9.2 2.05 1.6)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-8.9556921e-16 -4.2405236e-15 4.9377898e-14) OK.
+    Max cell openness = 3.5005998e-16 OK.
+    Max aspect ratio = 201.11593 OK.
+    Minimum face area = 1.6345273e-07. Maximum face area = 0.009048147.  Face area magnitudes OK.
+    Min volume = 4.6700781e-10. Max volume = 0.00079028744.  Total volume = 60.35.  Cell volumes OK.
+    Mesh non-orthogonality Max: 26.391274 average: 2.3942375
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 0.34488137 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+

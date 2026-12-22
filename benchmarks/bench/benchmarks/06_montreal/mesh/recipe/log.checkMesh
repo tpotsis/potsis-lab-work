@@ -1,0 +1,110 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -constant
+Date   : Dec 08 2026
+Time   : 00:54:20
+Host   : rc32229
+PID    : 1031628
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = constant
+
+Check mesh...
+
+Time = constant
+
+Mesh stats 
+    points:           29521311
+    faces:            87040242
+    internal faces:   86230007
+    cells:            28758434
+    faces per cell:   6.0250238
+    boundary patches: 7
+    point zones:      1
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     28514043
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     244391
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            6   6519
+            8   77
+            9   235736
+           10   9
+           11   175
+           12   1822
+           13   15
+           14   7
+           15   31
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology
+                   inlet     7800     7991  ok (non-closed singly connected)
+                  outlet     7800     7991  ok (non-closed singly connected)
+              bottomWall   117283   121106  ok (non-closed singly connected)
+                  topSym    28210    28558  ok (non-closed singly connected)
+                 leftSym    13020    13298  ok (non-closed singly connected)
+                rightSym    13020    13298  ok (non-closed singly connected)
+                montreal   623102   627152  ok (non-closed singly connected)
+                    ".*"   810235   811762      ok (closed singly connected)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+               PointZone  PointsBoundingBox
+            frozenPoints       0(1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking geometry...
+    Overall domain bounding box (0 -2.05 0) (9.2 2.05 1.6)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (3.6166184e-16 4.2654341e-15 2.0348562e-13) OK.
+    Max cell openness = 4.099063e-16 OK.
+    Max aspect ratio = 201.11593 OK.
+    Minimum face area = 6.6125e-07. Maximum face area = 0.009048147.  Face area magnitudes OK.
+    Min volume = 3.8021875e-09. Max volume = 0.00079028744.  Total volume = 60.281589.  Cell volumes OK.
+    Mesh non-orthogonality Max: 33.930196 average: 2.5981031
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 1 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+

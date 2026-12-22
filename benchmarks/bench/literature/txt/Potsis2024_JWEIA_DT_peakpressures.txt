@@ -1,0 +1,1445 @@
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Contents lists available at ScienceDirect
+
+Journal of Wind Engineering & Industrial Aerodynamics
+journal homepage: www.elsevier.com/locate/jweia
+
+Wind induced peak pressures on low-rise building roofs via dynamic terrain
+computational methodology
+Theodore Potsis *, Ted Stathopoulos
+Department of Building, Civil and Environmental Engineering, Concordia University, Montreal, QC, H3G 1M8, Canada
+
+A R T I C L E I N F O
+
+A B S T R A C T
+
+Keywords:
+CFD
+Turbulence modeling
+Dynamic Terrain
+Wind-induced pressures
+
+Computational Wind Engineering is expanding rapidly in the last decade and is expected to be introduced as a
+design tool for wind-induced loads in future code provisions and standards worldwide. The paper discusses the
+current CWE shortcomings of the state-of-the-art and proposes a methodology that targets to close the current
+research gaps, from a practical point of view. Monitoring wind tunnel experiments, significant deviations of
+instantaneous velocity profiles due to high turbulence intensity are expected to be critical for design pressures.
+This inspired the novel modeling technique - named Dynamic Terrain - that reformulates the turbulence char­
+acteristics and assumes that each instantaneous profile is produced by changing the corresponding terrain
+conditions. Successively derived profiles from the wind tunnel are introduced as inlet conditions in coarse LES
+computational domain and propagate inside the domain to interact with the building. The incident flow is
+successfully modelled, in terms of mean, turbulence intensity and spectral content. Mean, standard deviations
+and peak pressure coefficients correlate well with experimental results and the procedure is advantageous
+compared to similar computational techniques. The target accuracy is achieved, benefits and limitations of the
+method are discussed, and conclusions based on experimental and computational observations are drawn.
+
+1. Introduction
+Buildings and bridges in the atmospheric boundary layer (ABL) are
+exposed to wind loads, and design criteria need to be addressed to
+establish safe and economical structural systems. Computational Fluid
+Dynamics (CFD) is an innovative tool, recently added in the toolbox of
+modern practitioners, that expands the abilities of the structural design
+practice for wind loads. Although, a uniform procedure in order to
+calculate peak (design) values with confidence is yet to be defined,
+important steps have been made towards this goal in the last decades.
+The present paper provides an overview of the established procedures
+and proposes a new approach that can evolve the current state-of-theart.
+Computational wind engineering was formally born as a scientific
+field due to the inaugural conference of CWE 1992, in Tokyo. In the first
+years, most of the studies focused on mean wind flow representation and
+mean pressures on building envelopes. For example, Murakami et al.
+(1992) and Delaunay et al. (1995), captured the mean pressures on a
+symmetry line of a cubic building, with good agreement compared to
+wind tunnel experimental results. Mean pressures on a similar low-rise
+
+building were captured accurately in Mochida et al. (1993), Selvam
+(1997), Richards and Hoxey (1992). During that time the complexities
+of modeling oblique wind directions and mean pressure in the
+non-symmetrical locations were presented in Stathopoulos and Zhou
+(1993). Stathopoulos (1997) was one of the first endeavours to define
+the evolution of CFD practice, based on structural wind engineering
+applications. The study concluded that attention needs to be given to
+expressing accurately the turbulence features in the ABL and that
+experimental procedures and CFD should work together, but the final
+decisions should be based on the former.
+Recently a new review of computational wind engineering was
+conducted that included environmental and structural application of
+CFD, during the last three decades of research (Potsis et al., 2023).
+Among the conclusions it is stated that the environmental field has
+gained more focus from the research and industrial community in the
+last three decades, usually due to the lower computational burden and
+the simplicity of the procedures. A fundamental difference between the
+environmental and structural field is that for the latter time series of the
+values of interest are indispensable, which has a direct impact to the
+turbulence modeling selection. For example, usually the RANS approach
+
+* Corresponding author.
+E-mail address: theodore.potsis@concordia.ca (T. Potsis).
+https://doi.org/10.1016/j.jweia.2023.105630
+Received 25 July 2023; Received in revised form 16 December 2023; Accepted 16 December 2023
+Available online 9 January 2024
+0167-6105/© 2023 Elsevier Ltd. All rights reserved.
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+(2017).
+Ricci et al. (2017), used the Modified Discretizing Synthetic Random
+Flow Generator Technique to reproduce the flow field of a suburban
+terrain, and model the mean and fluctuating loads on a low-rise building
+for perpendicular and 45◦ wind angle. Results correlated well with ex­
+periments, although the tuning of the inlet conditions needs accurate
+modeling of the entire wind tunnel, that leads to an expensive compu­
+tational procedure. Guichard (2019) used an improved version of the
+Random Flow Generator of Yan and Li (2015), by modeling more effi­
+ciently the turbulence decay in the domain from inlet until the building,
+that was selected as a cube, a typical high-rise and low-rise. Comparisons
+were made according to TPU (2013) and full-scale data from the Silsoe
+Cube (Richards and Hoxey, 2012). Results correlated well with the
+target experiments for mean, standard deviation (hereafter std), min and
+max values. Furthermore, wind loads on a low-rise cube were studied, by
+using a precursor domain with periodic inlet (Ong et al., 2020). Various
+sub-grid models of LES produced similar errors compared with experi­
+mental results of TPU (2013). A similar building was included in a
+computational domain with rectangular and circular holes to generate
+vortices at the inlet (Papp et al., 2021). Pressure coefficients for
+perpendicular and oblique wind direction of 45◦ correlated well with
+experimental and full-scale data.
+Recently, Melaku et al. (2022) concluded a study for the fluctuating
+wind loads on a roof-mounted cube on a low-rise building. Mean, std,
+skewness and kurtosis of pressure coefficients for various wind di­
+rections were examined, by using a synthetic inlet already tuned pre­
+viously by the authors (Melaku and Bitsuamlak, 2021). Local and total
+loads were found to be within the marginal error of 20%. Geleta and
+Bitsuamlak (2022), used the virtual wind tunnel technique to model the
+wind flow and pressures on a low-rise building, with similar dimensions
+as the one that will be presented in Section 3 of the paper. They
+modelled mean, std, and peak local loads for two perpendicular and one
+oblique wind direction of 45◦ . Comparisons of the pressure results for
+symmetric taps, proved the validity of the proposed technique.
+Monitoring closely the field of inlet conditions in LES and peak
+pressure evaluation in the last three decades, and especially in the last
+five years, results in the following conclusions from the authors
+perspective: first, a simple computational procedure should be created,
+that practitioners can easily apply in order to extract accurate peak
+pressure values on the building envelope. Second, as concluded in
+(Potsis et al., 2023), existing synthetic inlet methods are too complex
+and the resulting fluctuating pressures are very sensitive to the numer­
+ical set-up – optimization of the important parameters is still an issue.
+Third the virtual wind tunnel technique, although accurate, is compu­
+tationally expensive and non easy to implement for practical use, where
+various wind directions are of design interest. This means that the
+procedure should be applicable for coarse computational domains and
+the level of accuracy should be similar to the accuracy achieved in the
+well-established experimental results. Similar to what was stated in
+Blocken (2014); utilizing LES modeling with coarse computational
+domain in a precise way, might evolve the current capabilities of
+structural engineers to calculate wind design loads.
+To achieve the above goals the Dynamic Terrain method has been
+developed (Potsis and Stathopoulos, 2022), a technique that regards
+coarse mesh and LES modeling, with novel approach for the inlet con­
+ditions. Definition of the methodology and assumptions are mentioned
+in Section 2, where the main procedure is divided in four steps. First is
+the inlet data acquisition and second is the spectral tuning process, with
+the target to correctly express the spectral content of the longitudinal
+velocity fluctuations that will interact with the building of interest.
+Third step is the turbulence modeling of the incident flow as to express
+the mean and turbulence intensity profiles according to the target ones,
+based on the exposure of the building under discussion. The final step
+regards the pressure time series acquisition from selected locations on
+the building envelope. In the present work a low-rise building was
+selected as a case study, and roof loads were examined for perpendicular
+
+Fig. 1. Instantaneous profiles and corresponding mean profile of successively
+derived experimental data with frequency 1000 Hz for a total duration of 23 s
+in Concordia Wind Tunnel.
+
+is selected for environmental applications and LES for structural. Com­
+parison studies between the two modeling procedures of RANS and LES
+can be found that highlight their differences (Tominaga et al., 2008a;
+Khaled and Aly, 2022). LES modeling is accompanied with more
+complicated procedures and necessitates numerically expensive
+computational domains for calculating peak (design) wind loads on
+buildings. During the last decades, the modeling techniques have
+become more complex, and the results of the fluctuating wind pressures
+have reached the target accuracy in many cases (Potsis et al., 2023),
+mostly of it due to the use High Performance Computations (HPC) that
+have rapidly expanded in the field.
+A fundamental difference between various seminal works in the last
+decades that were able to model accurately peak pressures, are the inlet
+conditions that the authors used to express the turbulence that interacts
+with the building of interest. Detailed overview of the inlet conditions
+that have been utilized and their evolution through the years can be
+found in (Dhamankar and Blaisdell, 2018; Wang et al., 2022; Potsis and
+Stathopoulos, 2022). For example, Nozawa and Tamura (2002) and Ono
+et al. (2008), used the recycling technique established by Lund et al.
+(1998) to evaluate the fluctuating loads on low-rise buildings. In both
+cases, the results correlated well with experimental measurements.
+Huang et al. (2010) utilized the Random Flow Generator (RFG) method,
+first introduced by Kondo et al. (1997), to evaluate the overall wind
+loads on a high-rise building. Results correlated well with experiments
+at the time, while the RFG method was further developed by Smirnov
+et al. (2001), Castro and Paz (2013), Aboshosha et al. (2015), Yu et al.
+(2018), Patruno and Ricci (2018), Bervida et al. (2020) and Melaku and
+Bitsuamlak (2021). Daniels et al. (2013) utilized the Digital Filtering
+method, first presented by Klein et al. (2003) and further developed by
+Kim et al. (2013) and Lamberti et al. (2018), to calculate the fluctuating
+loads on a similar high-rise structure. Local fluctuating pressures were
+estimated within an acceptable range from experiments, while of great
+interest is the non-gaussian nature of these pressures on the sides of the
+building. Yan and Li (2015) used various synthetic methods to calculate
+the fluctuating loads on the CAARC benchmark building. Among the
+methods is the synthetic vortex method, fist established by Jarrin et al.
+(2006) and further developed by Poletto et al. (2013) and Luo et al.
+2
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 2. Mean (left), turbulence intensity (middle) and integral length scale (right) profiles of the experimental procedure.
+
+Fig. 3. Normalized spectral content for z = 8 m in full scale.
+
+and oblique wind direction of 45◦ . Experimental conditions in wind
+tunnel, computational details regarding the set-up of LES, characteristics
+of the turbulence flow field and flow visualization figures are presented
+in Section 3. Comparison of pressures in terms of mean, std and peak
+values are presented in Section 4, with contours that specify the spatial
+distribution of the pressures. In Section 5, benefits and limitations of the
+method are provided, and the paper concludes with final comments in
+Section 6.
+
+profiles, for each instantaneous terrain assumed. Each profile is
+modelled in a quasi-steady way and propagates inside the domain to
+interact with the building envelope. The duration for which each profile
+is introduced and how frequently this fictitious terrain is changed (inlet
+frequency hereafter), has proven to be a critical parameter to represent
+the energy of the small temporal (high frequency) and length scales of
+turbulence (Potsis and Stathopoulos, 2022). For this duration, an indi­
+vidual pressure value is extracted from locations of interest, to construct
+the final pressure time series that are used to calculate peak values by
+Extreme Value Analysis. The methodology was developed in OpenFOAM
+v2012, based on the Pressure-Implicit with Splitting Operators (PISO)
+algorithm and turbulence modeling with LES, by utilizing the WALE
+subgrid model (Nicoud and Ducros, 1999).
+Experimental velocity time series are a vital part of constructing the
+inlet data for the Dynamic Terrain method and consist of the first stage
+of the process. Instead of using synthetic methods, or recycling tech­
+niques, the Dynamic Terrain method utilizes velocity time series from
+wind tunnel measurements. The velocity data are introduced in a quasisteady manner at the inlet plane of the computational domain by using
+the timeVaryingMappedFixedValue function of OpenFOAM. The locations
+are identical to the heights for which the velocity time series are
+extracted from the wind tunnel, while linear interpolation techniques
+are adopted spatially, in the vertical and horizontal direction of the inlet
+plane. The velocity data were extracted from Concordia Wind Tunnel
+(Stathopoulos, 1984) and more information regarding the wind tunnel
+procedure can be found in Potsis and Stathopoulos (2022). The extracted
+time series have an output frequency of 1000 Hz that matches the higher
+efficiency of Cobra probe that was used. Output frequencies higher than
+2000 Hz were also tested, but the corresponding velocity time series
+
+2. Dynamic Terrain Method – process description
+Wind flow patterns interact with solid surfaces and expose structural
+systems to wind loads. In this process the effects of high turbulence in­
+tensity may be critical for calculating design values. In Fig. 1, a collec­
+tion of velocity profiles obtained with successive data from Concordia
+Wind tunnel (Stathopoulos, 1984) are presented. These are instanta­
+neous profiles measured every 1000 Hz including their corresponding
+mean profile, during 23 s of experiments. This duration is long enough to
+assume stationarity of the flow, appropriate for full-scale representation.
+Clearly, during this time window the building is exposed to velocity
+profiles that differ significantly in terms of vertical distribution. It is
+expected that these variations will impact the corresponding variations
+of the local pressure coefficients and overall loads on the building
+envelope.
+The Dynamic Terrain method reformulates the character of these
+turbulence features. In a fictitious way, it is assumed that these instan­
+taneous profiles are generated by virtually changing the actual terrain
+roughness respectively. These profiles are introduced successively at the
+inlet plane of the computational domain, as if they were the acting mean
+3
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+T. Potsis and T. Stathopoulos
+
+Fig. 4. Normalized spectrum at z = 8 m in full-scale, after the cut-off frequency, by using coarse and fine mesh and inlet frequency of 1000 Hz and 5000 Hz, at the
+location of the building in the computational domain.
+Table 1
+Modeling parameters from experiments of TPU, NIST and CWT and Dynamic
+Terrain computational method.
+H (m)
+B (m)
+D (m)
+H:B:D
+Uh (m/s)
+Iu,h (%)
+SFL
+Pressure Output
+Frequency
+
+Fig. 5. Turbulence intensity at the first (top) and final steps (bottom) of
+the procedure.
+
+TPU
+
+NIST
+
+CWT
+
+Dynamic Terrain
+
+0.08
+0.16
+0.24
+1:2:3
+7.65
+
+0.12
+0.24
+0.38
+1:2:3.16
+Suburban
+
+0.05
+0.10
+0.15
+1:2:3
+9.41
+
+0.08
+0.16
+0.24
+1:2:3
+Suburban
+
+24.5
+100
+500
+
+7.66
+28.5
+65
+500
+
+15.1
+160
+300
+
+7.65
+23.8
+100
+500/300
+
+Open
+10.65
+16.9
+
+Open
+10.65
+14.1
+
+fluctuations of the incoming velocity profile are more influential than
+the mean values when modeling pressures on low rise buildings (Tie­
+leman et al., 1997). The energy of those fluctuations in the frequency
+domain should also be considered, and match with theoretical spectrum
+distribution. This energy is usually expressed based as the normalized
+spectral density function versus the normalized frequency and is pre­
+sented in Fig. 3 for the along wind direction of the velocity. The theo­
+retical von Karman spectrum (von Kármán, 1948) is also displayed for
+comparison.
+The spectral tuning process is the second stage of the Dynamic
+Terrain method, in order to express the energy content of the highfrequency (small-size) eddies that interact with the target building.
+Focus is given on the streamwise component of the velocity since it is the
+dominant direction of the wind flow. As established by initial parametric
+studies presented in Potsis and Stathopoulos (2022), the inlet frequency
+of the velocity data relates closely with the energy content in the high
+frequency range in the longitudinal velocity, even after the normalized
+cut-off frequency limit of LES (nc). For example, two uniformly meshed
+computational domains were used, a fine domain with 28 million ele­
+ments and nc,f = 1.05 and a coarse domain with 0.9 million elements and
+nc,c = 0.49. The normalized cut off frequency was calculated based on
+procedures proposed in Pope, 2000. In Fig. 4, the normalized spectrum
+is presented for both fine and coarse computational domains, with inlet
+frequency 1000 Hz (~20⋅nc,c) which is the same as the frequency which
+the time series were extracted from Concordia Wind Tunnel. In both
+
+Fig. 6. Scaling technique as displayed in Fig. 5, for mean (left), std deviation
+(middle) and turbulence intensity (right) velocity profiles.
+
+were not as stable and precise, thus were not used. In Fig. 2 the statistical
+parameters of the velocity time series are presented in terms of mean
+velocity, turbulence intensity and integral length scale.
+The pressures that will be developed on the building envelope are
+closely related with the wind velocity profile that interacts with it. The
+4
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 7. Pressure taps locations of the roof of the three models.
+
+Fig. 8. Mesh configuration of the computational domain for 45◦ wind angle of attack.
+
+Fig. 9. Vorticity X in 1/s at the middle of the empty computational domain at the XZ plane.
+
+cases the drop of energy is observed after nc, similar to what is seen by
+using other inlet conditions (recycling, synthetic or virtual wind tunnel)
+(Yan and Li, 2015, Ricci et al., 2017, Lamberti et al., 2018; Melaku and
+Bitsuamlak, 2021; Vranešević et al., 2022; Geleta and Bitsuamlak,
+2022). In contrary, when using inlet frequency of 5000 Hz (~100⋅nc,c),
+even by using the coarse computational domain, the spectrum of the
+longitudinal velocity agrees more with the experimental measurements
+and the theoretical von Karnam spectrum.
+
+Choosing the appropriate the inlet frequency depends on the mesh
+formulation, the target building that is going to be modelled and the
+range of frequencies that targeted to be validated from experimental
+results and numerical schemes. At this moment, creating a generalized
+approach to evaluate this parameter a priori might introduce a level of
+complexity in the method that is undesirable. Thus, an empirical itera­
+tion process is more favorable to estimate the most suitable inlet fre­
+quency depending on the numerical setup. It should be noticed that the
+5
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 10. Spectral content of the longitudinal component of the velocity at the incident flow for z = 8 m full-scale.
+
+Fig. 11. Standard deviation (std) of the pressure coefficient at height z = 8 m in full scale at the middle plane of the empty computational domain.
+
+target is not to model all the length scales until Kolmogorov, but the
+small scales that are relevant with the experimental instrumentation
+used in the wind tunnels. Different mesh configurations and numerical
+schemes were also tested, and the same qualitative outcome was
+noticed: coarser domains need larger inlet frequencies, to express the
+small turbulence scales accurately. Also, it is important to stress out that
+the spectral content is measured inside the computational domain, at the
+incident flow and not at the inlet plane. In this way the small turbulence
+vortices in the region of n = 0.1–5 interact with the building at the
+correct energy level. As mentioned in Morrison and Kopp (2018)
+modeling the length scales in the region n > 0.1 correctly is the mini­
+mum requirement, for accurate prediction of peak loads on building
+envelopes. This highlights the importance of this step, and the big dif­
+ference between the Dynamic Terrain method and the methods found in
+the current state-of-art.
+Third step of the process is to match the first and second statistical
+moments (mean and root-mean-square) of the longitudinal velocity
+
+profile that interacts with the building of interest. This step is vital since
+the turbulence features tend to decay rapidly in the computational
+domain form inlet until the building location and the mean speed and
+turbulence intensity profiles need to be matched with the target values
+measured in the wind tunnel for validation. Various approaches have
+been used through the years from different authors to address this issue.
+Ricci et al. (2017, 2018), modelled roughness elements based on Lettau
+(1969), to keep the turbulence features in the distance from inlet to the
+building. This leads to an increased computational cost, that usually
+exceeds the capacity of practical use. Lamberti et al. (2018), optimized
+the inlet conditions of the SDFM method, based on Kim et al. (2013) in
+order to sustain the turbulence features. Although the final results were
+satisfactory, the procedure can not be generalized that easily for every
+type of inlet, or any target exposure. In the modeling procedure of
+Guichard (2019), a different approach was considered, based on aug­
+menting the fluctuations on the inlet plane, so the turbulence decay
+inside the domain leads to the target profile. This trend has been
+6
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 12. Mean velocity and turbulence intensity profiles for open exposure (a) and suburban exposure (b).
+
+followed ever since, with authors augmenting the velocity fluctuations
+uniformly by specific percentage at the inlet (Melaku et al., 2022; Xing,
+2023). Abu-Zidan and Nguyen (2023) highlighted the complexity of
+scaling inlet data as to capture the target turbulence intensity at the
+location of interest and used machine-learning approach to optimize the
+inlet time series based on the synthetic technique of Yu et al. (2018).
+Turbulence decay is sensitive to the computational set-up (e.g., mesh
+size, wall boundary conditions, solution schemes). All approaches
+dealing with turbulence decay in the state-of-the-art are efficient ac­
+cording to the specified set-up of various parameters that the authors’
+chose in their studies. To define a more generalized (and simple)
+approach that is insensitive to those parameters a scaling technique is
+applied to the average speed of the entire series and the amplitude of the
+velocity at each time step, for each vertical location under control. This
+way the user can modify the mean and standard deviation profiles based
+on the vertical control points. The procedure starts by introducing the
+tuned time series at the inlet of the computational domain that has
+identical configuration to the one with the building, but without it, so
+not to alter the flow. The steps of the procedure are as follows.
+
+inlet data, two main conclusions can be drawn: first, the linearity of the
+decay of the mean speed (step 4) was evident besides the target mean
+profile (open or suburban) or the specific numerical set-up (mesh size
+and numerical schemes). Second, the turbulence decay of the std devi­
+ation is more sensitive to the mesh size and the target std deviation
+profile, and it was noticed that for suburban exposures the linear
+expression of Step 2 is appropriate, while for the open exposure the
+nonlinear equation fits the parameters more accurately. It should be
+noticed that other type of equations were tested, but the data did not
+give desirable outcomes. Although, the dissipation of velocity fluctua­
+tions is complex, the nature of the above procedure ensures that the
+target mean and std deviation profiles can be achieved within the target
+level of accuracy.
+Another important aspect of the above procedure is that it provides
+the ability to stochastically change mean or std deviation profiles
+independently, for each vertical control point individually. In this way,
+parametric studies that consider the consequences of the turbulence
+incoming wind flow to the pressures that are developed in the building
+envelope can be conducted easier. Also, it has the potential to model
+more realistic exposure conditions, based on the actual exposure of
+buildings in urban areas for extreme synoptic or non-synoptic events.
+The final step of the method is to remove the corresponding
+computational cells and to create an obstacle in the flow field, that
+represents the building of interest, by using exactly the same mesh
+formulation. Numerical pressure taps are inserted in the computational
+domain and pressures are extracted for each time step of the computa­
+tional procedure. Due to the quasi-steady alternation of the inflow be­
+tween the successive profiles, time discontinuity is inherently
+introduced into the computation. For this reason, the algorithm needs a
+couple of time steps to converge into the new conditions. As to extract
+meaningful pressure time series, the data during those time steps are
+discarded, and one averaged pressure value is extracted for the duration
+which the inflow is at a steady state. Finally, the extracted time series is
+treated by a second average, based on the target output frequency. In the
+present study, the output frequency was based on the experimental data,
+and selected as 500 Hz for the validation of TPU (TPU Aerodynamic
+Database, 2013) and NIST (NIST, 2003) and 300 Hz for validation of
+Concordia Wind Tunnel (hereafter CWT). For computational results the
+abbreviation “Dynamic Terrain” will be used hereafter.
+Pressure coefficients are calculated by normalizing the instantaneous
+pressures based on the dynamic pressure at roof height based on Cp =
+p− p0
+. Extreme value analysis was conducted to calculate the peak
+0.5•ρ•U2
+
+1. The mean and std deviation values of the control points are extracted
+from the location of interest, as seen in Fig. 5, define as IB,1. In this
+way the degree of turbulence decay is defined.
+2. The mean values are subtracted from the time series.
+3. The velocity values are increased (or decreased) based on úinlet,2 (z) =
+)
+(
+útarget(z)
+útarget(z) 2
+úinlet,1(z) for the suburban exposure and based on úinlet,2 (z) = úinlet,1(z)
+for the open exposure.
+
+U
+
+4. The new mean speed calculated from Uinlet,2 (z) = U target(z) is added to
+the time series.
+
+inlet,1(z)
+
+This very simple scaling technique allows the user to gain control of
+the mean speed and turbulence intensity profile at the location of in­
+terest, based on the selected set-up conditions, but not affected by them.
+For example, if a less dissipative numerical scheme is selected, the same
+technique can be used to correctly adjust the mean and turbulence in­
+tensity, since the degree of influence of the scheme is defined in the
+turbulence decay measured at step 1. Fig. 6 shows the above technique
+can adapt the mean, std, and turbulence intensity profile according to
+the target one. For the purposes of this study this technique was applied
+twice, in order to define an open and a suburban terrain.
+During the sensitivity studies as to define the linearity of the tur­
+bulence decay parameters (mean and std) in the scaling technique of the
+
+values of the pressure coefficient by using the Gumbel distribution (Type
+
+7
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 13. Velocity streamlines colored with the velocity magnitude in the XZ plane for flow perpendicular to the building.
+
+Fig. 14. Velocity streamlines colored with the velocity magnitude in the XY plane for flow with oblique direction to the building.
+
+8
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 15. Q-criterion ~105 (10*(Uh/H)2) contour of vorticial structures around the building envelope for the oblique wind direction.
+
+1). The Best Linear Unbiased Estimator (BLUE) was used to calculate the
+necessary fitting parameters and the percentage of non-exceedance was
+chosen as 78% (TPU Aerodynamic Database, 2013).
+
+approaching flow (ASCE/SEI 49-21, 2022). Second, experimental results
+were conducted in CWT with 192 pressure taps, whose location is pre­
+sented in Fig. 7 (b). The scaling for the building length was chosen as
+1:160. Regarding the suburban exposure, similar experimental results
+are found in NIST and in TPU (with taps formulation in Fig. 7 (c)). In the
+experimental procedure of TPU the scaling is 1:100, with 96 pressure
+taps on the roof of the model. The scaling differences from each exper­
+imental procedure are expected to affect the resulting pressures,
+although all of them respect provisions established by ASCE (ASCE/SEI
+49-21, 2022).
+Scaling studies are limited in the literature, due to the complexity
+and the difficulty to generalize the experimental results. The relaxation
+of the scale between NIST and CWT, and NIST and TPU for the given
+configuration is expected to negligible for the mean values, although it
+should be more impactful for the peak values, since the relaxation factor
+correspond to 1.6 and 2.2 (Stathopoulos and Surry, 1983; Jayakumari
+et al., 2023).
+
+3. Experimentation and computation
+3.1. Wind tunnel experimentation
+Wind loads for design of low-rise buildings are usually based on code
+provisions or wind tunnel results, depending on the complexity of the
+exposure conditions. In this sense, codes define various exposures that
+isolated buildings should be design against. In National Building Code of
+Canada (Canadian Commission on Building and Fire Codes, 2022) the
+open and urban exposures are selected as the most representative con­
+ditions for the interaction between natural wind and buildings. In the
+present study, an isolated building was chosen with full-scale di­
+mensions 8 m x 16 m x 24 m (H x B x D), for open and suburban ex­
+posures for perpendicular and 45 wind angles of attack. Focus is given
+on the roof loads since those are the most influential in the final design
+decisions.
+Experimental results are available from three different wind tunnels
+for the selected building and their modeling parameters are presented in
+Table 1. First, for the open exposure results can be found from NIST
+database with a pressure tap formulation presented in Fig. 7 (a). In total
+336 pressure taps were placed in the model, with more dense formation
+on the top left corner. The length scaling factor for the building of the
+study is 1:65 (SFL in Table 1), that falls in line with geometric scale
+criteria to ensure the compatibility with lengths associated with the
+
+3.2. Computational approach
+An advantage of the Dynamic Terrain method is that the mesh can be
+coarser compared to similar modeling approaches, in terms of total
+number of cells, refinement near the building and mesh at the
+approaching flow region. Besides that, larger mesh sizes have proven
+beneficial in these types of modeling (Gousseau et al., 2013; Xing, 2023).
+Interested readers are referred to Celik et al. (2005), where the authors
+discussed this “counter-intuitive” result. For both open and suburban
+exposures, the same mesh was used for perpendicular and oblique wind
+9
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 16. Mean (top) and peak (bottom) pressures on the roof of the experimental models from NIST (left), Concordia (middle) and the computational method of
+Dynamic Terrain (right) for perpendicular wind direction.
+
+direction of 45◦ (mesh for the oblique wind direction is exactly the same
+as the perpendicular but rotated). The mesh was generated with the
+snappyHexMesh function of OpenFOAM. The computational domain has
+similar dimensions as the Concordia Wind Tunnel testing section, Lx = 2
+m x Ly = 1.8 m x Lz = 0.5 m. The location of the outlet plane was also
+considered to be further downstream, and the results provided negli­
+gible deviations on the incident flow and the pressures on the building
+envelope. First, the domain is divided by 150 in the x-axis, 180 in the
+y-axis and 100 in the z-axis., thus a meshed box of elements is created.
+Inflation of the mesh is applied in the z-axis, close to the ground. A box of
+0.16 m x 0.24 m x 0.08 m is inserted 1.25 m after the inlet. In a region of
+H/2 outside of the box the mesh size was selected as H/32, and in a
+region of H/4 as H/64. Finally, the mesh near the building in a region of
+H/16 was H/128. This leads to a total number of almost 4 million cells,
+the formulation is consistent with the seminal guidelines in Tominaga
+et al. (2008b) - see Fig. 8.
+During the tuning and turbulence modeling process presented in
+Section 2, the computational domain is empty and then the mesh is
+
+removed to create the building that will obstruct the flow. This is done as
+to not alter the flow in the initial steps and at the same time to create a
+computational domain with exactly the same conditions in the inflow
+region, with and without the building. As suggested in Blocken et al.
+(2007), an empty domain needs to be tested initially to validate the flow
+conditions before obstacles of interest are inserted. After the flow is
+validated, the mesh near the building needs to be fine enough as to be
+able to capture the shear stresses at the first computational cells – a
+condition that relate with the y+ values. The resulting mean y+ values on
+the building envelope are below 5, for all results presented in the paper.
+Regarding the velocity boundary conditions: at the inlet the time­
+VaryingMappedFixedValue function is used, at the left, right and top sides
+the symmetry function, at the ground and at the building surface the noslip condition and at the outlet the zeroGradient condition. Regarding the
+pressure boundary conditions: a zeroGradient condition is used at the
+inlet and at the ground, the symmetry condition at the left, right and top
+wall, and a value of 0 is set at the outlet plane. The time step of the
+analysis was chosen based on a maximum CFL number of 0.4. Regarding
+10
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 17. Mean, std and peak pressure coefficients on the two symmetric lines of pressure taps on the roof for perpendicular and oblique wind directions for
+open exposure.
+
+different snapshots of the analysis. The vortices are presented for t* =
+∞
+0.2, 0.8, 1.98 and 19.8, where t* = t⋅U
+Lx is the time of the analysis
+
+normalized with the length of the computational domain (Lx) and the
+mean speed at the top of the ABL (U∞). In this way, for one unit of
+normalized time the inflow has moved from inlet to outlet one time.
+Vortical structures, which vary in terms of size and magnitude, are
+introduced in the computational domain from the beginning of the
+analysis – see Fig. 9. Thus, they are introduced immediately from the
+inlet plane and eventually fill up the entire computational domain.
+Vortices are not simply convected, but mixed and un-stabilized as they
+move downstream. Length and time scales of vortical structures that are
+generated in this way are sensitive to the adopted parameters defined by
+the inlet conditions. The ABL that is generated is uniform in the vertical
+direction (Y-axis) of the flow.
+The spectral content of the longitudinal velocity at the incident flow
+(building location and height) in the empty computational domain is
+presented in Fig. 10. As can be seen, the high range of the frequency
+fluctuations is expressed similarly to what is measured experimentally
+and to the theoretical von Karman spectrum. It is also interesting to
+notice that the energy of the high frequency fluctuations is sustained at
+similar levels, while they propagate inside the domain, from inlet until
+outlet. This was noticed by comparing the velocity spectrum in more
+than 10 locations speed out evenly in the streamwise direction, in
+different heights. The results are not presented for simplicity, since all
+the lines are very similar.
+Pressure fluctuations in the computational domain are also of great
+interest since it is important to verify the physical aspect of the flow. The
+spectrum of the pressures was calculated and agreed to the theoretical
+distribution according to the corresponding velocity spectrum at each
+location by considering the Bernoulli Equation. It is important to ensure
+that the pressure fluctuations stabilize into small values as the flow
+propagates inside the computational domain. In Fig. 11 the std of the
+pressure coefficient is presented for height of 8 m in full-scale, that
+correspond to the height of the building that is studied, in 10 different
+locations in the streamwise direction. As can be seen, within a distance
+
+Fig. 18. PRMSE of mean, std and peak pressure coefficients from Geleta and
+Bitsuamlak (2022) and the Dynamic Terrain for open exposure.
+
+the solution schemes: for the pressure the GAMG solver and for the ve­
+locity the smoothSolver. Regarding the discretization schemes: for the
+time dependent term the backward scheme, for the gradient and diver­
+gence terms the Gauss linear scheme, for the Laplacian term the Gauss
+linear corrected scheme, the interpolation scheme was chosen as linear
+and for the snGradient (normal) the corrected scheme. As already
+mentioned, the turbulence model used was the WALE model (Nicoud
+and Ducros, 1999). All analysis where run in parallel in the Beluga
+Cluster of the Digital Research Alliance of Canada, by using OpenFOAM
+v2012.
+3.3. Turbulence flow field characteristics and visualization
+3.3.1. Empty computational domain
+Calibration of the incident flow is done in an empty computational
+domain, similar to the one presented in Fig. 8, but without the building.
+It is important to initially estimate the vortical structures of the wind
+flow at the empty computational domain to evaluate how they evolute
+inside the domain. In Fig. 9 the vorticity in the streamwise direction (XZ
+plane) at the middle of the computational domain is visualized for 4
+11
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 19. Correlation of mean, std and peak pressure coefficients of perpendicular wind direction for open exposure.
+
+of 0.1⋅Lx from the inlet boundary the pressure fluctuations stabilize.
+Similar results have been reported in Bervida et al. (2020). The mean
+and turbulence intensity profiles of the velocity for the two exposures
+are presented in Fig. 12, as calculated experimentally from each facility,
+and modelled by the Dynamic Terrain method. The exposures of the
+different facilities are similar enough, as to assume almost identical
+conditions for these experiments.
+
+instant. It is interesting to notice the variety of the vertical distribution
+of the magnitude of the velocity for the incoming flow. This is expected
+to be the case, since the incoming flow field is in accordance with the
+turbulence characteristics that were presented in Figs. 9 and 12. Thus,
+the evolution of the flow field in this part of the computational domain
+consists of various vortical structures, and instantaneous velocity values
+that are nonuniform in the stream wise direction, that are generated due
+to the inlet conditions of the Dynamic Terrain methodology. The flow
+around the structure seems to agree in qualitative terms with what is
+expected to be observed in the real interaction between ABL and low-rise
+buildings. A stagnation vortex is present in front of the building, the flow
+is detached at the roof and lee ward side, and in the wake region the
+inflow field is still disturbed by the existence of the building. Environ­
+mental studies focus on quantitatively comparisons regarding these
+types of data, but this is not the scope of the present work.
+
+3.3.2. Computational domain with building
+Visualizing the flow field in the computational domain with the
+building located at the incident flow, is of equal importance. Utilizing
+the ParaView Software, streamlines are generated for specific snapshots
+of the computational analysis. In Fig. 13 the streamlines are presented
+for t* = 72.6 for the perpendicular wind to the building envelope at the
+XZ plane. The lines are colored with the magnitude of the velocity at this
+12
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 20. Mean (top) and peak (bottom) pressures on the roof of the experimental models from NIST (left), Concordia (middle) and the computational method of
+Dynamic Terrain (right) for oblique wind direction.
+
+Similar results are displayed in the XY plane for the oblique wind
+direction at t* = 75.9 in Fig. 14. The plane presented in the figure is at
+the mid-height of the building. Similarly to what is observed in Fig. 13,
+the flow field around the structure can be considered qualitatively ac­
+curate. Furthermore, in the Y-direction the magnitude of the velocity is
+more or less constant. This is due to the uniformity of the inlet data at the
+inlet plane that propagate in a similar way inside the computational
+domain.
+Expanding on the results of the flow for the oblique wind direction, it
+is interesting to visualize the theoretical conical vortex that should be
+generated in the roof of the building. This a difficult task by just dis­
+playing the vorticity, since a large range of vortices interacts with the
+building, which results in incomprehensible contours. For this reason,
+the q-criterion was utilized for that purpose and calculated by using
+
+Q-Criterion should be displayed, the values were parameterized and
+( )2
+finally a value of 10⋅ UHh was chosen empirically. This result is pre­
+sented in Fig. 15, where the contour is colored again with magnitude of
+the velocity for t* = 75.9. It is interesting to see that for this value of the
+Q-Criterion, the conical vortex is generated at the edge of the roof and
+propagates further downstream with this “irregular” shape. Similar
+findings have been presented in Ricci et al. (2017), for the same building
+dimensions, but with a small slope at the roof.
+4. Wind-induced pressures on the roof of a low-rise building
+The validation metrics that were chosen for comparing experimental
+and numerical results are mean, std deviation and peak values on
+symmetric taps on the roof and correlation graphs of all pressure taps
+located on the roof. To further elaborate of this comparison two more
+metrics were used: the percentage of root mean square error (PRMSE) by
+fitting linearly the data and the percentage of accuracy (PoA) versus the
+tolerance of error (number of pressure taps with error less than the
+
+ParaView. This is defined as = 0.5*(‖Ω‖2 − ‖S‖2 ), where Ω is the
+vorticity tensor and S the strain rate tensor of the velocity. More infor­
+mation can be found in (Jeong and Hussain, 1995). Although, to the
+authors knowledge there is no consensus on which values of the
+
+13
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 21. Correlation of mean, std and peak pressure coefficients of 45◦ wind direction for open exposure.
+
+selected tolerance divided by the number of pressure taps included in
+the calculation). Both PoA and tolerance are defined in the range from
+0 to 100%.
+
+procedures are observed, that vary more near the edges of the roof. The
+numerical results seem to agree more or less with the experimental
+findings, but visual comparisons are not enough to evaluate the level of
+agreement. Mean, std and peak values are presented on symmetric lines
+in Fig. 17. Experimental results from NIST seems to be in good agree­
+ment for both wind directions examined, even for the pressure taps
+located near the corner, where the flow separates.
+These results were correlated with a paper that utilized the virtual
+wind tunnel method, to evaluate wind loads on the same building for an
+open exposure (Geleta and Bitsuamlak, 2022). The exposure conditions
+were considered similar based on the mean speed and turbulence in­
+tensity profiles of the incident flow. In Fig. 18, the PRMSE metric is
+presented for the mean, std and peak values of the symmetric taps
+presented in Fig. 17, for perpendicular and oblique wind direction of
+
+4.1. Open exposure
+Starting with results of the open exposure, in Fig. 16 the contours of
+the mean and peak pressure coefficients are presented for the roof. In the
+top row the mean values are displayed and, in the bottom, the peak
+values, that are colored based on the colormap below that. In the left and
+middle columns results from the database of NIST and from Concordia
+Wind Tunnel (CWT) are presented. In the right column the numerical
+results from the Dynamic Terrain methodology are displayed. Both for
+mean and peak values similar trends between the two experimental
+14
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 22. Percentage of accuracy versus tolerance between NIST, CWT and Dynamic Terrain method for perpendicular (top) and 45◦ (bottom) wind direction of
+open terrain.
+
+Fig. 23. Mean, std and peak pressure coefficients on the two symmetric lines of pressure taps on the roof for perpendicular and oblique wind directions for sub­
+urban exposure.
+
+15
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+obvious that the two experimental results differ more than the perpen­
+dicular wind direction presented in Fig. 16. The numerical results seem
+to agree more with the experiments from NIST database.
+Focusing now on the correlation graphs for all the pressure taps of
+the roof, results between the two experimental practices are found in the
+first row of Fig. 21. Comparisons seem to be disagreeing more for the
+oblique wind direction than for the perpendicular wind direction, as
+presented in Fig. 19, which supports the visual observations. Results
+extracted from the numerical probes inside the computational domain
+with the Dynamic Terrain method are correlated in the second row with
+NIST and the third row with CWT in Fig. 21. The agreement between the
+numerical results and NIST for the 336 pressure taps is improved when
+compared with the threshold between the two experimental results, for
+the mean from 12.02% to 4.04%, for the std from 17.07% to 5.62% and
+for the peak from 11.53% to 5.29%. The correlation of the results with
+CWT seems to be slightly above the threshold for the mean, std and peak
+values.
+In Fig. 22 the accuracy between the procedures is further elaborated
+in terms of tolerance versus the percentage of accuracy (PoA). For the
+mean and std values of the Dynamic Terrain results agree more with
+NIST than CWT. In general, the PoA between the two experimental
+procedures is lower for the entire range of the tolerance. For the peak
+values of the perpendicular wind, Dynamic Terrain results are in great
+agreement with CWT where 80% of the pressure taps have less than 10%
+tolerance of error. The same level of accuracy is reached for a 20%
+tolerance between the Dynamic Terrain and NIST, and 25% between the
+two experimental procedures.
+PoA for the oblique wind direction versus the tolerance is also pre­
+sented in Fig. 22. Although the PRMSE values seen in Fig. 21 between
+the two experiments are above 10%, the PoA is similar to the perpen­
+dicular wind direction. As it seems, it’s more difficult to fit the two
+experimental sets of pressure time series linearly for the oblique wind
+direction, but their actual values do not differ that much. In all cases, the
+PoA between the Dynamic Terrain method and NIST are similar with the
+PoA between the Dynamic Terrain method and CWT. Both are higher
+than the threshold of PoA, for most of the tolerance range.
+
+Fig. 24. PoA of standard deviation of the pressure coefficient for the perpen­
+dicular and obliques wind direction for Ricci et al. (2017) and the Dynamic
+Terrain for suburban exposure.
+
+45◦ . As can be seen, PRMSE of the Dynamic Terrain method is slightly
+improved when compared with the virtual wind tunnel, but this not the
+real advantage of the proposed method. In order to achieve these values
+with the virtual wind tunnel approach, the entire wind tunnel needs to
+be modelled as an initial step, that consist of a huge computational
+domain (168 million elements) – an unnecessary step with the Dynamic
+Terrain method. After this is done, the time series are extracted and
+introduced in the inlet plane of the secondary domain (with the build­
+ing), which for the presented results have 9.6 million elements, more
+than two times bigger than the domain that was used for the present
+work, with bigger inflation of the mesh both locally near the building
+and at the inflow location.
+Results for the pressures are extended to the entire roof of the
+building in terms of correlation graphs with experiments of Concordia
+Wind Tunnel (CWT) and NIST. In the first row of Fig. 19 the correlation
+between the NIST and CWT experimental results are presented,
+regarding the mean, std and peak pressure coefficients. These results are
+presented as to define the threshold of accuracy that is to be expected
+from the computational results. The results from 192 similarly located
+pressure taps on the roof, are inserted into a linear model, and provide
+PRMSE of 6.2%, 8.69% and 7.03% for the mean, std and peak values
+accordingly. Similar studies that focus on comparing NIST and TPU
+databases results can be found, that presents similar conclusions for the
+level of disagreement between the two experimental procedures for the
+peak values (Asmerom et al., 2014; Shelley et al., 2023). When selecting
+PRMSE as a validation metric, the accuracy of the peak values between
+experiments is related closer with the accuracy of the mean values in
+some cases and in other cases with the accuracy of the std (first row of
+Figs. 19 and 21, Figs. 25 and 26). In Fig. 18 both trends are noticed,
+either by using the virtual wind tunnel (Geleta and Bitsuamlak, 2022) or
+the Dynamic Terrain Method. Recently, a comparison between results
+from Concordia Wind Tunnel and University of Western, with full-scale
+measurements was conducted (Chavez et al., 2022). Results from this
+study for the peak values are in the same level of accuracy with those
+between CWT and NIST displayed in Fig. 19.
+Keeping the experimental differences as a threshold, in the second
+and third row of Fig. 19, similar comparisons are found between NIST
+and Dynamic Terrain for 336 pressure taps and CWT and Dynamic
+Terrain for 192 pressure taps, accordingly. In these cases, the pressure
+taps locations are exactly matched between the different procedures. For
+the mean values, Dynamic Terrain Method has similar agreement as the
+one between the experimental procedures, while for the std values the
+comparison with NIST is slightly improved. Correlation of peak values
+provides an PRMSE values of 6.59% with NIST and 7.94% with CWT.
+The building was exposed to the same inlet conditions, with the same
+mesh, but being rotated for 45◦ . Contour of mean and peaks values are
+presented in Fig. 20 from the experiments of NIST, CWT and the nu­
+merical data of the Dynamic Terrian method, similarly to the perpen­
+dicular wind direction. In this case, from a visual point of view, it is
+
+4.2. Suburban exposure
+Exposing the same building into suburban conditions results in
+mean, std and peak pressure coefficients found in Fig. 23, in symmetric
+taps of the roof. Similar to the open exposure, the computational results
+agree with the experiments found in the NIST database. To put the ac­
+curacy of these results into perspective, their validation metrics are
+compared with Ricci et al., (2017), that used the same building for the
+same exposure conditions – see Fig. 24. In Ricci et al., 2017) the PoA is
+used as validation metric for the symmetric pressure taps for tolerance
+10%, 20% and 30%, and not the PRMSE, which explains why this
+comparison is different than the corresponding open exposure results in
+Fig. 18. To make this comparison fair with the results of the synthetic
+method of Ricci et al. (2017), fewer pressure taps were selected to be
+included in the calculation for PoA (Fig. 24) and present their mean, std
+and peak values in Fig. 23, in comparison with number of pressure taps
+used for Figs. 17 and 18. In this way the number of pressures taps for
+validation correspond to what was used in their study that utilized the
+synthetic inlet approach.
+Dynamic terrain represents the PoA of std with a similar level of
+accuracy for the oblique wind direction and with an improvement for
+the perpendicular, as seen in Fig. 24. Besides these improvements, the
+advantage of the Dynamic Terrain method in comparison with MDSRFG
+technique of Ricci et al. (2017) is threefold. First, the turbulence sta­
+tistics are easier to be reproduced in the incident flow profile, and do not
+necessitate the modeling of the entire wind tunnel as to tune the syn­
+thetic inlet parameters. Another advantage is that with the Dynamic
+Terrain method there is no need to physically model roughness elements
+to mitigate the turbulence from inlet until the incident profile, that leads
+16
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 25. Correlation of mean, std and peak pressure coefficients of perpendicular wind direction for suburban exposure.
+
+to increased computational cost in the main simulation (with the
+building). The scope of the inflow conditions of the Dynamic Terrain is
+to introduce small scale turbulence inside the computational domain,
+thus modeling of roughness elements or surroundings is not necessary.
+Finally, the domain that was used for the MDSRFG technique is huge
+compared with the mesh that was used in this study. Besides the above
+advantages, the complexity of the methodology of MDSRFG is higher,
+from a practical point of view, that necessitates more computational
+resources and iterative modification of various parameters for the syn­
+thetic approach to be valid, while it still not proved that it can be used
+for different exposure conditions.
+The validity of the roof loads was also regarded for the entirety of the
+pressure taps of the model. Fig. 25 presents the correlations of the mean,
+std and peak values for 92 pressure taps, whose location was based on
+the TPU model for perpendicular wind direction. Similar to the open
+
+exposure, the correlation of the two experimental procedures is
+considered a threshold for the validity of the method. For the mean
+values, experiments correlate with a PRSMSE of 7.38%, that is improved
+when comparing the Dynamic Terrain and NIST results. For the std
+values, Dynamic Terrain and TPU provide a PRMSE above 12%, but
+agree more with the NIST values. Finally, the peak values provide a
+slightly higher PRMSE for the computational comparisons, with values
+9.03% and 9.94%, compared to the 8.43% between the experimental
+results.
+Focusing of the oblique wind direction of 45◦ for the suburban
+exposure in Fig. 26, it is evident that the correlation of mean, std and
+peak values among the two experiments deteriorates, compared to the
+perpendicular wind. In this case, the PRMSE are 10.96%, 9.6% and
+9.87% respectively, while numerical results seem to be able to reduce
+the error for both experimental comparisons. Great interest is the peak
+17
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 26. Correlation of mean, std and peak pressure coefficients of 45◦ wind direction for suburban exposure.
+
+values that PRMSE is 8.11% between the Dynamic Terrain and TPU. In
+Fig. 27 the PoA versus the tolerance is plotted for the mean, std and peak
+values. The same issue reported for the perpendicular wind direction is
+again presented for the mean values, but the accuracy is increased for
+the std and peak pressures coefficients. Dynamic Terrain results agree
+more with TPU than NIST for the std, while the peak values are depicted
+slightly worst than the experimental error, in the tolerance range from
+10% to 25%.
+Although the mean values between the experimental results fit well
+in the linear model, the percentage of accuracy provides very low values
+for tolerance less than 40%, as seen in Fig. 27. On the other side, the
+percentage of accuracy for the std and peak values are in verry good
+agreements. Similar results for pressure taps located on the middle strip
+of the roof were presented on Shelley et al. (2023), with a thorough
+
+discussion as to which parameters play the most important role for this
+disagreement of the mean pressures. Dynamic Terrain results more
+accurately predict the NIST values for the mean and std, and the peak
+values are of the same order of agreement among the three procedures.
+5. Benefits and limitations of the methodology
+The Dynamic Terrain method is still under development, but the
+results presented in the previous sections, show its simplicity, accuracy,
+and ability to model wind induced loads on low-rise building roofs, with
+the current assumptions and techniques. By modeling the inlet condi­
+tions in this way, the method is successful regarding the following.
+
+18
+
+T. Potsis and T. Stathopoulos
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+Fig. 27. Percentage of accuracy versus tolerance between NIST, TPU and Dynamic Terrain method for perpendicular (top) and 45◦ (bottom) wind direction of
+suburban terrain.
+
+- Adopting coarse computational domains for practical applications of
+structural CWE.
+- Accurately representing the high frequency fluctuations in the inci­
+dent profile for higher frequencies than the cut-off limit of the subgrid filter.
+- Modeling mean and turbulence intensity profiles of the incident flow
+based on target experimental conditions.
+- Avoiding the generation of non-physical pressures in the computa­
+tional domain that need special treatment when using synthetic inlet
+techniques (e.g., divergent-free or mass flux corrections Patruno and
+de Miranda, 2020; Melaku and Bitsuamlak, 2021; Wang and Chen,
+2022).
+- Modeling accurately the mean, std and peak pressures on building
+envelopes, based on validation with experimental results.
+
+eventually be omitted, and a purely computational tool can be created.
+Validation and Verification of CWE should be defined in a standardized
+form, and it is important to also validate and verify the incident profile
+in the wind tunnel facilities. Thus, it is expected that in the near future of
+the CWE field, more experimental studies will focus on providing ve­
+locity time series for this purpose, which falls in line with the experi­
+mental aspect of the Dynamic Terrain method.
+The relevance of the high-frequency fluctuations (even after the cutoff frequency) in the peak value estimation is of great theoretical,
+experimental, and numerical importance. A positive outcome of the
+Dynamic Terrian Methodology is that the modeling that it constitutes
+allows parametric studies that can modify the turbulence spectrum at
+high ranges, with relatively coarse mesh. The proper selection of the
+inlet frequency and its relation to the mesh size, sub-grid model and
+numerical schemes need to be further examined, to establish the range of
+application this methodology can be utilized. At this point, this can be
+considered as a limitation. Nonetheless, to the authors knowledge, there
+is no other numerical modeling technique that can give the possibility to
+the user to change the energy level at the high frequency range. This has
+the potential to help the community investigate deeper into this
+complicated interaction between small scale turbulence and local or
+overall peak pressures on buildings.
+Turbulence decay is a complex issue when modeling high Reynolds
+Number flows with LES. In the present study focus was given to retain
+and modify the streamwise fluctuations according to the target profile,
+by assuming that in this direction the turbulence is dominating the peak
+pressures that will be developed. An important assumption of the
+approach that was followed is that the exposure conditions are predefined based on the well-know open and suburban conditions. This is
+rarely the case in the real ABL, especial in urban areas, which is a
+
+At the moment, there are some limitations in the application of the
+methodology as well. The scope of the method necessitates to form a
+database where these velocity time series are included and can be used
+as an open tool for practical application or research projects. In this
+respect, the experimental results presented in this Section 2 will be
+available for access, with specific guidelines on how to implement them
+via the Dynamic Terrain method in OpenFOAM, according to the pro­
+cedure that was followed in this paper. Currently, this set of wind tunnel
+data is enough to express all the targets of the turbulence wind flows that
+were examined, as shown in Section 3. More studies are necessary to see
+the range of applicability of these wind tunnel data to generate different
+exposures than the ones presented in the paper. The intent of the future
+work is to test whether more wind tunnel velocity time series are needed
+and expand the capabilities of the methodology, before a well-funded
+database is created. In this way the wind tunnels involvement will
+19
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+T. Potsis and T. Stathopoulos
+
+limitation of the current methodology. Wind flow in those locations,
+follow very complex patters, that might alter completely the final ve­
+locity profile that the building will be exposed. An efficient way to
+model the exposure conditions of buildings based on Geographic In­
+formation Systems (GIS) software, will benefit the field of computational
+structural wind engineering. This also relates with various environ­
+mental applications that the methodology could be applied. Also, the
+three-dimensionality of the phenomenon, especially in low heights of
+the ABL complicates matters a lot, which explains why in the lasts de­
+cades stochastic and empirical approaches are used in Wind Engineer­
+ing. In the future, it is important to investigate deeper the impact of the
+turbulence characteristics of the incident flow to the mean and peak
+pressures, in all three directions. At this point, this is a limitation of the
+current state of the method.
+
+Data availability
+Data will be made available on request.
+Acknowledgments
+The authors would like to thank Professor Bert Blocken and Dr.
+Alessio Ricci for their interesting insights to this work. Also, the authors
+appreciate the depth of the review process and thank the anonymous
+reviewers for their interest and suggestions to improve this paper. The
+numerical analyses were conducted by using HPC of the Digital Research
+Alliance of Canada, and specifically the Beluga Cluster. Finally, the
+authors are grateful to Professor Yoshihide Tominaga for agreeing to be
+Acting Editor and handle the review process for this paper outside the
+EM system, since the Editor is a co-author.
+
+6. Conclusion
+
+References
+
+Modeling the lower ABL for building design against wind induced
+loads has proven to be a challenging procedure for the wind engineering
+community in the last decades. In this paper some contributions and
+trends of the field were analysed. In order to bridge the current gaps and
+shortcomings a novel modeling approach is proposed, based on coarse
+LES, the so-called Dynamic Terrain method.
+Wind tunnel experimental results act as a database from which
+physical velocity time series are introduced in the computational
+domain. The process of the methodology to generate the appropriate
+inlet data was elaborated in the paper and the details of experimental
+and computational conditions were presented for a low-rise building,
+under open and suburban exposures. Visualization of the vorticial
+structures and their evolution in the empty computational domain are
+presented. High frequency energy content of turbulence spectrum in the
+longitudinal direction is represented accurately in the incident flow, that
+relates with the target of the method to model peak pressures on the
+building. Mean and turbulence intensity profiles of the incident flow are
+represented with good accuracy, based on the target experimental re­
+sults. Streamlines of the flow field around the building and vortices from
+the q-criterion are displayed, that demonstrate the ability of the novel
+technique to model the interaction of low-rise buildings and the ABL.
+The pressures in symmetric taps of the roof of the low-rise building that
+was examined follows the experimental trends, and comparisons with
+state-of-the-art methods proved the ability of the proposed procedure
+and its advantages. Mean, std and peak local pressures situated in the
+entire roof for perpendicular and oblique wind direction, proved to be in
+good agreement with experimental results, for open and suburban ex­
+posures. The accuracy was estimated to be in the same order of
+magnitude as the accuracy achieved between experiments in different
+facilities. Coarse computational domain was used for all results, that is
+an encouraging outcome for the future evolution of the method in
+practical applications.
+
+Aboshosha, H., Elshaer, A., Bitsuamlak, G.T., el Damatty, A., 2015. Consistent inflow
+turbulence generator for LES evaluation of wind-induced responses for tall buildings.
+J. Wind Eng. Ind. Aerod. 142, 198–216. https://doi.org/10.1016/J.
+JWEIA.2015.04.004.
+Abu-Zidan, Y., Nguyen, K., 2023. A machine learning approach for calibrating ABL
+profiles in large-eddy simulations. J. Wind Eng. Ind. Aerod. 232, 105277 https://doi.
+org/10.1016/j.jweia.2022.105277.
+ASCE/SEI 49-21, 2022. Wind Tunnel Testing for Buildings and Other Structures.
+American Society of Civil Engineers. https://doi.org/10.1061/9780784415740.
+Asmerom, H., Filmon, H., Gan, C.A., DongHun, Y., 2014. Comparisons of two wind
+tunnel pressure databases and partial validation against full-scale measurements.
+J. Struct. Eng. 140 (10), 04014065 https://doi.org/10.1061/(ASCE)ST.1943541X.0001001.
+Bervida, M., Patruno, L., Stanič, S., de Miranda, S., 2020. Synthetic generation of the
+atmospheric boundary layer for wind loading assessment using spectral methods.
+J. Wind Eng. Ind. Aerod. 196, 104040 https://doi.org/10.1016/J.
+JWEIA.2019.104040.
+Blocken, B., Stathopoulos, T., Carmeliet, J., 2007. CFD simulation of the atmospheric
+boundary layer: wall function problems. Atmos. Environ. 41 (2), 238–252. https://
+doi.org/10.1016/J.ATMOSENV.2006.08.019.
+Blocken, B., 2014. 50 years of computational wind engineering: past, present and future.
+J. Wind Eng. Ind. Aerod. 129, 69–102. https://doi.org/10.1016/J.
+JWEIA.2014.03.008.
+Canadian Commission on Building and Fire Codes, 2022. National Building Code of
+Canada: 2020. National Research Council of Canada. https://doi.org/10.4224/
+w324-hv93.
+Castro, H.G., Paz, R.R., 2013. A time and space correlated turbulence synthesis method
+for Large Eddy Simulations. J. Comput. Phys. 235, 742–763. https://doi.org/
+10.1016/J.JCP.2012.10.035.
+Celik, I.B., Cehreli, Z.N., Yavuz, I., 2005. Index of resolution quality for large eddy
+simulations. J. Fluid Eng. 127 (5), 949–958. https://doi.org/10.1115/1.1990201.
+Chavez, M., Baskaran, A., Aldoum, M., Stathopoulos, T., Geleta, T.N., Bitsuamlak, G.T.,
+2022. Wind loading on a low-slope gabled roof: comparison of field measurements,
+wind tunnel data, and code provisions. Eng. Struct. 267, 114646 https://doi.org/
+10.1016/j.engstruct.2022.114646.
+Daniels, S.J., Castro, I.P., Xie, Z.T., 2013. Peak loading and surface pressure fluctuations
+of a tall model building. J. Wind Eng. Ind. Aerod. 120, 19–28. https://doi.org/
+10.1016/J.JWEIA.2013.06.014.
+Delaunay, D., Lakehal, D., Pierrat, D., 1995. Numerical approach for wind loads
+prediction on buildings and structures. J. Wind Eng. Ind. Aerod. 57 (2–3), 307–321.
+https://doi.org/10.1016/0167-6105(94)00112-Q.
+Dhamankar, N.S., Blaisdell, G.A., 2018. Overview of turbulent inflow boundary
+conditions for large-eddy simulations. AIAA J. 56 (4) https://doi.org/10.2514/1.
+J055528.
+Geleta, T.N., Bitsuamlak, G., 2022. Validation metrics and turbulence frequency limits
+for LES-based wind load evaluation for low-rise buildings. J. Wind Eng. Ind. Aerod.
+231, 105210 https://doi.org/10.1016/j.jweia.2022.105210.
+Gousseau, P., Blocken, B., van Heijst, G.J.F., 2013. Quality assessment of Large-Eddy
+Simulation of wind flow around a high-rise building: validation and solution
+verification. Comput. Fluid 79, 120–133. https://doi.org/10.1016/j.
+compfluid.2013.03.006.
+Guichard, R., 2019. Assessment of an improved Random Flow Generation method to
+predict unsteady wind pressures on an isolated building using Large-Eddy
+Simulation. J. Wind Eng. Ind. Aerod. 189, 304–313. https://doi.org/10.1016/J.
+JWEIA.2019.04.006.
+Huang, S.H., Li, Q.S., Wu, J.R., 2010. A general inflow turbulence generator for large
+eddy simulation. J. Wind Eng. Ind. Aerod. 98 (10–11), 600–617. https://doi.org/
+10.1016/J.JWEIA.2010.06.002.
+Jarrin, N., Benhamadouche, S., Laurence, D., Prosser, R., 2006. A synthetic-eddy-method
+for generating inflow conditions for large-eddy simulations. Int. J. Heat Fluid Flow
+27 (4), 585–593. https://doi.org/10.1016/J.IJHEATFLUIDFLOW.2006.02.006.
+Jayakumari, A.K.R., Gillmeier, S., Ricci, A., Guichard, R., Blocken, B., 2023. Scaling
+effects on experimentally obtained pressures on an idealized building: possible
+
+CRediT authorship contribution statement
+Theodore Potsis: Conceptualization, Data curation, Formal anal­
+ysis, Investigation, Methodology, Validation, Visualization, Writing –
+original draft. Ted Stathopoulos: Conceptualization, Funding acquisi­
+tion, Project administration, Resources, Supervision, Writing – review &
+editing.
+Declaration of competing interest
+The authors declare that they have no known competing financial
+interests or personal relationships that could have appeared to influence
+the work reported in this paper.r
+
+20
+
+Journal of Wind Engineering & Industrial Aerodynamics 245 (2024) 105630
+
+T. Potsis and T. Stathopoulos
+implications towards asbestos containment. J. Wind Eng. Ind. Aerod. 239, 105442
+https://doi.org/10.1016/J.JWEIA.2023.105442.
+Jeong, J., Hussain, F., 1995. On the identification of a vortex. J. Fluid Mech. 285, 69–94.
+https://doi.org/10.1017/S0022112095000462.
+Khaled, M.F., Aly, A.M., 2022. Assessing aerodynamic loads on low-rise buildings
+considering Reynolds number and turbulence effects: a review. Advances in
+Aerodynamics 4 (1), 24. https://doi.org/10.1186/s42774-022-00114-0.
+Kim, Y., Castro, I.P., Xie, Z.T., 2013. Divergence-free turbulence inflow conditions for
+large-eddy simulations with incompressible flow solvers. Comput. Fluid 84, 56–68.
+https://doi.org/10.1016/J.COMPFLUID.2013.06.001.
+Klein, M., Sadiki, A., Janicka, J., 2003. A digital filter based generation of inflow data for
+spatially developing direct numerical or large eddy simulations. J. Comput. Phys.
+186 (2), 652–665. https://doi.org/10.1016/S0021-9991(03)00090-1.
+Kondo, K., Murakami, S., Mochida, A., 1997. Generation of velocity fluctuations for
+inflow boundary condition of LES. J. Wind Eng. Ind. Aerod. 67 (68), 51–64. https://
+doi.org/10.1016/S0167-6105(97)00062-7.
+Lamberti, G., García-Sánchez, C., Sousa, J., Gorlé, C., 2018. Optimizing turbulent inflow
+conditions for large-eddy simulations of the atmospheric boundary layer. J. Wind
+Eng. Ind. Aerod. 177, 32–44. https://doi.org/10.1016/J.JWEIA.2018.04.004.
+Lettau, H., 1969. Note on aerodynamic roughness-parameter estimation on the basis of
+roughness-element description. J. Appl. Meteorol. 8 (5), 828–832. http://www.jstor.
+org/stable/26174682.
+Lund, T.S., Wu, X., Squires, K.D., 1998. Generation of turbulent inflow data for spatiallydeveloping boundary layer simulations. J. Comput. Phys. 140 (2), 233–258. https://
+doi.org/10.1006/JCPH.1998.5882.
+Luo, Y., Liu, H., Huang, Q., Xue, H., Lin, K., 2017. A multi-scale synthetic eddy method
+for generating inflow data for LES. Comput. Fluids 156, 103–112. https://doi.org/10
+.1016/J.COMPFLUID.2017.06.017.
+Melaku, A.F., Bitsuamlak, G.T., 2021. A divergence-free inflow turbulence generator
+using spectral representation method for large-eddy simulation of ABL flows. J. Wind
+Eng. Ind. Aerod. 212, 104580 https://doi.org/10.1016/J.JWEIA.2021.104580.
+Melaku, A.F., Doddipatla, L.S., Bitsuamlak, G.T., 2022. Large-eddy simulation of wind
+loads on a roof-mounted cube: application for interpolation of experimental
+aerodynamic data. J. Wind Eng. Ind. Aerod. 231, 105230 https://doi.org/10.1016/j.
+jweia.2022.105230.
+Mochida, A., Murakami, S., Shoji, M., Ishida, Y., 1993. Numerical simulation of flowfield
+around Texas tech building by large eddy simulation. J. Wind Eng. Ind. Aerod. 46–47
+(C), 455–460. https://doi.org/10.1016/0167-6105(93)90312-C.
+Morrison, M.J., Kopp, G.A., 2018. Effects of turbulence intensity and scale on surface
+pressure fluctuations on the roof of a low-rise building in the atmospheric boundary
+layer. J. Wind Eng. Ind. Aerod. 183, 140–151. https://doi.org/10.1016/J.
+JWEIA.2018.10.017.
+Murakami, S., Mochida, A., Hayashi, Y., Sakamoto, S., 1992. Numerical study on
+velocity-pressure field and wind forces for bluff bodies by κ-ϵ, ASM and LES. J. Wind
+Eng. Ind. Aerod. 44 (1–3), 2841–2852. https://doi.org/10.1016/0167-6105(92)
+90079-P.
+Nozawa, K., Tamura, T., 2002. Large eddy simulation of the flow around a low-rise
+building immersed in a rough-wall turbulent boundary layer. J. Wind Eng. Ind.
+Aerod. 90 (10), 1151–1162. https://doi.org/10.1016/S0167-6105(02)00228-3.
+Nicoud, F., Ducros, F., 1999. Subgrid-scale stress modelling based on the square of the
+velocity gradient tensor. Flow, Turbul. Combust. 62.
+NIST, 2003. https://www.nist.gov/el/materials-and-structural-systems-division-73100/
+nist-aerodynamic-database.
+Ong, R.H., Patruno, L., Yeo, D., He, Y., Kwok, K.C.S., 2020. Numerical simulation of
+wind-induced mean and peak pressures around a low-rise structure. Eng. Struct. 214,
+110583 https://doi.org/10.1016/J.ENGSTRUCT.2020.110583.
+Ono, Y., Tamura, T., Kataoka, H., 2008. LES analysis of unsteady characteristics of
+conical vortex on a flat roof. J. Wind Eng. Ind. Aerod. 96 (10–11), 2007–2018.
+https://doi.org/10.1016/J.JWEIA.2008.02.021.
+Patruno, L., Ricci, M., 2018. A systematic approach to the generation of synthetic
+turbulence using spectral methods. Comput. Methods Appl. Mech. Eng. 340,
+881–904. https://doi.org/10.1016/J.CMA.2018.06.028.
+Patruno, L., de Miranda, S., 2020. Unsteady inflow conditions: a variationally based
+solution to the insurgence of pressure fluctuations. Comput. Methods Appl. Mech.
+Eng. 363, 112894 https://doi.org/10.1016/J.CMA.2020.112894.
+Papp, B., Kristóf, G., Gromke, C., 2021. Application and assessment of a GPU-based LES
+method for predicting dynamic wind loads on buildings. J. Wind Eng. Ind. Aerod.
+217, 104739 https://doi.org/10.1016/J.JWEIA.2021.104739.
+Poletto, R., Craft, T., Revell, A., 2013. A new divergence free synthetic eddy method for
+the reproduction of Inlet Flow Conditions for LES. Flow, Turbul. Combust. 91, 1–21.
+https://doi.org/10.1007/s10494-013-9488-2.
+Pope, S.B., 2000. Turbulent Flows. Cambridge University Press. https://doi.org/
+10.1017/CBO9780511840531.
+
+Potsis, T., Stathopoulos, T., 2022. A novel computational approach for an improved
+expression of the spectral content in the lower atmospheric boundary layer.
+Buildings 12 (6). https://doi.org/10.3390/buildings12060788.
+Potsis, T., Tominaga, Y., Stathopoulos, T., 2023. Computational wind engineering: 30
+years of research progress in building structures and environment. J. Wind Eng. Ind.
+Aerod. 234, 105346 https://doi.org/10.1016/j.jweia.2023.105346.
+Ricci, M., Patruno, L., de Miranda, S., 2017. Wind loads and structural response:
+benchmarking LES on a low-rise building. Eng. Struct. 144, 26–42. https://doi.org/
+10.1016/J.ENGSTRUCT.2017.04.027.
+Ricci, M., Patruno, L., Kalkman, I., de Miranda, S., Blocken, B., 2018. Towards LES as a
+design tool: wind loads assessment on a high-rise building. J. Wind Eng. Ind. Aerod.
+180, 1–18. https://doi.org/10.1016/J.JWEIA.2018.07.009.
+Richards, P.J., Hoxey, R.P., 1992. Computational and wind tunnel modelling of mean
+wind loads on the Silsoe structures building. J. Wind Eng. Ind. Aerod. 43 (1–3),
+1641–1652. https://doi.org/10.1016/0167-6105(92)90574-T.
+Richards, P.J., Hoxey, R.P., 2012. Pressures on a cubic building—Part 1: full-scale
+results. J. Wind Eng. Ind. Aerod. 102, 72–86. https://doi.org/10.1016/J.
+JWEIA.2011.11.004.
+Selvam, R.P., 1997. Computation of pressures on Texas Tech University building using
+large eddy simulation. J. Wind Eng. Ind. Aerod. 67 (68), 647–657. https://doi.org/
+10.1016/S0167-6105(97)00107-4.
+Smirnov, A., Shi, S., Celik, I., 2001. Random flow generation technique for large eddy
+simulations and particle-dynamics modeling. J. Fluid Eng. 123 (2), 359–371.
+https://doi.org/10.1115/1.1369598.
+Stathopoulos, T., Surry, D., 1983. Scale effects in wind tunnel testing of low buildings.
+J. Wind Eng. Ind. Aerod. 13 (1–3), 313–326. https://doi.org/10.1016/0167-6105
+(83)90152-6.
+Stathopoulos, T., Zhou, Y.S., 1993. Numerical simulation of wind-induced pressures on
+buildings of various geometries. J. Wind Eng. Ind. Aerod. 46–47 (C), 419–430.
+https://doi.org/10.1016/0167-6105(93)90308-B.
+Stathopoulos, T., 1997. Computational wind engineering: past achievements and future
+challenges. J. Wind Eng. Ind. Aerod. 67 (68), 509–532. https://doi.org/10.1016/
+S0167-6105(97)00097-4.
+Stathopoulos, T., 1984. Design and fabrication of a wind tunnel for building
+aerodynamics. J. Wind Eng. Ind. Aerod. 16 (2–3), 361–376. https://doi.org/
+10.1016/0167-6105(84)90018-7.
+Shelley, E., Hubbard, E., Zhang, W., 2023. Comparison and uncertainty quantification of
+roof pressure measurements using the NIST and TPU aerodynamic databases.
+J. Wind Eng. Ind. Aerod. 232, 105246 https://doi.org/10.1016/j.
+jweia.2022.105246.
+Tieleman, H.W., Reinhold, T.A., Hajj, M.R., 1997. Importance of turbulence for the
+prediction of surface pressures on low-rise structures. J. Wind Eng. Ind. Aerod. 69
+(71), 519–528. https://doi.org/10.1016/S0167-6105(97)00182-7.
+Tominaga, Y., Mochida, A., Murakami, S., Sawaki, S., 2008a. Comparison of various
+revised k–ε models and LES applied to flow around a high-rise building model with
+1:1:2 shape placed within the surface boundary layer. J. Wind Eng. Ind. Aerod. 96
+(4), 389–411. https://doi.org/10.1016/J.JWEIA.2008.01.004.
+Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T., Yoshikawa, M.,
+Shirasawa, T., 2008b. AIJ guidelines for practical applications of CFD to pedestrian
+wind environment around buildings. J. Wind Eng. Ind. Aerod. 96 (10–11),
+1749–1761. https://doi.org/10.1016/J.JWEIA.2008.02.058.
+Tokyo Polytechnic University, 2013. TPU Aerodynamic Database. http://wind.arch.t-ko
+ugei.ac.jp/system/eng/contents/code/tpu.
+von Kármán, T., 1948. Progress in the statistical theory of turbulence. Proc. Natl. Acad.
+Sci. USA 34 (11), 530–539. https://doi.org/10.1073/pnas.34.11.530.
+Vranešević, K.K., Vita, G., Bordas, S.P.A., Glumac, A.Š., 2022. Furthering knowledge on
+the flow pattern around high-rise buildings: LES investigation of the wind energy
+potential. J. Wind Eng. Ind. Aerod. 226, 105029 https://doi.org/10.1016/J.
+JWEIA.2022.105029.
+Wang, Y., Vita, G., Fraga, B., Lyu, C., Wang, J., Hemida, H., 2022. Influence of turbulent
+inlet boundary condition on large eddy simulation over a flat plate boundary layer.
+Int. J. Comput. Fluid Dynam. 36 (3), 232–259. https://doi.org/10.1080/
+10618562.2022.2085255.
+Wang, Y., Chen, X., 2022. Evaluation of wind loads on high-rise buildings at various
+angles of attack by wall-modeled large-eddy simulation. J. Wind Eng. Ind. Aerod.
+229, 105160 https://doi.org/10.1016/J.JWEIA.2022.105160.
+Xing, J., 2023. Simulation of a ground-mounted prism in ABL flow using LES: on
+overview of error metrics and distribution. Advances in Aerodynamics 5 (1), 9.
+https://doi.org/10.1186/s42774-023-00139-z.
+Yan, B.W., Li, Q.S., 2015. Inflow turbulence generation methods with large eddy
+simulation for wind effects on tall buildings. Comput. Fluid 116, 158–175. https://
+doi.org/10.1016/J.COMPFLUID.2015.04.020.
+Yu, Y., Yang, Y., Xie, Z., 2018. A new inflow turbulence generator for large eddy
+simulation evaluation of wind effects on a standard high-rise building. Build.
+Environ. 138, 300–313. https://doi.org/10.1016/J.BUILDENV.2018.03.059.
+
+21
+
+

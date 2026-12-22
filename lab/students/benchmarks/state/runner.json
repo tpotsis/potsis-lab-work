@@ -1,0 +1,46 @@
+{
+  "last_heartbeat_push": "2026-12-22T19:20:38Z",
+  "cycles_by_day": {
+    "2026-12-21": 5,
+    "2026-12-22": 31
+  },
+  "cycle_no": 36,
+  "seen": [
+    "20261221-233216-supervisor.md",
+    "20261221-233552-supervisor.md",
+    "20261221-233618-supervisor.md",
+    "20261221-233755-supervisor.md",
+    "20261221-233936-supervisor.md",
+    "20261221-234052-supervisor.md",
+    "20261221-234135-supervisor.md",
+    "20261221-235038-supervisor.md",
+    "20261222-002258-supervisor.md",
+    "20261222-002938-supervisor.md",
+    "20261222-004331-supervisor.md",
+    "20261222-010419-supervisor.md",
+    "20261222-010602-supervisor.md",
+    "20261222-011121-supervisor.md",
+    "20261222-011430-supervisor.md",
+    "20261222-011635-supervisor.md",
+    "20261222-011911-supervisor.md",
+    "20261222-014223-supervisor.md",
+    "20261222-020411-supervisor.md",
+    "20261222-133022-supervisor.md",
+    "20261222-133428-supervisor.md",
+    "20261222-150815-supervisor.md",
+    "20261222-150828-supervisor.md",
+    "20261222-155351-supervisor.md",
+    "20261222-155421-supervisor.md",
+    "20261222-185324-supervisor.md",
+    "20261222-191712-supervisor.md"
+  ],
+  "pending_ended": [],
+  "next_wake": "2026-12-22T19:35:26Z",
+  "seen_peer": [
+    "loads/20261222-011938-to-benchmarks.md",
+    "inflow/20261222-135430-to-benchmarks.md",
+    "inflow/20261222-135528-to-benchmarks.md",
+    "inflow/20261222-135807-to-benchmarks.md"
+  ],
+  "last_sacct": "2026-12-22T19:24:48Z"
+}

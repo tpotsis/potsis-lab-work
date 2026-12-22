@@ -1,0 +1,329 @@
+===========================================================================
+COMPUTATIONAL WIND ENGINEERING: FROM RESEARCH TO PRACTICE
+Proposed Figures — Description and Reference Guide
+===========================================================================
+
+This file accompanies the Python scripts and PNG outputs for the 26
+proposed figures in the CWE textbook draft (CWE_v0.1_figures_v3.docx).
+Each entry describes the figure's purpose, content, and primary reference.
+
+
+---------------------------------------------------------------------------
+CHAPTER 1: INTRODUCTION TO COMPUTATIONAL WIND ENGINEERING
+---------------------------------------------------------------------------
+
+Figure 1: Global Atmospheric Circulation
+  File:    fig01_global_circulation.py → fig01_global_circulation.png
+  Purpose: Introduces the large-scale wind system that drives local wind
+           climate, setting the physical context for wind engineering.
+  Content: Globe schematic showing Hadley, Ferrel, and polar circulation
+           cells; trade winds, westerlies, and polar easterlies; the
+           Coriolis effect and ITCZ.
+  Source:  Adapted from Ahrens, C.D. (2012). Meteorology Today, 10th ed.
+           and Stull, R. (2017). Practical Meteorology.
+
+Figure 2: ABL Structure Schematic
+  File:    fig02_abl_structure.py → fig02_abl_structure.png
+  Purpose: Defines the atmospheric boundary layer and its sub-layers,
+           identifying the region relevant to wind engineering.
+  Content: Vertical cross-section showing the surface layer, Ekman layer,
+           and free atmosphere; turbulent eddy structure; velocity profile;
+           wind engineering region bracket (lowest 200 m).
+  Source:  Adapted from Stull, R. (1988). An Introduction to Boundary
+           Layer Meteorology, Springer.
+
+Figure 3: ABL Wind Characteristics (a, b, c) — ASCE 49-21
+  File:    fig03_abl_wind_characteristics.py → fig03_abl_wind_characteristics.png
+  Purpose: Presents the three key statistical wind characteristics that
+           CWE simulations must reproduce, using the standard formulations
+           from ASCE 49-21.
+  Content: Three-panel figure:
+           (a) Mean velocity power-law profiles for Exposures B, C, D;
+           (b) Turbulence intensity profiles for the same exposures;
+           (c) Integral length scale profiles for the same exposures.
+  Source:  ASCE/SEI 49-21 (2021). Wind Tunnel Testing for Buildings and
+           Other Structures.
+
+Figure 4: Power Spectral Density — ASCE 49-21
+  File:    fig04_power_spectral_density.py → fig04_power_spectral_density.png
+  Purpose: Shows the spectral content of atmospheric turbulence, marking
+           the energy-containing range, inertial subrange (-5/3 slope),
+           and dissipation range, with the LES filter cut-off.
+  Content: Von Karman spectrum in log-log coordinates; labelled subranges;
+           LES filter cut-off; RANS vs LES resolved/modelled regions.
+  Source:  ASCE/SEI 49-21 (2021); von Karman, T. (1948). Progress in the
+           statistical theory of turbulence. PNAS, 34(11), 530–539.
+
+Figure 5: Flow Pattern Around a Bluff Body
+  File:    fig05_bluff_body_flow.py → fig05_bluff_body_flow.png
+  Purpose: Illustrates the fundamental flow features around a sharp-edged
+           bluff body that CWE must capture.
+  Content: Two panels — plan view and elevation showing separation,
+           reattachment, recirculation zones, horseshoe vortex,
+           stagnation point, and wake structure.
+  Source:  Adapted from Stathopoulos, T. & Baniotopoulos, C.C. (2007).
+           Wind Effects on Buildings and Design of Wind-Sensitive
+           Structures, Springer.
+
+Figure 6: Davenport Wind Loading Chain and CWE Role
+  File:    fig06_davenport_chain.py → fig06_davenport_chain.png
+  Purpose: Places CWE within the broader wind loading design framework,
+           showing which links of the Davenport chain the book addresses.
+  Content: Five-link chain (Wind Climate → Terrain/Topography →
+           Aerodynamics → Dynamic Effects → Design Criteria) with CWE
+           overlay boxes and "Scope of this book" bracket.
+  Source:  Davenport, A.G. (1982). The interaction of wind and structures.
+           In Engineering Meteorology, Elsevier.
+
+Figure 7: Surface Pressure Coefficient Distribution
+  File:    fig07_cp_distribution.py → fig07_cp_distribution.png
+  Purpose: Demonstrates how wind pressure varies across building surfaces
+           — the primary output of CWE simulations for structural design.
+  Content: Unfolded building surfaces (windward, roof, leeward, sides)
+           with Cp values colour-mapped; pressure/suction arrows; Cp
+           definition formula.
+  Source:  Adapted from Stathopoulos, T. (1997). Computational Wind
+           Engineering: Past achievements and future challenges.
+           J. Wind Eng. Ind. Aerodyn., 67–68, 509–532.
+
+Figure 8: Vortex Shedding and Strouhal Number
+  File:    fig08_vortex_shedding.py → fig08_vortex_shedding.png
+  Purpose: Introduces the periodic vortex shedding phenomenon that
+           generates fluctuating across-wind loads on buildings.
+  Content: Two panels: (a) Vortex street behind a square cylinder with
+           alternating vortices; (b) Lift coefficient time history with
+           Strouhal number annotation.
+  Source:  Adapted from Tamura, T. (1999). Reliability on CFD estimation
+           for wind-structure interaction problems. J. Wind Eng. Ind.
+           Aerodyn., 81, 117–143.
+
+Figure 9: Full-Scale vs Wind Tunnel vs CFD Comparison
+  File:    fig09_fullscale_comparison.py → fig09_fullscale_comparison.png
+  Purpose: Compares prediction methods, highlighting the capabilities and
+           limitations of CWE relative to experimental approaches.
+  Content: Bar chart comparing Cp from full-scale measurement, wind
+           tunnel, RANS, and LES across building tap locations;
+           annotation for RANS roof suction under-prediction.
+  Source:  Adapted from Cochran, L.S. & Derickson, R.G. (2011). A
+           physical modeler's view of CWE. J. Wind Eng. Ind. Aerodyn.,
+           99, 139–153.
+
+
+---------------------------------------------------------------------------
+CHAPTER 1 (continued): WIND TUNNEL TESTING
+---------------------------------------------------------------------------
+
+Figure 10: ABL Wind Tunnel Schematic
+  File:    fig10_wind_tunnel.py → fig10_wind_tunnel.png
+  Purpose: Shows the reference experimental facility that CWE results
+           are validated against.
+  Content: Schematic with fan/contraction, spires, floor roughness
+           elements, turntable, test model, and measurement instruments
+           (Cobra probe, pressure scanner); typical dimensions.
+  Source:  Adapted from ASCE/SEI 49-21 (2021) and Stathopoulos, T.
+           (1984). Design and fabrication of a wind tunnel for building
+           aerodynamics. J. Wind Eng. Ind. Aerodyn., 16, 361–376.
+
+Figure 11: Similitude Requirements
+  File:    fig11_similitude.py → fig11_similitude.png
+  Purpose: Lists the dimensionless parameters that wind tunnel tests
+           must match and which are relaxed in practice.
+  Content: Table showing Re, Jensen number, Rossby number, TI, integral
+           length scale ratio, spectral shape, Strouhal number, and
+           blockage ratio with matched/relaxed status.
+  Source:  ASCE/SEI 49-21 (2021); Cermak, J.E. (1971). Laboratory
+           simulation of the atmospheric boundary layer. AIAA J., 9(9),
+           1746–1754.
+
+Figure 12: Synoptic vs Non-Synoptic Wind Profiles
+  File:    fig12_synoptic_nonsynoptic.py → fig12_synoptic_nonsynoptic.png
+  Purpose: Contrasts ABL winds with extreme-wind events whose profiles
+           differ fundamentally and pose modelling challenges for CWE.
+  Content: Side-by-side velocity profiles for synoptic ABL (power law),
+           thunderstorm downburst (nose profile), and tornado (vortex);
+           schematic of each phenomenon.
+  Source:  Adapted from Holmes, J.D. (2015). Wind Loading of Structures,
+           3rd ed., CRC Press; and Letchford, C.W. & Chay, M.T. (2002).
+
+
+---------------------------------------------------------------------------
+CHAPTER 2: FUNDAMENTALS OF CFD FOR WIND ENGINEERING
+---------------------------------------------------------------------------
+
+Figure 13: Energy Spectrum — DNS, LES, RANS Resolution
+  File:    fig13_energy_spectrum_dns_les_rans.py → fig13_energy_spectrum_dns_les_rans.png
+  Purpose: Establishes the fundamental distinction between DNS, LES, and
+           RANS in terms of which scales of turbulence each resolves.
+  Content: Energy spectrum E(kappa) vs wavenumber with -5/3 slope;
+           DNS resolves all; LES resolves down to filter cut-off;
+           RANS models everything.
+  Source:  Pope, S.B. (2000). Turbulent Flows, Cambridge University Press.
+
+Figure 14: Finite Volume Discretisation Schematic
+  File:    fig14_fvm_control_volume.py → fig14_fvm_control_volume.png
+  Purpose: Introduces the spatial discretisation method used by OpenFOAM
+           and most CWE codes.
+  Content: Control volume (cell P) with neighbours (E, W, N, S), face
+           centres (e, w, n, s), face fluxes, surface normal vectors,
+           and the integral transport equation.
+  Source:  Versteeg, H.K. & Malalasekera, W. (2007). An Introduction to
+           Computational Fluid Dynamics: The Finite Volume Method, 2nd
+           ed., Pearson.
+
+Figure 15: SIMPLE/PISO/PIMPLE Algorithm Flowcharts
+  File:    fig15_pressure_velocity_algorithms.py → fig15_pressure_velocity_algorithms.png
+  Purpose: Compares the three pressure-velocity coupling algorithms
+           available in OpenFOAM for RANS and LES simulations.
+  Content: Side-by-side flowcharts for SIMPLE (iterative, steady-state),
+           PISO (non-iterative, transient), and PIMPLE (combined, allows
+           larger time steps).
+  Source:  Patankar, S.V. (1980). Numerical Heat Transfer and Fluid Flow,
+           Taylor & Francis; Issa, R.I. (1986). Solution of implicitly
+           discretised fluid flow equations by operator-splitting.
+           J. Comp. Phys., 62, 40–65.
+
+Figure 16: Stagnation-Point Anomaly of Standard k-epsilon
+  File:    fig16_stagnation_anomaly.py → fig16_stagnation_anomaly.png
+  Purpose: Illustrates a well-known deficiency of the standard k-epsilon
+           model that is particularly problematic for wind engineering.
+  Content: (a) Flow approaching a bluff body with spurious TKE
+           production zone highlighted; (b) TKE profiles comparing
+           standard k-epsilon, Durbin's modified model, and experiment.
+  Source:  Durbin, P.A. (1996). On the k-epsilon stagnation point
+           anomaly. Int. J. Heat Fluid Flow, 17, 89–90; Murakami, S.
+           (1998). Overview of turbulence models applied in CWE.
+           J. Wind Eng. Ind. Aerodyn., 74–76, 1–24.
+
+Figure 17: RANS vs LES vs Experiment — Velocity Field
+  File:    fig17_rans_les_experiment.py → fig17_rans_les_experiment.png
+  Purpose: Demonstrates the superior wake prediction capability of LES
+           over RANS by comparing flow fields around a building.
+  Content: Three panels showing velocity vectors and recirculation zones
+           for (a) RANS k-epsilon, (b) LES, and (c) experiment;
+           reattachment length marked.
+  Source:  Tominaga, Y. et al. (2008). AIJ guidelines for practical
+           applications of CFD to pedestrian wind environment around
+           buildings. J. Wind Eng. Ind. Aerodyn., 96, 1749–1761.
+
+Figure 18: Sub-Grid Scale Model Concept
+  File:    fig18_sgs_model_concept.py → fig18_sgs_model_concept.png
+  Purpose: Explains the SGS modelling approach that makes LES
+           computationally tractable.
+  Content: (a) LES filtering: resolved signal vs sub-grid fluctuations;
+           (b) Grid cell with resolved eddies (spanning cells) and SGS
+           eddies (within cell); SGS stress tensor equation.
+  Source:  Smagorinsky, J. (1963). General circulation experiments with
+           the primitive equations. Mon. Weather Rev., 91, 99–164;
+           Nicoud, F. & Ducros, F. (1999). Subgrid-scale stress modelling
+           based on the square of the velocity gradient tensor (WALE).
+           Flow Turbul. Combust., 62, 183–200.
+
+Figure 19: Numerical Diffusion Illustration
+  File:    fig19_numerical_diffusion.py → fig19_numerical_diffusion.png
+  Purpose: Shows how discretisation scheme order and mesh refinement
+           affect solution accuracy, motivating the choice of second-
+           order schemes in CWE.
+  Content: (a) Advection of a step profile: exact vs 1st-order upwind
+           vs 2nd-order linear; (b) Effect of mesh refinement on
+           numerical diffusion.
+  Source:  Versteeg, H.K. & Malalasekera, W. (2007). An Introduction to
+           CFD: The Finite Volume Method, 2nd ed.; Ferziger, J.H. &
+           Peric, M. (2002). Computational Methods for Fluid Dynamics,
+           3rd ed., Springer.
+
+Figure 20: CFL Number and Time-Step Diagram
+  File:    fig20_cfl_timestep.py → fig20_cfl_timestep.png
+  Purpose: Introduces the Courant-Friedrichs-Lewy stability criterion
+           that governs time-step selection in transient CWE simulations.
+  Content: (a) CFL concept — information propagation through grid cells;
+           (b) Time-step values for different CFL numbers with stability
+           limit marked.
+  Source:  Courant, R., Friedrichs, K. & Lewy, H. (1928). Uber die
+           partiellen Differenzengleichungen der mathematischen Physik.
+           Math. Ann., 100, 32–74.
+
+Figure 21: Richards and Hoxey ABL Profiles and Degradation
+  File:    fig21_richards_hoxey.py → fig21_richards_hoxey.png
+  Purpose: Presents the equilibrium ABL profiles used as inlet conditions
+           in RANS and shows how they degrade downstream — a persistent
+           challenge in CWE.
+  Content: Three panels showing (a) mean velocity, (b) TKE, and
+           (c) dissipation rate at inlet and degraded downstream
+           positions; R&H analytical expressions.
+  Source:  Richards, P.J. & Hoxey, R.P. (1993). Appropriate boundary
+           conditions for computational wind engineering models using the
+           k-epsilon model. J. Wind Eng. Ind. Aerodyn., 46–47, 145–153.
+
+Figure 22: CWE Computational Domain with Boundary Conditions
+  File:    fig22_cwe_domain.py → fig22_cwe_domain.png
+  Purpose: Specifies the recommended domain dimensions and boundary
+           condition types for CWE simulations following best-practice
+           guidelines.
+  Content: Domain schematic with inlet (ABL profile), outlet (zero
+           gradient), top (symmetry), ground (wall + roughness), and
+           sides (symmetry/periodic); dimension annotations (5H
+           upstream, 15H downstream, 5-6H height); blockage criterion.
+  Source:  Franke, J. et al. (2007). Best practice guideline for the
+           CFD simulation of flows in the urban environment. COST Action
+           732; Tominaga, Y. et al. (2008). AIJ guidelines.
+
+Figure 23: Classification of LES Inflow Generation Methods
+  File:    fig23_inflow_generation.py → fig23_inflow_generation.png
+  Purpose: Taxonomises the available methods for generating turbulent
+           inflow conditions for LES, placing the Dynamic Terrain method
+           in context.
+  Content: Tree diagram branching into Precursor/Recycling (separate
+           precursor, Lund recycling, concurrent mapped inflow) and
+           Synthetic/Artificial (random Fourier, digital filter, vortex
+           method, Dynamic Terrain); pros/cons for each family.
+  Source:  Tabor, G. & Baba-Ahmadi, M. (2010). Inlet conditions for LES.
+           Computers & Fluids, 39, 553–567; Potsis, T. &
+           Stathopoulos, T. (2024). Dynamic Terrain method.
+
+Figure 24: OpenFOAM Case Directory Structure
+  File:    fig24_openfoam_case_tree.py → fig24_openfoam_case_tree.png
+  Purpose: Introduces the standard directory layout that students and
+           practitioners must understand to set up OpenFOAM simulations.
+  Content: Tree view of 0/ (boundary conditions), constant/ (mesh,
+           physical properties), system/ (controls, schemes, solvers),
+           and postProcessing/ directories with key files annotated.
+  Source:  OpenFOAM Foundation (2023). OpenFOAM User Guide, v11.
+           https://doc.openfoam.com
+
+Figure 25: blockMesh and snappyHexMesh Workflow
+  File:    fig25_mesh_workflow.py → fig25_mesh_workflow.png
+  Purpose: Outlines the mesh generation workflow in OpenFOAM — the most
+           time-consuming and error-prone step in CWE setup.
+  Content: Flowchart: blockMesh (background hex) → surfaceFeatureExtract
+           → snappyHexMesh (castellated → snap → addLayers) → checkMesh;
+           mesh quality metrics.
+  Source:  OpenFOAM Foundation (2023). OpenFOAM User Guide, v11;
+           Greenshields, C. & Weller, H. (2022). Notes on CFD: General
+           Principles for Computational Fluid Dynamics.
+
+Figure 26: Empty-Domain ABL Benchmark Results
+  File:    fig26_empty_domain_benchmark.py → fig26_empty_domain_benchmark.png
+  Purpose: Demonstrates the essential first validation step — verifying
+           that the ABL profiles are preserved through an empty domain
+           before introducing a building.
+  Content: Three panels showing mean velocity, TKE, and turbulence
+           intensity at inlet and downstream positions; ±5% and ±10%
+           tolerance bands; validation criterion stated.
+  Source:  Blocken, B. et al. (2007). CFD simulation of the atmospheric
+           boundary layer: wall function problems. Atmos. Environ., 41,
+           238–252; Hargreaves, D.M. & Wright, N.G. (2007). On the use
+           of the k-epsilon model in commercial CFD software to model the
+           neutral ABL. J. Wind Eng. Ind. Aerodyn., 95, 355–369.
+
+
+===========================================================================
+NOTES
+===========================================================================
+- All scripts use matplotlib and numpy (standard Python packages).
+- PNGs are generated at 300 dpi, suitable for print and screen.
+- These are schematic/pedagogical figures intended as placeholders for
+  the textbook draft. Final figures should be refined with actual
+  simulation data and professional formatting.
+- Run each script individually: python3 figXX_name.py
+  or run all: for f in fig*.py; do python3 "$f"; done
+===========================================================================

@@ -1,0 +1,1931 @@
+#!/usr/bin/python3
+"""Potsis Lab command line. Used by the student agents and by the runner loop.
+
+Agent commands:   status, report, say, inbox, submit, jobs, cancel, sleep, publish, usage
+Supervisor tools: init, start, stop, ps, run, doctor
+"""
+import argparse
+import datetime as dt
+import fcntl
+import filecmp
+import glob
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import traceback
+
+LAB_HOME = os.path.expanduser("~/potsis-lab")
+CFG = json.load(open(os.path.join(LAB_HOME, "config.json")))
+CLUSTER = os.environ.get("LAB_CLUSTER") or os.environ.get("CC_CLUSTER") or socket.gethostname().rstrip("0123456789").split(".")[0]
+
+
+def ccfg(key, cluster=None):
+    """A setting of the given (default: this) cluster, falling back to the top-level config."""
+    c = (CFG.get("clusters") or {}).get(cluster or CLUSTER, {})
+    return c[key] if key in c else CFG.get(key)
+
+
+def student_cluster(sid):
+    return CFG["students"].get(sid, {}).get("cluster") or CFG.get("home_cluster") or CLUSTER
+SCRATCH = os.environ.get("SCRATCH") or "/scratch/" + os.environ.get("USER", "")
+
+AGENT_STATES = ["working", "waiting_jobs", "analyzing", "reading", "idle"]
+REPORT_KINDS = ["progress", "idea", "direction", "request", "needs_you", "target_reached"]
+BLOCKING = ["needs_you", "target_reached"]
+REQUIRED_SECTIONS = ["What", "How", "Why", "Findings"]
+IDEA_SECTIONS = ["Idea", "Why", "Test", "Decision"]
+DIRECTION_SECTIONS = ["Options", "Recommendation"]
+PEER_PER_DAY = 12   # messages one student may send another in 24 h
+ACTIVE_JOB = {"PENDING", "RUNNING", "REQUEUED", "SUSPENDED", "CONFIGURING", "COMPLETING", "RESIZING"}
+ATTACH_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".pdf", ".csv", ".txt", ".md", ".json", ".doc", ".docx"}
+MAX_FILE_MB = 15
+MAX_REPORT_MB = 40
+
+
+# ---------------------------------------------------------------- helpers
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def iso(t=None):
+    return (t or now()).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso(s):
+    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+
+
+def die(msg, code=1):
+    print("lab: " + msg, file=sys.stderr)
+    sys.exit(code)
+
+
+def slug(text, n=40):
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:n].rstrip("-") or "note"
+
+
+def one_line(text):
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def load_json(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def read_md(path):
+    with open(path, encoding="utf-8") as f:
+        txt = f.read()
+    meta, body = {}, txt
+    if txt.startswith("---\n"):
+        end = txt.find("\n---", 4)
+        if end != -1:
+            for line in txt[4:end].splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+            body = txt[end + 4:].lstrip("\n")
+    return meta, body
+
+
+def write_md(path, meta, body):
+    head = "".join("%s: %s\n" % (k, one_line(str(v))) for k, v in meta.items() if v not in (None, ""))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("---\n" + head + "---\n\n" + body.rstrip() + "\n")
+
+
+def parse_duration(s):
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([mhd])", s.strip().lower())
+    if not m:
+        die("duration must look like 90m, 3h or 1d")
+    return float(m.group(1)) * {"m": 60, "h": 3600, "d": 86400}[m.group(2)]
+
+
+# ---------------------------------------------------------------- student
+
+class Student:
+    def __init__(self, sid):
+        if sid not in CFG["students"]:
+            die("unknown student '%s' (known: %s)" % (sid, ", ".join(CFG["students"])))
+        self.id = sid
+        self.name = CFG["students"][sid]["name"]
+        self.home = os.path.join(LAB_HOME, "students", sid)
+        self.clone = os.path.join(self.home, "labdata")
+        self.data = os.path.join(self.clone, "students", sid)
+        self.bench = os.path.join(SCRATCH, "potsis-lab", sid)
+        self.state_dir = os.path.join(self.home, "state")
+        self.log_dir = os.path.join(self.home, "logs")
+        for d in (self.state_dir, self.log_dir):
+            os.makedirs(d, exist_ok=True)
+
+    def p(self, *parts):
+        return os.path.join(self.data, *parts)
+
+    # status.json is the single source for what the site shows on the student card
+    def status(self):
+        return load_json(self.p("status.json"), {})
+
+    def set_status(self, **kw):
+        st = self.status()
+        st.update(kw)
+        st["updated"] = iso()
+        save_json(self.p("status.json"), st)
+        return st
+
+    def jobs(self):
+        return load_json(self.p("jobs.json"), [])
+
+    def save_jobs(self, jobs):
+        save_json(self.p("jobs.json"), jobs[-300:])
+
+    def runner_state(self):
+        return load_json(os.path.join(self.state_dir, "runner.json"), {})
+
+    def save_runner_state(self, s):
+        save_json(os.path.join(self.state_dir, "runner.json"), s)
+
+
+def current_student(args):
+    sid = getattr(args, "student", None) or os.environ.get("LAB_STUDENT")
+    if not sid:
+        die("no student given (set LAB_STUDENT or pass --student)")
+    return Student(sid)
+
+
+# ---------------------------------------------------------------- git
+
+class GitLock:
+    def __init__(self, st):
+        self.path = os.path.join(st.state_dir, "git.lock")
+
+    def __enter__(self):
+        self.f = open(self.path, "w")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+
+    def __exit__(self, *a):
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
+def git(st, *args, check=True):
+    r = subprocess.run(["git", "-C", st.clone] + list(args), capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError("git %s failed: %s" % (" ".join(args), (r.stderr or r.stdout).strip()))
+    return r
+
+
+def pull(st):
+    with GitLock(st):
+        git(st, "pull", "--rebase", "--autostash", "-q")
+
+
+def publish(st, message):
+    """Commit this student's folder and push. Returns True if something was pushed."""
+    with GitLock(st):
+        git(st, "add", "-A", os.path.join("students", st.id))
+        if git(st, "diff", "--cached", "--quiet", check=False).returncode == 0:
+            return False
+        git(st, "commit", "-q", "-m", message)
+        err = ""
+        for _ in range(4):
+            r = git(st, "push", "-q", check=False)
+            if r.returncode == 0:
+                return True
+            err = (r.stderr or r.stdout).strip()
+            git(st, "pull", "--rebase", "--autostash", "-q", check=False)
+            time.sleep(3)
+        raise RuntimeError("git push failed: " + err)
+
+
+# ---------------------------------------------------------------- notify
+
+def notify(st, subject, body):
+    to = CFG.get("notify_email", "").strip()
+    if not to:
+        return
+    msg = "To: %s\nSubject: [%s] %s: %s\n\n%s\n" % (to, CFG["lab_name"], st.name, subject, body)
+    try:
+        subprocess.run(["sendmail", "-t"], input=msg, text=True, timeout=60)
+    except Exception as e:  # mail is a convenience; never stop the lab for it
+        print("lab: email failed: %s" % e, file=sys.stderr)
+
+
+# ---------------------------------------------------------------- agent commands
+
+def cmd_status(args):
+    st = current_student(args)
+    if args.state not in AGENT_STATES:
+        die("state must be one of: " + ", ".join(AGENT_STATES) +
+            " (needs_you and target_reached are set by `lab report`)")
+    kw = {"state": args.state, "headline": one_line(args.headline)}
+    if args.detail is not None:
+        kw["detail"] = args.detail.strip()
+    cur = st.status()
+    if cur.get("paused"):
+        kw.update(paused=False, blocking_report="")
+    st.set_status(**kw)
+    print("status: %s | %s" % (args.state, kw["headline"]))
+
+
+def copy_attachment(src, dest_dir):
+    if not os.path.isfile(src):
+        die("attachment not found: " + src)
+    ext = os.path.splitext(src)[1].lower()
+    if ext not in ATTACH_EXT:
+        die("%s: only %s can be attached (keep raw data on the cluster)" % (src, " ".join(sorted(ATTACH_EXT))))
+    mb = os.path.getsize(src) / 1e6
+    if mb > MAX_FILE_MB:
+        die("%s is %.1f MB; the limit is %d MB per file (lower the dpi or split it)" % (src, mb, MAX_FILE_MB))
+    name = os.path.basename(src)
+    dest = os.path.join(dest_dir, name)
+    if os.path.exists(dest) and filecmp.cmp(src, dest, shallow=False):
+        return name
+    if os.path.exists(dest):
+        root, e = os.path.splitext(name)
+        k = 2
+        while os.path.exists(os.path.join(dest_dir, "%s-%d%s" % (root, k, e))):
+            k += 1
+        name = "%s-%d%s" % (root, k, e)
+        dest = os.path.join(dest_dir, name)
+    shutil.copy2(src, dest)
+    return name
+
+
+def cmd_report(args):
+    st = current_student(args)
+    if args.kind not in REPORT_KINDS:
+        die("kind must be one of: " + ", ".join(REPORT_KINDS))
+    summary = " ".join((args.summary or "").split())
+    if not summary:
+        die("give --summary \"...\": the main point of the report in 1 or 2 plain sentences, with the key number. "
+            "It is posted in the Discussion so the supervisor sees it at a glance.")
+    if len(summary) > 400:
+        die("--summary is %d characters; keep it to 1 or 2 sentences (at most 400 characters)" % len(summary))
+    if args.kind in ("idea", "direction") and not read_control(st).get("research", True):
+        die("own research is switched off by the supervisor: no idea or direction reports. "
+            "Mention it in one sentence in a progress report instead.")
+    if not os.path.isfile(args.body):
+        die("body file not found: " + args.body)
+    try:
+        with open(args.body, encoding="utf-8") as f:
+            body = f.read()
+    except UnicodeDecodeError:
+        die("--body must be a markdown text file; attach figures with --attach or inline ![caption](file.png)")
+    if body.startswith("---\n"):
+        body = read_md(args.body)[1]
+    need = {"idea": IDEA_SECTIONS, "direction": DIRECTION_SECTIONS}.get(args.kind, REQUIRED_SECTIONS)
+    missing = [s for s in need if not re.search(r"^##\s+%s\b" % s, body, re.M | re.I)]
+    if missing and args.kind != "request":
+        die("report is missing the section(s): %s. Use %s." % (
+            ", ".join(missing), ", ".join("'## %s'" % s for s in need)))
+
+    rid = now().strftime("%Y%m%d-%H%M") + "-" + slug(args.title)
+    rdir = st.p("reports", rid)
+    os.makedirs(rdir)
+    body_dir = os.path.dirname(os.path.abspath(args.body))
+
+    def inline(m):
+        alt, path = m.group(1), m.group(2)
+        if re.match(r"https?://", path):
+            return m.group(0)
+        src = path if os.path.isabs(path) else os.path.join(body_dir, path)
+        return "![%s](%s)" % (alt, copy_attachment(src, rdir))
+
+    try:
+        body = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", inline, body)
+        for a in args.attach or []:
+            copy_attachment(a, rdir)
+        total = sum(os.path.getsize(f) for f in glob.glob(os.path.join(rdir, "*"))) / 1e6
+        if total > MAX_REPORT_MB:
+            die("attachments total %.0f MB; the limit is %d MB per report" % (total, MAX_REPORT_MB))
+    except SystemExit:
+        shutil.rmtree(rdir, ignore_errors=True)
+        raise
+
+    rs = st.runner_state()
+    write_md(os.path.join(rdir, "report.md"), {
+        "title": args.title, "kind": args.kind, "date": iso(),
+        "cycle": rs.get("cycle_no", 0) + 1, "cluster": args.cluster, "release": args.release,
+    }, body)
+
+    if args.kind in BLOCKING:
+        st.set_status(state=args.kind, headline=one_line(args.title), paused=True, blocking_report=rid)
+    tdir = st.p("thread")
+    os.makedirs(os.path.join(tdir, "files"), exist_ok=True)
+    write_md(os.path.join(tdir, "%s-agent.md" % now().strftime("%Y%m%d-%H%M%S")),
+             {"from": "agent", "date": iso(), "re": "", "files": "", "report": rid, "report_kind": args.kind,
+              "report_title": args.title}, summary)
+    publish(st, "%s: report %s" % (st.id, rid))
+    if args.kind in BLOCKING:
+        notify(st, "needs you" if args.kind == "needs_you" else "target reached", args.title)
+        print("report %s posted. You are now paused: end this cycle. You resume when the supervisor replies." % rid)
+    else:
+        print("report %s posted." % rid)
+
+
+def new_message(st, sender, text, re_id="", files=None):
+    tdir = st.p("thread")
+    os.makedirs(os.path.join(tdir, "files"), exist_ok=True)
+    stamp = now().strftime("%Y%m%d-%H%M%S")
+    names = [copy_attachment(f, os.path.join(tdir, "files")) for f in (files or [])]
+    path = os.path.join(tdir, "%s-%s.md" % (stamp, sender))
+    write_md(path, {"from": sender, "date": iso(), "re": re_id, "files": ", ".join(names)}, text)
+    return path
+
+
+def cmd_say(args):
+    st = current_student(args)
+    text = args.text
+    if text == "-":
+        text = sys.stdin.read()
+    if args.re and not os.path.isdir(st.p("reports", args.re)):
+        die("no report with id " + args.re)
+    new_message(st, "agent", text, args.re or "", args.attach)
+    publish(st, "%s: message" % st.id)
+    print("message posted.")
+
+
+def cmd_ask(args):
+    st = current_student(args)
+    to = args.to.strip().lower()
+    names = {s: CFG["students"][s]["name"].lower() for s in CFG["students"]}
+    if to not in CFG["students"]:
+        to = next((s for s, n in names.items() if n == to), to)
+    if to not in CFG["students"]:
+        die("unknown student '%s' (use one of: %s)" % (args.to, ", ".join(
+            "%s (%s)" % (CFG["students"][s]["name"], s) for s in CFG["students"] if s != st.id)))
+    if to == st.id:
+        die("you cannot message yourself")
+    text = sys.stdin.read() if args.text == "-" else args.text
+    if not text.strip():
+        die("empty message")
+    cut = now() - dt.timedelta(hours=24)
+    sent = [m for m in peer_sent(st) if m.get("to") == to and m.get("date") and parse_iso(m["date"]) >= cut]
+    if len(sent) >= PEER_PER_DAY:
+        die("you sent %s %d messages in the last 24 h (limit %d). Wait for answers, or ask the supervisor."
+            % (CFG["students"][to]["name"], len(sent), PEER_PER_DAY))
+    pdir = st.p("peer")
+    os.makedirs(os.path.join(pdir, "files"), exist_ok=True)
+    names_ = [copy_attachment(f, os.path.join(pdir, "files")) for f in (args.attach or [])]
+    stamp = now().strftime("%Y%m%d-%H%M%S")
+    path = os.path.join(pdir, "%s-to-%s.md" % (stamp, to))
+    write_md(path, {"from": st.id, "to": to, "date": iso(), "re": args.re or "", "files": ", ".join(names_)}, text)
+    publish(st, "%s: message to %s" % (st.id, to))
+    print("message sent to %s. The supervisor sees it on the site." % CFG["students"][to]["name"])
+
+
+def _peer_file(path, sender):
+    meta, body = read_md(path)
+    meta["id"] = sender + "/" + os.path.basename(path)
+    meta["body"] = body
+    meta["from"] = sender
+    meta["file_paths"] = [os.path.join(os.path.dirname(path), "files", n.strip())
+                          for n in meta.get("files", "").split(",") if n.strip()]
+    return meta
+
+
+def peer_sent(st):
+    return [_peer_file(p, st.id) for p in sorted(glob.glob(st.p("peer", "*-to-*.md")))]
+
+
+def peer_received(st):
+    out = []
+    for sid in CFG["students"]:
+        if sid == st.id:
+            continue
+        for p in sorted(glob.glob(os.path.join(st.clone, "students", sid, "peer", "*-to-%s.md" % st.id))):
+            out.append(_peer_file(p, sid))
+    out.sort(key=lambda m: m.get("date", ""))
+    return out
+
+
+def thread_messages(st):
+    out = []
+    for path in sorted(glob.glob(st.p("thread", "*.md"))):
+        meta, body = read_md(path)
+        meta["id"] = os.path.basename(path)
+        meta["body"] = body
+        meta["file_paths"] = [st.p("thread", "files", n.strip()) for n in meta.get("files", "").split(",") if n.strip()]
+        out.append(meta)
+    return out
+
+
+def cmd_inbox(args):
+    st = current_student(args)
+    try:
+        pull(st)
+    except RuntimeError as e:
+        print("(could not pull: %s)" % e)
+    msgs = thread_messages(st)
+    for m in msgs:
+        m["who"] = CFG["supervisor"] if m.get("from") == "supervisor" else st.name
+    for m in peer_sent(st) + peer_received(st):
+        m["who"] = "%s -> %s" % (CFG["students"][m["from"]]["name"], CFG["students"].get(m.get("to"), {}).get("name", m.get("to")))
+        msgs.append(m)
+    msgs = sorted(msgs, key=lambda m: m.get("date", ""))[-args.n:]
+    if not msgs:
+        print("No messages yet.")
+    for m in msgs:
+        who = m["who"]
+        print("=== %s | %s%s" % (m.get("date", "?"), who, " | re: " + m["re"] if m.get("re") else ""))
+        print(m["body"].strip())
+        for fp in m["file_paths"]:
+            print("  [attached] " + fp)
+        print()
+
+
+# ---------------------------------------------------------------- slurm
+
+def sacct_rows(job_ids):
+    r = subprocess.run(["sacct", "-n", "-P", "-X", "-j", ",".join(job_ids),
+                        "--format=JobIDRaw,State,AllocCPUS,ElapsedRaw,Start,End"],
+                       capture_output=True, text=True)
+    rows = {}
+    for line in r.stdout.splitlines():
+        f = line.split("|")
+        if len(f) >= 6:
+            rows[f[0]] = {"state": f[1].split()[0], "cpus": int(f[2] or 0), "elapsed": int(f[3] or 0),
+                          "start": f[4], "end": f[5]}
+    return rows
+
+
+def sync_jobs(st):
+    """Refresh active jobs from sacct. Returns the jobs that ended since the last sync."""
+    jobs = st.jobs()
+    active = [j for j in jobs if j.get("state") in ACTIVE_JOB]
+    if not active:
+        return []
+    ended = []
+    for j in active:
+        if j.get("cluster", "rorqual") != CLUSTER:
+            # The job was submitted on another cluster; this runner cannot see it.
+            j["state"] = "UNREACHABLE"
+            j["end"] = iso()
+            j["note"] = ((j.get("note") or "") + " Submitted on %s; you now run on %s, where this job does not exist. "
+                         "Resubmit it here if it is still needed." % (j.get("cluster", "rorqual"), CLUSTER)).strip()
+            ended.append(j)
+    active = [j for j in active if j.get("state") in ACTIVE_JOB]
+    if not active:
+        st.save_jobs(jobs)
+        return ended
+    rows = sacct_rows([j["id"] for j in active])
+    for j in active:
+        r = rows.get(j["id"])
+        if not r:
+            continue
+        j["state"] = r["state"]
+        if r["cpus"]:
+            j["cpus"] = r["cpus"]
+        j["elapsed_s"] = r["elapsed"]
+        j["core_hours"] = round(j.get("cpus", 0) * r["elapsed"] / 3600.0, 2)
+        if r["start"] not in ("", "Unknown", "None"):
+            j["start"] = r["start"]
+        if r["state"] not in ACTIVE_JOB:
+            j["end"] = r["end"]
+            ended.append(j)
+    st.save_jobs(jobs)
+    return ended
+
+
+def sbatch_option(script, short, long_):
+    pat = re.compile(r"^#SBATCH\s+(?:--%s[=\s]+|-%s\s*)(\S+)" % (long_, short))
+    with open(script, errors="replace") as f:
+        for line in f:
+            m = pat.match(line.strip())
+            if m:
+                return m.group(1)
+    return ""
+
+
+def scontrol_fields(job_id):
+    r = subprocess.run(["scontrol", "show", "job", "-o", job_id], capture_output=True, text=True)
+    return dict(re.findall(r"(\w+)=(\S+)", r.stdout))
+
+
+def cmd_submit(args):
+    st = current_student(args)
+    script = os.path.abspath(args.script)
+    if not os.path.isfile(script):
+        die("script not found: " + script)
+    base = sbatch_option(script, "J", "job-name") or os.path.splitext(os.path.basename(script))[0]
+    name = "%s__%s" % (st.id, base.replace("%s__" % st.id, ""))
+    r = subprocess.run(["sbatch", "--hold", "--parsable", "--job-name=" + name,
+                        "--account=" + ccfg("slurm_account"), script],
+                       cwd=os.path.dirname(script), capture_output=True, text=True)
+    if r.returncode != 0:
+        die("sbatch failed: " + (r.stderr or r.stdout).strip())
+    jid = r.stdout.strip().split(";")[0]
+    f = scontrol_fields(jid)
+    cpus = int(f.get("NumCPUs", "0") or 0)
+    cap = int(ccfg("core_cap"))
+    if cpus > cap and not args.approved:
+        subprocess.run(["scancel", jid], capture_output=True)
+        die("this job asks for %d cores; above %d cores the supervisor must approve. It was held and "
+            "withdrawn before it could start. Post a needs_you report that asks for approval (cores, "
+            "walltime, core-hours and why), then resubmit with --approved \"<supervisor's words>\"." % (cpus, cap), 3)
+    subprocess.run(["scontrol", "release", jid], capture_output=True)
+    jobs = st.jobs()
+    jobs.append({
+        "id": jid, "name": name, "script": script, "cluster": CLUSTER, "state": "PENDING",
+        "cpus": cpus, "nodes": f.get("NumNodes", ""), "timelimit": f.get("TimeLimit", ""),
+        "submitted": iso(), "core_hours": 0, "approved": args.approved or "", "note": args.note or "",
+    })
+    st.save_jobs(jobs)
+    st.set_status(state="waiting_jobs") if args.wait_status else None
+    print("submitted %s as job %s (%d cores, limit %s)%s" % (
+        name, jid, cpus, f.get("TimeLimit", "?"), " [approved]" if args.approved else ""))
+
+
+def fmt_jobs(jobs):
+    lines = ["%-10s %-34s %-11s %6s %9s  %s" % ("JOBID", "NAME", "STATE", "CORES", "CORE-H", "SUBMITTED")]
+    for j in jobs:
+        lines.append("%-10s %-34s %-11s %6s %9.1f  %s" % (
+            j["id"], j["name"][:34], j.get("state", "?"), j.get("cpus", ""), j.get("core_hours", 0),
+            j.get("submitted", "")))
+    return "\n".join(lines)
+
+
+def cmd_jobs(args):
+    st = current_student(args)
+    sync_jobs(st)
+    jobs = st.jobs()
+    if not args.all:
+        cutoff = now() - dt.timedelta(days=7)
+        jobs = [j for j in jobs if j.get("state") in ACTIVE_JOB or parse_iso(j["submitted"]) > cutoff]
+    print(fmt_jobs(jobs) if jobs else "No jobs.")
+
+
+def cmd_cancel(args):
+    st = current_student(args)
+    mine = {j["id"]: j for j in st.jobs()}
+    if args.job_id not in mine:
+        die("job %s was not submitted by %s; you may only cancel your own jobs" % (args.job_id, st.name))
+    r = subprocess.run(["scancel", args.job_id], capture_output=True, text=True)
+    if r.returncode != 0:
+        die("scancel failed: " + r.stderr.strip())
+    print("cancelled " + args.job_id)
+
+
+def cmd_sleep(args):
+    st = current_student(args)
+    secs = min(max(parse_duration(args.duration), 1800), 48 * 3600)
+    until = now() + dt.timedelta(seconds=secs)
+    save_json(os.path.join(st.state_dir, "sleep_request.json"), {"until": iso(until)})
+    print("next scheduled wake-up: %s UTC (messages from the supervisor and finished jobs still wake you)" % iso(until))
+
+
+def cmd_publish(args):
+    st = current_student(args)
+    print("pushed." if publish(st, args.message or "%s: update" % st.id) else "nothing to publish.")
+
+
+def usage_records(st):
+    out = []
+    try:
+        with open(st.p("usage.jsonl")) as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    out.append(json.loads(line))
+    except OSError:
+        pass
+    return out
+
+
+def cmd_usage(args):
+    sids = [args.student] if args.student else list(CFG["students"])
+    print("%-11s %7s %7s %12s %9s %9s" % ("STUDENT", "CYCLES", "LIMITS", "OUT TOKENS", "CORE-H", "JOBS"))
+    cutoff = now() - dt.timedelta(days=args.days)
+    for sid in sids:
+        st = Student(sid)
+        recs = [r for r in usage_records(st) if parse_iso(r["start"]) > cutoff]
+        jobs = [j for j in st.jobs() if parse_iso(j["submitted"]) > cutoff]
+        print("%-11s %7d %7d %12d %9.1f %9d" % (
+            st.name, sum(1 for r in recs if r["outcome"] != "usage_limit"),
+            sum(1 for r in recs if r["outcome"] == "usage_limit"),
+            sum(r.get("output_tokens", 0) for r in recs),
+            sum(j.get("core_hours", 0) for j in jobs), len(jobs)))
+    print("(last %d days)" % args.days)
+
+
+# ---------------------------------------------------------------- runner
+
+def supervisor_messages(st, seen):
+    return [m for m in thread_messages(st) if m.get("from") == "supervisor" and m["id"] not in seen]
+
+
+def build_prompt(st, rs, reasons, msgs, ended, peers=None, paused_on=""):
+    lines = [
+        "You are the %s student of %s. %s is your supervisor." % (st.name, CFG["lab_name"], CFG["supervisor"]),
+        "This is work cycle %d, started %s (cluster time)." % (rs.get("cycle_no", 0) + 1, time.strftime("%Y-%m-%d %H:%M %Z")),
+        "Your bench (all runs and files you create): %s" % st.bench,
+        "Your lab folder (notebook, reports, thread; published to the lab site): %s" % st.data,
+        "",
+        "Why you were woken: " + "; ".join(reasons) + ".",
+    ]
+    if msgs:
+        lines += ["", "New messages from %s (oldest first):" % CFG["supervisor"]]
+        for m in msgs:
+            lines.append("--- %s%s" % (m.get("date", ""), " (about report %s)" % m["re"] if m.get("re") else ""))
+            lines.append(m["body"].strip())
+            for fp in m["file_paths"]:
+                lines.append("[attached file] " + fp)
+        lines.append("---")
+    if peers:
+        lines += ["", "New messages from other students (oldest first). Answer with `lab ask <name> ...` (handbook section 10):"]
+        for m in peers:
+            lines.append("--- from %s, %s%s" % (CFG["students"][m["from"]]["name"], m.get("date", ""),
+                                               " (re: %s)" % m["re"] if m.get("re") else ""))
+            lines.append(m["body"].strip())
+            for fp in m["file_paths"]:
+                lines.append("[attached file] " + fp)
+        lines.append("---")
+    if paused_on:
+        lines += ["", "You are still paused, waiting for the supervisor on report %s. In this cycle only answer the "
+                  "other students; do not continue the paused work and do not change your status." % paused_on]
+    if ended:
+        lines += ["", "Jobs that ended since your last cycle:"]
+        lines += ["- %s %s: %s, %.1f core-hours" % (j["id"], j["name"], j["state"], j.get("core_hours", 0)) for j in ended]
+    active = [j for j in st.jobs() if j.get("state") in ACTIVE_JOB]
+    if active:
+        lines += ["", "Your jobs still queued or running:"]
+        lines += ["- %s %s: %s, %s cores" % (j["id"], j["name"], j["state"], j.get("cpus", "?")) for j in active]
+    lines += [
+        "",
+        "Do one focused cycle of work following CLAUDE.md and the lab handbook. Start by reading your notebook.",
+    ]
+    if not read_control(st).get("research", True):
+        lines += [
+            "Own research is switched OFF by the supervisor: do only the tasks and tests the supervisor asked for, "
+            "as asked. Do not explore other topics, do not read papers beyond what a task needs, do not start new "
+            "analyses or runs on your own, and do not post `idea` or `direction` reports. If you see something "
+            "important, mention it in one sentence in your next report.",
+    ]
+    lines += [
+        "If there are new supervisor messages: FIRST, before reading files or doing any other work, reply to each one "
+        "with `lab say` (use --re <report-id> when it is about a report). Answer a question directly if you can; "
+        "otherwise say in one or two sentences what you will do and when to expect the result. Then do the work, "
+        "and post the result with `lab say` or a report.",
+        "Before you stop: update the notebook, set your status with `lab status`, and run `lab publish`.",
+        "If you post a needs_you or target_reached report, stop right after it.",
+    ]
+    return "\n".join(lines)
+
+
+LIMIT_RE = re.compile(r"usage limit|limit reached|hit your limit|rate.?limit|overloaded|quota", re.I)
+LOGIN_RE = re.compile(r"/login|not logged in|invalid api key|authentication|oauth token|please log ?in", re.I)
+
+
+def read_control(st):
+    """The supervisor's switches from the site: active (bool) and quality (low/high/very_high)."""
+    c = load_json(os.path.join(st.clone, "control.json"), {}) or {}
+    return (c.get("students") or {}).get(st.id) or {}
+
+
+def model_for(quality, engine="claude"):
+    table = CFG.get("openai_quality_models") if engine == "openai" else CFG.get("quality_models")
+    q = (table or {}).get(quality or CFG.get("default_quality", "high"))
+    if not q and engine == "openai":
+        return {"model": "", "engine": "openai"}
+    if not q:
+        return {"model": CFG.get("claude_model", "opus")}
+    return q
+
+
+CREDITS_RE = re.compile(r"requires usage credits|usage credits", re.I)
+MODEL_ACCESS_RE = re.compile(r"not (available|supported)|does not have access|not allowed|unsupported", re.I)
+CODEX_LIMIT_RE = re.compile(r"usage limit|rate limit|limit reached|too many requests|429|quota", re.I)
+CODEX_LOGIN_RE = re.compile(r"not logged in|codex login|401|unauthori[sz]ed|no codex credentials|token (is )?expired", re.I)
+
+
+def expand_imports(path, depth=0):
+    """CLAUDE.md with its @/abs/path imports inlined (Codex reads one AGENTS.md)."""
+    out = []
+    try:
+        lines = open(path).read().splitlines()
+    except OSError:
+        return ""
+    for line in lines:
+        m = re.fullmatch(r"\s*@(/\S+)\s*", line)
+        if m and depth < 3:
+            out.append(expand_imports(m.group(1), depth + 1))
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+def toml_str(s):
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def codex_setup(st, effort):
+    """Per-student Codex profile (sandbox, approvals, the lab guard as a hook) and AGENTS.md."""
+    cdir = os.path.join(st.home, "codex")
+    os.makedirs(cdir, exist_ok=True)
+    head = ("<!-- Generated by lab from CLAUDE.md before each OpenAI cycle. Edit CLAUDE.md, not this file. -->\n"
+            "You run under OpenAI Codex instead of Claude Code this cycle. Everything below applies unchanged: "
+            "your notebook, the `lab` command, reports and all rules. Where it says Claude, read: you.\n\n")
+    with open(os.path.join(cdir, "AGENTS.md"), "w") as f:
+        f.write(head + expand_imports(os.path.join(st.home, "CLAUDE.md")) + "\n")
+    roots = [os.path.realpath(r) for r in [st.bench, st.home, "/tmp"] + list(CFG["students"].get(st.id, {}).get("run_slots") or [])]
+    codex_home = os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex")
+    os.makedirs(codex_home, exist_ok=True)
+    prof = "lab-" + st.id
+    lines = ['approval_policy = "never"', 'sandbox_mode = "workspace-write"']
+    if effort:
+        lines.append("model_reasoning_effort = %s" % toml_str(effort))
+    lines += ["", "[sandbox_workspace_write]",
+              "writable_roots = [%s]" % ", ".join(toml_str(r) for r in roots),
+              "network_access = true", "",
+              "[[hooks.PreToolUse]]", 'matcher = ".*"', "",
+              "[[hooks.PreToolUse.hooks]]", 'type = "command"',
+              "command = %s" % toml_str("/usr/bin/python3 %s" % os.path.join(LAB_HOME, "hooks", "guard.py")), ""]
+    with open(os.path.join(codex_home, prof + ".config.toml"), "w") as f:
+        f.write("\n".join(lines))
+    return cdir, prof
+
+
+def _run_codex(st, prompt, cycle_no, model, effort):
+    cdir, prof = codex_setup(st, effort)
+    last = os.path.join(st.state_dir, "codex-last-message.txt")
+    if os.path.exists(last):
+        os.remove(last)
+    cmd = [os.path.expanduser(CFG.get("codex_bin", "~/.local/bin/codex")), "exec", "--json", "-p", prof,
+           "--skip-git-repo-check", "--dangerously-bypass-hook-trust", "-C", cdir, "--add-dir", st.bench,
+           "-o", last]
+    if model:
+        cmd += ["-m", model]
+    cmd.append(prompt)
+    env = dict(os.environ, LAB_STUDENT=st.id, PATH=os.path.join(LAB_HOME, "bin") + ":" + os.environ.get("PATH", ""))
+    start = now()
+    try:
+        p = subprocess.run(cmd, cwd=cdir, capture_output=True, text=True, timeout=4 * 3600, env=env, stdin=subprocess.DEVNULL)
+        out, err, code = p.stdout, p.stderr, p.returncode
+    except subprocess.TimeoutExpired as e:
+        out, err, code = (e.stdout or ""), "cycle timed out after 4 h", -1
+        if isinstance(out, bytes):
+            out = out.decode(errors="replace")
+    end = now()
+    err = "\n".join(l for l in (err or "").splitlines() if "Regex version mismatch" not in l)
+    with open(os.path.join(st.log_dir, "cycle-%04d.log" % cycle_no), "w") as f:
+        f.write("CODEX exit %s\n--- STDOUT (last 300 lines)\n%s\n--- STDERR\n%s\n" % (
+            code, "\n".join(out.splitlines()[-300:]), err))
+    usage = {"input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0, "reasoning_output_tokens": 0}
+    turns, failed, plan = 0, "", None
+    for line in out.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(d, dict):
+            continue
+        typ = d.get("type", "")
+        if typ == "turn.completed":
+            for k in usage:
+                usage[k] += int((d.get("usage") or {}).get(k) or 0)
+        elif typ == "item.completed" and ((d.get("item") or {}).get("type") in ("command_execution", "file_change", "mcp_tool_call")):
+            turns += 1
+        elif typ in ("turn.failed", "error"):
+            failed = json.dumps(d.get("error") or d.get("message") or d)[:400]
+        if "rate_limits" in line:
+            plan = find_rate_limits(d) or plan
+    plan = plan or codex_plan_from_rollout(start)
+    blob = "%s\n%s" % (failed, err)
+    if code == 0 and not failed:
+        outcome = "ok"
+    elif CODEX_LOGIN_RE.search(blob):
+        outcome = "needs_login"
+    elif CODEX_LIMIT_RE.search(blob):
+        outcome = "usage_limit"
+    else:
+        outcome = "error"
+    return {
+        "start": iso(start), "end": iso(end), "duration_s": int((end - start).total_seconds()), "turns": turns,
+        "input_tokens": usage["input_tokens"], "output_tokens": usage["output_tokens"] + usage["reasoning_output_tokens"],
+        "cache_read_tokens": usage["cached_input_tokens"], "cache_write_tokens": 0, "cost_usd": 0,
+        "outcome": outcome, "message": one_line(blob)[:300] if outcome != "ok" else "",
+        "plan": None, "openai_plan": plan, "model": model or "", "effort": effort or "",
+    }
+
+
+def find_rate_limits(d):
+    """Search a Codex JSON event for a rate_limits object at any depth."""
+    plan, stack = None, [d]
+    while stack:
+        x = stack.pop()
+        if isinstance(x, dict):
+            if isinstance(x.get("rate_limits"), dict):
+                plan = codex_plan(x["rate_limits"]) or plan
+            stack.extend(x.values())
+        elif isinstance(x, list):
+            stack.extend(x)
+    return plan
+
+
+def codex_plan(rl):
+    """Normalise Codex rate-limit info to {five_hour/seven_day-like windows}."""
+    out = {}
+    for key in ("primary", "secondary"):
+        w = rl.get(key)
+        if not isinstance(w, dict):
+            continue
+        pct = w.get("used_percent")
+        if pct is None:
+            continue
+        mins = w.get("window_minutes") or 0
+        resets = w.get("resets_at")
+        if not resets and w.get("resets_in_seconds") is not None:
+            resets = int(time.time() + float(w["resets_in_seconds"]))
+        name = "five_hour" if mins and mins <= 600 else "seven_day" if mins else key
+        out[name] = {"utilization": float(pct) / 100.0, "resets_at": int(resets) if resets else None,
+                     "status": "allowed", "window_minutes": mins}
+    return out or None
+
+
+def codex_plan_from_rollout(since):
+    """Codex writes rate limits into its session files; read the newest one written since `since`."""
+    base = os.path.join(os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex"), "sessions")
+    files = sorted(glob.glob(os.path.join(base, "*", "*", "*", "*.jsonl")), key=os.path.getmtime)[-3:]
+    plan = None
+    for fpath in files:
+        if os.path.getmtime(fpath) < since.timestamp() - 5:
+            continue
+        try:
+            for line in open(fpath):
+                if "rate_limits" not in line:
+                    continue
+                try:
+                    plan = find_rate_limits(json.loads(line)) or plan
+                except ValueError:
+                    continue
+        except OSError:
+            continue
+    return plan
+
+
+def run_claude(st, prompt, cycle_no, quality=None, engine=None):
+    engine = engine or "claude"
+    q = model_for(quality, engine)
+    if engine == "openai":
+        rec = _run_codex(st, prompt, cycle_no, q.get("model"), q.get("effort"))
+        if rec["outcome"] == "error" and q.get("fallback") and MODEL_ACCESS_RE.search(rec.get("message", "")):
+            fb = q["fallback"]
+            rec = _run_codex(st, prompt, cycle_no, fb.get("model"), fb.get("effort"))
+            rec["fallback_reason"] = "%s (effort %s) is not available on your OpenAI plan; ran with effort %s" % (
+                q.get("model"), q.get("effort"), fb.get("effort"))
+        rec["quality"] = quality or CFG.get("default_quality", "high")
+        rec["engine"] = "openai"
+        return rec
+    rec = _run_claude(st, prompt, cycle_no, q.get("model"), q.get("effort"))
+    if rec["outcome"] == "error" and q.get("fallback") and CREDITS_RE.search(rec.get("message", "")):
+        fb = q["fallback"]
+        rec = _run_claude(st, prompt, cycle_no, fb.get("model"), fb.get("effort"))
+        rec["fallback_reason"] = "%s needs usage credits on this plan; ran on %s (effort %s)" % (
+            q.get("model"), fb.get("model"), fb.get("effort", "default"))
+    rec["quality"] = quality or CFG.get("default_quality", "high")
+    return rec
+
+
+def _run_claude(st, prompt, cycle_no, model, effort):
+    cmd = [os.path.expanduser(CFG["claude_bin"]), "-p", prompt, "--output-format", "stream-json", "--verbose",
+           "--max-turns", str(CFG["max_turns_per_cycle"]), "--add-dir", st.bench]
+    if model:
+        cmd += ["--model", model]
+    if effort:
+        cmd += ["--effort", effort]
+    env = dict(os.environ, LAB_STUDENT=st.id, PATH=os.path.join(LAB_HOME, "bin") + ":" + os.environ.get("PATH", ""))
+    start = now()
+    try:
+        p = subprocess.run(cmd, cwd=st.home, capture_output=True, text=True, timeout=4 * 3600, env=env)
+        out, err, code = p.stdout, p.stderr, p.returncode
+    except subprocess.TimeoutExpired as e:
+        out, err, code = (e.stdout or ""), "cycle timed out after 4 h", -1
+        if isinstance(out, bytes):
+            out = out.decode(errors="replace")
+    end = now()
+    with open(os.path.join(st.log_dir, "cycle-%04d.log" % cycle_no), "w") as f:
+        f.write("CMD exit %s\n--- STDOUT (last 300 lines)\n%s\n--- STDERR\n%s\n" % (
+            code, "\n".join(out.splitlines()[-300:]), err))
+    for old in sorted(glob.glob(os.path.join(st.log_dir, "cycle-*.log")))[:-60]:
+        os.remove(old)
+
+    res, plan, loose = {}, None, []
+    for line in out.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            d = json.loads(line)
+        except ValueError:
+            loose.append(line)
+            continue
+        if not isinstance(d, dict):
+            continue
+        if d.get("type") == "result":
+            res = d
+        elif d.get("type") == "rate_limit_event":
+            info = d.get("rate_limit_info") or {}
+            win = info.get("unifiedWindows") or {}
+            if win:
+                plan = {k: {"utilization": v.get("utilization"), "resets_at": v.get("resetsAt"), "status": v.get("status")}
+                        for k, v in win.items() if isinstance(v, dict)}
+            if info.get("status") == "rejected" and info.get("resetsAt"):
+                plan = dict(plan or {}, rejected_until=info.get("resetsAt"))
+    text = "%s\n%s" % (res.get("result", "") if res else "\n".join(loose[-20:]), err)
+    u = res.get("usage", {}) if isinstance(res, dict) else {}
+    if res and res.get("subtype") == "error_max_turns":
+        outcome = "max_turns"
+    elif res and not res.get("is_error"):
+        outcome = "ok"
+    elif LOGIN_RE.search(text):
+        outcome = "needs_login"
+    elif LIMIT_RE.search(text):
+        outcome = "usage_limit"
+    else:
+        outcome = "error"
+    return {
+        "start": iso(start), "end": iso(end), "duration_s": int((end - start).total_seconds()),
+        "turns": res.get("num_turns", 0) if res else 0,
+        "input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0),
+        "cache_read_tokens": u.get("cache_read_input_tokens", 0),
+        "cache_write_tokens": u.get("cache_creation_input_tokens", 0),
+        "cost_usd": round(res.get("total_cost_usd", 0) or 0, 4) if res else 0,
+        "outcome": outcome, "message": one_line(text)[:300] if outcome not in ("ok", "max_turns") else "",
+        "plan": plan, "model": model or "", "effort": effort or "",
+    }
+
+
+def limit_reset(message):
+    m = re.search(r"\|(\d{10})\b", message)
+    if m:
+        return max(dt.datetime.fromtimestamp(int(m.group(1)), dt.timezone.utc), now() + dt.timedelta(minutes=10))
+    return now() + dt.timedelta(hours=1)
+
+
+def heartbeat(st, rs, force=False):
+    st.set_status(heartbeat=iso(), host=socket.gethostname(), cluster=CLUSTER,
+                  next_wake=rs.get("next_wake", ""), cycles_today=cycles_today(rs), cycles_24h=cycles_24h(st),
+                  max_cycles_per_day=CFG["max_cycles_per_day"])
+    last = rs.get("last_heartbeat_push")
+    due = not last or now() - parse_iso(last) > dt.timedelta(minutes=CFG["heartbeat_minutes"])
+    if force or due:
+        try:
+            publish(st, "%s: heartbeat" % st.id)
+            rs["last_heartbeat_push"] = iso()
+        except RuntimeError as e:
+            log(st, "heartbeat push failed: %s" % e)
+
+
+def cycles_today(rs):
+    return rs.get("cycles_by_day", {}).get(now().strftime("%Y-%m-%d"), 0)
+
+
+def cycles_24h(st):
+    cut = now() - dt.timedelta(hours=24)
+    n = 0
+    for r in usage_records(st):
+        try:
+            if r.get("outcome") in ("ok", "max_turns", "error") and parse_iso(r.get("end") or r["start"]) >= cut:
+                n += 1
+        except (KeyError, ValueError):
+            pass
+    return n
+
+
+def set_alert(st, kind, text):
+    cur = st.status().get("alert") or {}
+    if cur.get("kind") != kind:
+        notify(st, kind.replace("_", " "), text)
+    st.set_status(alert={"kind": kind, "text": text, "since": cur.get("since") if cur.get("kind") == kind else iso()})
+
+
+def log(st, msg):
+    with open(os.path.join(st.log_dir, "runner.log"), "a") as f:
+        f.write("%s %s\n" % (iso(), msg))
+
+
+def tick(st, rs):
+    try:
+        pull(st)
+    except RuntimeError as e:
+        log(st, "pull failed: %s" % e)
+    msgs = supervisor_messages(st, set(rs.get("seen", [])))
+    seen_peer = set(rs.get("seen_peer", []))
+    peers = [m for m in peer_received(st) if m["id"] not in seen_peer]
+    last_sync = rs.get("last_sacct")
+    if not last_sync or now() - parse_iso(last_sync) >= dt.timedelta(seconds=int(CFG.get("sacct_seconds", 120)) - 5):
+        ended = sync_jobs(st)
+        rs["last_sacct"] = iso()
+    else:
+        ended = []
+    if ended:
+        rs.setdefault("pending_ended", []).extend(ended)
+    ended = rs.get("pending_ended", [])
+    status = st.status()
+    ctl = read_control(st)
+    if ctl.get("active") is False:
+        if not status.get("deactivated"):
+            st.set_status(deactivated=True, deactivated_since=iso())
+            log(st, "deactivated by the supervisor: no cycles until reactivated")
+            heartbeat(st, rs, force=True)
+        else:
+            heartbeat(st, rs)
+        return CFG["poll_seconds"]
+    if status.get("deactivated"):
+        st.set_status(deactivated=False, deactivated_since="")
+        log(st, "reactivated by the supervisor")
+        status = st.status()
+
+    req = load_json(os.path.join(st.state_dir, "sleep_request.json"), None)
+    if req:
+        rs["next_wake"] = req["until"]
+        os.remove(os.path.join(st.state_dir, "sleep_request.json"))
+
+    reasons = []
+    if msgs:
+        reasons.append("%d new message(s) from %s" % (len(msgs), CFG["supervisor"]))
+    if peers:
+        names = sorted({CFG["students"][m["from"]]["name"] for m in peers})
+        reasons.append("%d new message(s) from %s" % (len(peers), " and ".join(names)))
+    paused_on = status.get("blocking_report", "") if status.get("paused") and not msgs else ""
+    if status.get("paused") and not msgs and not peers:
+        heartbeat(st, rs)
+        return CFG["poll_seconds"]
+    if ended and not paused_on:
+        reasons.append("%d job(s) ended" % len(ended))
+    if paused_on:
+        pass
+    elif rs.get("cycle_no", 0) == 0:
+        reasons.append("first cycle: onboarding")
+    elif not msgs and not ended and not peers and (not rs.get("next_wake") or now() >= parse_iso(rs["next_wake"])):
+        if ctl.get("research", True):
+            reasons.append("free time: no new message and no finished job. Do research (handbook section 12): "
+                           "read papers, re-analyse your results, develop ideas, and post each worked-out idea "
+                           "as an `idea` report. Before you go deep in a new research direction, ask the supervisor "
+                           "which way to go with a `direction` report")
+        else:
+            reasons.append("no new message and no finished job. Own research is OFF: continue only the tasks the "
+                           "supervisor gave you. If none of them needs work now, end this cycle at once with "
+                           "`lab sleep 48h` (messages and finished jobs still wake you)")
+    if not reasons:
+        heartbeat(st, rs)
+        return CFG["poll_seconds"]
+
+    if rs.get("limit_until") and now() < parse_iso(rs["limit_until"]):
+        heartbeat(st, rs)
+        return CFG["poll_seconds"]
+    cap = int(CFG.get("max_cycles_per_day") or 0)
+    if cap and cycles_24h(st) >= cap and not msgs:
+        set_alert(st, "budget", "daily cycle budget used (%d of %d); waiting for tomorrow or a message"
+                  % (cycles_24h(st), CFG["max_cycles_per_day"]))
+        heartbeat(st, rs)
+        return CFG["poll_seconds"]
+
+    cycle_no = rs.get("cycle_no", 0) + 1
+    log(st, "cycle %d: %s" % (cycle_no, "; ".join(reasons)))
+    if status.get("paused") and msgs:
+        st.set_status(paused=False, blocking_report="", state="working", headline="Reading your reply")
+    st.set_status(alert=None, cycle_running=True, cycle_started=iso())
+    heartbeat(st, rs, force=True)
+
+    rec = run_claude(st, build_prompt(st, rs, reasons, msgs, [] if paused_on else ended, peers, paused_on), cycle_no,
+                     ctl.get("quality"), ctl.get("engine"))
+    oplan = rec.pop("openai_plan", None)
+    if oplan:
+        st.set_status(openai_plan_usage=oplan, openai_plan_usage_at=iso())
+    if rec.get("fallback_reason"):
+        set_alert(st, "fallback", rec["fallback_reason"])
+    rec["cycle"] = cycle_no
+    rec["reasons"] = reasons
+    plan = rec.pop("plan", None)
+    if plan:
+        st.set_status(plan_usage=plan, plan_usage_at=iso())
+    with open(st.p("usage.jsonl"), "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    log(st, "cycle %d: %s, %ss, %s turns, %s output tokens" % (
+        cycle_no, rec["outcome"], rec["duration_s"], rec["turns"], rec["output_tokens"]))
+    st.set_status(cycle_running=False)
+
+    wait = 120
+    if rec["outcome"] in ("ok", "max_turns", "error"):
+        day = now().strftime("%Y-%m-%d")
+        rs.setdefault("cycles_by_day", {})[day] = cycles_today(rs) + 1
+        rs["cycles_by_day"] = dict(sorted(rs["cycles_by_day"].items())[-30:])
+    if rec["outcome"] in ("ok", "max_turns"):
+        rs["cycle_no"] = cycle_no
+        rs["seen"] = (rs.get("seen", []) + [m["id"] for m in msgs])[-500:]
+        rs["seen_peer"] = (rs.get("seen_peer", []) + [m["id"] for m in peers])[-500:]
+        if not paused_on:
+            rs["pending_ended"] = []
+        rs.pop("limit_until", None)
+        req = load_json(os.path.join(st.state_dir, "sleep_request.json"), None)
+        if req:
+            rs["next_wake"] = req["until"]
+            os.remove(os.path.join(st.state_dir, "sleep_request.json"))
+        else:
+            rs["next_wake"] = iso(now() + dt.timedelta(hours=CFG["idle_wake_hours"]))
+    elif rec["outcome"] == "usage_limit":
+        until = limit_reset(rec["message"])
+        ru = (plan or {}).get("rejected_until")
+        if ru:
+            until = max(dt.datetime.fromtimestamp(int(ru), dt.timezone.utc), now() + dt.timedelta(minutes=10))
+        rs["limit_until"] = iso(until)
+        set_alert(st, "usage_limit", "%s usage limit reached; retrying after %s UTC" % (
+            "OpenAI" if rec.get("engine") == "openai" else "Claude", iso(until)))
+    elif rec["outcome"] == "needs_login":
+        if rec.get("engine") == "openai":
+            set_alert(st, "needs_login", "Codex is not logged in on %s. Run `~/.local/bin/codex login --device-auth` there."
+                      % socket.gethostname())
+        else:
+            set_alert(st, "needs_login", "Claude Code is not logged in on %s. Run `claude` there and log in."
+                      % socket.gethostname())
+        wait = 600
+    else:
+        rs["cycle_no"] = cycle_no
+        set_alert(st, "error", "cycle %d failed: %s" % (cycle_no, rec["message"]))
+        wait = 900
+    st.save_runner_state(rs)
+    try:
+        publish(st, "%s: cycle %d (%s)" % (st.id, cycle_no, rec["outcome"]))
+        rs["last_heartbeat_push"] = iso()
+    except RuntimeError as e:
+        log(st, "publish failed: %s" % e)
+    return wait
+
+
+def cmd_run(args):
+    st = Student(args.student)
+    lock = open(os.path.join(st.state_dir, "runner.pid"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        die("a runner for %s is already active" % st.name)
+    lock.write(str(os.getpid()))
+    lock.flush()
+    stop_file = os.path.join(st.state_dir, "stop")
+    if os.path.exists(stop_file):
+        os.remove(stop_file)
+    if student_cluster(st.id) != CLUSTER:
+        die("%s is assigned to %s, not %s: start it there (or change its cluster in config.json)" % (
+            st.name, student_cluster(st.id), CLUSTER))
+    log(st, "runner started on %s (pid %d)" % (socket.gethostname(), os.getpid()))
+    if st.status().get("stopped"):
+        st.set_status(stopped=False)
+    rs = st.runner_state()
+    while True:
+        try:
+            CFG.update(load_json(os.path.join(LAB_HOME, "config.json"), {}))
+            wait = tick(st, rs)
+            st.save_runner_state(rs)
+        except Exception:
+            log(st, "tick crashed:\n" + traceback.format_exc())
+            wait = 600
+        end = time.time() + wait
+        while time.time() < end:
+            if os.path.exists(stop_file):
+                os.remove(stop_file)
+                st.set_status(stopped=True, heartbeat=iso())
+                try:
+                    publish(st, "%s: runner stopped" % st.id)
+                except RuntimeError:
+                    pass
+                log(st, "runner stopped")
+                return
+            time.sleep(10)
+
+
+# ---------------------------------------------------------------- supervisor tools
+
+def write_lab_json(st):
+    path = os.path.join(st.clone, "lab.json")
+    want = {
+        "lab_name": CFG["lab_name"], "supervisor": CFG["supervisor"], "core_cap": ccfg("core_cap"),
+        "max_cycles_per_day": CFG["max_cycles_per_day"],
+        "default_quality": CFG.get("default_quality", "high"),
+        "quality_models": {k: {"model": v.get("model"), "label": v.get("label", k),
+                               "fallback": (v.get("fallback") or {}).get("model", "")}
+                           for k, v in (CFG.get("quality_models") or {}).items()},
+        "openai_quality_models": {k: {"model": v.get("model"), "label": v.get("label", k)}
+                                  for k, v in (CFG.get("openai_quality_models") or {}).items()},
+        "students": [{"id": k, "name": v["name"], "role": v["role"], "cluster": student_cluster(k)} for k, v in CFG["students"].items()],
+    }
+    if load_json(path, None) != want:
+        save_json(path, want)
+        with GitLock(st):
+            git(st, "add", "lab.json")
+
+
+def cmd_init(args):
+    if "CHANGE_ME" in CFG["git_remote"]:
+        die("set github_owner and git_remote in ~/potsis-lab/config.json first")
+    for sid in args.students or list(CFG["students"]):
+        st = Student(sid)
+        if not os.path.isdir(os.path.join(st.clone, ".git")):
+            r = subprocess.run(["git", "clone", "-q", CFG["git_remote"], st.clone], capture_output=True, text=True)
+            if r.returncode != 0:
+                die("clone failed: " + r.stderr.strip())
+            git(st, "config", "user.name", "%s (%s)" % (st.name, CFG["lab_name"]))
+            git(st, "config", "user.email", "%s@potsis-lab.invalid" % st.id)
+            git(st, "config", "pull.rebase", "true")
+        if git(st, "rev-parse", "--verify", "HEAD", check=False).returncode == 0:
+            pull(st)
+        os.makedirs(st.bench, exist_ok=True)
+        os.makedirs(st.p("reports"), exist_ok=True)
+        os.makedirs(st.p("thread", "files"), exist_ok=True)
+        for keep in (st.p("reports", ".keep"), st.p("thread", "files", ".keep")):
+            open(keep, "a").close()
+        if not os.path.exists(st.p("notebook.md")):
+            with open(st.p("notebook.md"), "w") as f:
+                f.write("# %s notebook\n\nDecision log and working memory. Newest entries at the top.\n" % st.name)
+        if not os.path.exists(st.p("jobs.json")):
+            st.save_jobs([])
+        open(st.p("usage.jsonl"), "a").close()
+        if not st.status():
+            st.set_status(state="idle", headline="Not started yet", paused=False)
+        write_lab_json(st)
+        with GitLock(st):
+            git(st, "add", "-A", "students/" + sid, "lab.json")
+            if git(st, "diff", "--cached", "--quiet", check=False).returncode != 0:
+                git(st, "commit", "-q", "-m", "%s: init" % sid)
+                git(st, "push", "-q", "-u", "origin", CFG["branch"])
+        print("%-11s ready: clone %s, bench %s" % (st.name, st.clone, st.bench))
+
+
+# ---------------------------------------------------------------- plan-usage monitor
+
+class Monitor:
+    id = "monitor"
+    name = "Monitor"
+
+    def __init__(self):
+        self.home = os.path.join(LAB_HOME, "monitor")
+        self.clone = os.path.join(self.home, "labdata")
+        self.state_dir = os.path.join(self.home, "state")
+        self.log_dir = os.path.join(self.home, "logs")
+        self.empty = os.path.join(self.home, "empty")
+        for d in (self.state_dir, self.log_dir, self.empty):
+            os.makedirs(d, exist_ok=True)
+
+
+def probe_plan(m):
+    """One tiny Haiku call from an empty folder; returns the plan windows or None."""
+    cmd = [os.path.expanduser(CFG["claude_bin"]), "-p", "Reply with OK.", "--output-format", "stream-json",
+           "--verbose", "--max-turns", "1", "--model", CFG.get("monitor_model", "claude-haiku-5-5")]
+    try:
+        p = subprocess.run(cmd, cwd=m.empty, capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        return None, "probe timed out"
+    plan = None
+    for line in p.stdout.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("type") == "rate_limit_event":
+            info = d.get("rate_limit_info") or {}
+            win = info.get("unifiedWindows") or {}
+            if win:
+                plan = {k: {"utilization": v.get("utilization"), "resets_at": v.get("resetsAt"), "status": v.get("status")}
+                        for k, v in win.items() if isinstance(v, dict)}
+            if info.get("status") == "rejected" and info.get("resetsAt"):
+                plan = dict(plan or {}, rejected_until=info.get("resetsAt"))
+    if plan is None:
+        return None, one_line(p.stderr or p.stdout)[:200]
+    return plan, ""
+
+
+def probe_openai(m):
+    """One tiny Codex call (cheapest model, read-only) to read the ChatGPT plan limits."""
+    cmd = [os.path.expanduser(CFG.get("codex_bin", "~/.local/bin/codex")), "exec", "--json", "--skip-git-repo-check",
+           "-s", "read-only", "-C", m.empty, "-m", (CFG.get("openai_quality_models") or {}).get("low", {}).get("model", "gpt-6-luna"),
+           "Reply with OK."]
+    start = now()
+    try:
+        p = subprocess.run(cmd, cwd=m.empty, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        return None, str(e)
+    plan = None
+    for line in p.stdout.splitlines():
+        if "rate_limits" in line:
+            try:
+                plan = find_rate_limits(json.loads(line)) or plan
+            except ValueError:
+                continue
+    plan = plan or codex_plan_from_rollout(start)
+    if plan is None:
+        err = "\n".join(l for l in (p.stderr or "").splitlines() if "Regex version" not in l)
+        return None, one_line(err or "no rate limits in the Codex output")[:200]
+    return plan, ""
+
+
+def codex_logged_in():
+    auth = os.path.join(os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex"), "auth.json")
+    return os.path.exists(auth)
+
+
+
+# ---------------------------------------------------------------- work backup
+WORK_EXCLUDES = ["processor*/", "postProcessing*/", "boundaryData*/", "polyMesh*/", "*.vtk", "*.vtu", "*.vtp",
+                 "VTK/", "core.*", ".git/", "__pycache__/", "*.pyc", ".cache/"]
+
+
+def work_backup(verbose=False):
+    """Mirror chosen students' benches, the folders they work from and the lab code into a private GitHub repo."""
+    wb = CFG.get("work_backup") or {}
+    if not wb.get("remote"):
+        return "no work_backup.remote in config.json"
+    repo = os.path.join(LAB_HOME, "work-backup")
+    def g(*a, **k):
+        return subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True, **k)
+    if not os.path.isdir(os.path.join(repo, ".git")):
+        r = subprocess.run(["git", "clone", "-q", wb["remote"], repo], capture_output=True, text=True)
+        if r.returncode != 0:
+            os.makedirs(repo, exist_ok=True)
+            subprocess.run(["git", "init", "-q", "-b", "main", repo], capture_output=True)
+            g("remote", "add", "origin", wb["remote"])
+        g("config", "user.name", "Potsis Lab backup")
+        g("config", "user.email", "backup@potsis-lab.invalid")
+    maxsz = "--max-size=%dM" % int(wb.get("max_file_mb", 50))
+    exc = sum([["--exclude", e] for e in WORK_EXCLUDES], [])
+    def mirror(src, dest):
+        if not os.path.exists(src):
+            return
+        os.makedirs(dest, exist_ok=True)
+        subprocess.run(["rsync", "-a", "--delete", "--delete-excluded", maxsz] + exc + [src.rstrip("/") + "/", dest + "/"],
+                       capture_output=True, text=True, timeout=3600)
+    lines = ["# Potsis Lab work backup", "", "Written by `lab backup` on %s at %s UTC. Restore with lab/restore_local.sh." % (CLUSTER, iso()), ""]
+    for sid, extras in (wb.get("students") or {}).items():
+        st = Student(sid)
+        mirror(st.bench, os.path.join(repo, sid, "bench"))
+        lines.append("- %s/bench <- %s" % (sid, st.bench))
+        for src in extras:
+            name = os.path.basename(src.rstrip("/"))
+            mirror(src, os.path.join(repo, sid, "files", name))
+            lines.append("- %s/files/%s <- %s" % (sid, name, src))
+    # the lab code and the briefs of these students, enough to run them anywhere
+    lab = os.path.join(repo, "lab")
+    os.makedirs(lab, exist_ok=True)
+    for item in ("bin", "hooks", "handbook.md", "config.json"):
+        src = os.path.join(LAB_HOME, item)
+        if os.path.isdir(src):
+            mirror(src, os.path.join(lab, item))
+        elif os.path.exists(src):
+            shutil.copy2(src, os.path.join(lab, item))
+    for sid in (wb.get("students") or {}):
+        for item in ("CLAUDE.md", ".claude", "codex", "state"):
+            src = os.path.join(LAB_HOME, "students", sid, item)
+            dst = os.path.join(lab, "students", sid, item)
+            if os.path.isdir(src):
+                mirror(src, dst)
+            elif os.path.exists(src):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
+    for extra in ("setup_local.sh", "restore_local.sh"):
+        src = os.path.join(LAB_HOME, extra)
+        if os.path.exists(src):
+            shutil.copy2(src, os.path.join(lab, extra))
+    with open(os.path.join(repo, "README.md"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    g("add", "-A")
+    if g("diff", "--cached", "--quiet").returncode == 0:
+        return "nothing changed"
+    g("commit", "-q", "-m", "backup %s from %s" % (iso(), CLUSTER))
+    r = g("push", "-q", "-u", "origin", "HEAD:main", timeout=1800)
+    if r.returncode != 0:
+        return "push failed: " + one_line(r.stderr)[:300]
+    return "pushed"
+
+
+def cmd_backup(args):
+    print(work_backup(verbose=True))
+
+
+def cmd_monitor(args):
+    m = Monitor()
+    if args.start:
+        if tmux_has("lab-monitor"):
+            print("monitor already running (tmux session lab-monitor)")
+            return
+        cmd = "/usr/bin/python3 %s monitor >> %s 2>&1" % (os.path.join(LAB_HOME, "bin", "lab"),
+                                                       os.path.join(m.log_dir, "monitor.out"))
+        subprocess.run(["tmux", "new-session", "-d", "-s", "lab-monitor", cmd], check=True)
+        print("monitor started in tmux session lab-monitor")
+        return
+    if not os.path.isdir(os.path.join(m.clone, ".git")):
+        r = subprocess.run(["git", "clone", "-q", CFG["git_remote"], m.clone], capture_output=True, text=True)
+        if r.returncode:
+            die("clone failed: " + r.stderr.strip())
+    every = int(CFG.get("plan_refresh_seconds", 120))
+    last_push, last_vals = None, None
+    last_backup, backup_proc = None, None
+    while True:
+        CFG.update(load_json(os.path.join(LAB_HOME, "config.json"), {}))
+        wb = CFG.get("work_backup") or {}
+        if wb.get("remote") and (backup_proc is None or backup_proc.poll() is not None) and (
+                last_backup is None or now() - last_backup >= dt.timedelta(minutes=int(wb.get("minutes", 60)))):
+            last_backup = now()
+            backup_proc = subprocess.Popen(
+                [sys.executable, os.path.abspath(__file__), "backup"],
+                stdout=open(os.path.join(LAB_HOME, "monitor", "backup.log"), "a"), stderr=subprocess.STDOUT,
+                stdin=subprocess.DEVNULL)
+        best, best_at, source = None, None, ""
+        for sid in CFG["students"]:
+            s = Student(sid).status()
+            if s.get("plan_usage") and s.get("plan_usage_at"):
+                at = parse_iso(s["plan_usage_at"])
+                if best_at is None or at > best_at:
+                    best, best_at, source = s["plan_usage"], at, sid
+        if best_at is None or now() - best_at > dt.timedelta(seconds=every - 10):
+            plan, err = probe_plan(m)
+            if plan:
+                best, best_at, source = plan, now(), "monitor"
+            else:
+                log(m, "probe failed: %s" % err)
+        obest, obest_at = None, None
+        for sid in CFG["students"]:
+            s = Student(sid).status()
+            if s.get("openai_plan_usage") and s.get("openai_plan_usage_at"):
+                at = parse_iso(s["openai_plan_usage_at"])
+                if obest_at is None or at > obest_at:
+                    obest, obest_at = s["openai_plan_usage"], at
+        oevery = int(CFG.get("openai_plan_refresh_seconds", 600))
+        if codex_logged_in() and (obest_at is None or now() - obest_at > dt.timedelta(seconds=oevery - 10)):
+            if not getattr(m, "last_oprobe", None) or now() - m.last_oprobe > dt.timedelta(seconds=oevery - 10):
+                m.last_oprobe = now()
+                oplan, oerr = probe_openai(m)
+                if oplan:
+                    obest, obest_at = oplan, now()
+                else:
+                    log(m, "OpenAI probe failed: %s" % oerr)
+        if best and obest:
+            best = dict(best, openai=dict(obest, at=iso(obest_at)))
+        if best:
+            vals = json.dumps(best, sort_keys=True)
+            due = last_push is None or vals != last_vals or now() - last_push > dt.timedelta(minutes=10)
+            if due:
+                try:
+                    with GitLock(m):
+                        git(m, "pull", "--rebase", "--autostash", "-q", check=False)
+                        save_json(os.path.join(m.clone, "plan.json"),
+                                  dict(best, at=iso(best_at), checked=iso(), source=source))
+                        git(m, "add", "plan.json")
+                        if git(m, "diff", "--cached", "--quiet", check=False).returncode:
+                            git(m, "commit", "-q", "-m", "monitor: plan usage")
+                            for _ in range(4):
+                                if git(m, "push", "-q", check=False).returncode == 0:
+                                    break
+                                git(m, "pull", "--rebase", "--autostash", "-q", check=False)
+                                time.sleep(3)
+                    last_push, last_vals = now(), vals
+                except RuntimeError as e:
+                    log(m, "push failed: %s" % e)
+        time.sleep(every)
+
+
+# ---------------------------------------------------------------- Lab Assistant (chat with the supervisor)
+
+class Assistant:
+    id = "assistant"
+    name = "Lab Assistant"
+
+    def __init__(self):
+        self.home = os.path.join(LAB_HOME, "assistant")
+        self.clone = os.path.join(self.home, "labdata")
+        self.data = os.path.join(self.clone, "assistant")
+        self.state_dir = os.path.join(self.home, "state")
+        self.log_dir = os.path.join(self.home, "logs")
+        self.outbox = os.path.join(self.home, "outbox")
+        self.bench = self.home
+        for d in (self.state_dir, self.log_dir, self.outbox):
+            os.makedirs(d, exist_ok=True)
+
+    def p(self, *parts):
+        return os.path.join(self.data, *parts)
+
+
+def assistant_publish(a, message):
+    with GitLock(a):
+        git(a, "add", "-A", "assistant")
+        if git(a, "diff", "--cached", "--quiet", check=False).returncode == 0:
+            return False
+        git(a, "commit", "-q", "-m", message)
+        for _ in range(4):
+            if git(a, "push", "-q", check=False).returncode == 0:
+                return True
+            git(a, "pull", "--rebase", "--autostash", "-q", check=False)
+            time.sleep(3)
+    raise RuntimeError("git push failed")
+
+
+def assistant_status(a, **kw):
+    s = load_json(a.p("status.json"), {}) or {}
+    s.update(kw)
+    s["updated"] = iso()
+    os.makedirs(a.data, exist_ok=True)
+    save_json(a.p("status.json"), s)
+
+
+def assistant_reply(a, text, files=(), extra=None):
+    tdir = a.p("thread")
+    os.makedirs(os.path.join(a.data, "files"), exist_ok=True)
+    os.makedirs(tdir, exist_ok=True)
+    names = []
+    for f in files:
+        try:
+            names.append(copy_attachment(f, os.path.join(a.data, "files")))
+        except SystemExit:
+            text += "\n\n(%s could not be attached: only figures, PDF, Word, csv, txt, md or json up to %d MB.)" % (
+                os.path.basename(f), MAX_FILE_MB)
+    meta = {"from": "assistant", "date": iso(), "files": ", ".join(names)}
+    meta.update(extra or {})
+    write_md(os.path.join(tdir, "%s-assistant.md" % now().strftime("%Y%m%d-%H%M%S")), meta, text)
+
+
+def assistant_prompt(msgs):
+    lines = []
+    for m in msgs:
+        lines.append("Message from %s (%s):" % (CFG["supervisor"], m.get("date", "")))
+        lines.append(m["body"].strip())
+        for fp in m["file_paths"]:
+            lines.append("[attached file] " + fp)
+        lines.append("")
+    lines += ["(Sent from the Lab Assistant tab of the Potsis Lab website. Your final message is posted there as "
+              "your reply: markdown, short and direct. To send a figure or file, save it in "
+              "/home/potsis/potsis-lab/assistant/outbox/ and name it in your reply.)"]
+    return "\n".join(lines)
+
+
+def cmd_assistant(args):
+    a = Assistant()
+    if args.start:
+        if tmux_has("lab-assistant"):
+            print("Lab Assistant already running (tmux session lab-assistant)")
+            return
+        cmd = "/usr/bin/python3 %s assistant >> %s 2>&1" % (os.path.join(LAB_HOME, "bin", "lab"),
+                                                         os.path.join(a.log_dir, "assistant.out"))
+        subprocess.run(["tmux", "new-session", "-d", "-s", "lab-assistant", cmd], check=True)
+        print("Lab Assistant started in tmux session lab-assistant")
+        return
+    if not os.path.isdir(os.path.join(a.clone, ".git")):
+        r = subprocess.run(["git", "clone", "-q", CFG["git_remote"], a.clone], capture_output=True, text=True)
+        if r.returncode:
+            die("clone failed: " + r.stderr.strip())
+    rs = load_json(os.path.join(a.state_dir, "runner.json"), {}) or {}
+    log(a, "Lab Assistant started on %s (pid %d)" % (socket.gethostname(), os.getpid()))
+    assistant_status(a, state="ready", heartbeat=iso(), host=socket.gethostname(), since="")
+    try:
+        assistant_publish(a, "assistant: online")
+    except RuntimeError as e:
+        log(a, "push failed: %s" % e)
+    last_push = now()
+    while True:
+        CFG.update(load_json(os.path.join(LAB_HOME, "config.json"), {}))
+        try:
+            with GitLock(a):
+                git(a, "pull", "--rebase", "--autostash", "-q")
+        except RuntimeError as e:
+            log(a, "pull failed: %s" % e)
+        seen = set(rs.get("seen", []))
+        msgs = []
+        for path in sorted(glob.glob(a.p("thread", "*-supervisor.md"))):
+            mid = os.path.basename(path)
+            if mid in seen:
+                continue
+            meta, body = read_md(path)
+            meta["id"], meta["body"] = mid, body
+            meta["file_paths"] = [a.p("files", n.strip()) for n in meta.get("files", "").split(",") if n.strip()]
+            msgs.append(meta)
+        if not msgs:
+            assistant_status(a, heartbeat=iso())
+            if now() - last_push > dt.timedelta(minutes=CFG["heartbeat_minutes"]):
+                try:
+                    assistant_publish(a, "assistant: heartbeat")
+                    last_push = now()
+                except RuntimeError as e:
+                    log(a, "push failed: %s" % e)
+            time.sleep(int(CFG.get("assistant_poll_seconds", 15)))
+            continue
+
+        if any(str(m.get("reset", "")).lower() in ("true", "yes", "1") for m in msgs):
+            rs.pop("session_id", None)
+            msgs = [m for m in msgs if m["body"].strip() and m["body"].strip() != "(new conversation)"] or []
+        if not msgs:
+            rs["seen"] = (rs.get("seen", []) + [os.path.basename(p) for p in glob.glob(a.p("thread", "*-supervisor.md"))])[-1000:]
+            save_json(os.path.join(a.state_dir, "runner.json"), rs)
+            assistant_reply(a, "New conversation started. What can I do for you?")
+            try:
+                assistant_publish(a, "assistant: new conversation")
+            except RuntimeError as e:
+                log(a, "push failed: %s" % e)
+            continue
+
+        assistant_status(a, state="working", since=iso(), heartbeat=iso())
+        try:
+            assistant_publish(a, "assistant: working")
+        except RuntimeError as e:
+            log(a, "push failed: %s" % e)
+        before = set(os.listdir(a.outbox))
+        q = model_for((read_control(a) or {}).get("quality"))
+        extra_args = ["--resume", rs["session_id"]] if rs.get("session_id") else []
+        rec, text, sid = _assistant_run(a, assistant_prompt(msgs), q, extra_args)
+        if rec["outcome"] == "error" and extra_args:
+            log(a, "resume failed, starting a new session")
+            rec, text, sid = _assistant_run(a, assistant_prompt(msgs), q, [])
+        if sid:
+            rs["session_id"] = sid
+        new_files = [os.path.join(a.outbox, f) for f in sorted(set(os.listdir(a.outbox)) - before)
+                     if os.path.isfile(os.path.join(a.outbox, f))]
+        if rec["outcome"] in ("ok", "max_turns"):
+            reply = text.strip() or "(I finished, but wrote no reply text.)"
+            if rec["outcome"] == "max_turns":
+                reply += "\n\n(I reached my step limit for one reply. Write \"continue\" and I will carry on.)"
+        elif rec["outcome"] == "usage_limit":
+            reply = "I could not answer: your Claude usage limit is reached. I will be able to answer after the reset."
+        elif rec["outcome"] == "needs_login":
+            reply = "I could not answer: Claude Code is not logged in on %s." % socket.gethostname()
+        else:
+            reply = "Something went wrong while I worked on this: %s" % (rec.get("message") or "unknown error")
+        assistant_reply(a, reply, new_files, {"cost_usd": rec.get("cost_usd", 0), "model": rec.get("model", "")})
+        rec.pop("plan", None)
+        with open(a.p("usage.jsonl"), "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        rs["seen"] = (rs.get("seen", []) + [m["id"] for m in msgs])[-1000:]
+        save_json(os.path.join(a.state_dir, "runner.json"), rs)
+        assistant_status(a, state="ready", since="", heartbeat=iso())
+        try:
+            assistant_publish(a, "assistant: reply")
+            last_push = now()
+        except RuntimeError as e:
+            log(a, "push failed: %s" % e)
+
+
+def _assistant_run(a, prompt, q, extra_args):
+    """One headless Claude Code call for the assistant; returns (usage record, reply text, session id)."""
+    cmd = [os.path.expanduser(CFG["claude_bin"]), "-p", prompt, "--output-format", "stream-json", "--verbose",
+           "--max-turns", str(CFG.get("assistant_max_turns", 80))] + extra_args
+    if q.get("model"):
+        cmd += ["--model", q["model"]]
+    env = dict(os.environ, LAB_STUDENT="assistant",
+               PATH=os.path.join(LAB_HOME, "bin") + ":" + os.environ.get("PATH", ""))
+    start = now()
+    try:
+        p = subprocess.run(cmd, cwd=a.home, capture_output=True, text=True, timeout=3 * 3600, env=env)
+        out, err = p.stdout, p.stderr
+    except subprocess.TimeoutExpired as e:
+        out, err = (e.stdout or ""), "timed out after 3 h"
+        if isinstance(out, bytes):
+            out = out.decode(errors="replace")
+    end = now()
+    with open(os.path.join(a.log_dir, "last-reply.log"), "w") as f:
+        f.write("%s\n--- STDOUT (last 300 lines)\n%s\n--- STDERR\n%s\n" % (" ".join(cmd[:1] + cmd[3:]), "\n".join(out.splitlines()[-300:]), err))
+    res, sid = {}, ""
+    for line in out.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(d, dict):
+            sid = d.get("session_id") or sid
+            if d.get("type") == "result":
+                res = d
+    text = res.get("result") or ""
+    if res.get("subtype") == "error_max_turns":
+        outcome = "max_turns"
+        if not text:
+            for line in reversed(out.splitlines()):
+                try:
+                    d = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(d, dict) and d.get("type") == "assistant":
+                    parts = [c.get("text", "") for c in (d.get("message") or {}).get("content", []) if c.get("type") == "text"]
+                    if any(parts):
+                        text = "\n".join(parts)
+                        break
+    elif res and not res.get("is_error"):
+        outcome = "ok"
+    else:
+        blob = "%s\n%s" % (text, err)
+        outcome = "needs_login" if LOGIN_RE.search(blob) else "usage_limit" if LIMIT_RE.search(blob) else "error"
+    u = res.get("usage", {}) if res else {}
+    rec = {"start": iso(start), "end": iso(end), "duration_s": int((end - start).total_seconds()),
+           "turns": res.get("num_turns", 0), "input_tokens": u.get("input_tokens", 0),
+           "output_tokens": u.get("output_tokens", 0), "cache_read_tokens": u.get("cache_read_input_tokens", 0),
+           "cache_write_tokens": u.get("cache_creation_input_tokens", 0),
+           "cost_usd": round(res.get("total_cost_usd", 0) or 0, 4), "outcome": outcome,
+           "message": one_line(text or err)[:300] if outcome not in ("ok", "max_turns") else "",
+           "model": q.get("model", "")}
+    return rec, text, sid
+
+
+def tmux_has(name):
+    return subprocess.run(["tmux", "has-session", "-t", name], capture_output=True).returncode == 0
+
+
+def cmd_start(args):
+    sids = args.students or list(CFG["students"])
+    for sid in sids:
+        st = Student(sid)
+        if student_cluster(sid) != CLUSTER:
+            print("%-11s runs on %s, not here (%s): start it there" % (st.name, student_cluster(sid), CLUSTER))
+            continue
+        sess = "lab-" + sid
+        if tmux_has(sess):
+            print("%-11s already running (tmux session %s)" % (st.name, sess))
+            continue
+        if not os.path.isdir(os.path.join(st.clone, ".git")):
+            die("%s is not initialised: run `lab init` first" % st.name)
+        cmd = "/usr/bin/python3 %s run %s >> %s 2>&1" % (
+            os.path.join(LAB_HOME, "bin", "lab"), sid, os.path.join(st.log_dir, "runner.out"))
+        subprocess.run(["tmux", "new-session", "-d", "-s", sess, cmd], check=True)
+        print("%-11s started in tmux session %s" % (st.name, sess))
+    home = CFG.get("home_cluster") or CLUSTER
+    if not args.students and home != CLUSTER:
+        print("Monitor and Lab Assistant run on the home cluster (%s), not here." % home)
+    elif not args.students and not tmux_has("lab-monitor"):
+        cmd_monitor(argparse.Namespace(start=True))
+    if not args.students and home == CLUSTER and not tmux_has("lab-assistant"):
+        cmd_assistant(argparse.Namespace(start=True))
+    print("Host: %s. After a reconnect, ssh to this same login node to manage the runners." % socket.gethostname())
+
+
+def cmd_stop(args):
+    for sid in args.students or list(CFG["students"]):
+        st = Student(sid)
+        sess = "lab-" + sid
+        if not tmux_has(sess):
+            print("%-11s not running" % st.name)
+        elif args.now:
+            subprocess.run(["tmux", "kill-session", "-t", sess])
+            print("%-11s killed" % st.name)
+        else:
+            open(os.path.join(st.state_dir, "stop"), "w").close()
+            print("%-11s will stop after its current cycle" % st.name)
+
+
+def cmd_ps(args):
+    for sid in CFG["students"]:
+        st = Student(sid)
+        s = st.status()
+        rs = st.runner_state()
+        alert = (s.get("alert") or {}).get("text", "")
+        here = student_cluster(sid) == CLUSTER
+        print("%-11s %-8s %-8s %-14s cycle %-4s last 24 h %-4s %s" % (
+            st.name, student_cluster(sid), ("running" if tmux_has("lab-" + sid) else "stopped") if here else "(remote)", s.get("state", "?"),
+            rs.get("cycle_no", 0), cycles_24h(st), s.get("headline", "")))
+        if alert:
+            print("%11s ! %s" % ("", alert))
+
+
+def cmd_doctor(args):
+    ok = True
+
+    def check(label, good, hint=""):
+        nonlocal ok
+        ok = ok and good
+        print("[%s] %s%s" % ("ok" if good else "!!", label, "" if good else "  -> " + hint))
+
+    claude = os.path.expanduser(CFG["claude_bin"])
+    check("claude CLI at %s" % claude, os.access(claude, os.X_OK), "install it (see SETUP.md step 3)")
+    check("config filled in", "CHANGE_ME" not in CFG["git_remote"], "edit ~/potsis-lab/config.json")
+    if "CHANGE_ME" not in CFG["git_remote"]:
+        r = subprocess.run(["git", "ls-remote", CFG["git_remote"]], capture_output=True, text=True, timeout=60)
+        check("GitHub data repo reachable", r.returncode == 0, (r.stderr or "").strip()[:200])
+    check("sbatch available", shutil.which("sbatch") is not None, "run on a Rorqual login node")
+    check("tmux available", shutil.which("tmux") is not None, "module load tmux or use the system tmux")
+    for sid in CFG["students"]:
+        st = Student(sid)
+        check("%s brief (CLAUDE.md)" % st.name, os.path.isfile(os.path.join(st.home, "CLAUDE.md")), "missing brief")
+        check("%s guard settings" % st.name, os.path.isfile(os.path.join(st.home, ".claude", "settings.json")),
+              "missing .claude/settings.json")
+    sys.exit(0 if ok else 1)
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser(prog="lab", description="Potsis Lab tools")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("status", help="set your state and one-line headline")
+    p.add_argument("state", help=" | ".join(AGENT_STATES))
+    p.add_argument("headline")
+    p.add_argument("--detail", help="a few sentences shown on your card")
+    p.set_defaults(fn=cmd_status)
+
+    p = sub.add_parser("report", help="post a report (markdown with What/How/Why/Findings) with figures")
+    p.add_argument("--title", required=True)
+    p.add_argument("--kind", default="progress", help=" | ".join(REPORT_KINDS))
+    p.add_argument("--body", required=True, help="markdown file; inline ![caption](fig.png) images are attached")
+    p.add_argument("--summary", required=True, help="1 or 2 plain sentences with the main finding; posted in the Discussion")
+    p.add_argument("--attach", action="append", help="extra file to attach (repeatable)")
+    p.add_argument("--cluster", default=CLUSTER)
+    p.add_argument("--release", default="", help="inflow release used, e.g. inflow-v2.0")
+    p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("say", help="post a message in your thread")
+    p.add_argument("text", help="message text, or - to read stdin")
+    p.add_argument("--re", help="report id this answers")
+    p.add_argument("--attach", action="append")
+    p.set_defaults(fn=cmd_say)
+
+    p = sub.add_parser("ask", help="message another student (questions, results, files); the supervisor sees it")
+    p.add_argument("to", help="student name or id, e.g. Ringo or loads")
+    p.add_argument("text", help="message text, or - to read stdin")
+    p.add_argument("--re", help="id of the message this answers (from lab inbox)")
+    p.add_argument("--attach", action="append", help="small figure, PDF, Word, csv or text file (big data: give its path)")
+    p.set_defaults(fn=cmd_ask)
+
+    p = sub.add_parser("inbox", help="show the latest messages, from the supervisor and other students")
+    p.add_argument("-n", type=int, default=10)
+    p.set_defaults(fn=cmd_inbox)
+
+    p = sub.add_parser("submit", help="submit a Slurm script (the only way to submit)")
+    p.add_argument("script")
+    p.add_argument("--approved", help="the supervisor's approval, quoted, for jobs above the core cap")
+    p.add_argument("--note", help="short note shown in the job list")
+    p.add_argument("--wait-status", action="store_true", help="also set your status to waiting_jobs")
+    p.set_defaults(fn=cmd_submit)
+
+    p = sub.add_parser("jobs", help="list your jobs (refreshes from sacct)")
+    p.add_argument("--all", action="store_true")
+    p.set_defaults(fn=cmd_jobs)
+
+    p = sub.add_parser("cancel", help="cancel one of your own jobs")
+    p.add_argument("job_id")
+    p.set_defaults(fn=cmd_cancel)
+
+    p = sub.add_parser("sleep", help="set your next scheduled wake-up, e.g. 3h (30m to 48h)")
+    p.add_argument("duration")
+    p.set_defaults(fn=cmd_sleep)
+
+    p = sub.add_parser("publish", help="push your notebook and status to the lab site")
+    p.add_argument("-m", "--message")
+    p.set_defaults(fn=cmd_publish)
+
+    p = sub.add_parser("usage", help="usage summary")
+    p.add_argument("--student")
+    p.add_argument("--days", type=int, default=7)
+    p.set_defaults(fn=cmd_usage)
+
+    p = sub.add_parser("init", help="(supervisor) clone the data repo and set up students")
+    p.add_argument("students", nargs="*")
+    p.set_defaults(fn=cmd_init)
+
+    p = sub.add_parser("start", help="(supervisor) start runners in tmux")
+    p.add_argument("students", nargs="*")
+    p.set_defaults(fn=cmd_start)
+
+    p = sub.add_parser("stop", help="(supervisor) stop runners after their current cycle")
+    p.add_argument("students", nargs="*")
+    p.add_argument("--now", action="store_true", help="kill immediately, even mid-cycle")
+    p.set_defaults(fn=cmd_stop)
+
+    p = sub.add_parser("ps", help="(supervisor) show all students")
+    p.set_defaults(fn=cmd_ps)
+
+    p = sub.add_parser("run", help="(runner) the loop for one student; started by `lab start`")
+    p.add_argument("student")
+    p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("assistant", help="(supervisor) the Lab Assistant chat on the site")
+    p.add_argument("--start", action="store_true", help="start it in tmux session lab-assistant")
+    p.set_defaults(fn=cmd_assistant)
+
+    p = sub.add_parser("monitor", help="(supervisor) keep plan usage on the site, every 2 min")
+    p.add_argument("--start", action="store_true", help="start it in tmux session lab-monitor")
+    p.set_defaults(fn=cmd_monitor)
+
+    p = sub.add_parser("backup", help="(supervisor) push the work_backup students' files and the lab code to GitHub")
+    p.set_defaults(fn=cmd_backup)
+
+    p = sub.add_parser("doctor", help="(supervisor) check the setup")
+    p.set_defaults(fn=cmd_doctor)
+
+    args = ap.parse_args()
+    if args.cmd in ("status", "report", "say", "inbox", "submit", "jobs", "cancel", "sleep", "publish") \
+            and os.environ.get("LAB_STUDENT") is None:
+        die("agent commands need LAB_STUDENT set (the runner sets it)")
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()

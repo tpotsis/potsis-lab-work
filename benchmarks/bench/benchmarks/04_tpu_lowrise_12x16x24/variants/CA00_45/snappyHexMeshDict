@@ -1,0 +1,250 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  4.1                                   |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+geometry
+{ 
+	NITPU_121624_45_A00.stl
+	{
+	name cylinder;
+	type triSurfaceMesh;
+	}
+
+
+	
+};
+
+castellatedMeshControls
+{
+	locationInMesh (0.01 0.5 0.1);
+   	
+	maxLocalCells 30000000;  //max cells per CPU core
+   	
+	maxGlobalCells 100000000; //max cells to use before mesh deletion step
+   	
+	nCellsBetweenLevels 8;  // expansion factor between each high & low refinement zone
+
+   	minRefinementCells 0;  //if minRefinementCells ≥ number of cells to be refined, surface refinement stops
+   	
+	maxLoadUnbalance 0.5;	//maximum processor imbalance during refinement, i.e., if the number of vertices on one 
+				//processor differs from average number of vertices on another processor by more than 
+				//maxLoadUnbalance $ \times 100\%$, then re-balancing algorithm is performed
+   	
+	resolveFeatureAngle 20; //the local curvature refinement - The higher the value, the less features it captures	
+
+	planarAngle 30; // Angle used to detect opposite surfaces; for higher refinement in small gaps and between close features
+
+   	allowFreeStandingZoneFaces true; //Allowing zone faces that share the same owner and neighbour cell zone;
+									//Not used if there are no faceZones
+     	features
+   	(
+	//{ file "NITPU_121624_45_A00.eMesh"; level 6;}
+	);
+
+	refinementSurfaces
+	{
+	cylinder
+		{
+			level (3 3);
+			patchInfo 
+			{ 
+				type wall; 
+			}
+		}
+		
+	}
+	
+	refinementRegions //Region wise refinement
+	{
+         
+ cylinder
+        {
+            mode distance;
+            levels (
+                (0.003 4)
+                (0.0075 3)
+                (0.015 2)
+
+         );
+        }
+
+	
+	}
+
+}
+
+snapControls
+{
+   	nSmoothPatch    5; //number of patch smoothing iterations before finding correspondence to surface (typically 3)
+   	
+	tolerance       2; //ratio of distance for points to be attracted by surface feature point or edge, to local maximum edge length (typically 2.0)
+   	
+	nSolveIter      100; // number of mesh displacement relaxation iterations (typically 30-100);
+
+	nRelaxIter      20; //nRelaxIter: maximum number of snapping relaxation iterations (typically 5)
+			//Increase this value to improve the quality of the body fitted mesh - can result the high skewness
+   	
+//	Feature snapping
+
+	// Number of feature edge snapping iterations; Highly experimental and wip
+	// Leave out altogether to disable
+	nFeatureSnapIter 10;
+   
+	explicitFeatureSnap    false; // Use castellatedMeshControls::features (default = true)
+   	
+	implicitFeatureSnap    true; // Detect (geometric only) features by sampling the surface (default=false)
+	
+	multiRegionFeatureSnap false; // Detect features between multiple surfaces (only for explicitFeatureSnap, default = false)
+}
+
+addLayersControls
+{
+	//Global parameters
+	relativeSizes       false; //use false when defining firstLayerThickness
+   	expansionRatio      1.1; //other combinations of parameters are also avaliable  
+	firstLayerThickness 1E-3;	
+	minThickness        1E-10; //minimum layer thickness below which the layer is not added
+
+   	layers
+   	{
+
+	cylinder
+   	   	{
+			nSurfaceLayers 10;
+   			expansionRatio      1.05;
+			firstLayerThickness 0.2E-4;	
+			minThickness 1E-10;
+		}
+	 rc
+                {
+     			nSurfaceLayers 5;
+		}			   
+
+
+	}	
+	nGrow                     0; //number of layers of connected faces that are not grown if points do not get extruded; 
+								//helps convergence of layer addition close to features
+								//very experimental - best results with value 0
+ 
+	featureAngle              180; //Specification of feature angle above which layers are collapsed automatically
+    
+	maxFaceThicknessRatio     0.5; // Stop layer growth on highly warped cells
+	
+// Patch displacement
+	
+	nSmoothSurfaceNormals     10; // Number of smoothing iterations of surface normals
+
+	nSmoothThickness          10; // Smooth layer thickness over surface patches
+
+// Medial axis analysis
+
+	minMedialAxisAngle        90; // Angle used to pick up medial axis points
+
+	maxThicknessToMedialRatio 0.3; // Reduce layer growth where ratio thickness to medial distance is large
+	
+	nSmoothNormals            15; // Number of smoothing iterations of interior mesh movement direction
+
+// Mesh shrinking
+
+	slipFeatureAngle          90; // Optional: at non-patched sides allow mesh to slip if extrusion
+									// direction makes angle larger than slipFeatureAngle. Default is
+									// 0.5*featureAngle.
+	
+	nLayerIter                40; // Overall max number of layer addition iterations. The mesher will
+									// exit if it reaches this number of iterations; possibly with an
+									// illegal mesh
+    
+	nRelaxedIter              25; // Maximum number of snapping relaxation iterations. Should stop
+								// before upon reaching a correct mesh.
+    
+	nRelaxIter                10; //maximum number of snapping relaxation iterations (typcially 5)
+    
+	nBufferCellsNoExtrude     0; // Create buffer region for new layer terminations
+
+	// Additional reporting: if there are just a few faces where there
+	// are mesh errors (after adding the layers) print their face centres.
+	// This helps in tracking down problematic mesh areas
+    
+	additionalReporting       true;
+
+}
+
+meshQualityControls
+{
+/*
+   	maxNonOrtho 65;
+   	maxBoundarySkewness 4; //deactivated (-1)
+   	maxInternalSkewness 4; //deactivated (-1)
+   	maxConcave 80;
+   	minFlatness 0.7;
+   	minVol 1e-13;
+   	minTetQuality 1e-15; // very small value (1E-30)
+   	minArea 1e-10;
+   	minTwist 0.05;
+   	minDeterminant 0.001;
+   	minFaceWeight 0.05;
+   	minVolRatio 0.01;
+   	minTriangleTwist -1;
+*/	
+	//Try to deactivate all the mesh quality controls for the layer insertion
+	
+	maxNonOrtho 90;
+	maxBoundarySkewness 50; 
+	maxInternalSkewness 50;
+	maxConcave 80;
+	minVol 1e-20;
+	minTetQuality -1; 
+	minArea 1e-20;
+	minTwist -1;
+	minDeterminant -1; 
+	minFaceWeight -1;
+	minVolRatio -1;
+	minTriangleTwist -1;
+/*
+
+	maxNonOrtho 70;
+	maxBoundarySkewness 20; 
+	maxInternalSkewness 4;
+	maxConcave 180;
+	minVol 1e-20;
+	minTetQuality 1e-20; 
+	minArea 1e-20;
+	minTwist -1;
+	minDeterminant 0.001; 
+	minFaceWeight -1;
+	minVolRatio -1;
+	minTriangleTwist -1;
+*/
+   	// Advanced
+
+   	nSmoothScale 4;
+   	errorReduction 0.75;
+
+}
+
+writeFlags
+(
+   	scalarLevels
+   	layerSets
+   	layerFields
+);
+
+mergeTolerance 1e-6;
+
+// ************************************************************************* //

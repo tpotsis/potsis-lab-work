@@ -1,0 +1,78 @@
+  Running: blockMesh
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : May 02 2026
+Time   : 11:09:08
+Host   : rc13612
+PID    : 3296351
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+
+Creating topology patches - from boundary section
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 0
+		Number of boundary faces : 6
+		Number of defined boundary faces : 6
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list (topological search)...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale (1 1 1)
+    Block 0 cell size :
+        i : 0.046 .. 0.046
+        j : 0.045555556 .. 0.045555556
+        k : 0.047058824 .. 0.047058824
+
+No patch pairs to merge
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (0 -2.05 0) (9.2 2.05 1.6)
+  nPoints: 640185
+  nCells: 612000
+  nFaces: 1863860
+  nInternalFaces: 1808140
+----------------
+Patches
+----------------
+  patch 0 (start: 1808140 size: 3060) name: inlet
+  patch 1 (start: 1811200 size: 3060) name: outlet
+  patch 2 (start: 1814260 size: 18000) name: bottomWall
+  patch 3 (start: 1832260 size: 18000) name: topSym
+  patch 4 (start: 1850260 size: 6800) name: leftSym
+  patch 5 (start: 1857060 size: 6800) name: rightSym
+
+End
+

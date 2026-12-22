@@ -1,0 +1,459 @@
+Project number 48097
+Innovation Fund 2027 Stream 1 (open)
+Notice of intent
+
+Project information
+Project title
+
+Next-Generation ABL Wind Tunnel: Robotics-Integrated Autonomous
+Experimentation and Data-Assimilated 3D Wind Twin
+
+Applicant institution
+
+Concordia University
+
+Collaborating institutions
+
+None
+
+Team leader(s)
+
+Stathopoulos, Theodore
+Wang, Liangzhu
+
+Project funding
+Total project cost
+
+$1,480,000
+
+Amount requested from the
+CFI
+
+$592,000
+
+Percentage of the total project
+cost requested from the CFI
+(maximum 40%)
+
+40.0%
+
+Keywords
+Research or technology
+development
+
+Wind engineering, atmospheric boundary layer, urban microclimate,
+turbulence, extreme wind events, data assimilation, digital twin, autonomous
+experimentation
+
+Specific infrastructure
+
+Wind tunnel, active flow control, environment monitoring, autonomous sensing
+
+Printed on 2026-09-17
+
+Project number 48097
+Innovation Fund 2027 Stream 1 (open)
+Notice of intent
+
+Type of activity
+
+Experimental development
+
+Fields of research
+Primary
+Subclass
+
+Building construction engineering
+
+Secondary
+Subclass
+
+Fluidization and fluid mechanics
+
+Socio-economic objectives
+Primary
+Group
+
+Construction design
+
+Secondary
+Group
+
+Renewable energy
+
+Printed on 2026-09-17
+
+Canada Foundation for Innovation
+
+Project number 48097
+
+Plain language summary
+We will publish the project title, the names and affiliations of the team leaders, administrative
+and collaborating institutions, and project keywords on our website.
+
+This project proposes Canada's first Robotics-Integrated Autonomous (RIA) Atmospheric Boundary Layer
+(ABL) wind tunnel, transforming Concordia University's existing wind engineering laboratory into a nextgeneration research platform. The facility integrates four modules: (1) an active flow-control system with 100
+programmable inlet flaps, 72 motorized roughness elements, and real-time monitoring probes to reproduce
+synoptic and non-synoptic wind profiles autonomously; (2) an environmental monitoring system combining
+ProCAP probe-camera technology, smoke visualization, and helium injection for 3D flow characterization
+and thermal stratification; (3) a robotics-integrated data collection system with dual six-axis robotic arms,
+14-hole pressure probes, and multi-view cameras for unattended experimental campaigns; and (4) a highperformance computing platform with four NVIDIA H200 GPUs serving as the facility's autonomous control
+brain and running reinforcement learning, neural field reconstruction, and data assimilation algorithms.
+Together, these modules create a self-regulating platform capable of producing a Data-Assimilated Wind Twin
+(DAWT)-a continuously growing digital replica of urban wind environments. The infrastructure supports
+multidisciplinary research in structural and environmental wind engineering, urban aerodynamics, pollutant
+dispersion, climate adaptation, and AI-driven experimentation, led by a team from Concordia, McGill, Ottawa,
+ETS, Sherbrooke, and MILA.
+
+Printed on 2026-09-17
+
+Project number 48097
+
+Canada Foundation for Innovation
+
+Team section
+Name
+
+Institution
+
+Department
+
+Wang, Liangzhu
+
+Concordia University
+
+Dept. of Building, Civil & Environmental
+Engineering
+
+Stathopoulos, Theodore
+
+Concordia University
+
+Dept. of Building , Civil and Environmental
+Engineering
+
+Doudak, Ghasan
+
+University of Ottawa
+
+Civil Engineering
+
+Ge, Hua
+
+Concordia University
+
+Building, Civil and Environmental Engineering
+
+Hernandez-Garcia, Alex
+
+Université de Montréal
+
+Département d'informatique et de recherche
+opérationnelle
+
+POULLIS, CHARALAMBOS
+
+Concordia University
+
+COMPUTER SCIENCE AND SOFTWARE
+ENGINEERING
+
+Qi, Dahai
+
+Université de Sherbrooke
+
+Department of Civil and Building Engineering
+
+Romanic, Djordje
+
+McGill University
+
+Department of Atmospheric and Oceanic
+Sciences
+
+Snaiki, Reda
+
+Université du Québec - École de technologie
+supérieure
+
+Genie de la construction
+
+Wong, Christopher Yee
+
+Concordia University
+
+Mechanical, Industrial and Aerospace
+Engineering
+
+Printed on 2026-09-17
+
+Project number 48097
+
+Canada Foundation for Innovation
+
+Suggested reviewers
+The decision whether to contact the reviewers you suggest remains with the CFI.
+Name
+
+Afshari, Afshin
+
+Institution/Organization
+
+Fraunhofer Institute for Building Physics IBP
+
+Country
+
+Germany
+
+Email
+
+afshin.afshari@ibp.fraunhofer.de
+
+Online CV
+Area(s) of expertise (Keywords) Urban physics modelling, urban climate simulation, microscale urban climate,
+urban canopy modelling, CFD
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Name
+
+Blocken, Bert
+
+Institution/Organization
+
+Heriot Watt University
+
+Country
+
+United Kingdom
+
+Email
+
+B.Blocken@hw.ac.uk
+
+Online CV
+Area(s) of expertise (Keywords) urban physics, wind tunnel testing, CFD
+Can review project in French
+
+No
+
+Can review project in English
+
+Yes
+
+Name
+
+Charneux, Roland
+
+Institution/Organization
+
+Pageaumorel
+
+Country
+Email
+
+rcharneux@pageaumorel.com
+
+Online CV
+Area(s) of expertise (Keywords) Wind effects, Building science, building design, sustainable construction, energy
+efficiency
+Can review project in French
+Yes
+Can review project in English
+
+Yes
+
+Printed on 2026-09-17
+
+Canada Foundation for Innovation
+
+Name
+
+Feng, Haibo
+
+Institution/Organization
+
+The University of British Columbia
+
+Country
+
+Canada
+
+Email
+
+haibo.feng@ubc.ca
+
+Project number 48097
+
+Online CV
+Area(s) of expertise (Keywords) Building information modeling, digital twin, urban modeling, built environments,
+wood products
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Name
+
+Gillmeier, Stefanie
+
+Institution/Organization
+
+Eindhoven University of Technology (TU/e)
+
+Country
+
+Netherlands
+
+Email
+
+s.g.gillmeier@tue.nl
+
+Online CV
+Area(s) of expertise (Keywords) Atmospheric Boundary Layer Wind Tunnel, Urban flows, Pollutant dispersion,
+Complex terrain and extreme winds
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Name
+
+Hong, Tianzhen
+
+Institution/Organization
+
+Lawrence Berkeley National Laboratory
+
+Country
+
+United States
+
+Email
+
+THong@lbl.gov
+
+Online CV
+Area(s) of expertise (Keywords) AI, generative AI, machine learning, building performance simulation, urban
+systems, energy-efficient buildings
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Name
+
+Li, Mingshui
+
+Institution/Organization
+
+Southwest Jiaotong University
+
+Country
+
+China
+
+Email
+
+lms_rcwe@swjtu.edu.cn
+
+Online CV
+Area(s) of expertise (Keywords) Wind engineering, bridge engineering, structural engineering, wind tunnel
+Can review project in French
+
+No
+
+Can review project in English
+
+Yes
+
+Printed on 2026-09-17
+
+Canada Foundation for Innovation
+
+Name
+
+Santamouris, Matthaios
+
+Institution/Organization
+
+The University of New South Wales
+
+Country
+
+Australia
+
+Email
+
+m.santamouris@unsw.edu.au
+
+Project number 48097
+
+Online CV
+Area(s) of expertise (Keywords) Urban climate, Wind effects, Energy and buildings, urban heat island, building
+science
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Name
+
+Tse, Tim
+
+Institution/Organization
+
+The Hong Kong University of Science & Technology
+
+Country
+
+China
+
+Email
+
+timkttse@ust.hk
+
+Online CV
+Area(s) of expertise (Keywords) Wind effects on buildings, wind tunnel, structural dynamics, building
+aerodynamics
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Name
+
+Wu, Teng
+
+Institution/Organization
+
+University at Buffalo
+
+Country
+
+United States
+
+Email
+
+tengwu@buffalo.edu
+
+Online CV
+Area(s) of expertise (Keywords) Wind Engineering; Structural Engineering; Bridge Engineering; Nonlinear/
+Transient Aerodynamics; Machine Learning
+Can review project in French
+No
+Can review project in English
+
+Yes
+
+Printed on 2026-09-17
+
+

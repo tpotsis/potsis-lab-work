@@ -1,0 +1,1142 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+  \setmainfont[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]{texgyretermes-regular.otf}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{center}\Large
+\textbf{Computational Wind Engineering:}
+
+\textbf{from research to practice}
+
+\emph{\textbf{A Practical Guide to CFD for Wind Loading and
+Environmental Flows}}
+
+Ted Stathopoulos and Theodore Potsis
+
+\normalsize\vspace{1em}Working copy v0.3 with the redrawn Figures 1 to 26\end{center}
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\hypertarget{preface}{%
+\section{Preface}\label{preface}}
+
+This preface outlines the scope and teaching motivation behind this
+textbook, situating it within the author's research trajectory in
+computational wind engineering. The book bridges the gap between
+academic CWE research and practical application, providing ready-to-use
+simulation setups alongside theoretical foundations.
+
+{[}Target length: \textasciitilde3 pages{]}
+
+\hypertarget{introduction-20-pages}{%
+\section{1. Introduction {[}\textasciitilde20
+pages{]}}\label{introduction-20-pages}}
+
+\begin{itemize}
+\item
+  Wind is both a resource and a hazard, and quantifying its effects on
+  buildings and their surroundings has been a central endeavour of civil
+  engineering for over half a century.
+\item
+  The atmospheric boundary layer is the region of the atmosphere where
+  all wind engineering problems occur, and understanding its structure
+  is a prerequisite for any computational or experimental investigation.
+\item
+  This chapter provides the physical background that motivates the
+  computational approaches developed in the subsequent chapters.
+\item
+  Material from Wind Course (?)
+\end{itemize}
+
+\textbf{Proposed Figure 1}
+
+\includegraphics[width=6in,height=4.61538in]{media/book_fig01.png}
+
+\emph{Global atmospheric circulation}
+
+\emph{Schematic of the global wind circulation patterns showing the
+trade winds, westerlies, polar easterlies, Hadley, Ferrel and polar
+cells, and the Coriolis effect on surface winds.}
+
+\emph{Source: Drawn for this book; standard meteorology reference, e.g.
+Stull (1988), An Introduction to Boundary Layer Meteorology}
+
+\hypertarget{wind-characteristics-in-the-atmospheric-boundary-layer}{%
+\subsection{1.1 Wind characteristics in the Atmospheric Boundary
+Layer}\label{wind-characteristics-in-the-atmospheric-boundary-layer}}
+
+\begin{itemize}
+\item
+  The mean wind speed increases with height following a logarithmic or
+  power-law profile, and the shape of this profile depends on the
+  upstream terrain roughness.
+\item
+  Turbulence intensity, integral length scales and power spectral
+  density functions characterise the fluctuating component of the wind
+  and are essential inputs for both wind tunnel and computational
+  simulations.
+\item
+  The concept of a fully developed, horizontally homogeneous boundary
+  layer is the theoretical basis for most wind engineering applications,
+  although real ABL conditions often deviate from this idealisation.
+\item
+  Standard profiles from codes and standards (e.g., ESDU, ASCE 7,
+  Eurocode 1) are presented and compared, as these form the target
+  conditions for CFD inlet boundary conditions in Chapter 2.
+\end{itemize}
+
+\textbf{Proposed Figure 2}
+
+\includegraphics[width=6in,height=2.71692in]{media/book_fig02.png}
+
+\emph{ABL structure schematic}
+
+\emph{Schematic of the atmospheric boundary layer showing the surface
+layer, Ekman layer and free atmosphere, with typical heights and the
+region relevant to wind engineering marked.}
+
+\emph{Source: Profiles drawn for this book over the author's city
+illustration; power-law constants as in Figure 3 (ASCE 7-98 type table)}
+
+\textbf{Proposed Figure 3}
+
+\includegraphics[width=6in,height=3.23077in]{media/book_fig03.png}
+
+\emph{ABL wind characteristics for open, suburban and urban terrain}
+
+\emph{(a) Mean wind speed profiles, (b) turbulence intensity profiles
+and (c) integral length scale profiles for Exposures C, B and A as
+defined in ASCE 49-21, illustrating how terrain roughness governs the
+incident flow for wind tunnel and computational simulations.}
+
+\emph{Source: Drawn for this book; constants of ASCE 7-98, Minimum
+Design Loads for Buildings and Other Structures, Commentary Table C6-4
+(Exposures A, B and C)}
+
+\textbf{Proposed Figure 4}
+
+\includegraphics[width=6in,height=4.15385in]{media/book_fig04.png}
+
+\emph{Power spectral density of longitudinal velocity fluctuations}
+
+\emph{Target power spectral density function for the longitudinal
+component of turbulence as specified in ASCE 49-21, with the
+energy-containing range, inertial subrange and dissipation range
+annotated to illustrate the scales that RANS averages out versus what
+LES resolves.}
+
+\emph{Source: Drawn for this book; spectrum of von Kármán (1948),
+Progress in the statistical theory of turbulence, Proc. Natl. Acad. Sci.
+34(11), 530-539}
+
+\hypertarget{fundamentals-of-building-aerodynamics-and-windstructure-interaction}{%
+\subsection{1.2 Fundamentals of building aerodynamics and
+wind--structure
+interaction}\label{fundamentals-of-building-aerodynamics-and-windstructure-interaction}}
+
+\begin{itemize}
+\item
+  Flow separation at sharp edges produces regions of high suction on
+  roofs and walls, and the resulting pressure distributions are the
+  primary quantities of interest for structural wind loading.
+\item
+  Aerodynamic coefficients (pressure coefficients, force coefficients)
+  are the standard language for communicating wind effects, and their
+  definition and conventions are established here for use throughout the
+  book.
+\item
+  Vortex shedding, reattachment and the formation of horseshoe vortices
+  around bluff bodies are introduced as the flow mechanisms that
+  computational methods must resolve or model.
+\item
+  The Davenport wind loading chain is presented as the conceptual
+  framework that connects the atmospheric wind climate to the structural
+  response, illustrating the role that each subsequent chapter plays in
+  this chain.
+\end{itemize}
+
+\textbf{Proposed Figure 5}
+
+\includegraphics[width=6in,height=5.28615in]{media/book_fig05.png}
+
+\emph{Flow pattern around a sharp-edged bluff body}
+
+\emph{Annotated plan-view and elevation schematic showing separation,
+recirculation zone, reattachment, horseshoe vortex and wake region
+around a rectangular building.}
+
+\emph{Source: Drawn for this book, after Holmes (2015), Wind Loading of
+Structures}
+
+\textbf{Proposed Figure 6}
+
+\includegraphics[width=6in,height=3.46154in]{media/book_fig06.png}
+
+\emph{The Davenport wind loading chain and the role of CWE}
+
+\emph{Diagram of the Davenport wind loading chain (wind climate, terrain
+and topography effects, aerodynamic response, dynamic response,
+criteria) with an annotation showing which links are addressed
+computationally in this book and how CWE integrates with experimental
+and code-based approaches at each stage.}
+
+\emph{Source: Drawn for this book, after Davenport (1982), The
+interaction of wind and structures; Isyumov (2012), Alan G. Davenport's
+mark on wind engineering, J. Wind Eng. Ind. Aerodyn.}
+
+\textbf{Proposed Figure 7}
+
+\includegraphics[width=6in,height=3.41538in]{media/book_fig07.png}
+
+\emph{Surface pressure coefficient distribution}
+
+\emph{Diagram showing the definition of Cp and the surface pressure
+distribution on a rectangular building for a normal wind direction,
+illustrating windward positive pressures and leeward/roof suctions.}
+
+\emph{Source: Drawn for this book; wind tunnel data from the TPU
+Aerodynamic Database, Tokyo Polytechnic University (high-rise building
+1:1:2, wind normal to the face)}
+
+\textbf{Proposed Figure 8}
+
+\includegraphics[width=6in,height=4.43077in]{media/book_fig08.png}
+
+\emph{Vortex shedding and Strouhal number}
+
+\emph{Time-history of lift coefficient alongside a vortex street
+visualisation for a square cylinder, illustrating the periodic shedding
+mechanism and the Strouhal number.}
+
+\emph{Source: Drawn for this book; (a) after Lyn et al. (1995), J. Fluid
+Mech. 304, 285-319; (b) and (c) wind tunnel data from the TPU
+Aerodynamic Database, Tokyo Polytechnic University (high-rise building
+1:1:2, 0 deg)}
+
+Davenport's chain
+
+\hypertarget{experimental-wind-engineering}{%
+\subsection{1.3 Experimental wind
+engineering}\label{experimental-wind-engineering}}
+
+\begin{itemize}
+\item
+  Wind tunnel testing and field measurements remain the benchmark
+  against which all computational predictions are validated, and their
+  capabilities and limitations define the scope of what CWE must
+  achieve.
+\item
+  The relationship between experimental and computational approaches is
+  complementary, and this book uses experimental data as the reference
+  for all case study validations in Chapters 4 and 5.
+\end{itemize}
+
+\hypertarget{field-measurements}{%
+\subsubsection{1.3.1 Field measurements}\label{field-measurements}}
+
+\begin{itemize}
+\item
+  Full-scale data capture the true complexity of the ABL and building
+  interaction, but repeatability is limited because the experimenter has
+  no control over the approaching wind conditions.
+\item
+  Notable full-scale experiments (e.g., Silsoe, TTU) have produced
+  reference datasets that remain valuable for validating both wind
+  tunnel and CFD results.
+\end{itemize}
+
+\textbf{Proposed Figure 9}
+
+\includegraphics[width=6in,height=5.72308in]{media/book_fig09.png}
+
+\emph{Full-scale measurement comparison}
+
+\emph{Comparison of full-scale vs. wind tunnel vs. CFD mean pressure
+coefficients on a simple low-rise building, illustrating the
+complementary nature and scatter of the three approaches.}
+
+\emph{Source: Drawn for this book; wind tunnel data from the TPU
+Aerodynamic Database, Tokyo Polytechnic University, and the Concordia
+University boundary layer wind tunnel; LES-DT results of the author
+(high-rise building 1:1:2, 0 deg)}
+
+\hypertarget{abl-wind-tunnels}{%
+\subsubsection{1.3.2 ABL wind tunnels}\label{abl-wind-tunnels}}
+
+\begin{itemize}
+\item
+  The principles of similitude require that the ratios of aerodynamic
+  forces are preserved between the model and full scale, and the
+  conditions under which this is achievable are discussed.
+\item
+  Wind tunnel data for mean and peak pressures, velocity fields and
+  concentration measurements provide the experimental validation basis
+  for the case studies in Chapters 4 and 5.
+\item
+  The ASCE 49-21 standard defines the requirements for boundary layer
+  wind tunnel testing, and its provisions serve as the reference for
+  assessing the quality of experimental data used in this book.
+\item
+  Sources of uncertainty in wind tunnel measurements are discussed, as
+  understanding experimental uncertainty is essential for meaningful
+  comparison with CFD predictions.
+\end{itemize}
+
+\textbf{Proposed Figure 10}
+
+\includegraphics[width=6in,height=4.61538in]{media/book_fig10.png}
+
+\emph{ABL wind tunnel schematic}
+
+\emph{Annotated photograph or schematic of a boundary layer wind tunnel
+showing spires, roughness elements, turntable, test section and
+measurement instrumentation. The Concordia wind tunnel is recommended.}
+
+\emph{Source: Drawn for this book after Potsis and Stathopoulos (2022),
+Buildings 12, 788, Fig. 1 (CC BY); Concordia University boundary layer
+wind tunnel (Stathopoulos, 1984); Montreal city model of the author's
+LES-DT Montreal case (1:500)}
+
+\textbf{Proposed Figure 11}
+
+\includegraphics[width=6in,height=3.96923in]{media/book_fig11.png}
+
+\emph{Similitude requirements}
+
+\emph{Table or diagram showing which dimensionless ratios (Reynolds
+number, Rossby number, Jensen number) are matched in a typical ABL wind
+tunnel test and which are relaxed.}
+
+\emph{Source: Drawn for this book after Cermak (1971), AIAA J. 9(9),
+1746-1754, and ASCE/SEI 49-21; worked example of a 100 m building at
+1:400}
+
+\begin{itemize}
+\item
+  ASCE 49-21
+\item
+  Using wind tunnel data: velocities and pressures
+\item
+  Validation based on wind tunnels
+\item
+  UQ of wind tunnels (?)
+\end{itemize}
+
+\hypertarget{synoptic-vs-non-synoptic-winds}{%
+\subsection{1.4 Synoptic vs non-synoptic
+winds}\label{synoptic-vs-non-synoptic-winds}}
+
+\begin{itemize}
+\item
+  Synoptic winds arise from large-scale pressure systems and produce the
+  quasi-stationary ABL profiles assumed in most wind engineering
+  methods, including the CFD approaches presented in this book.
+\item
+  Non-synoptic events, such as thunderstorm downbursts and tornadoes,
+  generate transient, non-equilibrium flow fields that challenge the
+  boundary layer assumptions underlying conventional CWE.
+\item
+  The scope of this book is limited to synoptic wind conditions, and the
+  reader is directed to the current state-of-the-art for modelling
+  non-synoptic events.
+\end{itemize}
+
+\textbf{Proposed Figure 12}
+
+\includegraphics[width=6in,height=2.95385in]{media/book_fig12.png}
+
+\emph{Synoptic vs. non-synoptic velocity profiles}
+
+\emph{Comparison of velocity profiles for synoptic ABL, thunderstorm
+downburst and tornado, showing how the conventional log-law profile
+breaks down for non-synoptic events.}
+
+\emph{Source: Drawn for this book; (a) downburst profile of Wood et al.
+(2001), J. Wind Eng. Ind. Aerodyn. 89, 1599-1615; (b) Rankine and
+Burgers-Rott vortex models}
+
+\hypertarget{foundations-of-computational-wind-engineering-50-pages}{%
+\section{2. Foundations of Computational Wind Engineering
+{[}\textasciitilde50
+pages{]}}\label{foundations-of-computational-wind-engineering-50-pages}}
+
+\begin{itemize}
+\item
+  Computational wind engineering has been recognised as a distinct
+  discipline since the first CWE symposium in Tokyo in 1992, and its
+  development has been driven by advances in both computing hardware and
+  turbulence modelling.
+\item
+  The purpose of this chapter is to provide the reader with the
+  theoretical and practical knowledge required in order to set up, run
+  and critically evaluate a CWE simulation using OpenFOAM.
+\item
+  The chapter progresses from the governing equations to turbulence
+  modelling, numerical schemes and boundary conditions, concluding with
+  a complete working benchmark case.
+\item
+  Material form Modelling Turbulent Flows
+\end{itemize}
+
+\hypertarget{introduction-to-computational-fluid-dynamics}{%
+\subsection{2.1 Introduction to Computational Fluid
+Dynamics}\label{introduction-to-computational-fluid-dynamics}}
+
+\begin{itemize}
+\item
+  CFD replaces the continuous Navier-Stokes equations with a system of
+  algebraic equations defined on a discrete computational mesh, and the
+  accuracy of the solution depends on the quality of this
+  discretisation.
+\item
+  The two fundamental choices in any CFD simulation are the treatment of
+  turbulence (Section 2.2) and the numerical schemes used for spatial
+  and temporal discretisation (Section 2.3).
+\end{itemize}
+
+\hypertarget{modelling-turbulent-flows}{%
+\subsubsection{2.1.1 Modelling turbulent
+flows}\label{modelling-turbulent-flows}}
+
+\begin{itemize}
+\item
+  The incompressible Navier-Stokes equations for mass and momentum
+  conservation are presented, along with the Reynolds decomposition that
+  separates the mean and fluctuating velocity components.
+\item
+  Direct Numerical Simulation (DNS) resolves all scales of turbulence
+  but remains computationally prohibitive for wind engineering problems
+  at practical Reynolds numbers.
+\item
+  The closure problem arising from the Reynolds-averaged equations is
+  introduced, motivating the turbulence models discussed in Section 2.2.
+\item
+  The filtered equations that form the basis of Large Eddy Simulation
+  (LES) are derived, distinguishing between resolved and sub-grid scale
+  (SGS) contributions.
+\end{itemize}
+
+\textbf{Proposed Figure 13}
+
+\includegraphics[width=6in,height=3.69231in]{media/book_fig13.png}
+
+\emph{Turbulence energy spectrum with DNS, LES and RANS resolution}
+
+\emph{Schematic of the energy spectrum showing which portion each
+approach (DNS, LES, RANS) resolves versus models, with the filter
+cut-off for LES marked.}
+
+\emph{Source: Drawn for this book; model spectrum of Pope (2000),
+Turbulent Flows, Eq. 6.246}
+
+\hypertarget{numerical-methods}{%
+\subsubsection{2.1.2 Numerical methods}\label{numerical-methods}}
+
+\begin{itemize}
+\item
+  The finite volume method discretises the integral form of the
+  conservation equations over control volumes, ensuring that mass,
+  momentum and scalar quantities are conserved at the discrete level.
+\item
+  The pressure-velocity coupling problem is explained, and the SIMPLE,
+  PISO and PIMPLE algorithms available in OpenFOAM are described with
+  emphasis on their suitability for steady (RANS) and transient (LES)
+  simulations.
+\item
+  The assembly of the linear system and the iterative solvers used in
+  OpenFOAM are introduced, together with practical guidance on
+  convergence criteria and solver tolerances.
+\end{itemize}
+
+\textbf{Proposed Figure 14}
+
+\includegraphics[width=6in,height=3.13846in]{media/book_fig14.png}
+
+\emph{Finite volume discretisation schematic}
+
+\emph{Control volume diagram showing cell-centred values, face fluxes
+and the relationship between interpolation and conservation at the
+discrete level.}
+
+\emph{Source: Drawn for this book after Versteeg and Malalasekera
+(2007), An Introduction to Computational Fluid Dynamics, Ch. 4 and 5}
+
+\textbf{Proposed Figure 15}
+
+\includegraphics[width=6in,height=4.24615in]{media/book_fig15.png}
+
+\emph{SIMPLE/PISO/PIMPLE algorithm flowcharts}
+
+\emph{Flowcharts showing the predictor-corrector loop, pressure equation
+and velocity correction for the three pressure-velocity coupling
+algorithms available in OpenFOAM.}
+
+\emph{Source: Drawn for this book after Patankar (1980); Issa (1986), J.
+Comput. Phys. 62, 40-65; OpenFOAM User Guide}
+
+\hypertarget{turbulence-modelling}{%
+\subsection{2.2 Turbulence modelling}\label{turbulence-modelling}}
+
+\begin{itemize}
+\item
+  RANS models solve for time-averaged quantities and model the entire
+  turbulence spectrum, making them computationally efficient but limited
+  in their ability to capture unsteady flow features.
+\item
+  The standard k-epsilon model and its variants (RNG, realisable) are
+  reviewed, along with the well-known issue of excessive turbulence
+  kinetic energy production near the stagnation point of bluff bodies.
+\item
+  The k-omega SST model is introduced as an alternative that performs
+  better in the near-wall region and adverse pressure gradient flows.
+\item
+  LES resolves the energy-containing eddies directly and models only the
+  small-scale, more universal sub-grid motions, providing a more
+  physically faithful representation of turbulent flows around
+  buildings.
+\item
+  The Smagorinsky, dynamic Smagorinsky and WALE sub-grid scale models
+  are described, with guidance on their relative performance for CWE
+  applications.
+\item
+  Hybrid RANS-LES approaches (DES, DDES) are reviewed as a compromise
+  for cases where the computational cost of a full LES is prohibitive.
+\end{itemize}
+
+\textbf{Proposed Figure 16}
+
+\includegraphics[width=6in,height=2.86154in]{media/book_fig16.png}
+
+\emph{Stagnation-point anomaly of the standard k-epsilon model}
+
+\emph{Contour plots comparing predicted and measured turbulence kinetic
+energy around a surface-mounted cube, showing the well-known
+overproduction of k at the windward face.}
+
+\emph{Source: Drawn for this book from the model equations of Launder
+and Spalding (1974), Kato and Launder (1993) and Durbin (1996)}
+
+\textbf{Proposed Figure 17}
+
+\includegraphics[width=6in,height=4.61538in]{media/book_fig17.png}
+
+\emph{RANS vs. LES vs. experiment velocity field comparison}
+
+\emph{Streamlines or velocity vectors at the symmetry plane of a
+surface-mounted cube, comparing k-epsilon RANS, LES and wind tunnel
+measurements.}
+
+\emph{Source: Drawn for this book; lengths from the Rottach-Egern LES
+workshop, Rodi et al. (1997), J. Wind Eng. Ind. Aerodyn. 69-71, 55-75
+(ERCOFTAC UFR 3-14); experiment of Martinuzzi and Tropea (1993), J.
+Fluids Eng. 115, 85-92}
+
+\textbf{Proposed Figure 18}
+
+\includegraphics[width=6in,height=4.61538in]{media/book_fig18.png}
+
+\emph{Sub-grid scale model concept}
+
+\emph{Schematic showing the LES filter operation on the energy spectrum,
+with the resolved and modelled (SGS) portions distinguished and the role
+of the SGS model annotated.}
+
+\emph{Source: Drawn for this book; Smagorinsky (1963), Mon. Weather Rev.
+91, 99-164; Nicoud and Ducros (1999), Flow Turbul. Combust. 62, 183-200}
+
+\hypertarget{spatial-and-temporal-discretization-schemes}{%
+\subsection{2.3 Spatial and temporal discretization
+schemes}\label{spatial-and-temporal-discretization-schemes}}
+
+\begin{itemize}
+\item
+  The choice of interpolation scheme for the convective term has a
+  direct impact on both accuracy and stability, and second-order schemes
+  are recommended for CWE applications.
+\item
+  First-order upwind schemes introduce excessive numerical diffusion
+  that can mask the physical diffusion of the turbulence model, leading
+  to inaccurate velocity and pressure fields.
+\item
+  For LES, central differencing or bounded central schemes are required
+  in order to avoid damping the resolved turbulent fluctuations.
+\item
+  Temporal discretisation for LES must satisfy the Courant number
+  criterion, and the relationship between time step, mesh spacing and
+  flow velocity is discussed.
+\item
+  Practical guidance on selecting and specifying numerical schemes in
+  the OpenFOAM fvSchemes dictionary is provided.
+\end{itemize}
+
+\textbf{Proposed Figure 19}
+
+\includegraphics[width=6in,height=2.76923in]{media/book_fig19.png}
+
+\emph{Numerical diffusion illustration}
+
+\emph{Side-by-side comparison of scalar transport using first-order
+upwind vs. second-order schemes, showing how upwind smears gradients and
+why this matters for CWE accuracy.}
+
+\emph{Source: Computed for this book (linear advection of a top-hat, Co
+= 0.5)}
+
+\textbf{Proposed Figure 20}
+
+\includegraphics[width=6in,height=2.67692in]{media/book_fig20.png}
+
+\emph{CFL number and time-step diagram}
+
+\emph{Schematic showing the relationship between mesh spacing, local
+velocity and the Courant number constraint for LES temporal
+discretisation.}
+
+\emph{Source: Drawn for this book; Courant et al. (1928); Co = 0.2 after
+Potsis and Stathopoulos (2022)}
+
+\hypertarget{boundary-conditions}{%
+\subsection{2.4 Boundary conditions}\label{boundary-conditions}}
+
+\begin{itemize}
+\item
+  The inlet boundary condition defines the approaching ABL profile and
+  is the single most critical boundary condition for any CWE simulation.
+\item
+  For RANS simulations, the inlet profiles of Richards and Hoxey (1993)
+  are presented, along with the well-known issue of ABL profile
+  degradation within the computational domain and the modifications
+  proposed to address it.
+\item
+  For LES, the inlet must supply time-varying, spatially correlated
+  turbulent velocity fluctuations that reproduce the target spectral
+  content and integral length scales of the ABL.
+\item
+  Various inflow generation techniques are reviewed, including precursor
+  domain methods, synthetic turbulence generators and recycling
+  approaches, establishing the context for the Dynamic Terrain method
+  presented in Chapter 3.
+\item
+  The specification of ground, building surface, lateral, top and outlet
+  boundary conditions is discussed, with emphasis on avoiding artificial
+  acceleration or flow distortion.
+\end{itemize}
+
+\textbf{Proposed Figure 21}
+
+\includegraphics[width=6in,height=2.67692in]{media/book_fig21.png}
+
+\emph{Richards and Hoxey ABL profiles and degradation}
+
+\emph{Inlet profiles of U(z), k(z) and epsilon(z) for RANS alongside
+downstream profiles showing the well-known profile degradation problem
+within the computational domain.}
+
+\emph{Source: Drawn for this book from Richards and Hoxey (1993), J.
+Wind Eng. Ind. Aerodyn. 46-47, 145-153, and Blocken et al. (2007),
+Atmos. Environ. 41, 238-252}
+
+\textbf{Proposed Figure 22}
+
+\includegraphics[width=6in,height=4.06154in]{media/book_fig22.png}
+
+\emph{CWE computational domain with boundary condition types}
+
+\emph{Schematic of a typical CWE domain with all boundary condition
+types labelled: inlet (ABL profile), outlet (zero gradient), ground
+(rough wall), top (slip), lateral (symmetry/periodic) and building
+surfaces (no-slip).}
+
+\emph{Source: Drawn for this book after Franke et al. (2007), COST
+Action 732, and Tominaga et al. (2008), J. Wind Eng. Ind. Aerodyn. 96,
+1749-1761}
+
+\textbf{Proposed Figure 23}
+
+\includegraphics[width=6in,height=3.69231in]{media/book_fig23.png}
+
+\emph{Classification of LES inflow generation methods}
+
+\emph{Diagram classifying LES inflow techniques into precursor domain,
+recycling, synthetic (spectral, digital filter, vortex) and the Dynamic
+Terrain approach, with a forward reference to Chapter 3.}
+
+\emph{Source: Drawn for this book after Tabor and Baba-Ahmadi (2010),
+Comput. Fluids 39, 553-567, and Potsis (2024), PhD thesis, Concordia
+University}
+
+\hypertarget{practical-openfoam-setups}{%
+\subsection{2.5 Practical OpenFOAM
+setups}\label{practical-openfoam-setups}}
+
+This section introduces the OpenFOAM case directory structure (system,
+constant, 0), the mesh generation workflow using blockMesh and
+snappyHexMesh, and the configuration of solvers and runtime controls. A
+complete benchmark case --- an empty-domain ABL equilibrium simulation
+--- is provided as the first hands-on exercise.
+
+The standard OpenFOAM case directory structure (system, constant, 0
+folders) is explained, and the role of each configuration file is
+described.
+
+Mesh generation using blockMesh for simple geometries and snappyHexMesh
+for complex building configurations is demonstrated step by step.
+
+The selection of solvers (simpleFoam for steady RANS, pimpleFoam for
+transient LES) and the configuration of runtime controls are covered.
+
+A complete benchmark case of an empty-domain ABL equilibrium simulation
+is provided as the first hands-on exercise, allowing the reader to
+verify that the inlet profiles are maintained throughout the domain
+before introducing any buildings.
+
+This benchmark serves as the foundation for all subsequent case studies
+in the book and establishes the baseline computational set-up.
+
+\textbf{Proposed Figure 24}
+
+\includegraphics[width=6in,height=4.24615in]{media/book_fig24.png}
+
+\emph{OpenFOAM case directory tree}
+
+\emph{Diagram of the standard OpenFOAM case directory structure showing
+system/, constant/ and 0/ folders with the key configuration files
+(controlDict, fvSchemes, fvSolution, boundary conditions) annotated.}
+
+\emph{Source: Drawn for this book from the case study of this book (TPU
+low-rise building); OpenFOAM User Guide}
+
+\textbf{Proposed Figure 25}
+
+\includegraphics[width=6in,height=3.04615in]{media/book_fig25.png}
+
+\emph{blockMesh and snappyHexMesh workflow}
+
+\emph{Step-by-step illustration of mesh generation from a simple
+background blockMesh through snappyHexMesh surface-based refinement and
+layer addition, with cell counts and quality checks annotated.}
+
+\emph{Source: Drawn for this book; cell counts and checks of the case
+study (TPU low-rise building 12 x 16 x 24 m, 1:400, isolated, 45 deg,
+OpenFOAM v2312)}
+
+\textbf{Proposed Figure 26}
+
+\includegraphics[width=6in,height=2.76923in]{media/book_fig26.png}
+
+\emph{Empty-domain ABL benchmark results}
+
+\emph{Inlet vs. outlet profiles of U(z), k(z) and epsilon(z) (or
+turbulence intensity) on the same plot, demonstrating equilibrium
+maintenance across the computational domain.}
+
+\emph{Source: LES-DT results of the author (empty Concordia wind tunnel
+domain, 1.69 M cells, run DTv2\_hyb\_zm\_s20\_D23\_it8, t = 2 to 12 s);
+target: Concordia boundary layer wind tunnel incident flow (Montreal
+data set)}
+
+\hypertarget{exercises-and-example-configurations}{%
+\subsection{Exercises and example
+configurations}\label{exercises-and-example-configurations}}
+
+This Chapter includes exercises and case studies of how to et up a RANS
+and LES in OpenFOAM. Details of all files are included and exercises
+that target to connect the theoretical knowledge of the solution
+algorithm with real code changes.
+
+The exercises guide the reader through setting up both a RANS and an LES
+simulation from scratch, including mesh generation, boundary condition
+specification and post-processing of results.
+
+Each exercise connects the theoretical concepts of the solution
+algorithm to specific entries in the OpenFOAM configuration files, so
+that the reader understands the relationship between the mathematics and
+the code.
+
+\hypertarget{turbulence-inflow-generation-30-pages}{%
+\section{3. Turbulence inflow generation {[}\textasciitilde30
+pages{]}}\label{turbulence-inflow-generation-30-pages}}
+
+\emph{This chapter describes the main methodology that will be used
+through the case studies of the book in order to model the boundary
+conditions of the onflow in LES. The so-called Dynamic Terrain approach
+is described in three steps: (1) Source of velocity time series, (2)
+Time and space discretization of the inflow and (3) calibration of mean
+and turbulence intensity profiles}
+
+\hypertarget{velocity-time-series-generation}{%
+\subsection{3.1 Velocity time-series
+generation}\label{velocity-time-series-generation}}
+
+\hypertarget{timespace-discretization-of-inflow}{%
+\subsection{3.2 Time--space discretization of
+inflow}\label{timespace-discretization-of-inflow}}
+
+\hypertarget{mean-and-turbulence-intensity-calibration}{%
+\subsection{3.3 Mean and turbulence intensity
+calibration}\label{mean-and-turbulence-intensity-calibration}}
+
+\hypertarget{exercises-and-example-configurations-1}{%
+\subsection{Exercises and example
+configurations}\label{exercises-and-example-configurations-1}}
+
+This Chapter includes exercises and case studies of how to et up LES-DT
+for an empty computational domain and validated/parametrise
+systematically the inflow and incident flow. The set ups will be used
+for all the remaining case studies of the book, but with buildings
+presented.
+
+\hypertarget{section}{%
+\section{}\label{section}}
+
+\hypertarget{environmental-computational-wind-engineering-applications-60-pages}{%
+\section{4. Environmental Computational Wind Engineering Applications
+{[}\textasciitilde60
+pages{]}}\label{environmental-computational-wind-engineering-applications-60-pages}}
+
+\emph{This chapter applies the CFD foundations from Chapter 2 to
+environmental wind engineering problems: pedestrian-level wind comfort
+and pollutant dispersion in urban environments, while a review is given
+on urban wind energy potential applications. Each application is
+illustrated with either a simplistic (isolated building), idealistic
+(building blocks) or a realistic case study (real urban configuration),
+based on the available experimental data that are used for validation.}
+
+\hypertarget{pedestrian-level-winds}{%
+\subsection{4.1 Pedestrian-level winds}\label{pedestrian-level-winds}}
+
+Pedestrian-level wind assessment is one of the most common applications
+of CWE in both research and consultancy practice, aiming to predict wind
+speeds at 1.5--2.0 m height in urban environments. This section presents
+two case studies of increasing complexity, validated against the AIJ
+benchmark wind tunnel database.
+
+\hypertarget{case-study-aij-case-d-high-rise-in-non-uniform-urban-block-idealistic}{%
+\subsubsection{4.1.1 Case study: AIJ Case D --- high-rise in non-uniform
+urban block
+(idealistic)}\label{case-study-aij-case-d-high-rise-in-non-uniform-urban-block-idealistic}}
+
+The AIJ Case D benchmark introduces a tall building into a heterogeneous
+low-rise neighbourhood, creating strong downwash and corner acceleration
+effects that challenge RANS turbulence models. This case study used
+LES-DT predictions via Dynamic Terrain inflow methodology, validated
+against AIJ wind tunnel data.
+
+\hypertarget{case-study-montreal-downtown-realistic}{%
+\subsubsection{4.1.2 Case study: Montreal downtown
+(realistic)}\label{case-study-montreal-downtown-realistic}}
+
+Concordia wind tunnel benchmark of a realistic configuration of 900 m x
+900 m.
+
+\hypertarget{pollutant-dispersion-and-natural-ventilation}{%
+\subsection{\texorpdfstring{4.2 Pollutant dispersion and natural
+ventilation
+}{4.2 Pollutant dispersion and natural ventilation }}\label{pollutant-dispersion-and-natural-ventilation}}
+
+Pollutant dispersion in urban environments is governed by the complex
+interaction between turbulent flow structures and scalar transport,
+making it one of the most demanding applications for CWE. This section
+presents two validated case studies based on the published work of
+Tominaga and Stathopoulos, progressing from an isolated source to a
+three-dimensional street canyon configuration.
+
+\hypertarget{case-study-dispersion-around-an-isolated-cubic-building-simplistic}{%
+\subsubsection{4.2.1 Case study: dispersion around an isolated cubic
+building
+(simplistic)}\label{case-study-dispersion-around-an-isolated-cubic-building-simplistic}}
+
+This case study reproduces the configuration of Tominaga and
+Stathopoulos (2010): a rooftop stack emission on an isolated cube,
+comparing RANS (RNG k-ε) and LES predictions of the concentration field
+against wind tunnel measurements. The setup demonstrates passive scalar
+transport in OpenFOAM, Schmidt number sensitivity, and the limitations
+of gradient-diffusion assumptions in RANS for recirculation-dominated
+flows.
+
+\hypertarget{case-study-montreal-downtown-realistic-1}{%
+\subsubsection{4.2.2 Case study: Montreal downtown
+(realistic)}\label{case-study-montreal-downtown-realistic-1}}
+
+Dispersion and natural ventilation or realistic urban configuration
+
+\hypertarget{urban-wind-energy-assessments}{%
+\subsection{4.3 Urban wind energy
+assessments}\label{urban-wind-energy-assessments}}
+
+Urban wind energy assessment uses CWE to identify locations of enhanced
+wind speed and acceptable turbulence intensity for the siting of
+small-scale wind turbines on or near buildings. This section reviews the
+methodology, discusses the limitations of RANS-based approaches for this
+application, and provides practical guidance on interpreting
+acceleration and turbulence maps.
+
+\hypertarget{wind-driven-rain}{%
+\subsection{4.4 Wind-driven rain}\label{wind-driven-rain}}
+
+\hypertarget{exercises-and-simulation-setups}{%
+\subsection{Exercises and simulation
+setups}\label{exercises-and-simulation-setups}}
+
+This section provides ready-to-use OpenFOAM case directories for each
+case study presented in this chapter, along with guided exercises
+covering mesh sensitivity, turbulence model comparison, and
+post-processing of pedestrian comfort criteria and concentration fields.
+
+Each case is designed to run on a modern workstation within a few hours
+for RANS and some days for LES.
+
+\textbf{\hfill\break
+}
+
+\hypertarget{structural-computational-wind-engineering-applications60-pages}{%
+\section{5. Structural Computational Wind Engineering
+Applications{[}\textasciitilde60
+pages{]}}\label{structural-computational-wind-engineering-applications60-pages}}
+
+This chapter addresses the use of LES for predicting wind-induced
+pressures and loads on buildings, the most demanding application of CWE
+in terms of accuracy, resolution, and computational cost. All case
+studies employ the Dynamic Terrain (DT) methodology for incident flow
+generation, validated against wind tunnel pressure measurements. Similar
+format is selected for the case studies; simplistic, idealistic and
+realistic.
+
+\hypertarget{pressure-time-series-extraction}{%
+\subsection{5.1 Pressure time-series
+extraction}\label{pressure-time-series-extraction}}
+
+Extracting pressure time series from LES requires careful attention to
+sampling frequency, spatial resolution, and statistical convergence to
+produce reliable mean, RMS, and peak pressure coefficients. This section
+discusses the post-processing workflow from raw LES output to
+engineering pressure coefficients, including the treatment of peak
+estimation (Cook--Mayne, Lieblein BLUE) and the definition of adequate
+simulation duration.
+
+\hypertarget{isolated-idealized-buildings}{%
+\subsection{5.2 Isolated idealized
+buildings}\label{isolated-idealized-buildings}}
+
+Isolated buildings in an ABL flow represent the fundamental validation
+benchmark for structural CWE, allowing direct comparison with extensive
+wind tunnel databases without the confounding effects of surrounding
+structures. This section presents two case studies: a low-rise and a
+high-rise building, both using the DT method.
+
+\hypertarget{case-study-isolated-low-rise-building}{%
+\subsubsection{5.2.1 Case study: isolated low-rise
+building}\label{case-study-isolated-low-rise-building}}
+
+This case study applies the DT-LES methodology to a flat-roof low-rise
+building, validating mean, RMS, and peak pressure coefficients against
+the TPU, NIST, and Concordia wind tunnel databases across multiple wind
+directions. The results demonstrate the ability of DT-generated inflow
+to reproduce the correct pressure distributions, including the critical
+suction peaks near roof edges and corners.
+
+\hypertarget{case-study-isolated-high-rise-building}{%
+\subsubsection{5.2.2 Case study: isolated high-rise
+building}\label{case-study-isolated-high-rise-building}}
+
+This case study extends the DT methodology to a tall building
+configuration, where the interaction between the approach flow and the
+building produces strong horseshoe vortices, downwash, and vortex
+shedding from the lateral faces. The validation against wind tunnel data
+demonstrates the sensitivity of high-rise pressure distributions to
+inflow turbulence characteristics, particularly the integral length
+scale and lateral coherence.
+
+\hypertarget{urban-idealized-configurations}{%
+\subsection{5.3 Urban idealized
+configurations}\label{urban-idealized-configurations}}
+
+When a target building is surrounded by neighbouring structures, the
+incident flow is modified by wake interactions, channelling effects, and
+turbulence augmentation that can significantly alter the pressure
+distribution compared to the isolated case. This section presents an
+idealized low-rise urban configuration to demonstrate these interference
+effects within a controlled, reproducible framework.
+
+\hypertarget{case-study-idealized-low-rise-urban-configuration}{%
+\subsubsection{5.3.1 Case study: idealized low-rise urban
+configuration}\label{case-study-idealized-low-rise-urban-configuration}}
+
+This case study places a target low-rise building within an array of
+surrounding structures, using the DT method to generate the incident
+flow for the full urban domain. The validation against wind tunnel
+measurements quantifies the interference effects on roof pressures and
+demonstrates both the shielding and amplification mechanisms produced by
+different relative building positions.
+
+\hypertarget{urban-realistic-configurations}{%
+\subsection{5.4 Urban realistic
+configurations}\label{urban-realistic-configurations}}
+
+Realistic urban configurations represent the ultimate validation
+challenge for structural CWE, combining complex geometry, multiple
+interference sources, and approach flow conditions that cannot be
+reduced to idealised parameters. This section presents the capstone case
+study of the book: a real urban site with a high-rise building,
+validated against an ongoing wind tunnel campaign.
+
+\hypertarget{case-study-realistic-urban-configuration}{%
+\subsubsection{\texorpdfstring{5.4.1 Case study: realistic urban
+configuration
+}{5.4.1 Case study: realistic urban configuration }}\label{case-study-realistic-urban-configuration}}
+
+This case study applies the full DT-LES workflow to a real urban site
+featuring a high-rise building surrounded by the actual built
+environment, with the validation wind tunnel data obtained from the
+current Concordia University experimental campaign. The case
+demonstrates the complete CWE workflow from geometry acquisition through
+meshing, simulation, and engineering assessment, serving as a template
+for consultancy-level applications, by using guidelines that will de
+discussed in Chapter 5.
+
+\hypertarget{exercises-and-simulation-setups-1}{%
+\subsection{Exercises and simulation
+setups}\label{exercises-and-simulation-setups-1}}
+
+This section synthesises the methodological lessons from all four case
+studies, providing a unified checklist for LES-based structural CWE
+covering mesh design, inflow specification, time-step control,
+convergence monitoring, and statistical post-processing.
+
+All OpenFOAM case directories are provided as downloadable supplementary
+material.
+
+Exercises will focus on parametric studies and numerical solution
+mitigation strategies.
+
+\hypertarget{cwe-in-practice-codes-and-standards-40-pages}{%
+\section{6. CWE in Practice: Codes and Standards {[}\textasciitilde40
+pages{]}}\label{cwe-in-practice-codes-and-standards-40-pages}}
+
+This chapter addresses the practical implementation of CWE in
+consultancy and regulatory contexts, covering the current state of codes
+and standards, verification and validation protocols, and
+recommendations for professional practice. No new simulations are
+presented; instead, the chapter draws on the case study results from
+Chapters 3 and 4 to illustrate practical V\&V workflows. The newly
+released ASCE pre-standard will be central for this Chapter.
+
+\hypertarget{current-status-of-codes-and-standards}{%
+\subsection{6.1 Current status of codes and
+standards}\label{current-status-of-codes-and-standards}}
+
+The adoption of CWE in building codes and standards remains limited
+compared to wind tunnel testing, though significant progress has been
+made through initiatives such as the AIJ guidelines, the COST 732 model
+evaluation protocol, and the forthcoming revision of ASCE 49. This
+section reviews the current regulatory landscape, identifying what is
+accepted, what is emerging, and what gaps remain between research
+capabilities and codified practice.
+
+\hypertarget{validation-and-verification-guidelines}{%
+\subsection{6.2 Validation and verification
+guidelines}\label{validation-and-verification-guidelines}}
+
+Verification confirms that the equations are solved correctly (code
+verification, solution verification, grid convergence), while validation
+confirms that the correct equations are being solved by comparing
+predictions against experimental measurements. This section provides
+structured V\&V protocols for both RANS and LES setups, drawing on the
+validation metrics (hit rate, FAC2, fractional bias) demonstrated across
+all case studies in Chapters 3 and 4.
+
+\hypertarget{practical-recommendations-for-consultancy}{%
+\subsection{6.3 Practical recommendations for
+consultancy}\label{practical-recommendations-for-consultancy}}
+
+This section translates the academic validation framework into
+actionable guidance for CWE practitioners, covering project scoping,
+turbulence model selection, mesh design rules of thumb, result
+reporting, and quality assurance procedures. The recommendations
+distinguish between RANS-based environmental assessments (pedestrian
+wind, dispersion) and LES-based structural assessments (pressure
+coefficients, wind loads), providing separate checklists for each. The
+``performance-based'' approach of the ASCE pre-standard will be
+discussed and put in realistic terms for practitioners.
+
+\hypertarget{future-directions-for-regulatory-integration}{%
+\subsection{6.4 Future directions for regulatory
+integration}\label{future-directions-for-regulatory-integration}}
+
+The path toward wider acceptance of CWE in building codes requires
+standardised validation benchmarks, open-access simulation databases,
+and training programmes that bridge the gap between CFD expertise and
+wind engineering judgement. This section discusses the ongoing efforts
+and remaining challenges and positions the case studies and OpenFOAM
+setups provided in this book as a contribution toward that goal. This
+subsection will be more positioning from the authors view of how CWE can
+potentially be applied in the future.
+
+\end{document}

@@ -1,0 +1,328 @@
+Center for Turbulence Research                                                          31
+Annual Research Briefs 2011
+
+
+          Grid-point requirements for large eddy
+        simulation: Chapman’s estimates revisited
+                                 By H. Choi A N D P. Moin
+
+
+
+1. Motivation and objectives
+   In his 1979 landmark paper, Chapman (1979) estimated the required numbers of grid
+points for large eddy simulation (LES) of turbulent boundary layers with and without
+wall modeling, and emphasized the importance of wall modeling for LES of practical
+flows of aeronautical interest. According to his calculations, the number of grid points
+                                                           2/5
+(N ) required for wall-modeled LES is proportional to ReLx , and a wall-resolving LES
+                  9/5
+requires N ∼ ReLx , where ReLx = U Lx /ν, U is the free-stream velocity, Lx is the flat-
+plate length in the streamwise direction, and ν is the kinematic viscosity. In arriving at
+these Reynolds number dependencies Chapman used the following formulae:
+                                                 −1/4
+                                     cf = 0.045Reδ       ,                            (1.1)
+
+                                                7
+                                         θ=       δ,                                 (1.2)
+                                               72
+where cf is the wall skin friction coefficient, Reδ = U δ/ν is the Reynolds number based
+on the boundary layer thickness (δ) and the free-stream velocity, and θ is the momentum
+thickness. Eq. (1.1) is the correlation of the skin friction coefficient with the Reynolds
+number for circular pipe flow, and Eq. (1.2) is from the seventh-power velocity distribu-
+tion law (Schlichting 1955). From Eqs. (1.1) and (1.2) and cf = 2dθ/dx, one can easily
+show that for spatially evolving turbulent boundary layers
+                                      δ
+                                        = 0.37Rex−1/5,                                (1.3)
+                                      x
+
+                                    cf = 0.0577Rex−1/5,                               (1.4)
+where Rex = U x/ν, and x is the streamwise distance. Using Eqs. (1.3) and (1.4), Chap-
+man (1979) showed that the required numbers of grid points for LES with and without
+                               2/5                 9/5
+wall modeling are Nwm ∼ ReLx and Nwr ∼ ReLx , respectively. The weak point in this
+derivation is that Eq. (1.4) is valid for low to intermediate Reynolds number range (i.e.,
+Rex ≤ 106 ) and shows a significant deviation from experimental measurements at higher
+Reynolds numbers (White 2005; Nagib et al. 2007). Also, the momentum thickness ob-
+                                           −1/5
+tained from Eq. (1.3), θ/x = 0.036Rex , does not fit the experimental data in the
+literature (Monkewitz et al. 2007).
+   In the present study, we use a more accurate formula for high Reynolds number bound-
+ary layer flow to suggest new grid-point requirements for wall-modeled and wall-resolving
+LES. A power-law curve-fit approximation of the skin friction coefficient for high Reynolds
+number range (106 ≤ Rex ≤ 109 ) is (White 2005)
+                                                 −1/6
+                                     cf = 0.020Reδ       .                            (1.5)
+32                                 H. Choi and P. Moin
+Again with the seventh-power velocity distribution, we obtain
+                                      δ
+                                        = 0.16Rex−1/7,                                  (1.6)
+                                      x
+                                     cf = 0.027Rex−1/7.                                 (1.7)
+A recent study by Nagib et al. (2007) for high Reynolds number boundary layer flow sup-
+ports this Reynolds number dependence of cf with a correction of the coefficient from
+0.027 to 0.02358 for a better fit to the experimental data. Also, Monkewitz et al. (2007)
+showed that a power-law curve-fit of the momentum thickness, θ/x = 0.016Re−0.15     x    ,
+agrees very well with the experimental data in 106 ≤ Rex ≤ 109 , which is not very differ-
+                                            −1/7
+ent from the present one (θ/x = 0.0156Rex        from Eqs. (1.2) and (1.6)). Accordingly,
+Eqs. (1.6) and (1.7) are used to obtain new grid-point requirements for wall-modeled and
+wall-resolving LES.
+
+
+2. Grid point requirements for LES and DNS
+  In this section, we present the numbers of grid points required for wall-modeled LES,
+wall-resolved LES, and direct numerical simulation (DNS).
+                                  2.1. Wall-modeled LES
+We determine the required number of grid points for wall-modeled LES. Chapman (1979)
+considered a cubic computational box with side length equal to the average boundary
+                                            RL
+layer thickness, δ̄, as defined by δ̄ = L1x 0 x δ(x)dx, and distributed grid points uniformly
+in the streamwise, wall-normal (y) and spanwise (z) directions. Then, he showed that
+                                                                                   2/5
+the total number of grid points required for wall-modeled LES is Nwm ∼ ReLx . When
+we follow the same procedure as in Chapman (1979) but use Eq. (1.6) for high Reynolds
+number boundary layer flow, the total number of grid points for the entire computational
+                                                                 2/7
+domain of dimensions Lx × δ(Lx ) × Lz becomes Nwm ∼ ReLx .
+  A more accurate estimation of Nwm requires an integration of the boundary layer
+thickness in the streamwise direction (rather than taking the average boundary layer
+thickness) (Spalart et al. 1997). At a given streamwise location x, we consider the grid
+spacings of ∆x = δ/nx , ∆y = δ/ny , and ∆z = δ/nz in the streamwise, wall-normal (y)
+and spanwise (z) directions, respectively. Then, for the entire computational domain of
+dimensions Lx × δ × Lz , the total number of grid points for wall-modeled LES is
+                                         Z Lx Z Lz
+                                                   nx ny nz
+                               Ntotal =                     dxdz.                        (2.1)
+                                          0    0      δ2
+Because Eqs. (1.6) and (1.7) are valid in the high Reynolds number range, Eq. (2.1) can
+be rewritten as
+                                             Z Lx Z Lz
+                                                        nx ny nz
+                    Ntotal = N (x < x0 ) +                       dxdz,            (2.2)
+                                              x0    0      δ2
+where x0 is the streamwise location beyond which Eqs. (1.6) and (1.7) are valid. With
+Eq. (1.6), the second term in Eq. (2.2) becomes
+                                                    "       5/7    #
+                                Lz              2/7    ReLx
+                   Nwm = 54.7       nx ny nz ReLx                 −1 ,            (2.3)
+                                Lx                     Rex0
+
+indicating that Nwm ∼ ReLx . Eq. (2.3) can be represented in terms of different Reynolds
+                            Grid-point requirements for LES                          33
+                                                           h                    i
+                                                       1/3              5/6
+number definitions: Nwm = 101 (Lz /Lx ) nx ny nz ReδLx ReδLx /Reδx0          − 1 = 233
+                          h               10/11    i
+                     4/11
+(Lz /Lx ) nx ny nz ReτLx     ReτLx /Reτx0        − 1 , where Reδx = U δ(x)/ν, Reτx =
+                     p
+uτ (x) δ(x)/ν, uτ (= τw /ρ) is the wall shear velocity, τw is the wall shear stress and
+ρ is the density. Here, nx ny nz is the number of grid points to resolve the cubic com-
+putational volume of δ 3 exterior to the viscous wall region. Chapman (1979) suggested
+nx ny nz = 2500, corresponding to nx = 10, ny = 25 and nz = 10. In most wall-modeled
+LES to date the number of grid points nx ny nz used to resolve the cubic computational
+volume of δ 3 has been in the range 1200 ∼ 33000 (nx = 5 ∼ 32, ny = 16 ∼ 32 and
+nz = 15 ∼ 32) (Spalart et al. 1997; Cabot & Moin 1999; Nicoud et al. 2001; Piomelli &
+Balaras 2002; Keating & Piomelli 2006; Pantano et al. 2008; Davidson 2009; Kawai &
+Larsson 2010).
+
+                                  2.2. Wall-resolved LES
+In this subsection, we estimate the required number of grid points for wall-resolving LES,
+following the procedure used by Chapman (1979). Let us consider a small computational
+box of dimensions dx × ly × dz within the viscous wall region, where ly+ = ly uτ /ν ≈ 100.
+Uniform grid spacings in the streamwise (dx) and spanwise (dz) directions to resolve the
+wall region are denoted as ∆xw and ∆zw , respectively. Then, the number of grid points
+in the computational box is
+                                dx     dz     ny    τw dxdz
+                       ∆N =        ny     =   +   +         ,                           (2.4)
+                               ∆xw    ∆zw   ∆xw ∆zw   ρν 2
+where ny is the number of grid points stretched in the wall-normal direction, 0 ≤ y + ≤ ly+ .
+The total number of grid points for the entire near-wall computational domain is obtained
+by integrating Eq. (2.4) over the domain:
+                                                R Lx R Lz
+                                  4     ny       x0   0 τw dzdx
+                          Nwr =        +     +                  .                     (2.5)
+                                  3 ∆xw ∆zw            ρν 2
+Here, as suggested by Chapman (1979), multiple blocks of nested grids with ∆x and ∆z
+doubling outward from block to block are used to relieve the excessive grid point require-
+ment; without using nested grids, the required number of grid points would increase by
+about a factor of 10. With Eq. (1.7), the required number of grid points for wall-resolving
+LES is                                                "          6/7 #
+                                  ny      Lz     13/7      Rex0
+                  Nwr = 0.021 + +             ReLx 1 −                   ,            (2.6)
+                              ∆xw ∆zw Lx                   ReLx
+                    13/7                  9/5
+showing Nwr ∼ ReLx         rather than ReLx estimated by Chapman (1979). In terms of
+                                                                                        13/6
+different Reynolds number definitions, Nwr = 1.11 ny /(∆x+       +
+                                                             w ∆zw ) (Lz /Lx ) ReδLx
+                                                            h                 12/11 i
+                                                      26/11
+ 1 − Reδx0 /ReδLx = 259 ny /(∆x+      +
+                  
+                                  w ∆zw ) (Lz /Lx ) ReτLx    1 − Reτx0 /ReτLx         .
+Chapman suggested ∆x+             +                                    +
+                       w ≈ 100, ∆zw ≈ 20 and ny ≈ 10. Typically, ∆xw ≈ 50 ∼ 130,
+  +
+∆zw ≈ 15 ∼ 30 and ny ≈ 10 ∼ 30 have been used in wall-resolving LES (see, for example,
+Kravchenko et al. 1996).
+
+                                         2.3. DNS
+The required number of grid points for DNS is proportional to Re9/4 (Rogallo & Moin
+1984), where the grid spacings should be sufficiently fine to resolve the dissipation length
+34                                    H. Choi and P. Moin
+scale. However, in this estimate, the Reynolds number is defined in terms of large eddy
+characteristic velocity and length scales. We derive the required number of grid points for
+DNS based on the streamwise length Lx , as was done for wall-modeled and wall-resolving
+LES.
+  Let us consider a small computational box of dimensions dx × dy × dz inside the
+boundary layer. The Kolmogorov length scale η (= (ν 3 /ǫ)1/4 ) is estimated from the
+                                                                  
+                                                        ∂ui    ∂u    ∂ui
+dissipation rate in a turbulent boundary layer, ǫ = ν ∂x  j
+                                                             + ∂xji ∂x j
+                                                                         , where the overline
+denotes time averaging. The dissipation rate is largest at the wall, i.e.,
+                                                           
+                              ∂ ū ∂ ū ∂u′ ∂u′   ∂w′ ∂w′
+                  ǫmax = ν             +        +             at the wall,              (2.7)
+                              ∂y ∂y      ∂y ∂y     ∂y ∂y
+
+and decays rapidly away from the wall. Here, u and w are the streamwise and spanwise
+velocities, respectively, and the prime denotes the velocity fluctuations. Note that we
+include the mean velocity gradient term in Eq. (2.7) because the main concern of the
+present analysis is the grid resolution near the wall. Among the three terms on the right
+hand side of Eq. (2.7), the first term is largest: the ratios of second and third terms to
+the first one are much less than 1 (e.g., the ratio of second to first terms is about 0.16),
+but they increase weakly with the Reynolds number (Hu et al. 2006; Örlü & Schlatter
+2011). Therefore, we take the first term in Eq. (2.7) and use Eq. (1.7) to estimate the
+Kolmogorov length scale in turbulent boundary layer. When uniformly spaced grids are
+used along dx, the number of grid points to resolve the Kolmogorov length scale is
+                                     dx   dx x         dx 13/14
+                          ∆Nx =         =      = 0.116   Rex    .                            (2.8)
+                                      η    x η         x
+Then, the total number of grid points required for DNS in this small computational box
+is
+                           dx dy dz               dx dy dz 39/14
+                    ∆N =               = 0.00157          Rex    .               (2.9)
+                            η η η                  x x x
+The total number of grid points for the entire computational domain is obtained by
+integrating Eq. (2.9) over the domain (Lx × δ × Lz ): i.e.,
+                   Z Lx Z δ(x) Z Lz                                      Z Lx
+                                                 1                                        δ
+ NDN S = 0.00157                       Re39/14
+                                         x          dzdydx = 0.00157Lz          Re39/14
+                                                                                  x          dx.
+                     x0   0      0               x3                       x0              x3
+                                                                                            (2.10)
+Using Eq. (1.6), we finally obtain
+                                              "          23/14 #
+                                   Lz   37/14        Rex0
+                  NDN S = 0.000153    ReLx      1−                 ,                        (2.11)
+                                   Lx                ReLx
+
+                              37/14                    9/4
+showing that NDN S ∼ ReLx              rather than ReLx . Eq. (2.11) can be reformulated
+                                                                                             37/12
+in terms of different Reynolds number definitions: NDN S = 0.0434 (Lz /Lx ) ReδLx
+h                   23/12 i                         h              23/11 i
+                                               37/11
+ 1 − Reδx0 /ReδLx            = 101 (Lz /Lx ) ReτLx 1 − Reτx0 /ReτLx          . Note that,
+in our derivation of Eq. (2.11), we have not considered using nested and/or stretched
+grids. To use these grids, more information on the spatial development of the turbulent
+dissipation rate is required.
+                              Grid-point requirements for LES                                  35
+
+
+
+Table 1. Number of grid points required for numerical simulation of flow over a flat-plate airfoil
+(with an aspect ratio of 4) using the wall-modeled and wall-resolving LES. Rex0 = 5 × 105 ,
+nx ny nz = 2500 and ny / ∆x+      +
+                             w ∆zw = 1/200 in Eqs. (2.3) and (2.6) are used. Here, Rec = U c/ν
+and c is the chord length. Note that in this estimate we do not include the number of grid points
+required for x < x0 .
+
+                 Rec     Nwm (wall-modeled LES)         Nwr (wall-resolved LES)
+
+                106             3.63 × 107                     5.23 × 107
+                107             8.20 × 108                     7.76 × 109
+                108             9.09 × 109                     5.98 × 1011
+                109             9.26 × 1010                    4.34 × 1013
+
+
+
+3. Conclusions
+   In this paper, we revisited Chapman’s estimate of the numbers of grid points required
+to simulate turbulent flow above a flat plate of streamwise length Lx using wall-modeled
+and wall-resolving LES. Using accurate correlations of the skin friction coefficient and
+boundary layer thickness for high Reynolds number boundary layer flow, we showed
+that the wall-modeled LES requires Nwm ∼ ReLx , but the wall-resolving LES requires
+            13/7                                                  37/14
+Nwr ∼ ReLx . On the other hand, DNS requires NDN S ∼ ReLx . The approximate
+numbers of grid points required for the flow over a flat-plate airfoil using LES with and
+without modeling the viscous wall region are estimated in Table 1. As shown, the number
+of grid points for the wall-modeled LES is one to three orders of magnitude smaller than
+that for the wall-resolving LES, indicating the practical importance of wall modeling in
+LES for high Reynolds number flows.
+   Lastly, we present the numbers of grid points required to simulate turbulent boundary
+layer flow at a local Reynolds number Reδ using LES and DNS. For this purpose, we
+consider a computational domain of dimensions αδ × δ × βδ in x × y × z directions,
+where α and β are determined to include large-scale structures inside the boundary
+layer. Then, the number of grid points required for the wall-modeled LES is Nwm =
+αβ nx ny nz , indicating that Nwm is independent of the Reynolds number. In the case of
+wall-resolved LES, the number of grid points is obtained similarly as in Eq. (2.4): Nwr =
+                                                                          11/6
+(4/3) ny /(∆x+       +        2                               +    +
+               w ∆zw ) τw /(ρν ) (αδ)(βδ) = 0.0133 αβ ny /(∆xw ∆zw ) Reδ       . The number
+of grid points for DNS is also obtained as in Eq. (2.9): NDN S = (αδ/η)(δ/η)(βδ/η) =
+                 33/12
+0.00099 αβ Reδ         .
+
+
+
+Acknowledgments
+  We are grateful to Mr. George Park, Drs. Jungil Lee, Johan Larsson and Phillip Spalart
+for useful discussions. Discussions with Dr. Spalart led to the use of Eq. (2.1).
+
+
+                                       REFERENCES
+Cabot, W. & Moin, P. 1999 Approximate wall boundary conditions in the large-eddy
+   simulation of high Reynolds number flow. Flow, Turb. & Combust. 63, 269–291.
+36                               H. Choi and P. Moin
+Chapman, D. R. 1979 Computational aerodynamics development and outlook. AIAA
+    J. 17 (12), 1293–1313.
+Davidson, L. 2009 Large eddy simulations: how to evaluate resolution. Int. J. Heat
+    Fluid Flow 30 (5), 1016–1025.
+Hu, Z. W., Morfey, C. L. & Sandham, N. D. 2006 Wall pressure and shear stress
+    spectra from direct simulations of channel flow. AIAA J. 44 (7), 1541–1549.
+Kawai, S. & Larsson, J. 2010 A dynamic wall model for large-eddy simulation of high
+    Reynolds number compressible flows. In Annu. Res. Briefs - 2010 , pp. 25–37. Center
+    for Turbulence Research, Stanford University, CA.
+Keating, A. & Piomelli, U. 2006 A dynamic stochastic forcing method as a wall-layer
+    model for large-eddy simulation. J. Turb. 7 (12), 1–24.
+Kravchenko, A. G., Moin, P. & Moser, R. 1996 Zonal embedded grids for numerical
+    simulations of wall-bounded turbulent flows. J. Comput. Phys. 127 (2), 412–423.
+Monkewitz, P. A., Chauhan, K. A. & Nagib, H. M. 2007 Self-consistent high-
+    Reynolds-number asymptotics for zero-pressure-gradient turbulent boundary layers.
+    Phys. Fluids 19, 115101.
+Nagib, H. M., Chauhan, K. A. & Monkewitz, P. A. 2007 Approach to an asymp-
+    totic state for zero pressure gradient turbulent boundary layers. Phil. Trans. R. Soc.
+    A 365 (1852), 755–770.
+Nicoud, F., Baggett, J. S., Moin, P. & Cabot, W. 2001 Large eddy simulation
+    wall-modeling based on suboptimal control theory and linear stochastic estimation.
+    Phys. Fluids 13 (10), 2968–2984.
+Örlü, R. & Schlatter, P. 2011 On the fluctuating wall-shear stress in zero pressure-
+    gradient turbulent boundary layer flows. Phys. Fluids 23 (2), 021704.
+Pantano, C., Pullin, D. I., Dimotakis, P. E. & Matheou, G. 2008 LES approach
+    for high Reynolds number wall-bounded flows with application to turbulent channel
+    flow. J. Comput. Phys. 227 (21), 9271–9291.
+Piomelli, U. & Balaras, E. 2002 Wall-layer models for large-eddy simulations. Annu.
+    Rev. Fluid Mech. 34, 349–374.
+Rogallo, R. S. & Moin, P. 1984 Numerical simulation of turbulent flows. Annu. Rev.
+    Fluid Mech. 16, 99–137.
+Schlichting, H. 1955 Boundary-layer Theory. McGraw-Hill.
+Spalart, P. R., Jou, W.-H., Strelets, M. & Allmaras, S. R. 1997 Comments on
+    the feasibility of LES for wings, and on a hybrid RANS/KES approach. In Advances
+    in DNS/LES . Greyden Press.
+White, F. M. 2005 Viscous Fluid Flow , 3rd edn. McGraw-Hill.
+

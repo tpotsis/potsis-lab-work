@@ -1,0 +1,641 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : snappyHexMesh -parallel -overwrite
+Date   : Dec 21 2026
+Time   : 19:52:56
+Host   : rc32107
+PID    : 3163581
+I/O    : uncollated
+Case   : /scratch/potsis/potsis-lab/benchmarks/benchmarks/04_tpu_lowrise_12x16x24/runs/mesh_CA03_90_29974919
+nProcs : 8
+Hosts  :
+(
+    (rc32107 8)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Read mesh in = 0.6 s
+
+Overall mesh bounding box  : (0 0 -4.253936e-06) (2 1.8 0.5)
+Relative tolerance         : 1e-06
+Absolute matching distance : 2.7367872e-06
+
+Reading refinement surfaces.
+Read refinement surfaces in = 0 s
+
+Reading refinement shells.
+Refinement level according to distance to target.stl
+    level 4 for all cells within 0.003 metre.
+    level 3 for all cells within 0.0075 metre.
+    level 2 for all cells within 0.015 metre.
+Read refinement shells in = 0 s
+
+Setting refinement level of surface to be consistent with shells.
+For geometry target.stl detected 0 uncached triangles out of 12
+For geometry surroundings.stl detected 0 uncached triangles out of 312
+Checked shell refinement in = 0 s
+
+Reading features.
+Read features in = 0 s
+
+
+Determining initial surface intersections
+-----------------------------------------
+
+Edge intersection testing:
+    Number of edges             : 5008098
+    Number of edges to retest   : 0
+    Number of intersected edges : 0
+Edge intersection testing:
+    Number of edges             : 5008098
+    Number of edges to retest   : 5008098
+    Number of intersected edges : 28019
+Calculated surface intersections in = 1.15 s
+
+Initial mesh : cells:1627188  faces:5008098  points:1753386  unbalance:0.0099976155
+Cells per refinement level:
+    0	1270936
+    1	54736
+    2	12628
+    3	46904
+    4	241984
+Setting refinement level of surface to be consistent with curvature.
+Checked curvature refinement in = 0 s
+
+
+Adding patches for surface regions
+----------------------------------
+
+Patch Type                Region                        
+----- ----                ------                        
+cylinder:
+
+6     wall                cylinder                      
+
+iuc:
+
+7     wall                iuc                           
+
+Added patches in = 0 s
+
+Edge intersection testing:
+    Number of edges             : 5008098
+    Number of edges to retest   : 81000
+    Number of intersected edges : 81000
+Decomposition method scotch [8]
+Layer specification as
+- first layer thickness ('firstLayerThickness')
+- expansion ratio ('expansionRatio')
+
+Shrinking and layer addition phase
+----------------------------------
+
+Using mesh parameters 
+{
+    maxNonOrtho     90;
+    maxBoundarySkewness 35;
+    maxInternalSkewness 35;
+    maxConcave      80;
+    minVol          1e-20;
+    minTetQuality   -1;
+    minArea         1e-20;
+    minTwist        -1;
+    minDeterminant  -1;
+    minFaceWeight   -1;
+    minVolRatio     -1;
+    minTriangleTwist -1;
+    nSmoothScale    4;
+    errorReduction  0.75;
+}
+
+
+
+Merging all faces of a cell
+---------------------------
+    - which are on the same patch
+    - which make an angle < 180 degrees (cos:-1)
+    - as long as the resulting face doesn't become concave by more than 90 degrees
+      (0=straight, 180=fully concave)
+
+Merging 0 sets of faces.
+
+No faces merged ...
+
+Merging all points on surface that
+- are used by only two boundary faces and
+- make an angle with a cosine of more than -1.
+
+No straight edges simplified and no points removed ...
+
+Checking mesh manifoldness ...
+Outside of mesh is multiply connected across edges or points.
+This is not a fatal error but might cause some unexpected behaviour.
+
+
+Checking initial mesh ...
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 0
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+Detected 22 illegal faces (concave, zero area or negative cell pyramid volume)
+
+Before layer addition : cells:1627188  faces:5008098  points:1753386  unbalance:0.0099976155
+Ideal layer addition : cells:2279388  unbalance:1.0912806
+
+Duplicating 0 points on faceZones of type boundary
+
+Handling points with inconsistent layer specification ...
+dupNonManifoldPoints : Found : 0 non-manifold points (out of 1801050)
+
+Handling points with inconsistent layer specification ...
+
+Handling non-manifold points ...
+
+Checking patch manifoldness ...
+Outside of local patch is multiply connected across edges or points at 0 points.
+Set displacement to zero for all 0 non-manifold points
+
+Handling feature edges (angle < 180) ...
+
+patch    faces    layers avg thickness[m]
+                         near-wall overall
+-----    -----    ------ --------- -------
+rc       15240    5      0.000988  0.00604 
+cylinder 57600    10     2e-05     0.000252
+
+
+Outer iteration : 0
+-------------------
+
+Adding in total 0 inter-processor patches to handle extrusion of non-manifold processor boundaries.
+Selecting externalDisplacementMeshMover displacementMedialAxis
+displacementMedialAxis : Calculating distance to Medial Axis ...
+fieldSmoother : Smoothing normals ...
+    Iteration 0   residual 0.0070205373
+displacementMedialAxis : Inserting points on patch inlet if angle to nearest layer patch > 90 degrees.
+displacementMedialAxis : Inserting points on patch outlet if angle to nearest layer patch > 90 degrees.
+displacementMedialAxis : Inserting points on patch lid if angle to nearest layer patch > 90 degrees.
+displacementMedialAxis : Inserting points on patch wallup if angle to nearest layer patch > 90 degrees.
+displacementMedialAxis : Inserting points on patch walldown if angle to nearest layer patch > 90 degrees.
+displacementMedialAxis : Inserting points on patch iuc if angle to nearest layer patch > 90 degrees.
+fieldSmoother : Smoothing normals in interior ...
+    Iteration 0   residual 0.0028718078
+    Iteration 10   residual 0.0013021764
+
+Layer addition iteration 0
+--------------------------
+
+Determining displacement for added points according to pointNormal ...
+Detected 12 points with point normal pointing through faces.
+Reset displacement at 12 points to average of surrounding points.
+
+displacementMedialAxis : Smoothing using Medial Axis ...
+displacementMedialAxis : Reducing layer thickness at 126 nodes where thickness to medial axis distance is large 
+displacementMedialAxis : Removing isolated regions ...
+- if partially extruded faces make angle < 90
+- if exclusively surrounded by non-extruded faces
+displacementMedialAxis : Number of isolated points extrusion stopped : 0
+fieldSmoother : Smoothing field ...
+    Iteration 0   residual 6.1009299e-06
+displacementMedialAxis : Moving mesh ...
+displacementMedialAxis : Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 36052
+    faces with face pyramid volume < 1e-20                 : 8404
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 435
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 9
+displacementMedialAxis : Iteration 1
+Moving mesh using displacement scaling : min:0.75  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 36085
+    faces with face pyramid volume < 1e-20                 : 8427
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 697
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 2
+Moving mesh using displacement scaling : min:0.5625  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 31125
+    faces with face pyramid volume < 1e-20                 : 8632
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 1022
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 9
+displacementMedialAxis : Iteration 3
+Moving mesh using displacement scaling : min:0.421875  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 26873
+    faces with face pyramid volume < 1e-20                 : 6995
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 1356
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 3
+displacementMedialAxis : Iteration 4
+Moving mesh using displacement scaling : min:0.31640625  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 21238
+    faces with face pyramid volume < 1e-20                 : 5711
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 1383
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 3
+displacementMedialAxis : Iteration 5
+Moving mesh using displacement scaling : min:0.23730469  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 16245
+    faces with face pyramid volume < 1e-20                 : 4833
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 1350
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 5
+displacementMedialAxis : Iteration 6
+Moving mesh using displacement scaling : min:0.17797852  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 10580
+    faces with face pyramid volume < 1e-20                 : 3305
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 1447
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 7
+Moving mesh using displacement scaling : min:0.13348389  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 7959
+    faces with face pyramid volume < 1e-20                 : 2892
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 1272
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 8
+Moving mesh using displacement scaling : min:0.10011292  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 5113
+    faces with face pyramid volume < 1e-20                 : 1866
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 992
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 9
+Moving mesh using displacement scaling : min:0.075084686  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 4106
+    faces with face pyramid volume < 1e-20                 : 1348
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 737
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 1
+displacementMedialAxis : Iteration 10
+displacementMedialAxis : Displacement scaling for error reduction set to 0.
+Moving mesh using displacement scaling : min:0.056313515  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 3303
+    faces with face pyramid volume < 1e-20                 : 1214
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 556
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 2
+displacementMedialAxis : Iteration 11
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 9850
+    faces with face pyramid volume < 1e-20                 : 1771
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 675
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 12
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 2143
+    faces with face pyramid volume < 1e-20                 : 578
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 416
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 13
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 110
+    faces with face pyramid volume < 1e-20                 : 26
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 39
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 14
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 76
+    faces with face pyramid volume < 1e-20                 : 14
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 8
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 15
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 156
+    faces with face pyramid volume < 1e-20                 : 40
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 51
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 16
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 257
+    faces with face pyramid volume < 1e-20                 : 80
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 80
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 17
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 235
+    faces with face pyramid volume < 1e-20                 : 63
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 109
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 18
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 214
+    faces with face pyramid volume < 1e-20                 : 60
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 70
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 19
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 143
+    faces with face pyramid volume < 1e-20                 : 63
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 54
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Finished moving mesh ...
+truncateDisplacement : Unextruded 17 faces due to non-consecutive vertices being extruded.
+truncateDisplacement : Unextruded 0 faces due to stringed edges with inconsistent extrusion.
+truncateDisplacement : Unextruded 1 faces due to non-consecutive vertices being extruded.
+truncateDisplacement : Unextruded 0 faces due to stringed edges with inconsistent extrusion.
+truncateDisplacement : Unextruded 0 faces due to non-consecutive vertices being extruded.
+truncateDisplacement : Unextruded 0 faces due to stringed edges with inconsistent extrusion.
+
+Setting up information for layer truncation ...
+Detected 0 baffles across faceZones of type internal
+
+
+Checking mesh with layer ...
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 145
+    faces with face pyramid volume < 1e-20                 : 76
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 54
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+Detected 275 illegal faces (concave, zero area or negative cell pyramid volume)
+[1] Checked mesh with layers. Disabled extrusion at 
+[1]     (1.3033965 0.95480523 0.0018455704)
+[1]     (1.3033944 0.94460561 0.0012485115)
+[0] Checked mesh with layers. Disabled extrusion at 
+[0]     (1.1366057 0.94460564 0.0012485107)
+[0]     (1.2966675 0.94422462 0.00071245965)
+[0]     (1.1366036 0.95480524 0.0018455653)
+[0]     (1.1433282 0.95482558 0.00045000147)
+[0]     (1.1433326 0.9442246 0.00071245747)
+[0]     (1.2966719 0.95482558 0.00045000969)
+Extruding 70627 out of 72840 faces (96.961834%). Removed extrusion at 8 faces.
+Added 601719 out of 653180 cells (92.121467%).
+
+
+Layer addition iteration 1
+--------------------------
+
+Determining displacement for added points according to pointNormal ...
+Detected 0 points with point normal pointing through faces.
+Reset displacement at 0 points to average of surrounding points.
+
+displacementMedialAxis : Smoothing using Medial Axis ...
+displacementMedialAxis : Reducing layer thickness at 124 nodes where thickness to medial axis distance is large 
+displacementMedialAxis : Removing isolated regions ...
+- if partially extruded faces make angle < 90
+- if exclusively surrounded by non-extruded faces
+displacementMedialAxis : Number of isolated points extrusion stopped : 515
+fieldSmoother : Smoothing field ...
+    Iteration 0   residual 7.7668047e-06
+displacementMedialAxis : Moving mesh ...
+displacementMedialAxis : Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 36
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 26
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 1
+Moving mesh using displacement scaling : min:0.75  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 40
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 2
+Moving mesh using displacement scaling : min:0.5625  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 3
+Moving mesh using displacement scaling : min:0.421875  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 4
+Moving mesh using displacement scaling : min:0.31640625  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 5
+Moving mesh using displacement scaling : min:0.23730469  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 6
+Moving mesh using displacement scaling : min:0.17797852  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 7
+Moving mesh using displacement scaling : min:0.13348389  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 8
+Moving mesh using displacement scaling : min:0.10011292  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 9
+Moving mesh using displacement scaling : min:0.075084686  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 10
+displacementMedialAxis : Displacement scaling for error reduction set to 0.
+Moving mesh using displacement scaling : min:0.056313515  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 24
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 11
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 0
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 23
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Iteration 12
+Moving mesh using displacement scaling : min:0  max:1
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 0
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+displacementMedialAxis : Successfully moved mesh
+displacementMedialAxis : Finished moving mesh ...
+truncateDisplacement : Unextruded 0 faces due to non-consecutive vertices being extruded.
+truncateDisplacement : Unextruded 0 faces due to stringed edges with inconsistent extrusion.
+
+Setting up information for layer truncation ...
+Detected 0 baffles across faceZones of type internal
+
+
+Checking mesh with layer ...
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 0
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 22
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+Detected 22 illegal faces (concave, zero area or negative cell pyramid volume)
+Extruding 70010 out of 72840 faces (96.114772%). Removed extrusion at 0 faces.
+Added 599389 out of 653180 cells (91.764751%).
+Edge intersection testing:
+    Number of edges             : 6809233
+    Number of edges to retest   : 0
+    Number of intersected edges : 617621
+Mesh with layers : cells:2226577  faces:6809233  points:2355824  unbalance:0.97284711
+
+patch    faces        layers        overall thickness
+                  target   mesh     [m]       [%]
+-----    -----    -----    ----     ---       ---
+rc       15240    5        4.12     0.00505   82.8    
+cylinder 57600    10       9.32     0.000241  95.8    
+
+
+Doing final balancing
+---------------------
+
+Writing 599389 added cells to cellSet addedCells
+Writing 529253 faces inside added layer to faceSet layerFaces
+
+Writing fields with layer information:
+    nSurfaceLayers    : actual number of layers
+    thickness         : overall layer thickness
+    thicknessFraction : overall layer thickness (fraction of desired thickness)
+
+Layer mesh : cells:2226577  faces:6809233  points:2355824  unbalance:0.0073974536
+Cells per refinement level:
+    0	1332930
+    1	55538
+    2	12628
+    3	46904
+    4	778577
+Writing mesh to time constant
+Wrote mesh in = 0.7 s.
+Layers added in = 30.29 s.
+Checking final mesh ...
+Checking faces in error :
+    non-orthogonality > 90  degrees                        : 0
+    faces with face pyramid volume < 1e-20                 : 0
+    faces with face-decomposition tet quality < -1         : 0
+    faces with concavity > 80  degrees                     : 23
+    faces with area < 1e-20 m^2                            : 0
+    faces with skewness > 35  (internal) or 35  (boundary) : 0
+Finished meshing with 23 illegal faces (concave, zero area or negative cell pyramid volume)
+Finished meshing in = 32.59 s.
+End
+
+Finalising parallel run

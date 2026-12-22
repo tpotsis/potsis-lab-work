@@ -1,0 +1,77 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2012                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _7bdb509494-20201222 OPENFOAM=2012
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : Dec 08 2026
+Time   : 00:42:22
+Host   : rorqual1
+PID    : 1511930
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+Creating topology patches
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 0
+		Number of boundary faces : 6
+		Number of defined boundary faces : 6
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list (topological search)...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale 1
+    Block 0 cell size :
+        i : 0.023 .. 0.092513326
+        j : 0.079410974 .. 0.079410974
+        k : 0.00046 .. 0.097803716
+
+
+There are no merge patch pairs
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (0 -2.05 0) (9.2 2.05 1.6)
+  nPoints: 1742038
+  nCells: 1692600
+  nFaces: 5126830
+  nInternalFaces: 5028770
+----------------
+Patches
+----------------
+  patch 0 (start: 5028770 size: 7800) name: inlet
+  patch 1 (start: 5036570 size: 7800) name: outlet
+  patch 2 (start: 5044370 size: 28210) name: bottomWall
+  patch 3 (start: 5072580 size: 28210) name: topSym
+  patch 4 (start: 5100790 size: 13020) name: leftSym
+  patch 5 (start: 5113810 size: 13020) name: rightSym
+
+End
+

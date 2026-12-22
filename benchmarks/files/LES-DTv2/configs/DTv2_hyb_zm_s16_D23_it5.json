@@ -1,0 +1,26 @@
+{
+ "name": "DTv2_hyb_zm_s16_D23_it5",
+ "wt_dir": "/home/potsis/links/projects/def-statho/potsis/Urban_PO",
+ "mesh_case": "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewEmpty_Uniform/D23mm",
+ "case": "/home/potsis/links/scratch/LES-DT2",
+ "patch": "inlet",
+ "method": "hybrid",
+ "f_in": 5000,
+ "fs_wt": 1000,
+ "K": 5,
+ "t_end": 12.0,
+ "t_offset": 0.0,
+ "seed": 42,
+ "modification": {
+  "mode": "inflow_target",
+  "path": "/home/potsis/links/projects/def-statho/potsis/Serious/LES-DTv2/configs/step3_DTv2_hyb_zm_s16_D23_it5.csv",
+  "target": "/home/potsis/links/scratch/TS/zenodo_montreal_les_wt/IncidentFlow/statistics.csv",
+  "from": "it2 series unchanged except sigma: sigma_in' = sigma_in(it2) * TI_tgt/TI_inc(it2), incident t = 2-11.65 s; U_in = U_in(it2); v, w scaled by the same factor (LES-DT step 3)"
+ },
+ "y_lines": [
+  -1.9,
+  1.9
+ ],
+ "time_stretch": 1.6,
+ "zero_mean_vw": true
+}

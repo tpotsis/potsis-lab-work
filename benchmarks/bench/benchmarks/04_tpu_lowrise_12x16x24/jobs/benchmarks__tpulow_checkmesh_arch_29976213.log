@@ -1,0 +1,12 @@
+=== archived 45_00_proper
+    cells:            1874698
+    Max aspect ratio = 81.290815 OK.
+    Mesh non-orthogonality Max: 75.502462 average: 4.4743144
+ ***Max skewness = 11.246061, 8 highly skew faces detected which may impair the quality of the results
+Failed 1 mesh checks.
+=== archived 90_03
+    cells:            2064464
+    Max aspect ratio = 145.65098 OK.
+    Mesh non-orthogonality Max: 79.753115 average: 6.1749177
+ ***Max skewness = 21.947073, 989 highly skew faces detected which may impair the quality of the results
+Failed 1 mesh checks.

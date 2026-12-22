@@ -1,0 +1,48 @@
+{
+  "env": {
+    "LAB_STUDENT": "benchmarks"
+  },
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "NotebookEdit",
+      "TodoWrite"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(sbatch:*)",
+      "Bash(scancel:*)",
+      "Bash(salloc:*)",
+      "Bash(srun:*)"
+    ],
+    "additionalDirectories": [
+      "/scratch/potsis",
+      "/home/potsis/links",
+      "/project/6076309/potsis",
+      "/lustre09/project/6076309/potsis",
+      "/lustre06/project/6076309/potsis",
+      "/lustre07/scratch/potsis"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|Read|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/potsis/potsis-lab/hooks/guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+case /scratch/potsis/potsis-lab/loads/mesh112/cases_cle/TPU112_D23_0deg: 2,538,999 points, 319,640 with x < 0.92 - tol
+ref  /home/potsis/links/projects/def-statho/potsis/MeshBirthNewEmpty_Uniform/D23mm: 1,742,038 points, 319,640 with x < 0.92
+tolerance 5.0e-05 m
+it8 points moved: max 0.00 um (|dx| 0.00, |dy| 0.00, |dz| 0.00 um); 0 moved > 1 um
+it8 points without a case point within tol: 0
+case points upstream without an it8 point within tol: 0
+PASS

@@ -1,0 +1,66 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2012                                 |
+|   \\  /    A nd           | LES-DT v2                                       |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     pimpleFoam;
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         12.0;
+deltaT          0.0001;
+writeControl    runTime;
+writeInterval   1.0;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   15;
+runTimeModifiable yes;
+adjustTimeStep  yes;
+maxCo           0.8;
+maxDeltaT       0.0001;
+
+// LES-DT v2: maxDeltaT = 1/(2 f_in): two solver steps per quasi-steady inflow value.
+
+functions
+{
+#includeFunc   probesIncident
+#includeFunc   probesV2Lateral
+#includeFunc   probesV2Fetch
+
+    fieldAverage
+    {
+        type            fieldAverage;
+        libs            (fieldFunctionObjects);
+        fields          ( U { mean yes; prime2Mean yes; base time; } );
+        timeStart       2.0;
+        timeEnd         12.0;
+        executeControl  timeStep;
+        executeInterval 5;
+        writeControl    writeTime;
+    }
+
+    yplus
+    {
+        type            yPlus;
+        libs            (fieldFunctionObjects);
+        writeControl    writeTime;
+        log             false;
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,93 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Allrun - Generate mesh for Montreal downtown urban configuration
+#
+# PREREQUISITES:
+#   - OpenFOAM (ESI v2312+) sourced in your environment
+#   - MPI available for parallel snappyHexMesh
+#   - Montreal_OSM_FIXED_500_Circle_MESH.stl in constant/triSurface/
+#
+# USAGE:
+#   Serial:    ./Allrun
+#   Parallel:  ./Allrun -parallel <nProcs>
+#------------------------------------------------------------------------------
+
+set -e
+
+cd "${0%/*}" || exit 1
+
+# ---- Parse arguments ----
+PARALLEL=false
+NPROCS=16
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -parallel)
+            PARALLEL=true
+            if [[ -n "$2" ]] && [[ "$2" =~ ^[0-9]+$ ]]; then
+                NPROCS=$2
+                shift
+            fi
+            ;;
+    esac
+    shift
+done
+
+# ---- Helper functions ----
+log() { echo ""; echo "========================================"; echo " $1"; echo "========================================"; }
+run() { echo "  Running: $@"; "$@"; }
+runPar() { echo "  Running (parallel): mpirun -np $NPROCS $@"; mpirun -np $NPROCS "$@"; }
+
+# ---- Clean previous runs ----
+log "Cleaning previous mesh"
+rm -rf constant/polyMesh
+rm -rf constant/extendedFeatureEdgeMesh
+rm -rf processor*
+rm -rf 0.* 1 2 3
+rm -f  log.*
+
+# ---- Step 1: Extract surface features (edges) ----
+log "Step 1/4: Extracting surface features (Montreal urban geometry)"
+run surfaceFeatureExtract 2>&1 | tee log.surfaceFeatureExtract
+
+# ---- Step 2: Generate background blockMesh ----
+log "Step 2/4: Creating background hex mesh (blockMesh)"
+run blockMesh 2>&1 | tee log.blockMesh
+
+echo "  Background cells: $(grep 'nCells' log.blockMesh | tail -1)"
+
+# ---- Step 3: Run snappyHexMesh ----
+if [ "$PARALLEL" = true ]; then
+    log "Step 3/4: Running snappyHexMesh in PARALLEL on $NPROCS cores"
+
+    sed -i "s/numberOfSubdomains.*/numberOfSubdomains  $NPROCS;/" system/decomposeParDict
+    echo "  Updated decomposeParDict: $NPROCS subdomains"
+
+    run decomposePar -force 2>&1 | tee log.decomposePar
+
+    runPar snappyHexMesh -overwrite -parallel 2>&1 | tee log.snappyHexMesh
+
+    log "Reconstructing parallel mesh"
+    run reconstructParMesh -constant 2>&1 | tee log.reconstructParMesh
+
+    rm -rf processor*
+else
+    log "Step 3/4: Running snappyHexMesh in SERIAL (this will be slow)"
+    echo "  TIP: Use  ./Allrun -parallel <nProcs>  for much faster execution"
+    run snappyHexMesh -overwrite 2>&1 | tee log.snappyHexMesh
+fi
+
+# ---- Step 4: Check mesh quality ----
+log "Step 4/4: Checking mesh quality"
+run checkMesh -constant 2>&1 | tee log.checkMesh
+
+# ---- Summary ----
+log "MESH GENERATION COMPLETE"
+echo ""
+echo "  Case directory:  $(pwd)"
+echo "  Mesh location:   constant/polyMesh"
+echo ""
+echo "  Key quality metrics from checkMesh:"
+grep -E "(cells:|faces:|points:|Max skewness|Max non-orthogonality|Overall)" log.checkMesh | head -10
+echo ""
+
+#------------------------------------------------------------------------------

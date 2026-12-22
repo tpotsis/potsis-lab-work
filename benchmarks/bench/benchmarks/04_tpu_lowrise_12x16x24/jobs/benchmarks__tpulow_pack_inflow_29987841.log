@@ -1,0 +1,5 @@
+26483 /localscratch/potsis.29987841.0/list.txt
+files in tar: 26483 (expected 26483)
+files differing from source: 0
+-rw-r-----. 1 potsis potsis 54241280 Dec 21 23:02 /scratch/potsis/potsis-lab/benchmarks/benchmarks/04_tpu_lowrise_12x16x24/inflow/LESDT_Suburban_400_inlet_DTv1.tar
+21423b8293fc87e0614826265df08eaf  LESDT_Suburban_400_inlet_DTv1.tar

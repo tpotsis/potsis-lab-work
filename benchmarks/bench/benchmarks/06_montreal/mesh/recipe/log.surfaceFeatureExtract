@@ -1,0 +1,85 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceFeatureExtract
+Date   : Dec 08 2026
+Time   : 00:46:51
+Host   : rc32229
+PID    : 750439
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+Note: Feature line extraction only valid on closed manifold surfaces
+
+Reading surfaceFeatureExtractDict
+
+Surfaces     : Montreal_OSM_FIXED_500_Circle_MESH.stl
+Output       : Montreal_OSM_FIXED_500_Circle_MESH
+Load options : offset
+Write options: writeObj=yes writeVTK=off
+
+Statistics:
+Triangles    : 20370 in 1 region(s)
+Vertices     : 10340
+Bounding Box : (1.2004805 -0.89999998 -1.937151e-07) (2.9972942 0.89987409 0.40997809)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+
+Initial Feature set:
+    points : 1939
+    edges  : 5489
+    of which
+        region edges   : 225
+        external edges : 4047
+        internal edges : 1217
+
+Final Feature set:
+    points : 4414
+    of which
+        convex             : 1070
+        concave            : 72
+        mixed              : 797
+        non-feature        : 2475
+    edges  : 5489
+    of which
+        external edges     : 4062
+        internal edges     : 1202
+        flat edges         : 0
+        open edges         : 219
+        multiply connected : 6
+
+Writing extendedFeatureEdgeMesh to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH.extendedFeatureEdgeMesh"
+
+Writing extendedEdgeMesh components to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH"
+Writing 1070 convex feature points to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_convexFeaturePts.obj"
+Writing 72 concave feature points to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_concaveFeaturePts.obj"
+Writing 797 mixed feature points to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_mixedFeaturePts.obj"
+Writing 797 mixed feature point structure to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_mixedFeaturePtsStructure.obj"
+Writing 4062 external edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_externalEdges.obj"
+Writing 1202 internal edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_internalEdges.obj"
+Writing 0 flat edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_flatEdges.obj"
+Writing 219 open edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_openEdges.obj"
+Writing 6 multiple edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_multipleEdges.obj"
+Writing 225 region edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_regionEdges.obj"
+Writing 5489 edge directions to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_edgeDirections.obj"
+
+Writing featureEdgeMesh to "/home/potsis/links/projects/def-statho/potsis/MeshBirthMontreal_D23/constant/triSurface/Montreal_OSM_FIXED_500_Circle_MESH.eMesh"
+ExecutionTime = 0.17 s  ClockTime = 1 s
+
+End
+

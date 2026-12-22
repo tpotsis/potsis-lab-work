@@ -1,0 +1,12 @@
+read /home/potsis/links/scratch/LES-DTv2_compare/mesh_montreal/view_Montreal0_it7run: 29,547,944 cells in 115 s
+  xz_y0: 138,343 edges
+  xy_z004mm: 573,915 edges
+  xy_z020mm: 646,800 edges
+read /home/potsis/links/scratch/LES-DTv2_compare/mesh_montreal/view_Montreal0_D23: 28,758,434 cells in 13 s
+  xz_y0: 151,621 edges
+  xy_z004mm: 238,362 edges
+  xy_z020mm: 256,132 edges
+wrote /home/potsis/links/scratch/LES-DTv2_compare/mesh_montreal/Montreal0_compare_xz_y0.png
+wrote /home/potsis/links/scratch/LES-DTv2_compare/mesh_montreal/Montreal0_compare_xy_z004mm.png
+wrote /home/potsis/links/scratch/LES-DTv2_compare/mesh_montreal/Montreal0_compare_xy_z020mm.png
+done

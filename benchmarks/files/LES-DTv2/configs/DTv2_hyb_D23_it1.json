@@ -1,0 +1,23 @@
+{
+ "name": "DTv2_hyb_D23_it1",
+ "wt_dir": "/home/potsis/links/projects/def-statho/potsis/Urban_PO",
+ "mesh_case": "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewEmpty_Uniform/D23mm",
+ "case": "/home/potsis/links/scratch/LES-DT2",
+ "patch": "inlet",
+ "method": "hybrid",
+ "f_in": 5000,
+ "fs_wt": 1000,
+ "K": 5,
+ "t_end": 12.0,
+ "t_offset": 0.0,
+ "seed": 42,
+ "modification": {
+  "mode": "target_inflow",
+  "target": "/home/potsis/links/scratch/TS/zenodo_montreal_les_wt/IncidentFlow/statistics.csv"
+ },
+ "y_lines": [
+  -1.9,
+  1.9
+ ],
+ "zero_mean_vw": false
+}

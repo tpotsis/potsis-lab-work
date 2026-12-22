@@ -1,0 +1,300 @@
+Concordia University - Internal Call for EOI – CFI 2027 IF
+(Form)
+Canada Foundation for Innovation
+2027 Innovation Fund (IF) competition
+Expression of Interest
+According to the Canada Foundation for Innovation (CFI):
+“The Innovation Fund provides investments in infrastructure, across the full spectrum of research, from the
+most fundamental to applied through to technology development. Projects funded through the Innovation
+Fund will help Canada remain at the forefront of exploration and knowledge generation while making
+meaningful contributions to generating social, health, environmental and economic benefits and addressing
+global challenges".
+The CFI emphasizes that "it is leading edge, transformational research projects they seek to support,
+rather than necessarily leading edge and transformational infrastructure. The idea that it is the research tools
+themselves (rather than the projects they enable) that must meet this description is a recurring
+misconception we hope to dispel".
+Equity, diversity and inclusion considerations: the equity, diversity and inclusion principles should be
+considered in composing the research team (including team leaders, members and/or other users) to include
+people who have the necessary expertise, who are at different stages of their career, and who are from
+underrepresented groups, as appropriate for the proposed project.
+Please keep these criteria in mind as they will be important in deciding which proposals will be chosen
+by the university for submission to CFI.
+This form is to be used for each EOI. Please use text boxes. No resizing or additional pages permitted.
+Note that filled or partially filled forms can be saved with the latest version of Adobe Acrobat Reader
+(Adobe Acrobat Reader DC) but not some earlier versions. Adobe Acrobat Reader DC is available at
+https://get.adobe.com/reader/.
+Please return this form by March 9, 2026 to Mona Hamzeh (mona.hamzeh@concordia.ca), Senior
+Advisor, Strategic and Institutional Research Initiatives (OVPRII), with a copy to your Associate Dean
+Research.
+
+1
+
+Concordia University - Internal Call for EOI – CFI 2027 IF
+(Form)
+1) GENERAL PROJECT INFORMATION
+
+a) Title of proposed project Next-Generation ABL Wind Tunnel: Robotics-Integrated Autonomous Experimentation and Data
+b) Lead institution
+c) Concordia Project
+leader
+d) Co-applicants and key
+users from Concordia
+
+e) Co-applicants and
+other users from other
+Canadian universities
+
+✔ Concordia
+
+Other (name):
+Prof. Ted Stathopoulos and Prof. Leon Wang
+
+List names and affiliations (department, research unit, or team)
+Dr. Hua Ge, Dr. Andreas K Athienitis, Dr. Mazdak Nik-Bakht (BCEE), Dr.
+Christopher Yee Wong, Dr. Ebenezer (Ekow) Essel, Dr. Lyes Kadem, Dr.
+Mojtaba Kheiri (MIAE), Dr. Jinqiu Yang, Dr. Charalambos Poullis (CSSE)
+
+List names and institutional affiliations
+Dr. Matiyas A. Bezabeh (McGill University), Dr. Ghasan Doudak (Ottawa
+University), Dr. Reda Snaiki (ETS), Dr. Abdelatif Merabtine (ETS), Dr. Dahai Qi
+(Université de Sherbrooke), Dr. Alex Hernandez-Garcia (MILA)
+
+2) PROJECT OVERVIEW
+a) Project description
+
+• Area(s) of research to be served by the infrastructure.
+• Novel and innovative aspects of the research supported by the infrastructure.
+This project proposes the first Robotics-Integrated and Autonomous (RIA) Atmospheric Boundary Layer (ABL)
+wind tunnel in Canada — a facility that will redefine how physical wind engineering research is conducted. It
+will position Concordia as a global leader in the next generation of experimental wind engineering by uniting
+robotics, automated ABL control, and a Data-Assimilated Wind Twin (DAWT) into a single, self-regulating
+research platform unlike anything currently operating worldwide. The facility builds on an existing foundation of
+Concordia's wind engineering laboratory, the first dedicated ABL facility in Quebec and one of only two in
+Canadian universities, with decades of internationally recognized contributions to ABL science, structural and
+environmental wind engineering, and urban aerodynamics.
+The innovative infrastructure will support research across cutting-edge scientific fields, drawing on a
+multidisciplinary team of early-career and internationally established researchers: structural wind engineering
+(Prof. Stathopoulos, Prof. Bezabeh, Prof. Doudak), environmental wind engineering (Prof. Wang, Prof.
+Stathopoulos, Prof. Ge, Prof. Athienitis, Prof. Snaiki, Prof. Merabtine, Prof. Qi, Prof. Kheri), turbulent flows
+(Prof. Essel), data-assimilation (Prof. Wang, Prof. Poullis, Prof. Kadem), and RIA systems (Prof. Yang, Prof.
+Nik-Bakht, Prof. Hernandez, Prof. Wong). This combination of expertise ensures that the facility will serve the
+full breadth of wind engineering and climate-resilient urban research while embedding the robotics, sensing,
+and machine learning capabilities needed to operate the platform at its full potential.
+The scientific novelty of this project rests on three interconnected pillars. The first is the advancement of core
+wind tunnel components beyond the current state of the art, pushing the precision, range, and repeatability of
+atmospheric simulation well beyond what any existing facility can deliver. The second is RIA experimentation,
+which replaces the manual, labor-intensive process that has defined wind tunnel testing for decades with a
+robotics-driven system that autonomously executes full experimental campaigns, achieving in hours what
+currently takes weeks of specialized human effort. The third is the DAWT, a living digital replica of urban wind
+environments that grows with every experiment, creating a permanent and accessible national resource for
+scientific discovery and model validation. Together, these three pillars will transform the wind tunnel from a
+conventional testing device into a next-generation research platform capable of producing one of the most
+comprehensive ABL experimental databases in the world. Concordia's position as the host of this platform will
+establish the university as an international reference point for intelligent wind engineering research, attracting
+top talent, fostering cross-disciplinary collaboration, and anchoring Canada's leadership in climate-resilient
+urban science.
+
+2
+
+Concordia University - Internal Call for EOI – CFI 2027 IF
+b) Overview of the proposed
+infrastructure (equipment) and complementarity with existing infrastructure at
+(Form)
+Concordia:
+• Describe the infrastructure (main pieces).
+• How will it fit with existing facilities in terms of equipment and space?
+
+The proposed infrastructure reimagines the architecture of the atmospheric boundary layer wind tunnel by
+advancing its traditional components and introducing entirely new ones. A conventional ABL wind tunnel
+consists of three core components: the flow generation system, which produces the wind field; the building
+models, which represent the structures under study; and the surrounding environment simulation, which
+reproduces atmospheric and terrain conditions around the test area. This project advances all three beyond
+the current state of the art and adds two new components that do not exist in any conventional facility:
+Robotics-Integrated Autonomous (RIA) experimentation and the Data-Assimilated Wind Twin (DAWT). It is this
+combination of advanced traditional components with RIA and DAWT that makes the proposed facility a
+next-generation research platform.
+For the flow generation system, the facility will incorporate an active flow control system with motorized
+turbulence generators and configurable roughness elements integrated into the existing tunnel inlet. Multiple
+Cobra probes, capable of resolving three-component velocity vectors at high temporal resolution, will be
+autonomously positioned throughout the inflow and test section to measure mean profiles, turbulence intensity,
+and spectral characteristics. These measurements will feed directly into the control system, which will adjust
+the flow generation configuration to converge toward prescribed atmospheric targets, including extreme
+gust-front scenarios.
+For the building models, the facility will feature a reconfigurable urban system composed of modular
+orthogonal prism elements mounted on a precision-controlled turntable. This system enables automated
+generation of variable urban configurations. By varying prism height, spacing, and spatial arrangement,
+researchers can systematically investigate wind interaction with urban density, heterogeneity, and morphology.
+Pressure taps integrated within the building envelopes will measure surface pressures for structural wind
+engineering studies.
+For the surrounding environment simulation, the facility will introduce controlled helium and smoke injection at
+selected locations upstream or within the urban configuration. Helium serves as a substitute for heated air,
+enabling precise control of density gradients representative of stable, neutral, and unstable atmospheric
+conditions. Dense smoke injection allows realistic simulation of fire-related plume behavior within urban
+geometries.
+The first new component is the RIA system. This platform coordinates flow control, environmental regulation,
+urban configuration, sensor positioning, and data acquisition within a unified automated framework. Robotic
+arms will regulate the position of sensors throughout the test section, operating within an autonomous decision
+system that selects optimal measurement locations. Reinforcement learning algorithms iteratively optimize the
+facility settings to achieve prescribed atmospheric and urban states, while active learning strategies identify the
+most informative experimental sequences to maximize scientific output.
+The second new component is the DAWT. The multi-sensor observations produced by the RIA platform are
+continuously assimilated into unified, physically consistent three-dimensional reconstructions of each tested
+scenario. These reconstructions form a living digital replica of urban wind environments that expands with
+every experiment, building over time a permanent, structured, and openly accessible resource for model
+validation, data-driven research, and climate-resilient urban design.
+All components will be installed within the existing wind engineering laboratory located in EV.S3-311, which
+already provides sufficient spatial footprint, ceiling clearance, ventilation capacity, structural support, and
+control-room infrastructure to accommodate the proposed systems. The project builds directly upon
+established facilities, minimizing renovation requirements and ensuring feasibility within the three-year
+implementation period.
+
+3
+
+c) Positioning:
+•
+
+Concordia University - Internal Call for EOI – CFI 2027 IF
+(Form)
+
+Is the proposed infrastructure and/or the research it will support unique to Montréal, Québec and/or
+the rest of Canada, and if so how?
+• Justify why Concordia should lead, and is a suitable host institution for this infrastructure (in the case of
+an inter-institutional project, justify why Concordia should participate, and how it will benefit).
+• Describe how the project fits into Concordia’s Strategic Research Plan.
+• How will the infrastructure be used to leverage new major revenue streams for the University? (e.g., NSERC
+Alliance, SSHRC Partnership, Industry Collaboration, User fees).
+• Indicate what partnerships will be formed or fostered by this project.
+No Canadian institution currently operates an ABL wind tunnel that integrates programmable flow generation,
+buoyancy-controlled thermal stratification, reconfigurable urban morphology, autonomous sensing, and RIA
+experimentation within a single facility. While several universities maintain wind tunnels for aerodynamic
+testing, very few can reproduce the full atmospheric boundary layer, and none offers the combination of
+autonomous experimentation and a continuously growing DAWT. In Quebec, no existing laboratory combines
+controlled urban heat dispersion, pollutant transport, structural loading, and smoke plume experimentation
+under dynamically regulated atmospheric conditions. The capacity to autonomously converge toward
+prescribed atmospheric states and to generate large-scale, systematically structured datasets through the
+DAWT represents a capability that does not currently exist anywhere in Canada. Nationally, this project would
+position Concordia as the first institution to operate a next-generation autonomous ABL research platform
+dedicated to climate-resilient urban research.
+The need for this infrastructure arises from the increasing complexity of urban climate challenges and the
+urgent demand for large, high-quality experimental datasets to support advanced numerical simulations and
+data-driven modeling. Conventional ABL wind tunnels require extensive manual configuration and continuous
+involvement of specialized individuals, producing datasets that are case-specific and insufficient for
+comprehensive numerical validation and training of generalizable AI models. The proposed facility addresses
+these limitations through the RIA system and the DAWT, enabling rapid, repeatable, and physically realiable
+experimentation.
+Concordia is the appropriate institution to lead this initiative. The university already operates a well-established
+ABL wind tunnel laboratory in EV.S3-311 with a track record in structural and environmental wind engineering,
+atmospheric boundary layer research, and computational fluid dynamics. The integration of robotics,
+autonomous experimentation, and the DAWT into the experimental framework builds directly on Concordia's
+recognized strengths in digital technologies and data-driven modeling. The physical space, technical expertise,
+and existing equipment base are already in place, which substantially reduces implementation risk and
+supports delivery within the three-year timeline required by CFI. The project does not create a facility from
+scratch, it rather transforms an existing one into a nationally distinctive, next-generation research platform.
+The project aligns directly with Concordia's 2023–2028 Strategic Research Plan. It contributes to Theme 4, "
+Securing a Sustainable and Carbon-Neutral Future," through research on resilient infrastructure and
+sustainable built environments under changing climate conditions, and to Theme 1, "Digital Technologies and
+Digital Creativity," through the integration of AI, machine learning, and autonomous control into a physical
+experimental system. The project exemplifies the interdisciplinary, impact-driven research approach that the
+Strategic Research Plan prioritizes. At the national level, the infrastructure supports Canada's 2023–2027
+Departmental Sustainable Development Strategy by advancing research on climate adaptation, resilient
+communities, and sustainable infrastructure design — areas where experimentally validated knowledge is
+essential but currently constrained by the limitations of existing facilities. The facility will generate new revenue
+streams through multiple channels. It will strengthen competitive applications to NSERC Alliance, NSERC
+CREATE, and other major collaborative programs by providing a unique experimental capability that enhances
+proposal competitiveness. Industrial partnerships with engineering consulting firms (e.g., RWDI, WSP), urban
+planning agencies, infrastructure developers, and municipal governments will generate contract research
+revenue and in-kind contributions. A structured user-fee model for specialized testing will provide additional
+cost recovery and attract external academic and industrial users. The facility's capacity for high-throughput,
+automated data generation also positions it to support Canada Research Chair programs and large-scale
+collaborative initiatives where access to unique experimental infrastructure is a differentiating factor.
+
+4
+
+Concordia University - Internal Call for EOI – CFI 2027 IF
+d) Space requirements (Form)
+•
+•
+
+Is space currently available for the infrastructure? Specify (e.g., building, room number(s), or site
+location).
+Will renovation/construction, or special installation be required?
+
+The proposed infrastructure will be installed within the existing wind engineering laboratory in EV.S3-311 at
+Concordia University. This laboratory currently houses the ABL wind tunnel facility and provides adequate floor
+area, ceiling clearance, ventilation capacity, structural load support, and adjacent control-room space to
+accommodate all proposed components, including the three advanced traditional modules, the RIA system,
+and the DAWT architecture. No additional building footprint is required.
+Renovation requirements will be limited to localized mechanical and safety adaptations internal to the
+laboratory. These include installation of the active flow control assembly at the tunnel inlet, integration of
+helium injection lines and associated gas safety compliance systems, mounting of robotic arms and sensor
+positioning systems, and electrical and data cabling upgrades to support the autonomous control platform. No
+structural alterations to the building envelope are anticipated.
+The project therefore presents low spatial and infrastructural risk and is fully feasible within the three-year
+implementation timeline.
+
+3) BUDGET OVERVIEW
+Approximate cost of the infrastructure (equipment and
+other components, excluding renovation costs)
+
+$
+
+1,200,000 CAD
+
+5
+
+Concordia University - Internal Call for EOI – CFI 2027 IF
+(Form)
+4) OPERATION AND MAINTENANCE
+Describe your plan for operation and maintenance of the infrastructure for the first five years:
+• What will be the cost of operation and maintenance of the infrastructure (e.g., salary of technical or
+supporting staff, occasional or periodic need for repair, replacement, updating and upgrading some pieces of
+equipment or associated software, etc.)?
+• Excluding the Infrastructure Operating Fund, how do you propose to fund the operation and maintenance of
+the infrastructure?
+The proposed infrastructure will operate as a centrally managed research facility within the EV.S3-311 wind
+engineering laboratory. The total infrastructure cost of approximately $1,200,000 CAD is distributed across five
+components: the Active Flow Control System (~$120K), the Reconfigurable Urban System (~$140K), the
+Surrounding Environment Simulation (~$80K), the RIA System (~$430K), and the DAWT (~$430K). This
+allocation reflects the higher investment required for the robotics, autonomous control, and data assimilation
+capabilities that distinguish this facility from conventional wind tunnels. Annual operating and maintenance
+costs are projected to range between $20,000 and $40,000. These costs include personnel, periodic calibration
+of sensing systems, replacement of wear components, consumables, computing hardware updates, software
+maintenance, and routine safety inspections. Over the first five years, total operation and maintenance
+expenditures are expected to range between $100,000 and $200,000.
+Excluding support from the Infrastructure Operating Fund, operation and maintenance will be sustained
+through a diversified funding strategy combining competitive research grants (NSERC Alliance, FRQNT
+strategic programs, and other federal and provincial programs), industrial partnerships with consulting
+engineers, infrastructure developers, and municipalities, and a structured user-access model for external
+academic and industrial users. The combination of diversified funding sources, modular maintenance design,
+and strong integration with active research programs ensures that the infrastructure will remain fully operational
+and financially sustainable throughout its first five years and beyond.
+
+5) Research Security
+The CFI requires all applicant institutions to ensure the security and integrity of projects. CFI has
+adopted an approach aligned with the National Security Guidelines for Research Partnerships.
+Please answer Yes or No to the following:
+1) Will your project involve a private-sector partner (if yes, proceed to question 2)? Yes
+
+No
+
+2) If your project involves a private-sector partner, will the private-sector partner
+• have an active role in the research activities described in the proposal (e.g., sharing of intellectual
+property, providing expertise, actively participating in research activities, contributing financially
+to the research activities)? Yes
+No
+• house all or part of the research infrastructure? Yes
+No
+• contributes more than $500,000 to the infrastructure through a cash or in-kind contribution to any
+single item? Yes
+No
+3) Is the proposed research or technology development included in the list of “Sensitive Technology
+Research Areas” (Sensitive Technology Research Areas)? Yes
+No
+Are any of the researchers involved in the project affiliated with, or receiving funding or in-kind support
+from a university, research institution or laboratory on the “Named Research Organization List” (Named
+Research Organizations)? Yes
+No
+
+6
+
+

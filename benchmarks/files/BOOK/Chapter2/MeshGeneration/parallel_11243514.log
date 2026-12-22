@@ -1,0 +1,2192 @@
+
+========================================
+ Cleaning previous mesh
+========================================
+
+========================================
+ Step 1/4: Extracting surface features (Montreal urban geometry)
+========================================
+  Running: surfaceFeatureExtract
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceFeatureExtract
+Date   : May 02 2026
+Time   : 11:09:06
+Host   : rc13612
+PID    : 3296164
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+Note: Feature line extraction only valid on closed manifold surfaces
+
+Reading surfaceFeatureExtractDict
+
+Surfaces     : Montreal_OSM_FIXED_500_Circle_MESH.stl
+Output       : Montreal_OSM_FIXED_500_Circle_MESH
+Load options : offset
+Write options: writeObj=yes writeVTK=off
+
+Statistics:
+Triangles    : 21492 in 1 region(s)
+Vertices     : 10856
+Bounding Box : (1.2004805 -0.89999998 -1.937151e-07) (2.9972942 0.89987409 0.40997809)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+
+Initial Feature set:
+    points : 1966
+    edges  : 5718
+    of which
+        region edges   : 3
+        external edges : 4376
+        internal edges : 1339
+
+Final Feature set:
+    points : 4611
+    of which
+        convex             : 1095
+        concave            : 73
+        mixed              : 798
+        non-feature        : 2645
+    edges  : 5718
+    of which
+        external edges     : 4405
+        internal edges     : 1310
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 3
+
+Writing extendedFeatureEdgeMesh to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH.extendedFeatureEdgeMesh"
+
+Writing extendedEdgeMesh components to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH"
+Writing 1095 convex feature points to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_convexFeaturePts.obj"
+Writing 73 concave feature points to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_concaveFeaturePts.obj"
+Writing 798 mixed feature points to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_mixedFeaturePts.obj"
+Writing 798 mixed feature point structure to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_mixedFeaturePtsStructure.obj"
+Writing 4405 external edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_externalEdges.obj"
+Writing 1310 internal edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_internalEdges.obj"
+Writing 0 flat edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_flatEdges.obj"
+Writing 0 open edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_openEdges.obj"
+Writing 3 multiple edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_multipleEdges.obj"
+Writing 3 region edges to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_regionEdges.obj"
+Writing 5718 edge directions to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/extendedFeatureEdgeMesh/Montreal_OSM_FIXED_500_Circle_MESH_edgeDirections.obj"
+
+Writing featureEdgeMesh to "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE/constant/triSurface/Montreal_OSM_FIXED_500_Circle_MESH.eMesh"
+ExecutionTime = 0.12 s  ClockTime = 1 s
+
+End
+
+
+========================================
+ Step 2/4: Creating background hex mesh (blockMesh)
+========================================
+  Running: blockMesh
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : May 02 2026
+Time   : 11:09:08
+Host   : rc13612
+PID    : 3296351
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+
+Creating topology patches - from boundary section
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 0
+		Number of boundary faces : 6
+		Number of defined boundary faces : 6
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list (topological search)...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale (1 1 1)
+    Block 0 cell size :
+        i : 0.046 .. 0.046
+        j : 0.045555556 .. 0.045555556
+        k : 0.047058824 .. 0.047058824
+
+No patch pairs to merge
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (0 -2.05 0) (9.2 2.05 1.6)
+  nPoints: 640185
+  nCells: 612000
+  nFaces: 1863860
+  nInternalFaces: 1808140
+----------------
+Patches
+----------------
+  patch 0 (start: 1808140 size: 3060) name: inlet
+  patch 1 (start: 1811200 size: 3060) name: outlet
+  patch 2 (start: 1814260 size: 18000) name: bottomWall
+  patch 3 (start: 1832260 size: 18000) name: topSym
+  patch 4 (start: 1850260 size: 6800) name: leftSym
+  patch 5 (start: 1857060 size: 6800) name: rightSym
+
+End
+
+  Background cells:   nCells: 612000
+
+========================================
+ Step 3/4: Running snappyHexMesh in PARALLEL on 16 cores
+========================================
+  Updated decomposeParDict: 16 subdomains
+  Running: decomposePar -force
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar -force
+Date   : May 02 2026
+Time   : 11:09:10
+Host   : rc13612
+PID    : 3296371
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+
+Decomposing mesh
+
+Create mesh
+
+Calculating distribution of cells
+Decomposition method scotch [16] (region region0)
+
+Finished decomposition in 1.03 s
+
+Calculating original mesh data
+
+Distributing cells to processors
+
+Distributing faces to processors
+
+Distributing points to processors
+
+Constructing processor meshes
+
+Processor 0
+    Number of cells = 37884
+    Number of points = 41586
+    Number of faces shared with processor 1 = 1584
+    Number of faces shared with processor 2 = 506
+    Number of faces shared with processor 3 = 471
+    Number of faces shared with processor 8 = 76
+    Number of faces shared with processor 9 = 67
+    Number of faces shared with processor 10 = 1454
+    Number of processor patches = 6
+    Number of processor faces = 4158
+    Number of boundary faces = 3028
+
+Processor 1
+    Number of cells = 37868
+    Number of points = 41587
+    Number of faces shared with processor 0 = 1584
+    Number of faces shared with processor 2 = 554
+    Number of faces shared with processor 3 = 599
+    Number of faces shared with processor 5 = 1578
+    Number of faces shared with processor 6 = 33
+    Number of processor patches = 5
+    Number of processor faces = 4348
+    Number of boundary faces = 2872
+
+Processor 2
+    Number of cells = 38023
+    Number of points = 42107
+    Number of faces shared with processor 0 = 506
+    Number of faces shared with processor 1 = 554
+    Number of faces shared with processor 3 = 2016
+    Number of faces shared with processor 5 = 39
+    Number of faces shared with processor 6 = 861
+    Number of faces shared with processor 8 = 774
+    Number of processor patches = 6
+    Number of processor faces = 4750
+    Number of boundary faces = 3186
+
+Processor 3
+    Number of cells = 38597
+    Number of points = 42786
+    Number of faces shared with processor 0 = 471
+    Number of faces shared with processor 1 = 599
+    Number of faces shared with processor 2 = 2016
+    Number of faces shared with processor 5 = 55
+    Number of faces shared with processor 6 = 941
+    Number of faces shared with processor 8 = 20
+    Number of faces shared with processor 9 = 741
+    Number of processor patches = 7
+    Number of processor faces = 4843
+    Number of boundary faces = 3299
+
+Processor 4
+    Number of cells = 38632
+    Number of points = 42361
+    Number of faces shared with processor 5 = 1600
+    Number of faces shared with processor 6 = 92
+    Number of faces shared with processor 7 = 888
+    Number of processor patches = 3
+    Number of processor faces = 2580
+    Number of boundary faces = 4666
+
+Processor 5
+    Number of cells = 37868
+    Number of points = 41579
+    Number of faces shared with processor 1 = 1578
+    Number of faces shared with processor 2 = 39
+    Number of faces shared with processor 3 = 55
+    Number of faces shared with processor 4 = 1600
+    Number of faces shared with processor 6 = 778
+    Number of processor patches = 5
+    Number of processor faces = 4050
+    Number of boundary faces = 3154
+
+Processor 6
+    Number of cells = 38632
+    Number of points = 42436
+    Number of faces shared with processor 1 = 33
+    Number of faces shared with processor 2 = 861
+    Number of faces shared with processor 3 = 941
+    Number of faces shared with processor 4 = 92
+    Number of faces shared with processor 5 = 778
+    Number of faces shared with processor 7 = 1656
+    Number of processor patches = 6
+    Number of processor faces = 4361
+    Number of boundary faces = 3029
+
+Processor 7
+    Number of cells = 38410
+    Number of points = 42098
+    Number of faces shared with processor 4 = 888
+    Number of faces shared with processor 6 = 1656
+    Number of processor patches = 2
+    Number of processor faces = 2544
+    Number of boundary faces = 4618
+
+Processor 8
+    Number of cells = 38157
+    Number of points = 42213
+    Number of faces shared with processor 0 = 76
+    Number of faces shared with processor 2 = 774
+    Number of faces shared with processor 3 = 20
+    Number of faces shared with processor 9 = 2208
+    Number of faces shared with processor 10 = 528
+    Number of faces shared with processor 11 = 366
+    Number of faces shared with processor 12 = 6
+    Number of faces shared with processor 14 = 796
+    Number of processor patches = 8
+    Number of processor faces = 4774
+    Number of boundary faces = 3108
+
+Processor 9
+    Number of cells = 38149
+    Number of points = 42326
+    Number of faces shared with processor 0 = 67
+    Number of faces shared with processor 3 = 741
+    Number of faces shared with processor 8 = 2208
+    Number of faces shared with processor 10 = 507
+    Number of faces shared with processor 11 = 435
+    Number of faces shared with processor 12 = 91
+    Number of faces shared with processor 14 = 865
+    Number of faces shared with processor 15 = 119
+    Number of processor patches = 8
+    Number of processor faces = 5033
+    Number of boundary faces = 3081
+
+Processor 10
+    Number of cells = 37868
+    Number of points = 41493
+    Number of faces shared with processor 0 = 1454
+    Number of faces shared with processor 8 = 528
+    Number of faces shared with processor 9 = 507
+    Number of faces shared with processor 11 = 1476
+    Number of processor patches = 4
+    Number of processor faces = 3965
+    Number of boundary faces = 3067
+
+Processor 11
+    Number of cells = 38593
+    Number of points = 42292
+    Number of faces shared with processor 8 = 366
+    Number of faces shared with processor 9 = 435
+    Number of faces shared with processor 10 = 1476
+    Number of faces shared with processor 12 = 1627
+    Number of faces shared with processor 14 = 103
+    Number of processor patches = 5
+    Number of processor faces = 4007
+    Number of boundary faces = 3177
+
+Processor 12
+    Number of cells = 38580
+    Number of points = 42470
+    Number of faces shared with processor 8 = 6
+    Number of faces shared with processor 9 = 91
+    Number of faces shared with processor 11 = 1627
+    Number of faces shared with processor 13 = 1721
+    Number of faces shared with processor 14 = 781
+    Number of faces shared with processor 15 = 178
+    Number of processor patches = 6
+    Number of processor faces = 4404
+    Number of boundary faces = 3136
+
+Processor 13
+    Number of cells = 37868
+    Number of points = 41662
+    Number of faces shared with processor 12 = 1721
+    Number of faces shared with processor 14 = 92
+    Number of faces shared with processor 15 = 967
+    Number of processor patches = 3
+    Number of processor faces = 2780
+    Number of boundary faces = 4586
+
+Processor 14
+    Number of cells = 38627
+    Number of points = 42459
+    Number of faces shared with processor 8 = 796
+    Number of faces shared with processor 9 = 865
+    Number of faces shared with processor 11 = 103
+    Number of faces shared with processor 12 = 781
+    Number of faces shared with processor 13 = 92
+    Number of faces shared with processor 15 = 1876
+    Number of processor patches = 6
+    Number of processor faces = 4513
+    Number of boundary faces = 2929
+
+Processor 15
+    Number of cells = 38244
+    Number of points = 42333
+    Number of faces shared with processor 9 = 119
+    Number of faces shared with processor 12 = 178
+    Number of faces shared with processor 13 = 967
+    Number of faces shared with processor 14 = 1876
+    Number of processor patches = 4
+    Number of processor faces = 3140
+    Number of boundary faces = 4784
+
+Number of processor faces = 32125
+Max number of cells = 38632 (0.99869281% above average 38250)
+Max number of processor patches = 8 (52.380952% above average 5.25)
+Max number of faces between processors = 5033 (25.335409% above average 4015.625)
+
+Time = 0
+
+
+--> FOAM FATAL IO ERROR: (openfoam-2312)
+Size 8794873 is not equal to the expected length 612000
+
+file: 0/cellLevel/internalField at line 21.
+
+    From void Foam::Field<Type>::assign(const Foam::entry&, Foam::label) [with Type = double; Foam::label = int]
+    in file /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/gcc12/openmpi4/openfoam/v2312/OpenFOAM-v2312/src/OpenFOAM/lnInclude/Field.C at line 253.
+
+FOAM exiting
+
+  Running (parallel): mpirun -np 16 snappyHexMesh -overwrite -parallel
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : snappyHexMesh -overwrite -parallel
+Date   : May 02 2026
+Time   : 11:09:24
+Host   : rc13612
+PID    : 3297479
+I/O    : uncollated
+Case   : /lustre09/project/6076309/potsis/MeshBirthNewMontrealE
+nProcs : 16
+Hosts  :
+(
+    (rc13612 16)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Read mesh in = 0.05 s
+
+Overall mesh bounding box  : (0 -2.05 0) (9.2 2.05 1.6)
+Relative tolerance         : 1e-06
+Absolute matching distance : 1.0198529e-05
+
+Reading refinement surfaces.
+Read refinement surfaces in = 0.01 s
+
+Reading refinement shells.
+Refinement level 1 for all cells inside refinementZone1
+Refinement level 2 for all cells inside refinementZone2
+Read refinement shells in = 0 s
+
+Setting refinement level of surface to be consistent with shells.
+Checked shell refinement in = 0 s
+
+Reading features.
+Read features in = 0 s
+
+
+Determining initial surface intersections
+-----------------------------------------
+
+Edge intersection testing:
+    Number of edges             : 1863860
+    Number of edges to retest   : 0
+    Number of intersected edges : 0
+Edge intersection testing:
+    Number of edges             : 1863860
+    Number of edges to retest   : 1863860
+    Number of intersected edges : 0
+Calculated surface intersections in = 0.09 s
+
+Initial mesh : cells:612000  faces:1863860  points:640185  unbalance:0.0099869281
+Cells per refinement level:
+    0	612000
+Setting refinement level of surface to be consistent with curvature.
+Checked curvature refinement in = 0 s
+
+
+Adding patches for surface regions
+----------------------------------
+
+Patch Type                Region                        
+----- ----                ------                        
+Added patches in = 0 s
+
+Edge intersection testing:
+    Number of edges             : 1863860
+    Number of edges to retest   : 0
+    Number of intersected edges : 0
+Decomposition method scotch [16]
+
+Refinement phase
+----------------
+
+Found point (0.3 0 0.8) in cell 18857 on processor 13
+
+Surface refinement iteration 0
+------------------------------
+
+Marked for refinement due to surface intersection          : 0 cells.
+Determined cells to refine in = 0.01 s
+Selected for refinement : 0 cells (out of 612000)
+Stopping refining since too few cells selected.
+
+
+Removing mesh beyond surface intersections
+------------------------------------------
+
+Setting cellZones according to locationsInMesh:
+Location : (0.3 0 0.8)
+    cellZone : none
+
+For cellZone none found point (0.3 0 0.8) in global region 0 out of 1 regions.
+--> FOAM Warning : 
+    From void Foam::meshRefinement::nearestFace(const Foam::labelUList&, const Foam::bitSet&, Foam::autoPtr<Foam::mapDistribute>&, Foam::labelList&, Foam::label) const
+    in file meshRefinement/meshRefinement.C at line 515
+    Did not visit some faces, e.g. face 0 at (4.6 0.15944444 0.023529412)
+Keeping all cells containing inside points
+Selected for keeping : 612000 cells.
+Edge intersection testing:
+    Number of edges             : 1863860
+    Number of edges to retest   : 0
+    Number of intersected edges : 0
+
+Shell refinement iteration 0
+----------------------------
+
+Marked for refinement due to distance to explicit features : 0 cells.
+Marked for refinement due to refinement shells             : 151074 cells.
+Determined cells to refine in = 0.14 s
+Selected for internal refinement : 151074 cells (out of 612000)
+Edge intersection testing:
+    Number of edges             : 5069021
+    Number of edges to retest   : 3713493
+    Number of intersected edges : 0
+Refined mesh in = 0.61 s
+After refinement shell refinement iteration 0 : cells:1669518  faces:5069021  points:1730506  unbalance:1.2342065
+Cells per refinement level:
+    0	460926
+    1	1208592
+Balancing since max unbalance 1.2342065 is larger than allowable 0.1
+Balanced mesh in = 3.32 s
+After balancing shell refinement iteration 0 : cells:1669518  faces:5069021  points:1730506  unbalance:0.010004085
+Cells per refinement level:
+    0	460926
+    1	1208592
+
+Shell refinement iteration 1
+----------------------------
+
+Marked for refinement due to distance to explicit features : 0 cells.
+Marked for refinement due to refinement shells             : 203136 cells.
+Determined cells to refine in = 0.06 s
+Selected for internal refinement : 203136 cells (out of 1669518)
+Edge intersection testing:
+    Number of edges             : 9374345
+    Number of edges to retest   : 4980984
+    Number of intersected edges : 0
+Refined mesh in = 1.05 s
+After refinement shell refinement iteration 1 : cells:3091470  faces:9374345  points:3192137  unbalance:1.0504575
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+Balancing since max unbalance 1.0504575 is larger than allowable 0.1
+Balanced mesh in = 6.38 s
+After balancing shell refinement iteration 1 : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+
+Shell refinement iteration 2
+----------------------------
+
+Marked for refinement due to distance to explicit features : 0 cells.
+Marked for refinement due to refinement shells             : 0 cells.
+Determined cells to refine in = 0.11 s
+Selected for internal refinement : 0 cells (out of 3091470)
+Stopping refining since too few cells selected.
+
+
+Dangling coarse cells refinement iteration 0
+--------------------------------------------
+
+Determined cells to refine in = 0.01 s
+Selected for refinement : 0 cells (out of 3091470)
+Stopping refining since too few cells selected.
+
+
+Dangling coarse cells refinement iteration 0
+--------------------------------------------
+
+Determined cells to refine in = 0 s
+Selected for refinement : 0 cells (out of 3091470)
+Stopping refining since too few cells selected.
+
+
+Refinement transition refinement iteration 0
+--------------------------------------------
+
+Determined cells to refine in = 0.01 s
+Selected for refinement : 0 cells (out of 3091470)
+Stopping refining since too few cells selected.
+
+
+Splitting mesh at surface intersections
+---------------------------------------
+
+Introducing baffles for 0 faces that are intersected by the surface.
+
+Setting cellZones according to locationsInMesh:
+Location : (0.3 0 0.8)
+    cellZone : none
+
+For cellZone none found point (0.3 0 0.8) in global region 0 out of 1 regions.
+Created baffles in = 0.21 s
+
+
+After introducing baffles : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+
+Introducing baffles to block off problem cells
+----------------------------------------------
+
+markFacesOnProblemCells : marked 0 additional internal faces to be converted into baffles.
+Analyzed problem cells in = 0.2 s
+
+
+Introducing baffles to delete problem cells.
+
+Created baffles in = 0.06 s
+
+
+After introducing baffles : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+Setting cellZones according to locationsInMesh:
+Location : (0.3 0 0.8)
+    cellZone : none
+
+For cellZone none found point (0.3 0 0.8) in global region 0 out of 1 regions.
+
+Remove unreachable sections of mesh
+-----------------------------------
+
+Split mesh in = 0.13 s
+
+
+After subsetting : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+
+Introducing zones for interfaces
+--------------------------------
+
+Setting cellZones according to locationsInMesh:
+Location : (0.3 0 0.8)
+    cellZone : none
+
+For cellZone none found point (0.3 0 0.8) in global region 0 out of 1 regions.
+Setting faceZones according to neighbouring cellZones:
+
+Edge intersection testing:
+    Number of edges             : 9374345
+    Number of edges to retest   : 0
+    Number of intersected edges : 0
+
+Handling cells with snap problems
+---------------------------------
+
+Introducing baffles for 0 faces that are intersected by the surface.
+
+Setting cellZones according to locationsInMesh:
+Location : (0.3 0 0.8)
+    cellZone : none
+
+For cellZone none found point (0.3 0 0.8) in global region 0 out of 1 regions.
+Created baffles in = 0.81 s
+
+
+After introducing baffles : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+
+Introducing baffles to block off problem cells
+----------------------------------------------
+
+markFacesOnProblemCells : marked 0 additional internal faces to be converted into baffles.
+Analyzed problem cells in = 0.2 s
+
+
+Introducing baffles to delete problem cells.
+
+Created baffles in = 0.06 s
+
+
+After introducing baffles : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+Setting cellZones according to locationsInMesh:
+Location : (0.3 0 0.8)
+    cellZone : none
+
+For cellZone none found point (0.3 0 0.8) in global region 0 out of 1 regions.
+
+Remove unreachable sections of mesh
+-----------------------------------
+
+Split mesh in = 0.13 s
+
+
+After subsetting : cells:3091470  faces:9374345  points:3192137  unbalance:0.0099984797
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+
+Merge free-standing baffles
+---------------------------
+
+freeStandingBaffles : detected 0 free-standing baffles out of 0
+
+Detected free-standing baffles : 0
+Merged free-standing baffles in = 0.01 s
+
+
+dupNonManifoldPoints : Found : 0 non-manifold points (out of 3302709)
+Detected unsplittable baffles : 0
+
+Merge refined boundary faces
+----------------------------
+
+Merging 0 sets of faces.
+
+No faces merged ...
+
+Merging all points on surface that
+- are used by only two boundary faces and
+- make an angle with a cosine of more than 0.70710678.
+
+No straight edges simplified and no points removed ...
+
+Doing final balancing
+---------------------
+
+Found 0 zoned faces to keep together.
+Found 0 separated coupled faces to keep together.
+Refined mesh : cells:3091470  faces:9374345  points:3192137  unbalance:0.0095598534
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+Writing mesh to time constant
+Wrote mesh in = 0.39 s.
+Mesh refined in = 20.12 s.
+
+Morphing phase
+--------------
+
+Duplicating 0 points on faceZones of type boundary
+Snapping to features in 10 iterations ...
+Constructing mesh displacer ...
+Using mesh parameters 
+{
+    maxNonOrtho     65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave      80;
+    minVol          1e-13;
+    minTetQuality   1e-15;
+    minArea         -1;
+    minTwist        0.02;
+    minDeterminant  0.001;
+    minFaceWeight   0.05;
+    minVolRatio     0.01;
+    minTriangleTwist -1;
+    nSmoothScale    4;
+    errorReduction  0.75;
+    relaxed
+    {
+        maxNonOrtho     75;
+        maxBoundarySkewness 20;
+        maxInternalSkewness 4;
+        maxConcave      80;
+        minVol          1e-30;
+        minTetQuality   -1e+30;
+        minArea         -1;
+        minTwist        0.01;
+        minDeterminant  0.001;
+        minFaceWeight   0.01;
+        minVolRatio     0.01;
+        minTriangleTwist -1;
+    }
+}
+
+
+Checking initial mesh ...
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Detected 0 illegal faces (concave, zero area or negative cell pyramid volume)
+Checked initial mesh in = 9.96 s
+
+
+Smoothing patch points ...
+Smoothing iteration 0
+Found 0 non-manifold point(s).
+
+Scaling iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+
+Smoothing iteration 1
+Found 0 non-manifold point(s).
+
+Scaling iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+
+Smoothing iteration 2
+Found 0 non-manifold point(s).
+
+Scaling iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+
+Patch points smoothed in = 1.67 s
+
+
+
+Morph iteration 0
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.36 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.51 s
+
+
+
+Morph iteration 1
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.28 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.53 s
+
+
+
+Morph iteration 2
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.28 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.5 s
+
+
+
+Morph iteration 3
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0.01 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.3 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.5 s
+
+
+
+Morph iteration 4
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.28 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.52 s
+
+
+
+Morph iteration 5
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.26 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.49 s
+
+
+
+Morph iteration 6
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.29 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.5 s
+
+
+
+Morph iteration 7
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0.01 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.28 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.5 s
+
+
+
+Morph iteration 8
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.26 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.51 s
+
+
+
+Morph iteration 9
+-----------------
+Calculating patchDisplacement as distance to nearest surface point ...
+    non-zone points : attract to nearest of all non-zone surfaces
+    zone points     : attract to zone surface only
+
+Calculated surface displacement in = 0 s
+
+
+Detecting near surfaces ...
+Overriding nearest with intersection of close gaps at 0 out of 0 points.
+Overriding displacement on features :
+   implicit features    : false
+   explicit features    : true
+   multi-patch features : false
+
+Detected 0 baffle edges out of 0 edges.
+Baffle points     : 0 of which attracted to :
+    feature point : 0
+    feature edge  : 0
+    rest          : 0
+
+--> FOAM Warning : 
+    From Foam::treeBoundBox::treeBoundBox(const Foam::UList<Foam::Vector<double> >&)
+    in file meshes/treeBoundBox/treeBoundBox.C at line 70
+    No bounding box for zero-sized pointField
+Initially selected 0 mesh points out of 0 for reverse attraction.
+Selected 0 mesh points out of 0 for reverse attraction.
+Stringing feature edges : changed 0 points
+Attraction:
+    linear   : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+    feature  : max:(0 0 0) avg:(1e+300 1e+300 1e+300)
+Feature analysis : total master points :0 of which attracted to :
+    feature point   : 0
+    feature edge    : 0
+    nearest surface : 0
+    rest            : 0
+
+Smoothing displacement ...
+Iteration 0
+Iteration 10
+Iteration 20
+Iteration 30
+Iteration 40
+Iteration 50
+Iteration 60
+Iteration 70
+Iteration 80
+Iteration 90
+Displacement smoothed in = 2.25 s
+
+
+Moving mesh ...
+
+Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Successfully moved mesh
+Moved mesh in = 0.53 s
+
+
+Repatching faces according to nearest surface ...
+Repatched 0 faces in = 0.02 s
+
+
+Edge intersection testing:
+    Number of edges             : 9374345
+    Number of edges to retest   : 988898
+    Number of intersected edges : 0
+Merging 0 sets of faces.
+
+No faces merged ...
+
+Merging all points on surface that
+- are used by only two boundary faces and
+- make an angle with a cosine of more than 0.8660254.
+
+No straight edges simplified and no points removed ...
+Snapped mesh : cells:3091470  faces:9374345  points:3192137  unbalance:0.0095598534
+Cells per refinement level:
+    0	460926
+    1	1005456
+    2	1625088
+Writing mesh to time constant
+Wrote mesh in = 0.07 s.
+Mesh snapped in = 33.74 s.
+Layer specification as
+- first layer thickness ('firstLayerThickness')
+- expansion ratio ('expansionRatio')
+
+Shrinking and layer addition phase
+----------------------------------
+
+Using mesh parameters 
+{
+    maxNonOrtho     65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave      80;
+    minVol          1e-13;
+    minTetQuality   1e-15;
+    minArea         -1;
+    minTwist        0.02;
+    minDeterminant  0.001;
+    minFaceWeight   0.05;
+    minVolRatio     0.01;
+    minTriangleTwist -1;
+    nSmoothScale    4;
+    errorReduction  0.75;
+    relaxed
+    {
+        maxNonOrtho     75;
+        maxBoundarySkewness 20;
+        maxInternalSkewness 4;
+        maxConcave      80;
+        minVol          1e-30;
+        minTetQuality   -1e+30;
+        minArea         -1;
+        minTwist        0.01;
+        minDeterminant  0.001;
+        minFaceWeight   0.01;
+        minVolRatio     0.01;
+        minTriangleTwist -1;
+    }
+}
+
+
+
+Merging all faces of a cell
+---------------------------
+    - which are on the same patch
+    - which make an angle < 5 degrees (cos:0.9961947)
+    - as long as the resulting face doesn't become concave by more than 90 degrees
+      (0=straight, 180=fully concave)
+
+Merging 0 sets of faces.
+
+No faces merged ...
+
+Merging all points on surface that
+- are used by only two boundary faces and
+- make an angle with a cosine of more than 0.9961947.
+
+No straight edges simplified and no points removed ...
+
+Checking mesh manifoldness ...
+
+Checking initial mesh ...
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Detected 0 illegal faces (concave, zero area or negative cell pyramid volume)
+
+Before layer addition : cells:3091470  faces:9374345  points:3192137  unbalance:0.0095598534
+Ideal layer addition : cells:3752250  unbalance:0.062709574
+
+Duplicating 0 points on faceZones of type boundary
+
+Handling points with inconsistent layer specification ...
+dupNonManifoldPoints : Found : 0 non-manifold points (out of 3307619)
+
+Handling points with inconsistent layer specification ...
+
+Handling non-manifold points ...
+
+Checking patch manifoldness ...
+Outside of local patch is multiply connected across edges or points at 0 points.
+Set displacement to zero for all 0 non-manifold points
+
+Handling feature edges (angle < 180) ...
+
+Handling cells with warped patch faces ...
+Set displacement to zero on 0 warped faces since layer would be > 0.5 of the size of the bounding box.
+
+patch      faces    layers avg thickness[m]
+                           near-wall overall
+-----      -----    ------ --------- -------
+bottomWall 66078    10     0.000408  0.0106  
+
+
+Outer iteration : 0
+-------------------
+
+Adding in total 0 inter-processor patches to handle extrusion of non-manifold processor boundaries.
+Selecting externalDisplacementMeshMover displacementMedialAxis
+displacementMedialAxis : Calculating distance to Medial Axis ...
+fieldSmoother : Smoothing normals ...
+    Iteration 0   residual 9.3034334e-18
+displacementMedialAxis : Inserting points on patch inlet if angle to nearest layer patch > 30 degrees.
+displacementMedialAxis : Inserting points on patch outlet if angle to nearest layer patch > 30 degrees.
+displacementMedialAxis : Inserting points on patch topSym if angle to nearest layer patch > 30 degrees.
+displacementMedialAxis : Inserting points on patch leftSym if angle to nearest layer patch > 30 degrees.
+displacementMedialAxis : Inserting points on patch rightSym if angle to nearest layer patch > 30 degrees.
+fieldSmoother : Smoothing normals in interior ...
+    Iteration 0   residual 1.8368672e-18
+
+Layer addition iteration 0
+--------------------------
+
+Determining displacement for added points according to pointNormal ...
+Detected 0 points with point normal pointing through faces.
+Reset displacement at 0 points to average of surrounding points.
+
+displacementMedialAxis : Smoothing using Medial Axis ...
+displacementMedialAxis : Reducing layer thickness at 0 nodes where thickness to medial axis distance is large 
+displacementMedialAxis : Removing isolated regions ...
+- if partially extruded faces make angle < 180
+- if exclusively surrounded by non-extruded faces
+displacementMedialAxis : Number of isolated points extrusion stopped : 0
+fieldSmoother : Smoothing field ...
+    Iteration 0   residual 6.9175619e-06
+displacementMedialAxis : Moving mesh ...
+displacementMedialAxis : Iteration 0
+Moving mesh using displacement scaling : min:1  max:1
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+displacementMedialAxis : Successfully moved mesh
+displacementMedialAxis : Finished moving mesh ...
+truncateDisplacement : Unextruded 0 faces due to non-consecutive vertices being extruded.
+truncateDisplacement : Unextruded 0 faces due to stringed edges with inconsistent extrusion.
+
+Setting up information for layer truncation ...
+Detected 0 baffles across faceZones of type internal
+
+
+Checking mesh with layer ...
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Detected 0 illegal faces (concave, zero area or negative cell pyramid volume)
+Extruding 66078 out of 66078 faces (100%). Removed extrusion at 0 faces.
+Added 660780 out of 660780 cells (100%).
+Edge intersection testing:
+    Number of edges             : 11363215
+    Number of edges to retest   : 0
+    Number of intersected edges : 0
+Mesh with layers : cells:3752250  faces:11363215  points:3859457  unbalance:0.062709574
+
+patch      faces        layers        overall thickness
+                    target   mesh     [m]       [%]
+-----      -----    -----    ----     ---       ---
+bottomWall 66078    10       10       0.0105    99.5    
+
+
+Doing final balancing
+---------------------
+
+Writing 660780 added cells to cellSet addedCells
+Writing 594061 faces inside added layer to faceSet layerFaces
+
+Writing fields with layer information:
+    nSurfaceLayers    : actual number of layers
+    thickness         : overall layer thickness
+    thicknessFraction : overall layer thickness (fraction of desired thickness)
+
+Layer mesh : cells:3752250  faces:11363215  points:3859457  unbalance:0.010960357
+Cells per refinement level:
+    0	568986
+    1	1204896
+    2	1978368
+Writing mesh to time constant
+Wrote mesh in = 0.15 s.
+Layers added in = 11.77 s.
+Checking final mesh ...
+Checking faces in error :
+    non-orthogonality > 65  degrees                        : 0
+    faces with face pyramid volume < 1e-13                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 80  degrees                     : 0
+    faces with skewness > 4   (internal) or 20  (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.01      : 0
+    faces with face twist < 0.02                           : 0
+    faces on cells with determinant < 0.001                : 0
+Finished meshing without any errors
+Finished meshing in = 66.31 s.
+End
+
+Finalising parallel run
+
+========================================
+ Reconstructing parallel mesh
+========================================
+  Running: reconstructParMesh -constant
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : reconstructParMesh -constant
+Date   : May 02 2026
+Time   : 11:10:31
+Host   : rc13612
+PID    : 3300588
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Merge individual processor meshes back into one master mesh.
+Use if the original master mesh has been deleted or the processor meshes
+have been modified (topology change).
+This tool will write the resulting mesh to a new time step and construct
+xxxxProcAddressing files in the processor meshes so reconstructPar can be
+used to regenerate the fields on the master mesh.
+
+Not well tested & use at your own risk!
+
+Merge assuming correct, fully matched procBoundaries.
+
+Found 16 processor directories
+    Reading database "MeshBirthNewMontrealE/processor0"
+    Reading database "MeshBirthNewMontrealE/processor1"
+    Reading database "MeshBirthNewMontrealE/processor2"
+    Reading database "MeshBirthNewMontrealE/processor3"
+    Reading database "MeshBirthNewMontrealE/processor4"
+    Reading database "MeshBirthNewMontrealE/processor5"
+    Reading database "MeshBirthNewMontrealE/processor6"
+    Reading database "MeshBirthNewMontrealE/processor7"
+    Reading database "MeshBirthNewMontrealE/processor8"
+    Reading database "MeshBirthNewMontrealE/processor9"
+    Reading database "MeshBirthNewMontrealE/processor10"
+    Reading database "MeshBirthNewMontrealE/processor11"
+    Reading database "MeshBirthNewMontrealE/processor12"
+    Reading database "MeshBirthNewMontrealE/processor13"
+    Reading database "MeshBirthNewMontrealE/processor14"
+    Reading database "MeshBirthNewMontrealE/processor15"
+
+Time = constant
+
+
+Writing merged mesh to "constant/polyMesh"
+
+Reconstructing addressing from processor meshes to the newly reconstructed mesh
+
+Processor 0
+Read processor mesh: "MeshBirthNewMontrealE/processor0"
+Writing addressing : "MeshBirthNewMontrealE/processor0/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 1
+Read processor mesh: "MeshBirthNewMontrealE/processor1"
+Writing addressing : "MeshBirthNewMontrealE/processor1/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 2
+Read processor mesh: "MeshBirthNewMontrealE/processor2"
+Writing addressing : "MeshBirthNewMontrealE/processor2/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 3
+Read processor mesh: "MeshBirthNewMontrealE/processor3"
+Writing addressing : "MeshBirthNewMontrealE/processor3/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 4
+Read processor mesh: "MeshBirthNewMontrealE/processor4"
+Writing addressing : "MeshBirthNewMontrealE/processor4/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 5
+Read processor mesh: "MeshBirthNewMontrealE/processor5"
+Writing addressing : "MeshBirthNewMontrealE/processor5/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 6
+Read processor mesh: "MeshBirthNewMontrealE/processor6"
+Writing addressing : "MeshBirthNewMontrealE/processor6/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 7
+Read processor mesh: "MeshBirthNewMontrealE/processor7"
+Writing addressing : "MeshBirthNewMontrealE/processor7/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 8
+Read processor mesh: "MeshBirthNewMontrealE/processor8"
+Writing addressing : "MeshBirthNewMontrealE/processor8/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 9
+Read processor mesh: "MeshBirthNewMontrealE/processor9"
+Writing addressing : "MeshBirthNewMontrealE/processor9/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 10
+Read processor mesh: "MeshBirthNewMontrealE/processor10"
+Writing addressing : "MeshBirthNewMontrealE/processor10/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 11
+Read processor mesh: "MeshBirthNewMontrealE/processor11"
+Writing addressing : "MeshBirthNewMontrealE/processor11/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 12
+Read processor mesh: "MeshBirthNewMontrealE/processor12"
+Writing addressing : "MeshBirthNewMontrealE/processor12/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 13
+Read processor mesh: "MeshBirthNewMontrealE/processor13"
+Writing addressing : "MeshBirthNewMontrealE/processor13/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 14
+Read processor mesh: "MeshBirthNewMontrealE/processor14"
+Writing addressing : "MeshBirthNewMontrealE/processor14/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 15
+Read processor mesh: "MeshBirthNewMontrealE/processor15"
+Writing addressing : "MeshBirthNewMontrealE/processor15/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+End
+
+
+========================================
+ Step 4/4: Checking mesh quality
+========================================
+  Running: checkMesh -constant
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -constant
+Date   : May 02 2026
+Time   : 11:10:36
+Host   : rc13612
+PID    : 3300838
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = constant
+
+Check mesh...
+
+Time = constant
+
+Mesh stats 
+    points:           3859457
+    faces:            11363215
+    internal faces:   11253617
+    cells:            3752250
+    faces per cell:   6.0275387
+    boundary patches: 6
+    point zones:      1
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     3712064
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     40186
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            6   902
+            7   7260
+            9   32024
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology
+                   inlet     3960     4095  ok (non-closed singly connected)
+                  outlet     3960     4095  ok (non-closed singly connected)
+              bottomWall    66078    66732  ok (non-closed singly connected)
+                  topSym    18000    18291  ok (non-closed singly connected)
+                 leftSym     8800     9045  ok (non-closed singly connected)
+                rightSym     8800     9045  ok (non-closed singly connected)
+                    ".*"   109598   109963      ok (closed singly connected)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+               PointZone  PointsBoundingBox
+            frozenPoints       0(1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking geometry...
+    Overall domain bounding box (-1.1380321e-47 -2.05 -9.2157185e-18) (9.2 2.05 1.6)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-1.586517e-16 -2.9638998e-16 1.5016448e-13) OK.
+    Max cell openness = 3.8309243e-16 OK.
+    Max aspect ratio = 81.999514 OK.
+    Minimum face area = 2.5941358e-06. Maximum face area = 0.0022495742.  Face area magnitudes OK.
+    Min volume = 2.9832562e-08. Max volume = 0.00010105903.  Total volume = 60.352.  Cell volumes OK.
+    Mesh non-orthogonality Max: 29.492763 average: 2.8196235
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 0.43140825 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+
+
+========================================
+ MESH GENERATION COMPLETE
+========================================
+
+  Case directory:  /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+  Mesh location:   constant/polyMesh
+
+  Key quality metrics from checkMesh:
+    points:           3859457
+    faces:            11363215
+    internal faces:   11253617
+    cells:            3752250
+Overall number of cells of each type:
+    Breakdown of polyhedra by number of faces:
+    Overall domain bounding box (-1.1380321e-47 -2.05 -9.2157185e-18) (9.2 2.05 1.6)
+    Max skewness = 0.43140825 OK.
+

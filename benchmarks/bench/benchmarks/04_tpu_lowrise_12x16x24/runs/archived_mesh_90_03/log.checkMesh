@@ -1,0 +1,109 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -case /scratch/potsis/potsis-lab/benchmarks/benchmarks/04_tpu_lowrise_12x16x24/runs/archived_mesh_90_03 -constant -noFunctionObjects
+Date   : Dec 21 2026
+Time   : 19:59:49
+Host   : rc32407
+PID    : 1703613
+I/O    : uncollated
+Case   : /scratch/potsis/potsis-lab/benchmarks/benchmarks/04_tpu_lowrise_12x16x24/runs/archived_mesh_90_03
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = constant
+
+Check mesh...
+
+Time = constant
+
+Mesh stats 
+    points:           2278470
+    faces:            6407721
+    internal faces:   6178902
+    cells:            2064464
+    faces per cell:   6.0967995
+    boundary patches: 8
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     1996734
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     67730
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            6   10378
+            9   49210
+           12   7043
+           15   1079
+           18   20
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology
+                   inlet     8550     8736  ok (non-closed singly connected)
+                  outlet     8550     8736  ok (non-closed singly connected)
+                     lid    13500    13741  ok (non-closed singly connected)
+                      rc    18519    20073  ok (non-closed singly connected)
+                  wallup    14250    14496  ok (non-closed singly connected)
+                walldown    14250    14496  ok (non-closed singly connected)
+                cylinder    57600    57697  ok (non-closed singly connected)
+                     iuc    93600    94250  ok (non-closed singly connected)
+                    ".*"   228819   229441      ok (closed singly connected)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0 0 0) (2 1.8 0.5)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-4.0821551e-15 -2.3824318e-15 -1.8224395e-14) OK.
+    Max cell openness = 4.0650518e-16 OK.
+    Max aspect ratio = 145.65098 OK.
+    Minimum face area = 1.9887492e-08. Maximum face area = 0.00027652795.  Face area magnitudes OK.
+    Min volume = 2.3240473e-11. Max volume = 3.5752952e-06.  Total volume = 1.7980565.  Cell volumes OK.
+    Mesh non-orthogonality Max: 79.753115 average: 6.1749177
+   *Number of severely non-orthogonal (> 70 degrees) faces: 13196.
+    Non-orthogonality check OK.
+  <<Writing 13196 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+ ***Max skewness = 21.947073, 989 highly skew faces detected which may impair the quality of the results
+  <<Writing 989 skew faces to set skewFaces
+    Coupled point location match (average 0) OK.
+
+Failed 1 mesh checks.
+
+End
+

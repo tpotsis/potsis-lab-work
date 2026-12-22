@@ -1,0 +1,2650 @@
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Contents lists available at ScienceDirect
+
+Journal of Wind Engineering & Industrial Aerodynamics
+journal homepage: www.elsevier.com/locate/jweia
+
+Computational wind engineering: 30 years of research progress in building
+structures and environment
+Theodore Potsis a, *, Yoshihide Tominaga b, Ted Stathopoulos a
+a
+b
+
+Department of Building, Civil and Environmental Engineering, Concordia University, Montreal, QC, H3G 1M8, Canada
+Wind and Fluid Engineering Research Center, Niigata Institute of Technology, 1719 Fujihashi, Kashiwazaki, Japan
+
+A R T I C L E I N F O
+
+A B S T R A C T
+
+Keywords:
+CFD
+Wind loads
+Environmental wind engineering
+Computational wind engineering
+Structural wind engineering
+
+The paper reviews the evolution of computational wind engineering from environmental and structural per­
+spectives, since the inaugural conference of computational wind engineering held in Tokyo 30 years ago (CWE
+92). The progress in computational methodologies and important aspects for accurate analysis are discussed. As a
+groundwork for the application of computational fluid dynamics (CFD) to various environmental issues, the
+importance of accurate modeling of atmospheric boundary layer, urban boundary layer, and urban canopy layer
+is pronounced. Environmental applications refer to urban micro-climate, pedestrian level wind, near-field
+pollutant dispersion, natural and urban ventilation, urban wind energy and snow/sand erosion and accumula­
+tion. Structural applications refer to wind loading on low- and high-rise buildings, including wind directionality.
+The most seminal contributions are examined, and their results are presented. It becomes clear that the engi­
+neering community has gained more benefits from environmental than structural computational wind engi­
+neering applications, mainly due to the usually less demanding computational needs for the former. Future
+challenges in CFD applications are thoroughly discussed and the need to bridge the gap between environmental
+and structural applications is highlighted.
+
+1. Introduction
+Over the past 30 years, following the pioneering Computational
+Wind Engineering conference in Tokyo in 1992 (CWE92) organized by
+Prof. Shuzo Murakami, the so-called father of Computational Wind En­
+gineering (CWE), the use of Computational Fluid Dynamics (CFD) has
+rapidly expanded in both scientific research and practical applications.
+This is due, first, to improvement of computational power, which have
+made it possible to perform large-demand calculations in less time.
+Second, the spread of commercial and open-source CFD codes has
+lowered the barriers to entry into these topics for the users and made it
+easier to cooperate with other software such as computer aided design
+(CAD) and geographic information systems (GIS).
+As stated in the definition of wind engineering (Cermak, 1975), the
+chaotic nature of the wind flow can be translated in physical terms by
+the large range of length and time scales, in which the various vortexes
+fluctuate and interact with each other and solid surfaces. The compu­
+tational and analytical understanding of this interaction with humans
+and their works in the atmospheric boundary layer (ABL) has been the
+subject of research of CWE for the past three decades, for environmental
+
+and structural applications in building engineering. Depicting the
+interaction of this wide range of scales in the CFD environment has
+proven challenging, although important milestones have already been
+reached.
+There have been many excellent review papers on CWE in the past
+three decades (Murakami, 1990, 1993, 1997; Stathopoulos, 1997, 2002;
+Tamura, 1999, 2008; Mochida et al., 2008, 2011; Fernando et al., 2010;
+Fernando, 2010; Barlow, 2013, 2014; Blocken, 2014, 2015; Daniels and
+Xie, 2022). Murakami (1990) firstly presented the concept of CWE and
+reviewed its state of the art. Murakami (1997) outlined the difficulties in
+modelling wind flows in the atmosphere with CFD, compared various
+turbulence models and concluded that Large Eddy Simulation (LES) will
+focus the attention of researchers in the future of CWE. Stathopoulos
+(1997) compared various computational assumptions and correspond­
+ing results regarding structural loads on building envelopes and
+concluded that the imminent future target should be to express correct
+the turbulent features and that CFD and experiments should be run in
+parallel, but the final decision of design must be based on the later.
+Tamura (1999) discussed various CFD techniques for the aeroelastic
+behaviour of cylinder type-structures and concluded that their reliability
+
+* Corresponding author.
+E-mail address: theodore.potsis@concordia.ca (T. Potsis).
+https://doi.org/10.1016/j.jweia.2023.105346
+Received 4 November 2022; Received in revised form 8 February 2023; Accepted 9 February 2023
+Available online 24 February 2023
+0167-6105/© 2023 Elsevier Ltd. All rights reserved.
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+is sufficient. Tamura (2008) revised the status of the field in terms of
+wind effects on buildings, velocities affected by a 3D hill, wind config­
+uration in cities, environmental applications, and combined methods
+with meso-scale meteorological models. As conclusions, the study
+mentioned the problems in estimating peak forces on building enve­
+lopes, gust velocities in various terrains and concentration fluctuation in
+the dispersion of hazardous gases. Also, the study concluded that LES is
+expected to be free from the wind tunnel techniques and be introduced
+as an independent and powerful tool. Fernando (2010) reviewed the
+dynamics of airflows intrinsic to urban areas in complex terrain by
+employing idealized flow configurations to illustrate fundamental pro­
+cesses. Barlow (2014) reviewed the progress made in studies of the
+urban boundary layer (UBL) in terms of a conceptual framework span­
+ning microscale to mesoscale determinations of UBL structure and
+evolution. Blocken (2014) extensively reviewed the CWE development
+from the perspective of a 50-year anniversary. Daniels and Xie (2022)
+conducted an overview of LES applications on slender structures with
+focus on inflow generation methods for isolated high-rise buildings and
+bridge decks. The improvement of the numerical methods in the last
+decade for these applications is clear, although the authors mention the
+increasing need for best practice guidelines with LES and the necessity of
+experiments to validate/complement numerical results.
+In most of these review papers, it is not explicitly distinguished
+whether CFD was applied to structural or environmental problems, or
+only one aspect was addressed. However, the requirements of practical
+use of CFD in the environmental field and those in the structural field are
+very different. In the case of environmental problems, most of the
+required information about the wind flow can be obtained from the
+time-averaged quantities, whereas in the case of structural problems,
+time-averaged values alone are not sufficient, and information on
+instantaneous (peak) values is often indispensable. This directly leads to
+the choice of turbulence modelling approach as discussed later.
+On the other hand, recent advances in computing power are
+removing the barriers between the environmental and structural meth­
+odologies. Therefore, the authors believe that discussing structural and
+environmental issues separately is not beneficial for the further devel­
+opment of CWE; rather, the time has come to integrate the findings of
+both. For this purpose, this paper reviews the progress of CWE over the
+past 30 years from the perspective of environmental and structural
+problems, respectively, and attempts to discuss the direction of future
+development. This review paper is unique and will contribute to the
+further development of CWE in environmental and structural problems
+of building design in the future.
+The remainder of this paper is organized as follows. The main
+progress in computational approaches and methodologies in CWE are
+overviewed in Section 2. Section 3 reviews the expanding application of
+CWE to environmental issues over the past 30 years. Section 4 reviews
+the development in structural field regarding building height and wind
+directionality. The future perspectives on CFD application to both
+environmental and structural problems are discussed in Section 5. Sec­
+tion 6 summarizes the progress and future perspectives of CWE dis­
+cussed in this paper.
+2. Overview of progress in computational approaches and
+methodologies
+
+implemented into the system: Reynolds (Ensemble)-averaging and
+spatial-averaging. A modeling approach that solves Reynolds-averaged
+N–S equations is called RANS (Reynolds-Averaged N–S equations)
+model. The term of time in the equations is switched off, leading to a
+steady-state analysis (steady RANS), but when the term is switched on,
+unsteady analyses (unsteady RANS) are carried out. Since the Reynolds’
+stresses appear as new unknowns when applying Reynolds-averaging to
+the N–S equations, various models have been proposed to close the
+system of equations as the so-called ‘turbulence closure’ (Ferziger and
+Peric, 2002; Versteeg and Malalasekera, 2007). Although the
+two-equation models such as k-ε and k-ω are well-known for this
+modeling approach, many variations exist in a hierarchical manner.
+One modeling approach that solves grid size-averaged N–S equations
+by filtering techniques is called LES. The mesh size is used as a filter to
+distinguish large and sub-grid scale (SGS) eddies: the latter are modeled,
+whereas the former is directly solved. SGS models are divided into eddy
+viscosity models and velocity gradient models. Amongst the eddy vis­
+cosity the most used ones are the constant-coefficient Smagorinsky
+model (Smagorinsky, 1963) and the dynamic Smagorinsky (Germano
+et al., 1991). In the velocity gradient models, the Wall Adaptive Local
+Eddy-viscosity (WALE) model (Nicoud and Ducros, 1999) has been
+implemented in many works referenced in this paper.
+Starting with the work of Murakami et al. (1990), comparisons be­
+tween LES and RANS have been made on various subjects over the past
+30 years (e.g. Murakami et al., 1992; Murakami, 1993; Murakami et al.,
+1996; Rodi, 1997; Cheng et al., 2003; Tominaga et al., 2008a; Blocken
+et al., 2011; Caciolo et al., 2012; Chew et al., 2018; Blocken, 2018;
+Zhang et al., 2020; Vita et al., 2020). RANS equations model all turbu­
+lent fluctuations; therefore, the model provides only ensemble-averaged
+values, which are usually time-averaged, but it is simple to use,
+computationally affordable, and economical (Hanjalic, 2005). On the
+other hand, LES models only the fluctuations smaller than the grid scale,
+thus the spatial and temporal resolutions must be very fine, resulting in
+high computational cost (e.g. Blocken, 2015). Of course, LES has the
+advantage of obtaining instantaneous values of pressure and velocity
+because it directly calculates wind velocity fluctuations. This is essential
+with respect to its application to structural problems. It should be noted,
+however, that even in predicting the mean flow field, RANS, especially
+steady-RANS, have some shortcomings: the RANS tends to predict a
+wider and stronger recirculation flow in the wake region behind the
+building, although it gives relatively good predictions for the strong
+velocity region. This is because the steady-RANS cannot predict
+large-scale unsteady fluctuations such as the Karman vortex, therefore
+underestimates the momentum mixing behind buildings (Tominaga
+et al., 2008a). This shortcoming in the mean flow prediction by
+steady-RANS for the weak velocity region has been recognized for the
+past decades. Numerous examples of investigating the impacts of tur­
+bulence models in RANS simulations have been reported for a variety of
+flow fields (e.g. Mochida et al., 2002; Tominaga and Stathopoulos, 2009;
+Elkhoury, 2016; Moen et al., 2019). Calibration of the coefficients in the
+RANS turbulence models has also been proposed (e.g. Guillas et al.,
+2014; Gimenez and Bre, 2019; Shirzadi et al., 2020c). However, the
+current consensus is that individual sensitivity studies are necessary
+because it is difficult to generalize these results to various types of flow
+fields.
+
+2.1. Choice of turbulence models
+
+2.2. Modeling of atmospheric boundary layers (ABL)
+
+Since the beginning of CWE, one of the main concerns for researchers
+has been the appropriate choice of turbulence models. It is necessary to
+understand the characteristics and limitations of each turbulence model
+before selecting an appropriate one. Direct Numerical Simulation (DNS)
+that solves Navier-Stokes (N–S) equations directly, is the most accurate
+approach; however, its computational burden is unreachable, even from
+the most modern High-Performance Computing clusters. Therefore, two
+paths can be chosen based on the averaging technique that is
+
+In the lower atmosphere abutting Earth’s surface, heat, momentum,
+and mass fluxes are controlled by the ground, i.e., by the ABL. Factitious
+elements and anthropogenic forcing cause the ABL over urban areas,
+called the UBL (Fernando, 2010). Buildings and other components
+within urban areas form an urban canopy layer (UCL). Fig. 1 illustrates
+these names and relationships. The modeling and parameterisation over
+these boundary layers have been comprehensively reviewed in Fer­
+nando et al. (2010), Fernando (2010), and Barlow (2013, 2014). In
+2
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Although the above investigations were considered for RANS, the
+setting of inflow boundary conditions for LES are even more challenging
+because of the need to provide fluctuating velocity field varying in time
+and space. These difficulties turned the attention of the community to
+the inlet conditions in the last decades since they are directly related
+with reducing the computational effort while achieving accurate results
+for the velocity and pressure distributions. In the paper of Lund et al.
+(1998) the recycling techniques were first introduced, based on a pre­
+cursor analysis in an empty computational domain, where the flow
+recirculates from inlet to outlet, until the target statistics are achieved.
+The time series of the velocity field are extracted from a plane and
+re-introduced as inlet conditions in the main analysis, where the
+building resides. This technique provided essential information to the
+field regarding the difficulties in capturing the appropriate fluctuating
+values by recirculating the flow. These findings defined dramatically the
+trajectory of the subsequence research since many works have attemp­
+ted to solve these issues and used recycling methods as a benchmark. At
+the same time, attention was turned into synthetic methods to define the
+inlet boundary and the necessary velocity fluctuations, as to overcome
+the problems of generalizing the recycling approach. The Random Flow
+Generator (RFG) technique was the first introducing the concept of
+synthetic turbulence generation (Kondo et al., 1997). In this case a
+summation of sinusoidal waves with a range of amplitudes, frequencies
+and phase shifts is used to generate the velocity time series. Great im­
+provements of this method were achieved afterwards by introducing the
+correct spectral representation at the inlet plane, making it appropriate
+for ABL flows (Smirnov et al., 2001; Castro and Paz, 2013; Aboshosha
+et al., 2015b; Yu et al., 2018; Patruno and Ricci, 2018; Bervida et al.,
+2020; Melaku and Bitsuamlak, 2021). Another technique was proposed
+by super-positioning natural vortices into the mean velocity (Jarrin
+et al., 2006). Results of the method indicated that although the velocity
+statistics are achieved, the pressure fluctuations on the building enve­
+lope were unphysical until a divergent-free criterion was included
+(Poletto et al., 2013; Yan and Li, 2015). The method was further
+improved by introducing the multi-scale eddy approach (Luo et al.,
+2017). Also, Digital Filtering methods were investigated in order to
+synthetically generate turbulence (Klein et al., 2003). The principal
+work is to filter random data and superimpose them on the mean values
+of the flow field. The methodology was later improved by introducing
+mass flow correction and divergent free condition (Kim et al., 2013);
+assumptions that were further investigated later by Patruno and de
+Miranda (2020).
+
+Fig. 1. Sketch of the urban boundary-layer structure indicating the various sublayers and their names (from Rotach et al., 2005; modified after Oke, 1987;
+Piringer et al., 2007).
+
+many CWE applications, the UCL is resolved and simulated directly,
+while the properties of ABL and UBL are set as boundary conditions.
+Needless to say, when reproducing various environmental and structural
+phenomena occurring at the building scale, it is important to accurately
+predict the ABL and UBL at larger scales. In addition, the UCLs of areas
+outside of the analyzed area must be properly modeled. Barlow (2014)
+suggested the structure is determined not only by urban surface char­
+acteristics but also by mesoscale thermal circulations, referring to a scale
+of 10–100 km, and by day with weak synoptic forcing (i.e., low wind,
+sunny conditions) buoyant up-draughts over the hotter urban surface
+can induce an urban thermal circulation. That is to say, the appropriate
+modeling of ABL/UBL/UCL can be the groundwork to accurately model
+winds on flat terrains as well as on complex areas for a large spectrum of
+topics in CWE. Meteorological research dealing with ABL/UBL/UCL and
+engineering research dealing directly with the building scales have
+developed separately, but over the past 30 years the barriers between
+the two research fields have become smaller. Some studies of coupling
+micro-scale CFD with mesoscale analysis using regional scale models
+have been reported. It is expected that research results from different
+research fields will be cross-referenced and revitalized in the future.
+The traditional modeling of ABL or UBL in wind engineering has
+been based on the power or logarithmic laws of the mean wind speed
+profiles both experimentally and numerically (Davenport, 1960). One of
+the major changes in the last 30 years is the gained attention to the
+horizontal homogeneity of the ABL over the computational domain in
+CWE simulations. Richards and Hoxey (1993) firstly pointed out that the
+inflow boundary condition and the turbulence model should be consis­
+tent for homogeneous boundary layer flow. Later, Blocken et al. (2007)
+clarified the relationship between the sand-grain roughness wall func­
+tions and the horizontal homogeneity, and these findings has been
+extended and sophisticated by the several follow-up studies (Yang et al.,
+2009; Gorlé et al., 2009; Richards and Norris, 2011; Parente et al.,
+2011).
+
+2.3. Verification, validation, and best practice guidelines
+Over the past 30 years, the recognition that the verification and
+validation processes are prerequisites for CFD simulations has propa­
+gated. The fundamental strategy of verification relies on the identifica­
+tion and quantification of the error in the computational model and its
+solutions. On the other hand, the fundamental strategy of validation is to
+assess how accurately the computational results compare with the
+experimental data, with quantified error and uncertainty estimates for
+both (Oberkampf and Trucano, 2002; Oberkampf et al., 2004). In other
+words, validation is the process of determining the degree to which a
+model accurately represents the real world regarding the intended uses
+of the model (AIAA, 1998). In order to perform high-quality validations
+and uncertainty evaluations of CFD simulations, reliable experimental
+data are indispensable. Moreover, it should be noted that the validation
+of LES results is not as straightforward as that for models based on RANS,
+as addressed by Harms et al. (2011). For LES, validation procedures are
+complicated because comparisons must be based not only on mean
+quantities but also on the frequency distributions of statistically repre­
+sentative ensembles of results. Hertwig et al. (2011) proposed and
+applied a novel validation strategy for LES, consisting of a multilevel
+hierarchy of comparative analysis methods, in which not only low-order
+statistical moments but also higher-order eddy statistics and structural
+3
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+turbulence information are compared.
+During the last 30 years, quantitative evaluation of CFD performance
+using validation metrics has become established (Robins et al., 2000;
+Schatzmann et al., 2010; Di Sabatino et al., 2011). In order to perform
+such quantitative evaluations, reliable and high-resolution measure­
+ment results are required. In that sense, an advance in the last 30 years is
+the availability of open database of experimental results for benchmark
+cases for CFD validation. In the environmental field, there are database
+by AIJ (Yoshie et al., 2007; Architectural Institute of Japan, 2016) and
+the university of Hamburg (CEDVAL, 2006). In the structural field, da­
+tabases generated by the University of Western Ontario (NIST, 2003)
+and Tokyo Polytechnic University (TPU, 2013) are available. For more
+general industrial applications, QNET-CFD, which was developed under
+the European Union R&D program, is available (Hirsch, 2006). It would
+be important to disclose the measurement database, by including details
+such as experimental conditions and measurement uncertainty.
+Best practice guidelines to assist in achieving high-quality CFD
+simulations have established for these decades. They provide relevant
+information on the most important credibility issues, especially
+regarding the most common sources of errors and uncertainties in CFD,
+e.g. Menter et al. (2002); Casey, M. and Wintergerste (2000). For urban
+wind environment applications, best practice guidelines have been
+proposed as verification and validation processes for CFD, intended for
+the prediction of wind field around buildings in 2000s.
+In Europe, as an activity in COST (European Cooperation in Science
+and Technology), Action C14 – Impact of wind and storm on city life and
+built environment was launched in 2000 to evaluate and quantify wind
+effects in dense urban areas with a European wind climate with a view to
+improving the quality of the urban environment and mitigating
+
+windstorm impacts and reducing wind induced failure. Working group
+(WG) 2 in the action reviewed and summarized the results from pub­
+lished relevant simulation of CFD applied in urban wind environment.
+As a result of these activities, recommendations for the application of
+CFD to wind environment prediction in urban areas were compiled
+(Franke et al., 2004). Later, this was extended to the COST guideline
+‘Best practice guideline for the CFD simulation of flows in the urban
+environment’ (Franke et al., 2007, 2011).
+In Japan, the Architectural Institute of Japan (AIJ), established a WG
+to summarize the important points to be considered and clarify the
+application range when applying CFD to prediction of pedestrian wind
+environment in 1997. Researchers from universities and private con­
+struction companies joined the project. The WG carried out original
+benchmark tests to investigate the influence of many kinds of compu­
+tational conditions for various flow fields. The configurations for the
+benchmark tests are shown in Fig. 2. These results were compiled into a
+guidebook written in Japanese and published in 2007. It also included
+these computational results obtained by the WG and their calculation
+conditions. The guidelines were also published as a peer-reviewed paper
+(Tominaga et al., 2008b). The computational results for the benchmark
+tests were summarized in Yoshie et al. (2007), and later have been
+translated into English and published (AIJ, 2016).
+The existing guidelines (AIJ, COST) focus mainly on steady-RANS
+simulations. This contributed significantly to the expansion of the CFD
+in wind environment simulations. The steady-RANS is highly advanta­
+geous in terms of its robustness and computational cost. As already
+mentioned, steady-RANS does not cause much of a problem if only
+strong pedestrian winds are predicted, however, especially in the lowwind region, inherent limitation of steady-RANS simulations has been
+
+Fig. 2. AIJ benchmark tests for various flow fields (Tominaga et al., 2008b).
+4
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+pointed out. In terms of comprehensive wind environment assessment,
+there are high expectations for the use of LES. Gousseau et al. (2013)
+performed quality studies on external wind flow around an isolated
+building based on several influencing factors in LES. Currently, some
+individual sensitivity studies have been done extensively (Ikegaya et al.,
+2019; Okaze et al., 2021), but there is no comprehensive guideline. The
+establishment of appropriate best practice guidelines for LES for
+pedestrian wind environment problem is required.
+Furthermore, general best practice advice has been presented by
+Blocken and Gualtieri (2012) for environmental fluid mechanics.
+Blocken (2015) also provides ten tips and tricks for accurate and reliable
+application of CFD simulations to urban physics. Although these
+guidelines are effective for the correct prediction of the flow field, which
+is required as a prior condition for all environmental problem, they
+should include the requirements of modeling for mass and heat transport
+equations and sensitivities to computational parameters. While the
+abovementioned guidelines focus mainly on steady-RANS simulations,
+the establishment of appropriate practical guidelines for LES is also
+actively underway. Furthermore, additional recommendations that are
+specific to various environmental problem are required.
+Regarding structural applications, standardized procedures via LES
+have been proposed in terms of benchmarking pressures on building
+envelopes of low- and high-rise structures. The first endeavour (Tamura
+et al., 2008) is based on the procedures and findings of Nozawa and
+Tamura (2002) and Nozawa (2003). Lately, a standard CFD procedure
+was proposed (Thordal et al., 2020) for the CAARC high-rise building,
+based on the digital wind tunnel approach. Results regarding the peak
+structural response were improved when compared with previous
+practical proposals by Elshaer et al. (2016) and Ricci et al. (2018). It is
+worth noting that the state-of-the-art lacks a generalized procedure for
+peak load estimation in computational domains that respects the limits
+of computational resources and complexity for practical use. Therefore,
+design for wind loads via CFD is not permitted in most code provisions
+worldwide. On the other hand, results from applications of practical
+guidelines of CFD can be included in the final design decisions for
+environmental problems.
+
+rapid spread of CFD application in the pedestrian level wind environ­
+ment over the past 20 years.
+Future issues to be considered in this area include the following.
+First, it should be noted that the different outputs and level of analysis
+that can be obtained by LES than RANS. While the RANS simulations
+mainly provide a mean wind field, the LES simulations can directly
+provide the gust values. This could yield more sophisticated information
+for pedestrian wind environment assessment. However, there are still
+few studies on this issue except for Vita et al. (2020) and Shirzadi and
+Tominaga (2022). Second, modeling of vegetation, which is often used
+to improve the mechanical and thermal (wind) comfort on pedestrians.
+Trees mechanically weaken the wind and thus worsen the wind comfort
+at least in summer. On the other hand, they can improve thermal com­
+fort by lowering the air temperature through the evapotranspiration. It
+is important to evaluate these effects comprehensively (e.g. Hong and
+Lin, 2015; Buccolieri et al., 2018; Kang et al., 2020). Third is the geo­
+metrical/architectural modifications/simplifications to improve the
+wind comfort. This is an issue that has traditionally been investigated by
+many studies worldwide in the wind tunnel experiments (e.g. Jamieson
+et al., 1992; Uematsu et al., 1992; Tsang et al., 2012), but CFD allows for
+a more multifaceted and efficient study (e.g. Zhang et al., 2018; Mittal
+et al., 2019; van Druenen et al., 2019).
+3.2. Near-field pollutant dispersion
+Outdoor air pollution is a major environmental problem. In the built
+environment, both the outdoor exposure of pedestrians and the indoor
+exposure of building inhabitants to airborne pollutants are of interest
+(Blocken et al., 2013). The dispersion scales for pollutants in these cases
+are rather small, comprising the vicinity of the building group within a
+few hundred meters of the source, as opposed to a region of impact over
+the neighborhood scale (Carpentieri, 2013). Such dispersion processes
+are called “near-field” pollutant dispersion in distinction from far-field
+dispersion. The properties of near-field dispersion are significantly
+different from those of far-field dispersion, in which horizontal motion
+prevails over vertical motion and the influence of individual buildings
+on the dispersion field is small (Pasquill and Smith, 1983). Near-field
+pollutant dispersion concerns the local plume behavior for scales of in­
+dividual buildings (Meroney, 1990; Lateb et al., 2015). Because
+near-field pollutant dispersion involves the interaction of the plume
+with flow fields perturbed by building obstacles and the oncoming at­
+mospheric boundary layer, such a phenomenon should be observed at
+different spatiotemporal scales, like mesoscale and microscale (Orlanski,
+1975). The superiority of CFD with respect to wind tunnel experiments
+in such phenomena is clear and has been actively studied over the past
+30 years. The progress of the CFD technique on the pollutant dispersion
+modeling has been reviewed in detail by Blocken et al. (2011); Tomi­
+naga and Stathopoulos (2013); Lateb et al. (2015); Meroney (2016);
+Tominaga and Stathopoulos (2016).
+One of the most notable changes over the past 30 years is the shift in
+the evaluation of the prediction accuracy from qualitative to quantita­
+tive in this topic. A particularly significant development is to clarify the
+strengthen and weakness of turbulence models in pollution dispersion
+applications.The standard k-ϵ model (SKE) (Launder and Spalding,
+1972) has been widely used and it is well known for its robustness,
+economy, and reasonable accuracy for a wide range of turbulent flows.
+However, it has been pointed out that SKE has an inherent shortcoming
+for the flow around bluff bodies, e.g. Murakami et al. (1990, 1992).
+Several variants have been introduced and confirmed to improve the
+performance of the model, e.g. the Renormalization Group (RNG) k-ε
+(Yakhot et al., 1992), Realizable k-ε (Shih et al., 1995), and the k-ω shear
+stress transport (SST) model (Menter, 1997). Fig. 3 illustrates the results
+of mean concentration distributions by CFD with two types of k-ϵ models
+(SKE and RNG k-ϵ) and experimental measurements (Li and Meroney,
+1983) on the roof and wall surfaces of a cubic building with a downwind
+vent location (Tominaga and Stathopoulos, 2009). Because most of the
+
+3. Environmental wind engineering
+Despite its shortcoming, steady-RANS is the main tool used for most
+of the environmental applications. To better depict the range of as­
+sumptions and their practical use, applications of pedestrian level wind
+environment, near-field pollutant dispersion, natural ventilation, urban
+ventilation, urban wind energy, snow/sand erosion and accumulation
+have been addressed.
+3.1. Pedestrian level wind environment
+Modification of building geometries affects the surrounding wind
+environment, and the changes of wind flow strongly affect pedestrian
+safety and comfort, especially around high-rise buildings. Prediction of
+the pedestrian wind environment is a traditional topic in wind engi­
+neering and has been actively studied since the 1970s. Numerous studies
+have been accumulated through research using wind tunnel experiments
+(Lawson, 1978; Isyumov and Davenport, 1975; Murakami et al., 1979).
+While the wind tunnel experiments are limited in the number of mea­
+surement points and components due to the constraints of the mea­
+surement instruments, CFD has the great advantage of being able to
+capture the three-dimensional distributions of wind velocity with high
+resolution. Moreover, RANS is known to be generally accurate in pre­
+dicting average wind velocities in high speed regions. As a result, RANS
+models are now widely used for such subject. Extrapolating the state­
+ment by the late Joel H. Ferziger (1990), pedestrian wind comfort is one
+of the few topics in wind engineering where nature is kind to us con­
+cerning turbulent flows (Blocken, 2014). The establishment of the
+aforementioned best practice guidelines has been a major factor in the
+5
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+effect of the large-scale velocity fluctuations behind the building
+(Tominaga et al., 2008a). Tominaga and Stathopoulos (2010) compared
+the capability of steady-RANS (RNG k-ε) and LES to model plume
+dispersion around a cubic building. Fig. 4 shows the distribution of
+time-averaged concentration on the centerline of the roof and walls for a
+central roof vent release case. In the streamwise direction, the values of
+normalized concentration K given by LES are smaller than those given by
+RNG. However, in the lateral direction, the LES values are much higher
+than the RNG values and are closer to the experimental data. In general,
+the distributions of K obtained by LES exhibit very good agreement.
+These results are caused by larger lateral turbulence diffusion obtained
+by LES in comparison with RNG. As shown in Fig. 4, for cases in which
+advection effects are more prominent than those of diffusion, results
+obtained by steady-RANS are usually acceptable, while an appropriate
+turbulence model is selected. However, in cases where diffusion effects
+by large-scale coherent fluctuations around buildings, such as vortex
+shedding, are dominant, steady-RANS significantly underestimates the
+pollutant diffusion. Such a tendency was more clearly visualized by
+Gousseau et al. (2011b). Fig. 5 illustrates the predicted results of
+pollutant dispersion by steady-RANS with RNG k-ε and LES from a stack
+located immediately downstream of an isolated rectangular building.
+The average and instantaneous shapes of the plume are symbolized by
+the iso-surface K = 1, where K is the non-dimensional pollutant con­
+centration. Because of large-scale fluctuations behind the building, as
+seen in the instantaneous plume shape (Fig. 5c), LES predicts that the
+average plume shape is shifted downwards and spread laterally
+(Fig. 5b), whereas RANS (RNG k-ϵ) predicts it to extend farther down­
+stream without significant disturbances by the presence of the building
+(Fig. 5a). The superiority of LES for such problem is obvious, and its
+application is expanding. Ai and Mak (2015) investigated the factors
+influencing LES modeling of flow and dispersion around isolated
+buildings. Such findings should be further accumulated.
+As one of the goals of pollutant distribution modeling is to predict
+pollutant dispersion in actual urban environments, evaluation studies of
+dispersion around actual complex of buildings is critical. To date, many
+CFD studies that resolve individual buildings in urban areas predicted
+the pollutant dispersion using RANS or LES (Gousseau et al., 2011a,
+Blocken et al., 2016; Jeanjean et al., 2017; Tseng et al., 2006; Patnaik
+et al., 2007; Xie and Castro, 2009; Xie, 2011, Liu et al., 2011; Gousseau
+et al., 2015; Nakayama et al., 2013). The aforementioned advantages of
+CFD make it possible to consider efficient countermeasures and coun­
+terproposals to design problems for actual complex urban configura­
+tions. Blocken et al. (2016) performed a preliminary assessment of the
+
+Fig. 3. Contours of dimensionless concentration K on roof surface, obtained by
+experiments and CFD (downwind roof vent release) (Tominaga and Statho­
+poulos, 2009).
+
+contaminant is advected by the strong separated flow in the streamwise
+direction in this case, RNG, which successfully reproduces the reverse
+flow on the roof, provides better predictive concentrations than SKE,
+which fails to reproduce the reverse flow.
+According to previous studies that compared steady-RANS and LES
+for near-field dispersion modeling around buildings (Dejoan et al., 2010;
+Salim et al., 2011; Tominaga and Stathopoulos, 2010, 2011; Gousseau
+et al., 2011a, 2011b), LES provides more accurate results than
+steady-RANS in the distribution of mean concentration, although the
+difference between LES and steady-RANS results for mean velocities is
+not large. This is because the horizontal and vertical diffusion of con­
+centrations are reproduced well by LES, because of the larger mixing
+
+Fig. 4. Distribution of time-averaged dimensionless concentration K on centerline of roof, leeward and side wall (Tominaga and Stathopoulos, 2010).
+6
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Fig. 5. Average plume shapes obtained with (a) steady-RANS (RNG k-ε) (b) LES and (c) instantaneous plume shape obtained with LES (Gousseau et al., 2011b; partly
+modified by the present authors).
+
+potential to reduce outdoor PM10 concentrations by local removal in­
+side semi-enclosed parking garages using CFD. A case study for Eind­
+hoven city center was conducted on a high-resolution grid. Fig. 6
+presents contours of the predicted outdoor PM10 concentration on a
+horizontal plane at pedestrian level, for a case without removal units
+(reference case; Fig. 6a–d) and a case with 594 removal units (6e–h).
+Comparing the results of the two cases, it is clear that the parking
+
+garages accumulate PM10 that is then exhausted into the outdoor
+environment through the relatively small ventilation openings, yielding
+high concentrations, especially in the vicinity of these openings. The
+addition of the removal units evidently reduces the indoor PM10 con­
+centration and the PM10 concentration in the exhaust flow. The results
+show that the removal units enable reductions in local outdoor PM10 by
+up to 50% close to the garages whereas reductions of up to 10% are
+
+Fig. 6. Contours of outdoor PM10 concentration (μg/m3) in horizontal plane at a height of 1.75 m: (a–d) Without removal units; (e–h) with 594 removal units
+installed in the semi-enclosed parking garages (Blocken et al., 2016).
+7
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+achieved further downstream. It was concluded that local removal in
+semi-enclosed parking garages can be an effective strategy to help
+improve outdoor air quality.
+The modelling for buoyancy effect of pollutants (Olvera et al., 2008;
+Gavelli et al., 2008; Hu et al., 2011; Liu and Wen, 2002; Scargiali et al.,
+2011; Maragkos et al., 2013; Tominaga and Stathopoulos, 2018; Lin
+et al., 2020; Ma et al., 2022) and chemical reaction of pollutants (Baker
+et al., 2004; Baik et al., 2007; Kang et al., 2008; Kim et al., 2011; Kwak
+and Baik, 2012; Kikumoto and Ooka, 2012) can be pointed out as
+remaining challenges in CFD application to near-field pollutant
+dispersion.
+
+this topic. CFD has also been used to investigate complex mechanisms of
+cross-ventilation (e.g. a flapping jet, Kelvin–Helmholtz instabilities, and
+boundary layers separation near sharp edges) that are difficult to
+elucidate experimentally. More practical examples considered the effect
+of wind catchers (e.g. Montazeri, 2011; Montazeri and Montazeri, 2018;
+Katona et al., 2022), the influence of the position and shape of openings
+(e.g. Shetabivash, 2015; Kosutova et al., 2019; Bazdidi-Tehrani et al.,
+2020), and the impact of surrounding buildings (e.g. Tong et al., 2016;
+King et al., 2017; Shirzadi et al., 2020b).
+The following is an example of a study that takes advantage of the
+LES feature of being able to obtain instantaneous information of the flow
+field. Shirzadi et al. (2021) performed an LES analysis of a generic
+building model surrounded by eight identical building models to study
+the effect of variable components on ventilation rates. In this study,
+mean flow properties, turbulent statistics, wind pressure, and crossing
+airflow rate are compared against different planar area ratios of 0 ≤ λp ≤
+0.6 and approaching wind angles of 0◦ ≤ α ≤ 90◦ . The transient airflow
+rate is analyzed considering different airflow definitions based on the
+time-averaged and fluctuating velocity decomposition. Fig. 7 shows that
+the variation of | Qnet |, Qgross , and Qins , against different wind angles for
+each planar area ratio. Here, Qnet is the time-averaged net airflow rate,
+which is calculated based on the mean normal velocity component
+(relative to the opening’s normal vector). Qgross is the total airflow rate,
+in which both the positive and negative time-averaged flow are added to
+the airflow rate to consider the air exchange through the openings
+regardless of the flow directions. Qins is the accumulative instantaneous
+airflow rate, which is used to consider instantaneous directional change
+of the airflow at one opening. For λp = 0, all the airflow rates decrease
+with the same rate for 0◦ ≤ α ≤ 60◦ . The difference of the three airflow
+rates is significantly large for α = 90◦ . It is interesting to see that for λp =
+0.25, all the airflow rates increase rapidly when the wind angle changes
+from α = 0◦ to α = 30◦ , then they decrease uniformly for the wind angles
+between 30◦ ≤α ≤ 90◦ . The most important feature of the airflow rate
+variation against the different wind angles can be observed for highly
+dense configurations with λp = 0.4 and λp = 0.6, where Qnet changes in a
+narrow range between 0.1 ≤ Qnet ≤ 0.15 and is almost insensitive to the
+wind angle. It is found that the difference between the time-averaged
+
+3.3. Natural ventilation
+Cross-ventilation, as a most common form of natural ventilation, is
+known to be an effective method for improving the building energy
+saving (Abdullah and Wang, 2012; Guo et al., 2015; Li et al., 2016;
+Mochida et al., 2006) and indoor thermal comfort (Hesaraki et al., 2015;
+Mochida et al., 2005; Prakash and Ravikumar, 2015). It is also an
+important element in sustainable design of modern and traditional
+buildings (Aydin and Mirzaei, 2017). In particular, a natural ventilation
+has recently received increased attention as a way to reduce the risk of
+transmission of infectious diseases such as COVID-19 (Bhagat et al.,
+2020; Blocken et al., 2021; Motamedi et al., 2022). The cross-ventilation
+of buildings with large openings is characterized by intricate in­
+teractions between the outdoor wind flow around the building and the
+indoor air flow inside the building. Since it is difficult to determine the
+detailed wind velocity distribution inside and outside the buildings by a
+wind tunnel experiment, the use of CFD has a significant advantage.
+Although CFD has long been applied to cross-ventilation flows (Kato
+et al., 1992; Jiang and Chen, 2002), the publications of detailed
+experimental database of measured indoor wind velocity distributions
+for cross-ventilated buildings (Karava et al., 2011; Tominaga and
+Blocken, 2015, 2016) is a major development over the past 10 years.
+This allows the quantitative evaluation of the accuracy of CFD pre­
+dictions (Ramponi and Blocken, 2012a, 2012b; Van Hooff et al., 2017;
+Shirzadi et al., 2020a,b) and it has revealed the applicability of CFD to
+
+Fig. 7. Variation of different airflow rates against different wind angles for each planar area ratio (Shirzadi et al., 2021).
+8
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+and instantaneous airflow rate is not negligible in a highly dense urban
+configuration where the velocity is generally weak, but the flow direc­
+tion is highly fluctuating. Similar conclusions are reported by King et al.
+(2017) and Murakami et al. (2018).
+Most of the previous validation studies for cross-ventilation flows
+have been conducted on generic building geometries in the wind tunnel
+scales. The validation of CFD performance for buildings with complex
+geometries like actual buildings, especially in full-scale, has rarely been
+done (Katayama et al., 1992) but should be done in the future. It is also
+necessary to discuss how to use CFD in practical building design, taking
+into account the uncertainties of wind speeds in actual meteorological
+conditions.
+
+detail the roles of urban geometry and wind direction and velocity in
+urban environments (e.g. Berkowicz et al., 2006; Di Sabatino et al.,
+2007). Therefore, CFD is useful not only for predicting contaminant
+distribution from specific sources, but also for evaluating the ability to
+clean the air within urban areas and the risk of being contaminated by
+unspecified pollutants. For such purposes, several studies have been
+conducted by applying ventilation efficiency concepts originally devel­
+oped for indoor air quality research (Qingyan, 2009). Bady et al. (2008)
+and Kato and Huang (2009) presented a concept and method for eval­
+uating ventilation efficiency in urban spaces, as well as in ventilated
+rooms, based on the spatial distribution characteristics of contaminants.
+Hang et al. (2009a) used various simple idealized city models to quan­
+titatively and numerically explore the flow mechanism and validation
+flow rates, which are significantly affected by urban morphology, i.e.,
+the city shape, building height, street configuration, and upstream wind
+direction. Furthermore, the effect of urban morphology on the local
+mean age of the air and the air exchange efficiency in such idealized city
+models were extensively studied by Hang et al. (2009b, 2011a, 2011b).
+Buccolieri et al. (2010) also proposed a conceptual framework for
+“city breathability”, a term first introduced by Neophytou and Britter
+(2005), to interpret pollution concentration levels in urban-like geom­
+etries using indoor ventilation concepts and CFD numerical modeling.
+Fig. 8 shows the computed normalized mean age of air at pedestrian
+level for three types of building arrays, which are represented as sparse,
+compact, and very compact cities. A large mean age implies air mass
+takes a long time to reach a given region and therefore pollutant removal
+is slower. The result clearly shows that the air becomes older in the
+
+3.4. Urban ventilation
+Rapid growth of urbanization and population in recent years has
+resulted in emerging large numbers of mega cities with highly-dense
+urban areas (OECD, 2012). Urban heat islands (UHIs) and increases in
+air pollution levels accelerated by weak urban wind in highly-dense
+configurations are the issues that larger cities must face, as they cause
+negative impacts on the quality of life and urban sustainability (Ishida
+et al., 2018; Yang and Li, 2011). Weak urban ventilation has also a
+significant effect on building energy consumption, pedestrian health,
+and indoor air quality (Luo et al., 2011; Mirzaei and Haghighat, 2012;
+Yang et al., 2019).
+These problems are known to be closely related to urban morphology
+(Touchaei and Wang, 2015). The CFD technique allows us to analyze in
+
+Fig. 8. Computed normalized mean age of air at pedestrian level for a sparse (planar area index λp = 0.25), compact (λp = 0.56), and very compact (λp = 0.69)
+arrays (Buccolieri et al., 2010).
+9
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+downstream region of the array as the building packing density in­
+creases. Buccolieri et al. (2015) also showed that the mean flow rate of a
+street opening does not exhibit a clear dependence on the geometry and
+wind direction and therefore it is not suitable for assessing ventilation
+conditions in compact cities. This is in contrast to what is observed in
+sparse cities. Various other indicators have been proposed for evaluating
+breathability, such as the exchange velocity (Panagiotou et al., 2013),
+the net escape velocity (Hang et al., 2015), and “air delay” (Antoniou
+et al., 2017).
+Investigating the ventilation efficiency in urban areas (‘city breath­
+ability’) is very important when designing urban environments,
+including the UHI, pedestrian wind comfort, and air pollution level. It
+may also be effective in combating the spread of viruses such as COVID19. The results obtained in such studies demonstrate that an index for
+ventilation efficiency such as the age of air is useful in quantifying city
+breathability. In particular, a visualization of the CFD results would be
+very helpful in intuitively conveying the meanings of the results to nonengineering people, e.g. designers, stakeholders, and decision makers. It
+could be demonstrated that there is a high potential to utilize the in­
+formation based on a visualization of city breathability for sustainable
+urban design. The efforts have done in Hong Kong are leading the way in
+the use of CFD for this purpose (Ng, 2009; Yuan et al., 2014). It is hoped
+that such initiatives will be developed in other large cities as well.
+
+Fig. 9. Wind turbine positioning according to the turbulence intensity. The
+vector field is velocity, the background colormap corresponds to the turbulence
+intensity (TI) and the bold line (in magenta) is an isocontour for TI = 0.15
+(Toja-Silva et al., 2015).
+
+3.5. Urban wind energy
+It goes without saying that it is effective to search locations with
+strong wind speeds in advance for installing wind turbines in optimal
+locations. Especially in the case of small wind turbines, which are often
+installed close to buildings inside cities, it is necessary to properly
+consider the influence of its own and surrounding buildings on the wind
+velocity distribution. Stathopoulos et al. (2018) suggested that knowl­
+edge of building and urban aerodynamics plays the significant role for
+an optimal arrangement of interfacing augmented wind with its
+extraction mechanisms for wind energy exploration. Therefore, CFD is
+expected to be an effective tool for this subject. Previous applications of
+CFD to urban wind energy exploitation are extensively reviewed by
+Toja-Silva et al. (2018), who suggested that urban wind flow is very
+complex (i.e. detachment, stagnation), and rigorous validation and
+verification processes are needed.
+Toja-Silva et al. (2015) proposed a method for wind turbines posi­
+tioning on building roofs according to turbulence intensity (TI) based on
+CFD results. This idea is based on the fact that atmospheric wind tur­
+bulence is one of the main effects causing fatigue damage on wind tur­
+bine components (Mouzakis et al., 1999). They defined with a general
+rule for horizontal-axis wind turbines (HAWT) positioning, i.e. above
+z/H = 1.31 (z/H: the height ratio to the building height). This height was
+obtained by analysing the flow field on the roof, considering TI = 0.15 as
+the threshold for installing a HAWT due to safety and durability reasons,
+according to the European Wind Turbine Standards II (Pierik et al.,
+1999). As shown in Fig. 9, a detailed study for different roof regions is
+presented in Toja-Silva et al. (2015). They also studied different incident
+wind directions, yielding lower threshold heights than for an incident
+wind normal to the building wall. Below this threshold height, other
+wind turbine configurations may be considered, e.g. new concept, ver­
+tical axis wind turbines (VAWT). Additionally, the installation of a
+VAWT in horizontal position near the upstream edge of the roof is
+proposed as an interesting application for taking the most of the recir­
+culation of the flow in this roof region. Investigations on the possibility
+of using wind passing through building openings and double-skin fa­
+cades to generate electricity have also been conducted by CFD (Hassanli
+et al., 2017, 2018a, 2018b, 2019, 2018a).
+Most of the existing studies have compared wind speed distributions
+between CFD prediction and measurement, and few have verified the
+accuracy of power generation predictions directly. It is considered
+necessary to construct and validate an observational database that
+
+measures not only wind speed but also power generation, which in­
+cludes meteorological and mechanical uncertainties. As suggested by
+Stathopoulos et al. (2018), there is a strong need for additional
+comprehensive research, especially in the area of urban aerodynamics
+and wind resource assessment, in order to optimize the generation and
+utilization of urban wind energy. In addition, an interesting study for
+preliminary assessment of urban wind energy potential at large scales
+was carried out by Rezaeiha et al. (2020). This study presents a
+straightforward framework to provide a preliminary and large-scale
+assessment of the urban wind energy potential, i.e. at city or country
+scales, for roof-mounted turbines. In that study, the urban wind energy
+potential has been assessed by considering the installation of 18,156
+small wind turbines on the roofs of 1513 existing high-rise buildings in
+12 major cities in the Netherlands, yielding an annual energy production
+of 150.1 GWh.
+3.6. Snow/sand erosion and accumulation
+Sand and snow particles are blown by wind and unevenly erode or
+accumulate around obstacles. This causes various environmental dis­
+turbances. In the case of snow, they also cause structural problems as
+unbalanced roof loads. Because the behaviors of these two particles
+induced by wind are similar, their modeling has often been based on
+common concepts (Bagnold, 1941). The main advantage of CFD is that it
+does not need to be affected by similarity constraints, which is very
+complicated in such a study. The CFD does also not require special
+experimental equipment, which is usually costly and time-consuming,
+therefore it is expected to be a powerful tool for solving this problem.
+The treatment of the drifting snow/sand phase can be classified into
+two approaches, i.e., the Eulerian approach and the Lagrangian
+approach. The Eulerian approach treats sand/snow as a continuous
+phase similar to the airflow and simulates its transport with the
+convection-diffusion conservation equation; whereas, in the Lagrangian
+reference frame, the trajectory of each particle is tracked individually by
+solving the equation of particle motion. The former is difficult to model
+the characteristics of particles behavior in the fluid, but the computa­
+tional load is rather small; on the other hand, the latter can model the
+detailed behavior of particles, but the computational load is large.
+Few examples of CFD applications to these problems existed 30 years
+10
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+ago, and research has rapidly progressed over the past 20 years. As for
+snow, first, there was the pioneering work by Uematsu et al. (1991),
+which was followed by Sundsbø (1998), Thiis (2000), and Beyers et al.
+(2004). The history of the development of CFD and its application to
+snowdrift problems has been reviewed by Tominaga et al. (2011) and
+Tominaga (2018) and its applicability is clarified in position papers
+(Tominaga and Stathopoulos, 2020; Zhou et al., 2020). Recently, a
+number of studies have been conducted in China (Kang et al., 2018; Yu
+et al., 2019; Zhou et al., 2019). Most of the previous studies have been
+carried out using the Eulerian approach (e.g. Naaim et al., 1998; Beyers
+et al., 2004; Tominaga et al., 2011; Zhou et al., 2019), but some studies
+using the Lagrangian approach have recently been reported (e.g.
+Zwaaftink et al., 2014; Huang and Shi, 2017; Wang et al., 2019; Liu
+et al., 2022).
+Zhou et al. (2019) investigated the impact of roof slope on the snow
+redistribution for gable roofs by a series of 2D steady RANS simulations
+with the Eulerian approach. Fig. 10 compares the snow redistribution on
+the roof surface obtained from the numerical simulation and the wind
+tunnel test using silica sand to model snow particles. The measured snow
+depth is normalized by the initial snow depth. The cases represent the
+difference in the reference wind velocities. The snowpack on the
+windward roof was eroded and accumulation occurred on the leeward
+roof. The CFD simulation results generally agree with those from the
+wind tunnel test, but there are some differences in snow depths.
+As for sand, there are fewer studies on it than those on snow (Horvat
+et al., 2020; Huang et al., 2020). Tominaga et al. (2018) performed a
+wind tunnel experiment on sand erosion/deposition around a cube to
+clarify the basic phenomena and obtain validation data for CFD analysis.
+The erosion and deposition patterns on the sand surface were measured
+following the blowing of wind in a atmospheric boundary layer wind
+tunnel. Considerable wind erosion was observed near the windward
+corners of the cube, in contrast to small deposition in other areas. Pri­
+mary CFD analysis of wind erosion was then conducted to reproduce the
+results of the experiment. Fig. 11 compares the results of the wind tunnel
+experiment and CFD simulations for the distribution of the sand accu­
+mulation ratio at dimensionless time t* = 10950 (t∗ = UHH t; H: Cube
+height, UH : Velocity at H). It corresponds to 5 min in real time. The
+distribution of the sand accumulation ratio shows that erosion occurs at
+the windward corners of the cube and its region spreads out downwind
+in an elliptical shape. This result generally agrees with the experimental
+results. For the results at t* = 32850 (15 min), although the sizes of the
+erosion region for both CFD and the experiment are slightly larger than
+those at t* = 10950, the tendencies of the distribution are the same. The
+study concluded that the various shapes of large erosion regions near the
+
+upwind corners of the cube were accurately reproduced by CFD, even
+when performing relatively simple modeling of sand transport. How­
+ever, the erosion area in the prediction result was horizontally wider
+than that of the experiment. These differences are mainly the result of
+not considering that the horizontal movement of the sand particles re­
+lates to the angle of repose in the CFD simulation.
+The challenge for CFD to be more actively applied to such snow/sand
+deposition and erosion problems is that there are very few experimental
+results that can be used to validate the prediction performance. In the
+case of such problems, even wind tunnel experiments are subject to
+similarity constraints, which require careful attention to correspondence
+with real phenomena. Therefore, full-scale measurements are very
+important, but due to its difficulties potentially involved, there are very
+few reported cases (Bofah and Al-Hinai, 1986; Thiis, 2003; Beyers and
+Harms, 2003; Tsuchiya et al., 2002).
+4. Structural wind engineering
+Wind Engineering from a computational perspective, also regards
+the use of CFD to calculate the mean and fluctuating pressures on
+structural envelopes in order to carry out wind structural design. The
+lateral force-resisting system should be checked by means of dynamic or
+static procedures and the limit states of design should be acceptable
+according to each case. In the last three decades, the field has reached
+some very important milestones that are worth referring to. The most
+seminal works introduced new features in the procedure to calculate the
+mean and statistical moments for the fluctuating pressures. Step by step
+after each of these works various benchmarks were established that were
+used for the evolution of the state-of-the-art. Focus in the present work is
+placed on buildings and the main fields of improvement can be distin­
+guished regarding building height (low and high rise) and wind
+directionality.
+4.1. Low rise buildings
+Initially, focus was given to capturing the essential characteristics of
+the flow and the consequence pressures in terms of the mean values,
+mainly using low-rise structures as benchmarks. Few works mention
+fluctuating values of the pressure regime. A computational study was
+concluded at the beginning of the first decade, to calculate the pressures
+on an L-shaped building, with the k-ε model by using steady-RANS
+(Stathopoulos and Zhou, 1993). When comparing mean pressures on
+the symmetry line of the roof for an oblique wind direction of 30◦ , the
+results were considered representative, in the same way as the previous
+studies. But, when comparing pressures at the edge of the roof, the re­
+sults were unacceptable, as can be seen in Fig. 12. This observation
+proves that near the points of separation, the mean flow character needs
+special treatment, especially on the roof of low-rise structures and that
+the comparisons should regard corner zones and oblique wind di­
+rections. This study can be considered as a starting point to demonstrate
+how the field has progressed in the last three decades. Two years later,
+roof pressures were evaluated by using the steady-RANS, with a
+comprehensive grid size parametric study (Stathopoulos and Zhou,
+1995). Results indicate the sensitivity of the grid size to capture the
+essential flow features and the limited ability of steady-RANS to capture
+the main pressure regime on the roof, as the height of the building in­
+creases and the wind direction becomes oblique.
+The Texas Tech University (TTU) model has been thoroughly rep­
+resented in computational domains during all three decades, with great
+accuracy for the mean values from early on (Mochida et al., 1993; Sel­
+vam, 1997). Richards and Hoxey (1992) noticed that the errors between
+full-scale and experimental results have the same range as the ones be­
+tween full-scale and CFD techniques for the mean pressure coefficients
+when the k-ε model is used. Similar accuracy was accomplished by
+studies of that decade (Delaunay et al., 1995; Murakami et al., 1992) for
+a cube structure. After these works, a very valuable conclusion was
+
+Fig. 10. Snow distribution on the gable roof (Zhou et al., 2019).
+11
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Fig. 11. Distributions of sand accumulation ratio at t* = 10950 and 32850: (a, c) experiment, and (b, d) CFD simulations (Tominaga et al., 2018).
+
+modeling the turbulence features using the averaging techniques of
+steady or unsteady RANS with the k-ε models. Particularly since the
+results are extremely sensitive to the averaging times selected and can be
+manipulated according to each case. The research trajectory focused on
+LES and the imminent target became improving the mean values and
+capturing the fluctuating features of the pressure regime.
+One more benchmark was reached in the first decade, which was of
+great importance and defined to a great extent the trajectory of the
+coming research. This refers to the incoming turbulent statistics of the
+flow field and the inlet conditions that are applied in the computational
+domain where the structure resides. In the latest review of the field
+(Stathopoulos, 1997), this concluding remark is presented. The target is
+to express as accurately as possible the vertical distribution of the ve­
+locity statistics at the location of interest, to enhance the pressure fluc­
+tuations in the building envelope, and match the physical conditions
+measured in wind tunnels. With the work of Lund et al. (1998), the
+recycling techniques were established and used for the prediction of the
+fluctuating pressures for a low-rise building with aspect ratios of 1:1:0.5
+(Nozawa and Tamura, 2002). Results regarding the mean pressure co­
+efficient do not provide any strong variation when compared with
+similar work where smooth steady flow inlet conditions were assumed
+(Tamura et al., 1997), but the rms distribution was finally introduced
+accurately.
+Although there are certain advantages in recycling methods for the
+inlet conditions, attention was turned to synthetic methods for the
+generation of the velocity time series, since they provide better control
+regarding the turbulence length and time scales, and their correspond­
+ing spatial evolution in the domain. In 1997 it was the first endeavor in
+this respect (Kondo et al., 1997) and quickly more focus was given to
+improving the existing methods and creating new ones. As synthetic
+techniques developed rapidly through the years, studies dealt with
+fluctuating pressure values in cubes (Irtaza et al., 2013; Richards and
+Norris, 2015; Ong et al., 2020; Papp et al., 2021). For the mean values of
+the pressure coefficient, the symmetry line was used, and the results are
+presented in Fig. 13. The grey area represents the range of the values as
+extracted from experiments and full-scale data found. Improvements
+were found when comparing k-ε with LES, especially near the corner
+region of the roof and the windward side. The various assumptions of
+each study that uses LES seem to play a negligible role in the mean
+pressure coefficient on the leeward side.
+Regarding the rms distribution, Fig. 14 displays the correlation be­
+tween the LES results and the experimental and full-scale values. Each
+
+Fig. 12. Correlation of mean pressure coefficient between experiments and k-ε
+model results, along the center and edge line of a stepped roof building for wind
+direction of 30◦ (Stathopoulos and Zhou, 1993).
+
+reached; by using the minimized computational effort of the
+steady-RANS approach with the k-ε models, the mean values of the
+pressures were evaluated accurately. The mean conditions of the pres­
+sure field were captured in all the works presented for the center line,
+except maybe some points on the roof where the separation occurs
+(Murakami, 1993; Tsuchiya et al., 1997). Although, this achievement is
+of relatively small importance when design conditions are sought.
+The final target of structural computational wind engineering is to
+calculate the fluctuating nature of the pressure regime to evaluate the
+peak (design) values. In order to achieve that, the statistical moments of
+these pressure coefficients started to be investigated, with more gravity
+given to the second-order statistics, the root mean square (rms). Very
+quickly the community realized that this is impossible to be achieved by
+12
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+important to notice that the low-rise structure with aspect ratios 1:1:0.5
+was proposed as a benchmark for the establishment of AIJ CFD pro­
+visions (Tamura et al., 2008). The evolution of the accuracy is evident,
+although, in a small percentage, vis-à-vis the rms prediction of LES has
+not seen significant improvements in the last two decades for low-rise
+building design. Similar comparisons in non-symmetry lines are
+limited and more focus should be given in the future on this field, to
+assess whether these methods can capture the pressure regime in the
+entire building envelope.
+High length scales of turbulence interact with low-rise buildings;
+these scales might be further augmented when the actual surroundings
+are also modeled. For example, the influence of neighboring structures
+in the pressure regime has been investigated for a low-rise cube with a
+hybrid RANS-LES approach (Gough et al., 2019). Comparisons were
+conducted with full-scale and wind tunnel data. The difficulty in
+capturing the mean pressures with the inclusion of the neighbor struc­
+tures is evident in the results.
+4.2. High rise buildings
+Structural wind engineering applications with CFD for high rise
+structures started appearing at the beginning of the third decade. The
+CAARC standard building has been the main point of focus, with many
+computational works comparing experimental results from National
+Aeronautic Establishment (NAE), National Physical Laboratory (PHL),
+University of Bristol, City University, Monash University and Tong Ji
+(TJ) University. In this period inlet conditions were also examined by
+various works that can be considered seminal (Daniels et al., 2013; Yan
+and Li, 2015 and Elshaer et al., 2015). The mean values of the pressure
+coefficient can be captured accurately despite the inlet assumptions,
+although this is not the case for the rms values. According to Fig. 15 the
+rms distribution in the building envelope ranges based on each case. The
+vortex method seems to be overestimating the fluctuations. The
+improved version of the discretizing and synthesizing RFG (DSRFG)
+method (Elshaer et al., 2015), seems to provide more valid results than
+the previous one (Huang et al., 2010). Each inflow generation method
+uses a different approach to model the turbulence statistics and the
+spectral content in the location where the CAARC building interacts with
+
+Fig. 13. Mean pressure coefficient for wind perpendicular to AB for a cube
+(Delaunay et al., 1995; Murakami et al., 1992; Irtaza et al., 2013, Richards and
+Norris, 2015; Ong et al., 2020, Papp et al., 2021).
+
+Fig. 14. Correlation between LES and experiments for the rms pressure coef­
+ficient in the center line of the building envelope for cubes (Richards and
+Norris, 2015; Guichard, 2019; Ong et al., 2020; Papp et al., 2021) and low rise
+building with aspect ratios 1:1:0.5(Nozawa and Tamura, 2002) and 1:1.5:0.5
+(Ricci et al., 2017).
+
+result was correlated with the target experiments on which the study
+was based. Comparisons with full-scale data proved to be in the same
+level of accuracy (Richards and Norris, 2015; Guichard, 2019). Despite
+the various inlet conditions used by these studies, most of their results
+have less than 20% error. Focusing on low-rise structures with different
+aspect ratios, valuable data are found in Nozawa and Tamura (2002) and
+the work of Ricci et al. (2017) which are also presented in Fig. 14. It is
+
+Fig. 15. LES and experiments for rms pressure coefficient at 2/3H of the
+CAARC building.
+13
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+the flow field in the computational domain. Since the energy of the
+velocity fluctuations is not the same from each approach, differences in
+the rms distribution are expected. This makes further elaboration of the
+results a more difficult task. Pressure distribution in geometrical modi­
+fication of the CAARC building were also investigated by using the RFG
+method with the scope to establish the level of improvement in the
+aeroelastic response (Alminhana et al., 2018).
+Pressure coefficients in urban areas with dense building configura­
+tions have also been examined. Recycling techniques were used for a
+complex urban domain with the target to extract pressure values of a
+non-orthogonal high-rise building. Results correlated well with experi­
+ments for mean pressure statistics and total force distribution, but the
+rms, and maximum values were not reproduced that accurately (Nozu
+et al., 2015). In a similarly dense environment, the CAARC building was
+investigated, where results of the DSRFG method proved adequate
+regarding the total force distribution with height on the building, by
+comparing the displacements and accelerations with experiments
+(Elshaer et al., 2015).
+Besides the CAARC benchmark other studies focused on square sec­
+tions of high-rise buildings. For example, the flow around a 1:1:8.3
+building was investigated based on an improvement of the RFG method
+(Huang et al., 2010). The DSRFG improves the spectral content of the
+streamwise velocity and results regarding the along and across-wind
+forces and base moment were in good comparison with experiments.
+Later, the DSRFG method was improved to better capture the spectral
+content of the velocity fluctuations. The consistent discrete RFG
+(CDRFG) method was applied in a similar building, where the results of
+the total force distributions were more accurate (Aboshosha et al.,
+2015b). In the aforementioned study, a code is public for reconstructing
+the inlet turbulent field. The abilities of the method were extended by
+modifying the spatial distribution of the turbulent field and introducing
+a narrowband synthetic procedure (NSRFG), which provided better ac­
+curacy for the rms values (Yu et al., 2018). Based on the NSRFG method,
+a high-rise building with an aspect ratio of 1:1:9 was later investigated
+(Feng et al., 2019). The following year one more study was published
+that used a synthetic RFG method and wall-modeled LES to capture the
+pressures in a high-rise building with an aspect ratio of 1:1:5 (Wang and
+Chen, 2020). The novel approach correlated very well with the target
+experiments. The same building configuration was selected in a
+comprehensive study that applied Lattice-Boltzmann method (fluid
+particles collision) (Buffa et al., 2021). The rms results for the afore­
+mentioned papers are presented in Fig. 16. It is obvious that by
+increasing the height of the structure the results become less accurate,
+with errors close to 40%, although, no general conclusion regarding the
+improved accuracy of one of the approaches can be made. More work is
+needed in that area to understand the advantages and disadvantages of
+these methods.
+Local loads in high rise structures were also examined in the last
+years (Lamberti and Gorlé, 2020). The high-rise structure of aspect ratio
+1:3.3:6.6 was imposed in a synthetic inlet that was previously optimized
+by the authors (Lamberti et al., 2018). The sensitive analysis included
+the roughness length, turbulence kinetic energy and streamwise integral
+time-scale, as defined in the synthetic approach. The “sensitivity
+bounds” agree with great accuracy with the experimental results
+regarding local values of mean, rms and peak pressure coefficients.
+
+Fig. 16. Correlation between LES and experiments for rms pressure coefficient
+at 2/3H of the 1:1:5 building (Wang and Chen, 2020; Buffa et al., 2021) and
+1:1:9 (Feng et al., 2019).
+
+direction of 45◦ for a low-rise building with an aspect ratio of 1:1:0.5, by
+following the already established technique of the benchmark by
+Nozawa and Tamura (2002). Results seem to capture the main features
+of the flow field in the contours presented. Later, in the works of Ricci
+et al. (2017) and Ricci et al. (2018) one oblique wind direction of 45◦
+was included for the estimation of the pressures on a corresponding lowand high-rise structure by using a modified version of the RFG technique
+of Castro and Paz (2013).The mean and rms values were predicted in the
+same manner for all wind directions of the low-rise, but more difficulties
+were noticed in the high-rise building, especially near the corner zone.
+After that, a comparison of mean and rms pressures was conducted
+for a square section of a high-rise structure with aspect ratios 1:1:3 and
+1:1:4 for 0◦ and 15◦ angles of attack, by using the recycling technique
+(Cao et al., 2019). The mean and rms values were underestimated when
+compared with the experimental results for the windward and the side
+faces. Papp et al. (2021) included the oblique 45◦ of wind direction in
+the study, where a similar conclusion can be drawn as in Ricci et al.
+(2017). Fig. 17 presents results from the aforementioned works in terms
+of their correlation with the target experiments of each study for the
+mean values, and Fig. 18 the corresponding rms values. As before, it is
+difficult to generalize the relative accuracy of each method and the as­
+sumptions under which the results were extracted, although it is obvious
+that small steps of improvement can be noticed.
+The inherent difficulty in modelling non-perpendicular wind di­
+rections can be described by the more interactive turbulent structures in
+the wake region. This has a dramatic impact on the mesh size, as to
+choose the correct y+ values and filter size for LES. In all the above
+works, finer mesh was needed to model oblique wind attacks. More
+research is needed in this area, in order to quantify these needs in more
+applications both for low- and high-rise structures.
+
+4.3. Wind directionality
+Wind direction is another fundamental parameter in wind engi­
+neering and computational procedures. Wind flows perpendicular to the
+building facades might be considered the most critical for calculating the
+total structural response (area loads), although that might not be the
+case for the design of cladding elements (local loads). Especially when
+considering roof loads, the conical vortices, and the various zones in
+which the peak values are distributed, are of crucial essence for an ac­
+curate design. The LES study by Ono et al. (2008) included oblique
+
+5. The way forward
+Reviewing the contributions in the last three decades, the compu­
+tational methodologies to model wind effects in the ABL show a clear
+improvement with time. In the future, many unexplored paths will be
+studied by the scientific community. Some of these paths from the
+14
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+environmental problems. On the other hand, the inherent shortcomings
+of RANS have been clarified: in the RANS model, whether for Reynolds
+stress or turbulent scalar fluxes are modeled based on the gradient
+diffusion hypothesis using mean quantities’ gradient and eddy viscosity.
+That is, the turbulent scalar (mass) flux is calculated by the product of
+the mean scalar gradient and the eddy scalar diffusivity. As discussed
+above, steady-RANS inherently underestimates momentum mixing
+behind the buildings. In order to compensate for the underestimation of
+the mixing effect in steady-RANS, smaller values of the turbulent
+Schmidt number (Sct) are occasionally introduced, as discussed by
+Tominaga and Stathopoulos (2007). Because Sct is defined as the ratio of
+the eddy viscosity to the eddy scalar diffusivity, decreasing Sct leads to
+increases in eddy scalar diffusivity. As demonstrated in many previous
+studies, e.g. Di Sabatino et al. (2007); Blocken et al. (2008); Chavez
+et al., 2011; Gousseau et al. (2011a), 2011b, smaller Sct values often
+provide better results compared with measurement values. However,
+this cancellation of errors cannot be generalized and, therefore, is not
+recommended. The deficiency of steady-RANS is also attributable to the
+shortcoming of the standard-gradient diffusion hypothesis (Dezs-Wei­
+dinger et al., 2003; Brown, 2004), and is partially improved by intro­
+ducing higher-order closures for the turbulent scalar fluxes (Launder,
+1978; Rogers et al., 1989; Abe and Suga, 2001; Younis et al., 2005; Rossi
+and Iaccarino, 2009; Rossi et al., 2010). Moreover, the reproduction of
+unsteady large-scale fluctuations, captured only by unsteady computa­
+tions, is also important in predicting near-field dispersion phenomena
+(Tominaga and Stathopoulos, 2017). Although the Sct for SGS motion is
+necessary to estimate the SGS turbulent mass flux in LES, it is less
+important because the contribution of SGS turbulent flux to total tur­
+bulent flux is usually small. This is closely related to the success of LES
+on such dispersion problem (Gousseau et al., 2015). The modeling of
+turbulent scalar fluxes is an issue that must be considered for future
+applications of steady-RANS to environmental problems where diffusion
+process is important (Lin et al., 2022). It should also be noted that the
+modeling of turbulent heat fluxes has not yet been fully discussed in the
+field of urban environments.
+The space surrounded by buildings is influenced by various thermal
+factors, according to meteorological conditions such as atmospheric
+stability and solar radiation. Therefore, these factors can have a signif­
+icant influence on environment conditions. In particular, the influence
+of the atmospheric stability, which is a typical meteorological parameter
+of pollutant diffusion in urban areas, has been traditionally investigated
+by observational and experimental studies, e.g. Pasquill and Smith
+(1983); Turner (1994). In general, the local effect of the building on the
+flow is dominant in the near-field regions. However, in the far field, and
+in the transition between these regions, the effect of atmospheric sta­
+bility could be important (Cermak, 1998). As discussed before, wind
+tunnel experiments sometimes face serious difficulties with regard to
+similarity constraint with density (buoyancy) (Snyder, 1972, 1979).
+Therefore, CFD is expected to be an effective tool for investigating these
+effects, although there are some challenges to overcome in turbulence
+modeling. Several research studies have been conducted on the repro­
+duction of the influence of atmospheric stability on near-field pollutant
+dispersion using CFD (Zhang et al., 1996; Santos et al., 2009; Xie, 2010;
+Cheng and Liu, 2011; Yoshie et al., 2011; Chang et al., 2018). With
+respect to the modeling of ABL for neutral/stable/unstable conditions,
+as suggested by Toparlar et al. (2019), the implementation of wall
+functions has been recommended. Such wall-functions accurately model
+near-neutral and non-neutral ABL conditions by CFD. This is an impor­
+tant topic that could definitely improve the prediction of pollutant
+dispersion in urban areas. The impact of atmospheric stability on other
+environmental issues is rarely discussed so far. In most of previous
+studies, large-scale meteorological effects have been simplified and then
+incorporated into CWE calculations as their boundary conditions.
+However, some attempts have been made to consider more diverse and
+realistic meteorological effects on building environment by coupling
+with mesoscale meteorological models (e.g. Xie, 2011; Mochida et al.,
+
+Fig. 17. Correlation between LES and experiments for the mean pressure co­
+efficient at vertical and horizontal center lines of the 1:1.5:0.5 building (Ricci
+et al., 2017) for 45◦ , 1:2:5 (Ricci et al., 2018) for 45◦ , 1:1:4 (Cao et al., 2019) for
+15◦ and cube (Papp et al., 2021) for 45◦ .
+
+Fig. 18. Correlation between LES and experiments for rms pressure coefficient
+at vertical and horizontal center lines of the 1:1.5:0.5 building (Ricci et al.,
+2017) for 45◦ , 1:2:5 (Ricci et al., 2018) for 45◦ , 1:1:4 (Cao et al., 2019) for 15◦
+and cube (Papp et al., 2021) for 45◦ .
+
+environmental and structural point of view are outlined in this section.
+5.1. Future perspectives on CFD applications to environmental problems
+As already mentioned, the widespread use of RANS models has
+contributed greatly to the expansion of CFD application to
+15
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+2011; San José et al., 2021).
+Some researchers have also indicated that the influence of solar ra­
+diation on pollutant diffusion inside street canyons is significant (Sini
+et al., 1996; Smith et al., 2001; Xie et al., 2005). Additionally, the
+modelling of unresolved small obstacles such as tree (Hiraoka, 1993;
+Murakami et al., 2003; Mochida et al., 2008; Gromke et al., 2008;
+Buccolieri et al., 2009, 2018; Salim et al., 2015; Gromke and Blocken,
+2015a,b; Kang et al., 2020), traffic (Jicha et al., 2000; Mochida and Lun,
+2008), and particulate matters (Kumar et al., 2009, 2010; Gidhagen
+et al., 2005) are also important but still challenging, therefore further
+investigations are necessary.
+In urban environment problems, there are few topics in which code
+provisions are applied, and empirical models have sometime been used
+in the past. For example, the Gaussian plume models have widely been
+used for far-field pollutant dispersion, but it is clear that these have
+limitations in accounting for the effects of individual buildings, there­
+fore wind tunnel testing and CFD are superior for the near-field
+dispersion excluding the complexity of execution (Tominaga and Sta­
+thopoulos, 2013). Prior to CFD becoming popular, empirical models
+based on the results of numerous wind tunnel experiments such as
+ASHRAE-2007 (ASHRAE, 2007) were proposed and authorized for
+pollutant dispersion around buildings. An experimental study found that
+most available semi-empirical models such as AFTOX, SCREEN, etc.
+cannot be used for near-field pollutant dispersion problems (Hajra et al.,
+2010). ASHRAE-2007 is used for isolated buildings and does not
+incorporate the effects of adjacent buildings (Stathopoulos et al., 2008).
+One of the major differences between structural and environmental
+problems is that structural problems often only require consideration of
+the subjected building alone, whereas environmental problems often
+require consideration of the impact of surrounding buildings. Therefore,
+there are many cases where the application of empirical models is
+limited, and the advantages of CFD stand out in the environmental
+problems (Chavez et al., 2011). Possibly such empirical models are ex­
+pected to be partly replaced by a simplified but well-controlled CFD in
+environmental problems in the future.
+Needless to say, CFD has a great advantage that it can provide
+detailed information on the relevant flow variables in the entire calcu­
+lation domain (Blocken, 2014, 2015). It is important to utilize such
+extensive information provided by CFD in searching an optimal design,
+rather than just predicting expected environmental conditions. Concepts
+and indicators that can only be obtained through CFD, such as the age of
+air as discussed in Section 3.4, should be utilized in the design process.
+However, when attempting to extract the optimal design using such
+indexes, calculating all possible cases using CFD would be inefficient due
+to the huge amount of computational time and costs required. The
+increasing power of computational resources and the development of
+robust optimization techniques have facilitated building shape optimi­
+zation for aerodynamic mitigation using CFD (e.g. Mooneghi and Kar­
+garmoakhar, 2016; Machairas et al., 2014; Ekici et al., 2019; Touloupaki
+and Theodosiou, 2017). Therefore, several optimization techniques
+have been adopted, including multi-objective optimization coupled with
+the different algorithm (e.g. Bernardini et al., 2015; Kareem et al., 2013;
+Tanaka et al., 2019; Du et al., 2018, 2019; Shirzadi and Tominaga,
+2021). The use of such sophisticated optimization methods for the
+pedestrian wind environment was investigated in studies by Klemm
+et al. (2000) and Kaseb et al. (2020), in which the optimal building
+arrangements were investigated to reduce the area of undesirable wind
+speed at the pedestrian level. Shape optimization has also been
+frequently performed for the structural design of high-rise buildings to
+optimize the strong wind–structure interaction induced by the cross­
+wind loads and wind-induced vibrations produced by unfavorable
+aerodynamic corners.
+
+terms of matching computational and experimental procedures.
+Regarding the pressure statistics: mean values have been accurately
+introduced from the beginning of the first decade, while the rms and
+peak values are still being improved. The target level of accuracy has
+been reached in the last decade, although a generalized, consistent, and
+conservative process is yet to be established.
+Comparisons of CFD and code provisions are rarely found in the
+literature since usually the validation is done by wind tunnel tests for the
+velocity and pressure regime and some empirical models for the tur­
+bulence features. These models consist of mean profile, turbulence in­
+tensity, integral length scale and spectral representation (von Kármán,
+1948; Davenport, 1961, ASCE/SEI 49-21, ESDU, 1993). Results of the
+most representative papers of the last decade prove that the first three
+categories are well captured.
+Empirical models have been researched regarding fluctuating pres­
+sures. These models were based on the mean pressure values and flow
+parameters such as mean velocity and turbulent kinetic energy to esti­
+mate the rms pressure distribution. This procedure proved an adequate
+fit for the Texas Tech University model (Selvam, 1992; Paterson, 1993).
+Although, such an approach is difficult to be generalized for more
+diverse building configurations, and pressure taps in non-symmetrical
+lines. Machine learning techniques have surfaced in the field to close
+this gap. Recently, a framework was proposed that uses results of a
+computationally efficient steady-RANS approach to estimate rms values
+of a more computationally demanding LES (Lamberti and Gorlé, 2021).
+Results proved that the above correlation was better than what empir­
+ical equations proposed for the rms values on a high-rise building. It is
+clear that a large database that provides accurate results can benefit
+practitioners and future research applications for comparison.
+Few studies have focused on pressure results in non-symmetrical
+lines, which indicates that there has been little improvement in this
+area. One more issue that can easily be spotted is the lack of uniformity
+in the calculation of peak values by various studies when compared with
+experiments. Some works use the quasi-static approach (Nozawa and
+Tamura, 2002; Thordal et al., 2020), some compare maximum and
+minimum values (Lim et al., 2009; Nozu et al., 2015; Hu et al., 2018;
+Ong et al., 2020) and some others turn their attention to higher order
+statistics (Ong et al., 2020; Wang and Chen, 2020). In all those efforts, a
+common theme is the similar behavior of the peak data with the rms
+values. The correlation of the higher order statistics with peak value
+distribution should be sought first in the wind tunnel and then via
+computational approaches. The non-Gaussian nature of the distribution
+that relates with wind induced pressures should be researched in
+computational procedures as well. Spectral content of the pressure time
+series should be compared with wind tunnel results in local taps and area
+averaged loads, to validate the capacity of the methods used. This makes
+clear that both wind tunnel and CFD need to cooperate and work by
+substituting each other, as to understand more about the complex wind
+structures that exist in the atmosphere and interact with building
+envelopes.
+LES has proven its capabilities and it is used in most of the studies
+found in the last two decades for structural applications. In order to
+evolve the current state-of-the-art, there are many parameters worth
+investigating deeper. Something that seems to be missing from most of
+the referenced studies is oblique wind directions. This comparison with
+experimental results is necessary to establish the capacity of each
+approach to capture the envelope peak values. After all, that’s a key
+factor for any building design against wind loads. More studies should
+focus on the impact of oblique winds to the mesh size and its configu­
+ration and quantify the increase in computational cost. The field would
+benefit from such comprehensive works on this topic that can be
+generalized for various aspect ratios of buildings.
+A topic emerging in the recent past is downburst modelling. Kim and
+Hangan (2007) conducted steady-RANS simulations for vortex type
+downbursts by using an inlet jet. Results for the velocity regime tended
+to agree with full-scale data, to an acceptable extend. Later, the LES
+
+5.2. Future perspectives on CFD application to structural problems
+In the last three decades, the field has seen great improvements in
+16
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+approach was used to model downbursts for various exposure conditions
+and the evaluated instantaneous radial velocities, and their peaks were
+in good match with field measurements (Aboshosha et al., 2015a).
+Full-scale measurements are the most appropriate way to validate nu­
+merical and experimental data. The THUNDERR project opened new
+prospects of research and combined various field data, in an effort to
+create a uniform framework to design safe and cost-efficient structures
+against extreme wind loads (Solari et al., 2020). CFD simulations have
+been carried out since then and velocity results match the acquired data
+(e.g. Yan et al., 2022). Future research will focus on measuring field data
+for the pressure regime in order to simulate and validate them in
+computational procedures.
+One more fundamental issue that is rarely found in previous studies,
+is the Reynolds number effect, e.g. on peak surface pressures. In wind
+tunnel tests, these issues have been addressed by ASCE 49-21 (ASCE/SEI
+49-21, 2022). Usually, similar conditions are chosen for CFD. For
+example, in computational procedures small scales can be modeled since
+there is no limitation for the pressure tap configuration, and larger scales
+are not restricted by the wind tunnel dimensions and blockage ratio
+issues. These issues should be addressed more comprehensively in
+computational procedures in the future, as to quantify the similarities of
+the results of different scales. The Jensen number (ratio of building
+height to roughness height) affects dramatically the pressure distribu­
+tion of building surfaces, and it is an important parameter to match data
+from different scales. These types of effects should also be examined,
+especially when considering loads on low-rise buildings, where the
+surrounding roughness plays a key role in the turbulence intensity at
+roof height.
+Many approaches have been used regarding the domain selection for
+LES, and one aspect is of great importance to highlight. Despite the
+method, the turbulent statistics that will interact with the obstacle
+should be first established in an empty computational domain (Blocken
+et al., 2007). This is similar to the experimental procedure in the wind
+tunnel. These values should be compared with experimental results or
+corresponding empirical models. The numerical wind tunnel method is
+based on precisely depicting the wind tunnel (roughness elements,
+spires, etc.) in computationally demanding domains and results have
+proven adequate for the velocity regime, despite the time-demanding
+procedures (Ricci et al., 2017; Vranešević et al., 2022). Studies based
+on recycling and synthetic techniques have proven adequate in that
+perspective (Yan and Li, 2015; Ricci et al., 2018; Wang and Chen, 2020).
+These parameters need to be checked in all cases, as to establish the level
+of accuracy of the interaction between the building and the wind flows
+in wind tunnel and the one in the computational domain. Key points for
+this interaction to be constructive for peak value estimation is the tur­
+bulence intensity at roof height (Tieleman et al., 1997) and the spectral
+content of the streamwise velocity in the high frequency region (Potsis
+and Stathopoulos, 2022). The first point has been taken care of by
+solving the turbulence decay issue by using various approaches (Lam­
+berti et al., 2018; Guichard, 2019; Melaku et al., 2022), but the second
+point has troubled the state-of-the-art in the last decade. In order to
+correctly express energy level in all turbulent lengths and wavenumbers,
+theoretically, DNS approach is necessary, thus most of the studies as­
+sume that the misrepresentation of the spectral content at the high fre­
+quency range is acceptable. There is no question that by following the
+DNS approach, the resulting peak values will be very well correlated
+with experiments, but this is accompanied by a computational burden
+that makes it non-pragmatic for engineering applications at the moment.
+Inlet conditions, if optimized, can reduce the computational time
+from several months to a matter of days (depending naturally on user’s
+access to resources). Indeed, these inlet conditions play the most influ­
+ential role to correctly express the spectral content of the velocity fluc­
+tuations and will determine the peak values on the building envelope.
+Recently, a procedure was proposed that is based on using inlet data
+from wind tunnel measurements (Potsis and Stathopoulos, 2022). The
+results of the so-called Dynamic Terrain method proved that the inlet
+
+frequency of the time series plays a key role in grasping the spectral
+content of the velocity, in the entire frequency domain. The approach
+seemed to increase the ability of the coarse domain to express the
+high-frequency fluctuations above the filter limit and relieve the
+sub-grid model. This expression might improve the pressure fluctuations
+in the building envelope and the equivalent spectral content in points of
+interest, thus providing accurate peak values in a conservative and
+consistent manner, with minimized complexity for practitioners and
+reduced computational cost.
+6. Summary and conclusions
+This paper summarizes the most seminal advancements of CWE in
+building structures and environment in the last three decades. As a
+groundwork for the application of CFD to various environmental issues,
+the importance of accurate modeling of ABL/UBL/UCL is pronounced. In
+the environmental field, the robustness and applicability of the RANS
+model has led to its application to a wide range of issues. As a repre­
+sentative example, applications to the issues such as pedestrian level
+wind, near-field pollutant dispersion, natural and urban ventilation,
+urban wind energy, and snow/sand erosion and accumulation were
+outlined. Best practice guidelines have been developed for the predic­
+tion of pedestrian wind environment, which is the most advanced at
+present, and it is expected that these will be extended to other issues.
+Remaining research issues include the importance of modeling various
+complex factors affecting the urban environment, such as thermal effects
+and unresolved obstacles like trees, as well as improving the accuracy of
+turbulent scalar (heat) fluxes, which are important for more advanced
+RANS applications. The future challenge is how to utilize CFD as an
+optimal design tool for urban environments, replacing traditional
+empirical approaches.
+Structural loads calculated by CFD for low-rise and high-rise build­
+ings have been addressed. The future research paths refer to compari­
+sons with empirical models, machine learning techniques, nonsymmetrically located pressure taps, peak values, non-gaussian distri­
+butions, wind directionality, envelope peak loads, Reynolds number
+effects, and the importance of inlet conditions. It is clear, that the en­
+gineering community has gained more benefits from environmental
+than structural applications. Future research will focus on capturing the
+essential parameters of the turbulent flow field, for the development of
+models that respect the interaction between buildings and the actual
+wind flow. Modeling procedures should become clearer and more rele­
+vant to practical use, as to compose a structured design tool.
+Considering the future development of computers, there is no doubt
+that the turbulence modeling used for CWE will shift from RANS to LES
+in the future. In this sense, the differences in the numerical methods
+between the environmental and structural fields may diminish. How­
+ever, the computational cost of LES is still too large for practical appli­
+cations that require a large number of different analysis cases in a short
+time period. Also, conducting reliable LES requires more knowledge and
+experience than RANS. It is of utmost importance to correctly under­
+stand the information obtained from each modeling approach and how
+to efficiently utilize them for structural and environmental design of
+buildings. After all, it will be prudent to recall the original definition of
+wind engineering (Cermak, 1975) and continue to carefully observe the
+interactions between wind in the ABL and buildings computationally
+and experimentally.
+CRediT authorship contribution statement
+Theodore Potsis: Conceptualization, Data curation, Formal anal­
+ysis, Investigation, Methodology, Software, Visualization, Writing –
+original draft. Yoshihide Tominaga: Conceptualization, Data curation,
+Formal analysis, Funding acquisition, Investigation, Methodology,
+Project administration, Resources, Software, Validation, Visualization,
+Visualization, Writing – original draft, Writing – review & editing. Ted
+17
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Stathopoulos: Conceptualization, Formal analysis, Funding acquisi­
+tion, Investigation, Methodology, Project administration, Resources,
+Supervision, Validation, Writing – review & editing.
+
+Berkowicz, R., Winther, M., Ketzel, M., 2006. Traffic pollution modelling and emission
+data. Environ. Model. Software 21 (4), 454–460.
+Bernardini, E., Spence, S.M.J., Wei, D., Kareem, A., 2015. Aerodynamic shape
+optimization of civil structures: a CFD-enabled Kriging-based approach. J. Wind Eng.
+Ind. Aerod. 144, 154–164. https://doi.org/10.1016/j.jweia.2015.03.011.
+Bervida, M., Patruno, L., Stanič, S., de Miranda, S., 2020. Synthetic generation of the
+atmospheric boundary layer for wind loading assessment using spectral methods.
+J. Wind Eng. Ind. Aerod. 196, 104040 https://doi.org/10.1016/J.
+JWEIA.2019.104040.
+Beyers, J.H.M., Harms, T.M., 2003. Outdoors modelling of snowdrift at SANAE IV
+research station, Antarctica. J. Wind Eng. Ind. Aerod. 91, 551–569.
+Beyers, J.H.M., Sundsbø, P.A., Harms, T.M., 2004. Numerical simulation of threedimensional transient snow drifting around a cube. J. Wind Eng. Ind. Aerod. 92,
+725–747.
+Bhagat, R.K., Davies Wykes, M.S., Dalziel, S.B., Linden, P.F., 2020. Effects of ventilation
+on the indoor spread of COVID-19. J. Fluid Mech. 903 https://doi.org/10.1017/
+jfm.2020.720. F1-1-F1-18.
+Blocken, B., 2014. 50 years of computational wind engineering: past, present and future.
+J. Wind Eng. Ind. Aerod. 129, 69–102. https://doi.org/10.1016/j.
+jweia.2014.03.008.
+Blocken, B., 2015. Computational Fluid Dynamics for urban physics: importance, scales,
+possibilities, limitations and ten tips and tricks towards accurate and reliable
+simulations. Build. Environ. 91, 219–245.
+Blocken, B., 2018. LES over RANS in building simulation for outdoor and indoor
+applications: a foregone conclusion? Build. Simulat. 11, 821–870. https://doi.org/
+10.1007/s12273-018-0459-3.
+Blocken, B., Gualtieri, C., 2012. Ten iterative steps for model development and
+evaluation applied to computational fluid dynamics for environmental fluid
+mechanics. Environ. Model. Software 33, 1–22.
+Blocken, B., Stathopoulos, T., Carmeliet, J., 2007. CFD simulation of the atmospheric
+boundary layer: wall function problems. Atmos. Environ. 41 (2), 238–252. https://
+doi.org/10.1016/J.ATMOSENV.2006.08.019.
+Blocken, B., Stathopoulos, T., Saathoff, P., Wang, X., 2008. Numerical evaluation of
+pollutant dispersion in the built environment: comparisons between models and
+experiments. J. Wind Eng. Ind. Aerod. 96, 1817–1831.
+Blocken, B., Stathopoulos, T., Carmeliet, J., Hensen, J.L.M., 2011. Application of CFD in
+building performance simulation for the outdoor environment: an overview. J. Build.
+Perform. Simu. 4, 157–184.
+Blocken, B., Tominaga, Y., Stathopoulos, T., 2013. CFD simulation of micro-scale
+pollutant dispersion in the built environment. Build. Environ. 64, 225–230.
+Blocken, B., Vervoort, R., van Hooff, T., 2016. Reduction of outdoor particulate matter
+concentrations by local removal in semi-enclosed parking garages: a preliminary
+case study for Eindhoven city center. J. Wind Eng. Ind. Aerod. 159, 80–98.
+Blocken, B., van Druenen, T., Ricci, A., Kang, L., van Hooff, T., Qin, P., Xia, L., Ruiz, C.A.,
+Arts, J.H., Diepens, J.F.L., Maas, G.A., Gillmeier, S.G., Vos, S.B., Brombacher, A.C.,
+2021. Ventilation and air cleaning to limit aerosol particle concentrations in a gym
+during the COVID-19 pandemic. Build. Environ. 193, 107659 https://doi.org/
+10.1016/j.buildenv.2021.107659.
+Bofah, K.K., Al-Hinai, K.G., 1986. Field tests of porous fences in the regime of sand-laden
+wind. J. Wind Eng. Ind. Aerod. 23, 309–319.
+Brown, M.J., 2004. Urban dispersion: challenges for fast response modelling. In: 5th AMS
+Symposium on the Urban Environment. Vancouver, B.C., Canada, August 2004.
+Buccolieri, R., Gromke, C., Sabatino, Di S., Ruck, B., 2009. Aerodynamic effects of trees
+on pollutant concentration in street canyons. Sci. Total Environ. 407, 5247–5256.
+Buccolieri, R., Sandberg, M., Sabatino, Di S., 2010. City breathability and its link to
+pollutant concentration distribution within urban-like geometries. Atmos. Environ.
+44, 1894–1903.
+Buccolieri, R., Salizzoni, P., Soulhac, L., Garbero, V., Sabatino Di, S., 2015. The
+breathability of compact cities. Urban Clim. 13, 73–93.
+Buccolieri, R., Santiago, J.-L., Rivas, E., Sanchez, B., 2018. Review on urban tree
+modelling in CFD simulations: aerodynamic, deposition and thermal effects. Urban
+For. Urban Green. 31, 212–220. https://doi.org/10.1016/j.ufug.2018.03.003.
+Buffa, E., Jacob, J., Sagaut, P., 2021. Lattice-Boltzmann-based large-eddy simulation of
+high-rise building aerodynamics with inlet turbulence reconstruction. J. Wind Eng.
+Ind. Aerod. 212, 104560 https://doi.org/10.1016/J.JWEIA.2021.104560.
+Caciolo, M., Stabat, P., Marchio, D., 2012. Numerical simulation of single-sided
+ventilation using RANS and LES and comparison with full-scale experiments. Build.
+Environ. 50, 202–213. https://doi.org/10.1016/j.buildenv.2011.10.017.
+Cao, Y., Tamura, T., Kawai, H., 2019. Investigation of wall pressures and surface flow
+patterns on a wall-mounted square cylinder using very high-resolution Cartesian
+mesh. J. Wind Eng. Ind. Aerod. 188, 1–18. https://doi.org/10.1016/J.
+JWEIA.2019.02.013.
+Carpentieri, M., 2013. Pollutant dispersion in the urban environment. Rev. Environ. Sci.
+Biotechnol. 12, 5–8. https://doi.org/10.1007/s11157-012-9305-8.
+ERCOFTAC Special interest group on “Quality and trust in industrial CFC”. In: Casey, M.,
+Wintergerste, T. (Eds.), 2000. Best Practice Guidelines. ERCOFTAC.
+Castro, H.G., Paz, R.R., 2013. A time and space correlated turbulence synthesis method
+for Large Eddy Simulations. J. Comput. Phys. 235, 742–763. https://doi.org/
+10.1016/J.JCP.2012.10.035.
+CEDVAL, 2006. Compilation of Experimental Data for Validation of Microscale
+Dispersion Models. University of Hamburg, Hamburg, Germany. https://mi-pub.cen.
+uni-hamburg.de/index.php?id=433 (retrieved 2022.12.13).
+Cermak, J.E., 1975. Applications of fluid mechanics to wind engineering – a Freeman
+Scholar Lecture. J. Fluid Eng. 97 (1), 9–38.
+Cermak, J.E. (Ed.), 1998. Chapter 7: Dispersion Around Buildings, Wind Tunnel Studies
+of Buildings and Structures. ASCE Publications.
+
+Declaration of competing interest
+The authors declare that they have no known competing financial
+interests or personal relationships that could have appeared to influence
+the work reported in this paper.
+Data availability
+No data was used for the research described in the article.
+Acknowledgements
+The authors are grateful to Professor Bert Blocken, a senior member
+of the Journal’s Editorial Board, who kindly agreed to be Acting Editor
+and handled the review process for this paper outside the EM system,
+since the Editor and the Associate Editor are co-authors.
+References
+Abdullah, A.H., Wang, F., 2012. Design and low energy ventilation solutions for atria in
+the tropics. Sustain. Cities Soc. 2, 8–28. https://doi.org/10.1016/j.scs.2011.09.002.
+Abe, K., Suga, K., 2001. Toward the development of a Reynolds-averaged algebraic
+turbulent scalar flux model. Int. J. Heat Fluid Flow 22, 19–29.
+Aboshosha, H., Bitsuamlak, G., el Damatty, A., 2015a. Turbulence characterization of
+downbursts using LES. J. Wind Eng. Ind. Aerod. 136, 44–61. https://doi.org/
+10.1016/J.JWEIA.2014.10.020.
+Aboshosha, H., Elshaer, A., Bitsuamlak, G.T., el Damatty, A., 2015b. Consistent inflow
+turbulence generator for LES evaluation of wind-induced responses for tall buildings.
+J. Wind Eng. Ind. Aerod. 142, 198–216. https://doi.org/10.1016/J.
+JWEIA.2015.04.004.
+Ai, Z.T., Mak, C.M., 2015. Large-eddy Simulation of flow and dispersion around an
+isolated building: analysis of influencing factors. Comput. Fluids 118, 89–100.
+AIAA, 1998. Guide for the Verification and Validation of Computational Fluid Dynamics
+Simulations. American Institute of Aeronautics and Astronautics, AIAA, Reston, VA.
+AIAA-G-077-1998).
+Alminhana, G.W., Braun, A.L., Loredo-Souza, A.M., 2018. A numerical-experimental
+investigation on the aerodynamic performance of CAARC building models with
+geometric modifications. J. Wind Eng. Ind. Aerod. 180, 34–48. https://doi.org/
+10.1016/J.JWEIA.2018.07.001.
+Antoniou, N., Montazeri, H., Wigo, H., Neophytou, M.K.-A., Blocken, B., Sandberg, M.,
+2017. CFD and wind-tunnel analysis of outdoor ventilation in a real compact
+heterogeneous urban area: evaluation using “air delay. Build. Environ. 126,
+355–372. https://doi.org/10.1016/j.buildenv.2017.10.013.
+Architectural Institute of Japan, 2016. AIJ benchmarks for validation of CFD simulations
+applied to pedestrian wind environment around buildings. Architectural Institute of
+Japan. ISBN978-4-8189-5001-6. https://www.aij.or.jp/eng/publish/index_ddonly.
+htm.
+ASCE/SEI 49-21, 2022. Wind Tunnel Testing for Buildings and Other Structures.
+American Society of Civil Engineers. https://doi.org/10.1061/9780784415740.
+ASHRAE, 2007. Building Air Intake and Exhaust Design, Chapter 44, ASHRAE
+Applications Handbook. American Society of Heating, Refrigeration and AirConditioning Engineers, Inc., Atlanta (Atlanta, USA).
+Aydin, Y.C., Mirzaei, P.A., 2017. Wind-driven ventilation improvement with plan
+typology alteration: a CFD case study of traditional Turkish architecture. Build.
+Simulat. 10 (2), 239–254.
+Bady, M., Kato, S., Huang, H., 2008. Towards the application of indoor ventilation
+efficiency indices to evaluate the air quality of urban areas. Build. Environ. 43,
+1991–2004.
+Bagnold, R.A., 1941. The Physics of Blown Sand and Desert Dunes. Methuen, London.
+Baik, J.-J., Kang, Y.-S., Kim, J.-J., 2007. Modeling reactive pollutant dispersion in an
+urban street canyon. Atmos. Environ. 41, 934–949.
+Baker, J., Walker, H.L., Cai, X., 2004. A study of the dispersion and transport of reactive
+pollutants in and above street canyons—a large eddy simulation. Atmos. Environ.
+38, 6883–6892.
+Barlow, J.F., 2013. The wind that shakes the buildings: wind engineering from a
+boundary layer meteorology perspective. In: Owen, J.S., et al. (Eds.), Fifty Years of
+Wind Engineering: Prestige Lectures from the Sixth European and African
+Conference on Wind Engineering. University of Birmingham, UK.
+Barlow, J.F., 2014. Progress in observing and modelling the urban boundary layer. Urban
+Clim. 10, 216–240.
+Bazdidi-Tehrani, F., Masoumi-Verki, S., Gholamalipour, P., 2020. Impact of opening
+shape on airflow and pollutant dispersion in a wind-driven cross-ventilated model
+building: large eddy simulation. Sustain. Cities Soc. 61, 102196 https://doi.org/
+10.1016/j.scs.2020.102196.
+
+18
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Chang, C.-Y., Schmidt, J., Martin, D., Stoevesandt, B., 2018. A consistent steady state
+CFD simulation method for stratified atmospheric boundary layer flows. J. Wind
+Eng. Ind. Aerod. 172, 55–67. https://doi.org/10.1016/j.jweia.2017.10.003.
+Chavez, M., Hajra, B., Stathopoulos, T., Bahloul, A., 2011. Near-field pollutant dispersion
+in the built environment by CFD and wind tunnel simulations. J. Wind Eng. Ind.
+Aerod. 99 (4), 330–339. https://doi.org/10.1016/j.jweia.2011.01.003.
+Cheng, W.C., Liu, C.H., 2011. Large-eddy simulation of turbulent transports in urban
+street canyons in different thermal stabilities. J. Wind Eng. Ind. Aerod. 99, 434–442.
+Cheng, Y., Lien, F.S., Yee, E., Sinclair, R., 2003. A comparison of large Eddy simulations
+with a standard k-ε Reynolds-averaged Navier-Stokes model for the prediction of a
+fully developed turbulent flow over a matrix of cubes. J. Wind Eng. Ind. Aerod. 91
+(11), 1301–1328. https://doi.org/10.1016/j.jweia.2003.08.001.
+Chew, L.W., Glicksman, L.R., Norford, L.K., 2018. Buoyant flows in street canyons:
+comparison of RANS and LES at reduced and full scales. Build. Environ. 146, 77–87.
+https://doi.org/10.1016/j.buildenv.2018.09.026.
+Daniels, S., Xie, Z.-T., 2022. Overview of large-eddy simulation for wind loading on
+slender structures. Proc. Inst. Civ. Eng.: Eng. Comput. Mech. 175 (2), 41–71. https://
+doi.org/10.1680/jencm.18.00028.
+Daniels, S.J., Castro, I.P., Xie, Z.T., 2013. Peak loading and surface pressure fluctuations
+of a tall model building. J. Wind Eng. Ind. Aerod. 120, 19–28. https://doi.org/
+10.1016/J.JWEIA.2013.06.014.
+Davenport, A., 1960. Rationale for determining design wind velocities. J. Struct. Div.
+Aro. Se., Civ. E. 86, 39–68.
+Davenport, A.G., 1961. The spectrum of horizontal gustiness near the ground in high
+winds. Q. J. R. Meteorol. Soc. 87 (372), 194–211. https://doi.org/10.1002/
+qj.49708737208.
+Dejoan, A., Santiago, J.L., Martilli, A., Martin, F., Pinelli, A., 2010. Comparison between
+large-eddy simulation and Reynolds-averaged Navier–Stokes computations for the
+MUST field experiment. Part II: effects of incident wind angle deviation on the mean
+flow and plume dispersion. Bound.-Layer Meteor. 135, 133–150.
+Delaunay, D., Lakehal, D., Pierrat, D., 1995. Numerical approach for wind loads
+prediction on buildings and structures. J. Wind Eng. Ind. Aerod. 57 (2–3), 307–321.
+Dezs-Weidinger, G., Stitou, A., Beeck, J.V., Riethmuller, M.L., 2003. Measurement of the
+turbulent mass flux with PTV in a street canyon. J. Wind Eng. Ind. Aerod. 91,
+1117–1131.
+Di Sabatino, S., Buccolieri, R., Pulvirenti, B., Britter, R., 2007. Simulations of pollutant
+dispersion within idealised urban-type geometries using CFD and integral models.
+Atmos. Environ. 41, 8316–8329.
+Di Sabatino, S., Buccolieri, R., Olesen, H.R., Ketzel, M., Berkowicz, R., Franke, J.,
+Schatzmann, M.K., Schlunzen, H., Leitl, B., Britter, R., Borrego, C., Margari, A., 2011.
+COST 732 in practice: the MUST model evaluation exercise. Int. J. Environ. Pollut.
+44, 403–418.
+Du, Y., Mak, C.M., Li, Y., 2018. Application of a multi-variable optimization method to
+determine lift-up design for optimum wind comfort. Build. Environ. 131, 242–254.
+Du, Y., Mak, C.M., Li, Y., 2019. A multi-stage optimization of pedestrian level wind
+environment and thermal comfort with lift-up design in ideal urban canyons.
+Sustain. Cities Soc. 46, 101424 https://doi.org/10.1016/j.scs.2019.101424.
+Ekici, B., Cubukcuoglu, C., Turrin, M., Sariyildiz, I.S., 2019. Performative computational
+architecture using swarm and evolutionary optimisation: a review. Build. Environ.
+147, 356–371.
+Elkhoury, M., 2016. Assessment of turbulence models for the simulation of turbulent
+flows past bluff bodies. J. Wind Eng. Ind. Aerod. 154, 10–20. https://doi.org/
+10.1016/j.jweia.2016.03.011.
+Elshaer, A., Aboshosha, H., Bitsuamlak, G., el Damatty, A., Dagnew, A., 2016. LES
+evaluation of wind-induced responses for an isolated and a surrounded tall building.
+Eng. Struct. 115, 179–195. https://doi.org/10.1016/J.ENGSTRUCT.2016.02.026.
+Elshaer, A., Bitsuamlak, G., El Damatty, A., 2015. Aerodynamic shape optimization for
+corners of tall buildings using CFD. In: 14th Int. Conf, Wind Eng..
+ESDU, 1993. Characteristics of Atmospheric Turbulence Near the Ground, Part II: Single
+Point Data for Strong Winds (Neutral Atmosphere). Item No. 85020.
+Feng, C., Gu, M., Zheng, D., 2019. Numerical simulation of wind effects on super highrise buildings considering wind veering with height based on CFD. J. Fluid Struct.
+91, 102715 https://doi.org/10.1016/J.JFLUIDSTRUCTS.2019.102715.
+Fernando, H.J.S., 2010. Fluid dynamics of urban atmospheres in complex terrain. Annu.
+Rev. Fluid Mech. 42, 365–389.
+Fernando, H.J.S., Zajiic, D., Di Sabatino, S., Dimitrova, R., Hedquist, B., Dallman, A.,
+2010. Flow, turbulence and pollutant dispersion in urban atmospheres. Phys. Fluids
+22, 051301-1-20.
+Ferziger, J.H., 1990. Approaches to turbulent flow computation: applications to flow
+over obstacles. J. Wind Eng. Ind. Aerod. 35, 1–19.
+Ferziger, J.H., Peric, M., 2002. Computational Methods for Fluid Dynamics, third ed.
+Springer-Verlag, ISBN 3-540-42074-6.
+Franke, J., Hirsch, C., Jensen, G., Krüs, H.W., Miles, S., Schatzmann, M., Westbury, P.S.,
+Wisse, J.A., Wright, N., 2004. Recommendations on the Use of CFD in Wind
+Engineering.
+Franke, J., Hellsten, A., Schlunzen, H., Carissimo, B. (Eds.), 2007. Best Practice Guideline
+for the CFD Simulation of Flows in the Urban Environment—COST Action 732. COST
+office, p. 52.
+Franke, J., Hellsten, A., Schlunzen, K.H., Carissimo, B., 2011. The COST 732 Best practice
+guideline for CFD simulation of flows in the urban environment: a summary. Int. J.
+Environ. Pollut. 44 (1–4), 419–427.
+Gavelli, F., Bullister, E., Kytomaa, H., 2008. Application of CFD (Fluent) to LNG spills
+into geometrically complex environments. J. Hazard Mater. 159, 158–168.
+Germano, M., Piomelli, U., Moin, P., et al., 1991. A dynamic subgrid-scale eddy viscosity
+model. Phys. Fluids 3 (3), 1760–1765.
+
+Gidhagen, L., Johansson, C., Langner, J., Foltescu, V., 2005. Urban scale modeling of
+particle number concentration in Stockholm. Atmos. Environ. 39, 1711–1725.
+Gimenez, J.M., Bre, F., 2019. Optimization of RANS turbulence models using genetic
+algorithms to improve the prediction of wind pressure coefficients on low-rise
+buildings. J. Wind Eng. Ind. Aerod. 193, 103978 https://doi.org/10.1016/j.
+jweia.2019.103978.
+Gorlé, C., van Beeck, J., Rambaud, P., van Tendeloo, G., 2009. CFD modelling of small
+particle dispersion: the influence of the turbulent kinetic energy in the atmospheric
+boundary layer. Atmos. Environ. 43, 673–681.
+Gough, H., King, M.F., Nathan, P., Grimmond, C.S.B., Robins, A., Noakes, C.J., Luo, Z.,
+Barlow, J.F., 2019. Influence of neighbouring structures on building façade
+pressures: comparison between full-scale, wind-tunnel, CFD and practitioner
+guidelines. J. Wind Eng. Ind. Aerod. 189, 22–33. https://doi.org/10.1016/J.
+JWEIA.2019.03.011.
+Gousseau, P., Blocken, B., Stathopoulos, T., van Heijst, G.J.F., 2011a. CFD simulation of
+near-field pollutant dispersion on a high-resolution grid: a case study by LES and
+RANS for a building group in downtown Montreal. Atmos. Environ. 45, 428–438.
+Gousseau, P., Blocken, B., van Heijst, G.J.F., 2011b. CFD simulation of pollutant
+dispersion around isolated buildings: on the role of convective and turbulent mass
+fluxes in the prediction accuracy. J. Hazard Mater. 194, 422–434.
+Gousseau, P., Blocken, B., van Heijst, G.J.F., 2013. Quality assessment of Large-Eddy
+Simulation of wind flow around a high-rise building: validation and solution
+verification. Comput. Fluids 79, 120–133.
+Gousseau, P., Blocken, B., Stathopoulos, T., van Heijst, G.J.F., 2015. Near-field pollutant
+dispersion in an actual urban area: analysis of the mass transport mechanism by
+high-resolution Large Eddy Simulations. Comput. Fluids 114, 151–162. https://doi.
+org/10.1016/j.compfluid.2015.02.018.
+Gromke, C., Blocken, B., 2015a. Influence of avenue-trees on air quality at the urban
+neighborhood scale. Part I: quality assurance studies and turbulent Schmidt number
+analysis for RANS CFD simulations. Environ. Pollut. 196 (1), 214–223.
+Gromke, C., Blocken, B., 2015b. Influence of avenue-trees on air quality at the urban
+neighborhood scale. Part II: traffic pollutant concentrations at pedestrian level.
+Environ. Pollut. 196 (1), 176–184.
+Gromke, C., Buccolieri, R., Sabatino, Di, S., Ruck, B., 2008. Dispersion modeling in a
+street canyon with tree planting – evaluation of CFD simulations with wind tunnel
+data. Atmos. Environ. 42, 8640–8650.
+Guichard, R., 2019. Assessment of an improved Random Flow Generation method to
+predict unsteady wind pressures on an isolated building using Large-Eddy
+Simulation. J. Wind Eng. Ind. Aerod. 189, 304–313. https://doi.org/10.1016/J.
+JWEIA.2019.04.006.
+Guillas, S., Glover, N., Malki-Epshtein, L., 2014. Bayesian calibration of the constants of
+the k–ε turbulence model for a CFD model of street canyon flow. Comput. Methods
+Appl. Mech. Eng. 279, 536–553.
+Guo, W., Liu, X., Yuan, X., 2015. Study on natural ventilation design optimization based
+on CFD simulation for green buildings. Procedia Eng. 121, 573–581.
+Hajra, B., Stathopoulos, T., Bahloul, A., 2010. Assessment of pollutant dispersionfrom
+rooftop stacks: ASHRAE, ADMS and wind tunnel simulation. Build. Environ. 45,
+2768–2777.
+Hang, J., Li, Y., 2011b. Age of air and air exchange efficiency in high-rise urban areas
+and its link to pollutant dilution. Atmos. Environ. 45 (31), 5572–5585.
+Hang, J., Sandberg, M., Li, Y., 2009a. Age of air and air exchange efficiency in idealized
+city models. Build. Environ. 4, 1714–1723.
+Hang, J., Sandberg, M., Li, Y., 2009b. Effect of urban morphology on wind condition in
+idealized city models. Atmos. Environ. 43, 869–878.
+Hang, J., Li, Y., Sandberg, M., 2011. Experimental and numerical studies of flows
+through and within high-rise building arrays and their link to ventilation strategy.
+J. Wind Eng. Ind. Aerod. 99, 1036–1055.
+Hang, J., Wang, Q., Chen, X., Sandberg, M., Zhu, W., Buccolieri, R., Di Sabatino, S., 2015.
+City breathability in medium density urban-like geometries evaluated through the
+pollutant transport rate and the net escape velocity. Build. Environ. 94, 166–182.
+Hanjalic, K., 2005. Will RANS survive LES? A view of perspectives. J. Fluid Eng. 127 (5),
+831–839. https://doi.org/10.1115/1.2037084.
+Harms, F., Leitl, B., Schatzmann, M., Patnaik, G., 2011. Validating LES-based flow and
+dispersion models. J. Wind Eng. Ind. Aerod. 99 (4), 289–295.
+Hassanli, S., Hu, G., Kwok, K.C.S., Fletcher, D.F., 2017. Utilizing cavity flow within
+double skin façade for wind energy harvesting in buildings. J. Wind Eng. Ind. Aerod.
+167, 114–127. https://doi.org/10.1016/j.jweia.2017.04.019. ISSN 0167-6105.
+Hassanli, S., Hu, G., Fletcher, D.F., Kwok, K.C.S., 2018a. Potential application of double
+skin façade incorporating aerodynamic modifications for wind energy harvesting.
+J. Wind Eng. Ind. Aerod. 174, 269–280. https://doi.org/10.1016/j.
+jweia.2018.01.016. ISSN 0167-6105.
+Hassanli, S., Kwok, K.C.S., Zhao, M., 2018b. Performance assessment of a special Double
+Skin Façade system for wind energy harvesting and a case study. J. Wind Eng. Ind.
+Aerod. 175, 292–304. https://doi.org/10.1016/j.jweia.2018.02.002. ISSN 01676105.
+Hassanli, S., Chauhan, K., Zhao, M., Kwok, K.C.S., 2019. Application of through-building
+openings for wind energy harvesting in built environment. J. Wind Eng. Ind. Aerod.
+184, 445–455. https://doi.org/10.1016/j.jweia.2018.11.030. ISSN 0167-6105.
+Hertwig, D., Leitl, B., Schatzmann, M., 2011. Organized turbulent structures: link
+between experimental data and LES. J. Wind Eng. Ind. Aerod. 99 (4), 296–307.
+Hesaraki, A., Myhren, J.A., Holmberg, S., 2015. Influence of different ventilation levels
+on indoor air quality and energy savings: a case study of a single-family house.
+Sustain. Cities Soc. 19, 165–172. https://doi.org/10.1016/j.scs.2015.08.004.
+Hiraoka, H., 1993. Modelling of turbulent flows within plant/urban canopies. J. Wind
+Eng. Ind. Aerod. 46&47, 173–182.
+
+19
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+Kim, M.J., Park, R.J., Kim, J.-J., 2011. Urban air quality modeling with full O3-nOx-VOC
+chemistry: implications for O3 and PM air quality in a street canyon. Atmos. Environ.
+Times 47, 330–340.
+Kim, Y., Castro, I.P., Xie, Z.T., 2013. Divergence-free turbulence inflow conditions for
+large-eddy simulations with incompressible flow solvers. Comput. Fluids 84, 56–68.
+https://doi.org/10.1016/J.COMPFLUID.2013.06.001.
+King, M.F., Khan, A., Delbosc, N., Gough, H.L., Halios, C., Barlow, J.F., Noakes, C.J.,
+2017. Modelling urban airflow and natural ventilation using a GPU-based latticeBoltzmann method. Build. Environ. 125, 273–284. https://doi.org/10.1016/j.
+buildenv.2017.08.048.
+Klein, M., Sadiki, A., Janicka, J., 2003. A digital filter based generation of inflow data for
+spatially developing direct numerical or large eddy simulations. J. Comput. Phys.
+186 (2), 652–665. https://doi.org/10.1016/S0021-9991(03)00090-1.
+Klemm, K., Marks, W., Klemm, A.J., 2000. Multicriteria optimisation of the building
+arrangement with application of numerical simulation. Build. Environ. 35, 537–544.
+https://doi.org/10.1016/S0360-1323(99)00046-3.
+Kondo, K., Murakami, S., Mochida, A., 1997. Generation of velocity fluctuations for
+inflow boundary condition of LES. J. Wind Eng. Ind. Aerod. 67, 51–64. https://doi.
+org/10.1016/S0167-6105(97)00062-7, 68.
+Kosutova, K., van Hooff, T., Vanderwel, C., Blocken, B., Hensen, J., 2019. Crossventilation in a generic isolated building equipped with louvers: wind-tunnel
+experiments and CFD simulations. Build. Environ. 154, 263–280. https://doi.org/
+10.1016/j.buildenv.2019.03.019.
+Kumar, P., Fennell, P., Hayhurst, A., Britter, R., 2009. Street versus rooftop level
+concentrations of fine particles in a Cambridge street canyon. Bound. Layer Meteor
+131, 3–18.
+Kumar, P., Robins, A., Vardoulakis, S., Britter, R., 2010. A review of the characteristics of
+nanoparticles in the urban atmosphere and the prospects for developing regulatory
+controls. Atmos. Environ. 44, 5035–5052.
+Kwak, K.-H., Baik, J.J., 2012. A CFD modeling study of the impacts of nOx and VOC
+emissions on reactive pollutant dispersion in and above a street canyon. Atmos.
+Environ. 46, 71–80.
+Lamberti, G., Gorlé, C., 2020. Sensitivity of LES predictions of wind loading on a highrise building to the inflow boundary condition. J. Wind Eng. Ind. Aerod. 206,
+104370 https://doi.org/10.1016/J.JWEIA.2020.104370.
+Lamberti, G., Gorlé, C., 2021. A multi-fidelity machine learning framework to predict
+wind loads on buildings. J. Wind Eng. Ind. Aerod. 214, 104647 https://doi.org/
+10.1016/J.JWEIA.2021.104647.
+Lamberti, G., García-Sánchez, C., Sousa, J., Gorlé, C., 2018. Optimizing turbulent inflow
+conditions for large-eddy simulations of the atmospheric boundary layer. J. Wind
+Eng. Ind. Aerod. 177, 32–44. https://doi.org/10.1016/J.JWEIA.2018.04.004.
+Lateb, M., Meroney, R.N., Yataghene, M., Fellouah, H., Saleh, F., Boufadel, M.C., 2015.
+On the use of numerical modelling for near-field pollutant dispersion in urban
+environments– A review. Environ. Pollut. 208, 271–283. https://doi.org/10.1016/j.
+envpol.2015.07.039.
+Launder, B.E., 1978. Heat and mass transport. In: Bradshaw, P. (Ed.), Turbulence, second
+ed. Springer- Verlag, Berlin.
+Launder, B.E., Spalding, D.B., 1972. Mathematical Models of Turbulence. Academic
+Press, New York.
+Lawson, T.V., 1978. The wind content of the built environment. J. Wind Eng. Ind. Aerod.
+3, 93–105.
+Li, W.-W., Meroney, R.N., 1983. Gas dispersion near a cubical model building. Part 1.
+Mean concentration measurements. J. Wind Eng. Ind. Aerod. 12, 15–33.
+Li, D., Zheng, Y., Liu, C., Qi, H., Liu, X., 2016. Numerical analysis on thermal
+performance of naturally ventilated roofs with different influencing parameters.
+Sustain. Cities Soc. 22, 86–93.
+Lim, H.C., Thomas, T.G., Castro, I.P., 2009. Flow around a cube in a turbulent boundary
+layer: LES and experiment. J. Wind Eng. Ind. Aerod. 97 (2), 96–109. https://doi.org/
+10.1016/J.JWEIA.2009.01.001.
+Lin, C., Ooka, R., Kikumoto, H., Sato, T., Arai, M., 2020. Wind tunnel experiment on
+high-buoyancy gas dispersion around isolated cubic building. J. Wind Eng. Ind.
+Aerod. 202, 104226 https://doi.org/10.1016/j.jweia.2020.104226.
+Lin, C., Ooka, R., Kikumoto, H., 2022. Reynolds-averaged Eulerian simulation of elevated
+source pollutant dispersion in turbulent boundary layer using concentration
+diffusivity limiter. J. Wind Eng. Ind. Aerod. 220, 104876.
+Liu, F., Wen, J.X., 2002. The effect of turbulence modelling on the CFD simulation of
+buoyant diffusion flames. Fire Saf. J. 37, 125–150.
+Liu, Y.S., Cui, G.X., Wang, Z.S., Zhang, Z.S., 2011. Large eddy simulation of wind field
+and pollutant dispersion in downtown Macao. Atmos. Environ. 45, 2849–2859.
+Liu, Z., Zhou, X., Gu, M., 2022. A numerical model for snow drifting simulations on flat
+roofs using Lagrangian approach. J. Wind Eng. Ind. Aerod. 222, 104922 https://doi.
+org/10.1016/j.jweia.2022.104922.
+Lund, T.S., Wu, X., Squires, K.D., 1998. Generation of turbulent inflow data for spatiallydeveloping boundary layer simulations. J. Comput. Phys. 140 (2), 233–258. https://
+doi.org/10.1006/JCPH.1998.5882.
+Luo, Z., Li, Y., Wei-Zhen, L., 2011. Effects of urban ventilation patterns on the carbon
+monoxide concentration in a high-rise mega city. Int. J. Vent. 10, 239–250. https://
+doi.org/10.1080/14733315.2011.11683952.
+Luo, Y., Liu, H., Huang, Q., Xue, H., Lin, K., 2017. A multi-scale synthetic eddy method
+for generating inflow data for LES. Comput. Fluids 156, 103–112. https://doi.org/
+10.1016/J.COMPFLUID.2017.06.017.
+Ma, H., Zhou, X., Tominaga, Y., Gu, M., 2022. CFD simulation of flow fields and pollutant
+dispersion around a cubic building considering the effect of plume buoyancies.
+Build. Environ. 208, 108640 https://doi.org/10.1016/j.buildenv.2021.108640.
+Machairas, V., Tsangrassoulis, A., Axarli, K., 2014. Algorithms for optimization of
+building design: a review. Renew. Sustain. Energy Rev. 31, 101–112.
+
+Hirsch, C., 2006. The development of a framework for CFD validation and best practice:
+the QNET-CFD knowledge base. Chin. J. Aeronaut. 19 (2), 105–113. https://doi.org/
+10.1016/S1000-9361(11)60290-2.
+Hong, B., Lin, B., 2015. Numerical studies of the outdoor wind environment and thermal
+comfort at pedestrian level in housing blocks with different building layout patterns
+and trees arrangement. Renew. Energy 73, 18–27. https://doi.org/10.1016/j.
+renene.2014.05.060.
+Horvat, M., Bruno, L., Khris, S., Raffaele, L., 2020. Aerodynamic shape optimization of
+barriers for windblown sand mitigation using CFD analysis. J. Wind Eng. Ind. Aerod.
+197, 104058 https://doi.org/10.1016/j.jweia.2019.104058.
+Hu, L.H., Xu, Y., Zhu, W., Wu, L., Tang, F., Lu, K.H., 2011. Large eddy simulation of
+pollutant gas dispersion with buoyancy ejected from building into an urban street
+canyon. J. Hazard Mater. 192, 940–948.
+Hu, J., Xuan, H.B., Kwok, K.C.S., Zhang, Y., Yu, Y., 2018. Study of wind flow over a 6 m
+cube using improved delayed detached Eddy simulation. J. Wind Eng. Ind. Aerod.
+179, 463–474. https://doi.org/10.1016/J.JWEIA.2018.07.003.
+Huang, N., Shi, G., 2017. The significance of vertical moisture diffusion on drifting snow
+sublimation near snow surface. Cryosphere 11 (6), 3011–3021.
+Huang, S.H., Li, Q.S., Wu, J.R., 2010. A general inflow turbulence generator for large
+eddy simulation. J. Wind Eng. Ind. Aerod. 98 (10–11), 600–617. https://doi.org/
+10.1016/J.JWEIA.2010.06.002.
+Huang, N., He, P., Zhang, J., 2020. Large-eddy simulation of sand transport under
+unsteady wind. Geomorphology 358, 107105. https://doi.org/10.1016/j.
+geomorph.2020.107105.
+Ikegaya, N., Okaze, T., Kikumoto, H., Imano, M., Ono, H., Tominaga, Y., 2019. Effect of
+the numerical viscosity on reproduction of mean and turbulent flow fields in the case
+of a 1:1:2 single block model. J. Wind Eng. Ind. Aerod. 191, 279–296. https://doi.
+org/10.1016/j.jweia.2019.06.013.
+Irtaza, H., Beale, R.G., Godley, M.H.R., Jameel, A., 2013. Comparison of wind pressure
+measurements on Silsoe experimental building from full-scale observation, windtunnel experiments and various CFD techniques. Int. J. Eng. Sci. Technol. 5, 28–41.
+https://doi.org/10.4314/ijest.v5i1.3.
+Ishida, Y., Okaze, T., Mochida, A., 2018. Influence of urban configuration on the
+structure of kinetic energy transport and the energy dissipation rate. J. Wind Eng.
+Ind. Aerod. 183, 198–213.
+Isyumov, N., Davenport, A.G., 1975. Comparison of full-scale and wind tunnel wind
+speed measurements in the commerce court plaza. J. Wind Eng. Ind. Aerod. 1,
+201–212.
+Jamieson, N.J., Carpenter, P., Cenek, P.D., 1992. The effect of architectural detailing on
+pedestrian level wind speeds. J. Wind Eng. Ind. Aerod. 41–44, 2301–2312.
+Jarrin, N., Benhamadouche, S., Laurence, D., Prosser, R., 2006. A synthetic-eddy-method
+for generating inflow conditions for large-eddy simulations. Int. J. Heat Fluid Flow
+27 (4), 585–593. https://doi.org/10.1016/J.IJHEATFLUIDFLOW.2006.02.006.
+Jeanjean, A., Buccolieri, R., Eddy, J., Monks, P.S., Leigh, R.J., 2017. Air quality affected
+by trees in real street canyons: the case of Marylebone neighbourhood in central
+London. Urban for. Urban Green 22, 441–453.
+Jiang, Y., Chen, Q., 2002. Effect of fluctuating wind direction on cross natural ventilation
+in buildings from large eddy simulation. Build. Environ. 37, 379–386.
+Jicha, M., Pospisil, J., Katolicky, J., 2000. Dispersion of pollutants in street canyon under
+traffic induced flow and turbulence. Environ. Monit. Assess. 65, 343–351.
+Kang, Y.-S., Baik, J.-J., Kim, J.-J., 2008. Further studies of flow and reactive pollutant
+dispersion in a street canyon with bottom heating. Atmos. Environ. 42, 4964–4975.
+Kang, L., Zhou, X., van Hooff, T., Blocken, B., Gu, M., 2018. CFD simulation of snow
+transport over flat, uniformly rough, open terrain: impact of physical and
+computational parameters. J. Wind Eng. Ind. Aerod. 177, 213–226. https://doi.org/
+10.1016/j.jweia.2018.04.014.
+Kang, G., Kim, J.-J., Choi, W., 2020. Computational fluid dynamics simulation of tree
+effects on pedestrian wind comfort in an urban area. Sustain. Cities Soc. 56, 102086
+https://doi.org/10.1016/j.scs.2020.102086.
+Karava, P., Stathopoulos, T., Athienitis, A.K., 2011. Airflow assessment in crossventilated buildings with operable façade elements. Build. Environ. 46 (1), 266–279.
+Kareem, A., Spence, S.M.J., Bernardini, E., Bobby, S., Wei, D., 2013. Wind engineering:
+using computational fluid dynamics to optimize tall building design. CTBUH J
+38–43.
+Kaseb, Z., Hafezi, M., Tahbaz, M., Delfani, S., 2020. A framework for pedestrian-level
+wind conditions improvement in urban areas: CFD simulation and optimization.
+Build. Environ. 184, 107191 https://doi.org/10.1016/j.buildenv.2020.107191.
+Katayama, T., Tsutsumi, J., Ishii, A., 1992. Full-scale measurements and wind tunnel
+tests oncross-ventilation. J. Wind Eng. Ind. Aerod. 41–44, 2553–2562.
+Kato, S., Huang, H., 2009. Ventilation efficiency of void space surrounded by buildings
+with wind blowing over built-up urban area. J. Wind Eng. Ind. Aerod. 97 (7–8),
+358–367.
+Kato, S., Murakami, S., Mochida, A., Akabayashi, S., Tominaga, Y., 1992. Velocitypressure field of cross ventilation with open windows analyzed by wind tunnel and
+numerical simulation. J. Wind Eng. Ind. Aerod. 44, 2575–2586.
+Katona, Á.L., Háber, I.E., Kistelegdi, I., 2022. CFD simulation supported development of
+wind catcher shape topology in a passive air conduction system (PACS). Buildings
+12, 1583. https://doi.org/10.3390/buildings12101583.
+Kikumoto, H., Ooka, R., 2012. A numerical study of air pollutant dispersion with
+bimolecular chemical reactions in an urban street canyon using large-eddy
+simulation. Atmos. Environ. 54, 456–464.
+Kim, J., Hangan, H., 2007. Numerical simulations of impinging jets with application to
+downbursts. J. Wind Eng. Ind. Aerod. 95 (4), 279–298. https://doi.org/10.1016/J.
+JWEIA.2006.07.002.
+
+20
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Maragkos, G., Rauwoens, P., Wang, Y., Merci, B., 2013. Large eddy simulations of the
+flow in the near-field region of a turbulent buoyant helium plume. Flow, Turbul.
+Combust. 90, 511–543.
+Melaku, A.F., Bitsuamlak, G.T., 2021. A divergence-free inflow turbulence generator
+using spectral representation method for large-eddy simulation of ABL flows. J. Wind
+Eng. Ind. Aerod. 212, 104580 https://doi.org/10.1016/J.JWEIA.2021.104580.
+Melaku, A.F., Doddipatla, L.S., Bitsuamlak, G.T., 2022. Large-eddy simulation of wind
+loads on a roof-mounted cube: application for interpolation of experimental
+aerodynamic data. J. Wind Eng. Ind. Aerod. 231, 105230 https://doi.org/10.1016/j.
+jweia.2022.105230.
+Menter, F.R., 1997. Eddy viscosity transport equations and their relation to the k-ε
+model. J. Fluid Eng. 119, 876–884.
+Menter, F., Hemstrom, B., Henrikkson, M., Karlsson, R., Latrobe, A., Martin, A.,
+Muhlbauer, P., Scheuerer, M., Smith, B., Takacs, T., Willemsen, S., 2002. CFD Best
+Practice Guidelines for CFD Code Validation for Reactor-Safety Applications, Report
+EVOLECORA-D01, Contract No. FIKS-CT-2001-00154.
+Meroney, R.N., 1990. Bluff-body aerodynamics influence on transport and diffusion.
+J. Wind Eng. Ind. Aerod. 33, 21–33.
+Meroney, R.N., 2016. Ten questions concerning hybrid computational/physical model
+simulation of wind flow in the built environment. Build. Environ. 96, 12–21.
+Mirzaei, P.A., Haghighat, F., 2012. A procedure to quantify the impact of mitigation
+techniques on the urban ventilation. Build. Environ. 47, 410–420.
+Mittal, H., Sharma, A., Gairola, A., 2019. Numerical simulation of pedestrian level wind
+flow around buildings: effect of corner modification and orientation. J. Build. Eng.
+22, 314–326. https://doi.org/10.1016/j.jobe.2018.12.014.
+Mochida, A., Lun, I.Y.F., 2008. Prediction of wind environment and thermal comfort at
+pedestrian level in urban area. J. Wind Eng. Ind. Aerod. 96 (10–11), 1498–1527.
+https://doi.org/10.1016/j.jweia.2008.02.033.
+Mochida, A., Murakami, S., Shoji, M., Ishida, Y., 1993. Numerical simulation of flow field
+around Texas Tech building by large eddy simulation. J. Wind Eng. Ind. Aerod. 4647, 455–460. https://doi.org/10.1016/0167-6105(93)90312-C.
+Mochida, A., Tominaga, Y., Murakami, S., Yoshie, R., Ishihara, T., Ooka, R., 2002.
+Comparison of various k-ε models and DSM applied to flow around a high-rise
+building. Wind Struct. 5, 227–244.
+Mochida, A., Yoshino, H., Takeda, T., Kakegawa, T., Miyauchi, S., 2005. Methods for
+controlling airflow in and around a building under cross-ventilation to improve
+indoor thermal comfort. J. Wind Eng. Ind. Aerod. 93, 437–449. https://doi.org/
+10.1016/j.jweia.2005.02.003.
+Mochida, A., Yoshino, H., Miyauchi, S., Mitamura, T., 2006. Total analysis of cooling
+effects of cross-ventilation affected by microclimate around a building. Sol. Energy
+80, 371–382.
+Mochida, A., Tabata, Y., Iwata, T., Yoshino, H., 2008. Examining tree canopy models for
+CFD prediction of wind environment at pedestrian level. J. Wind Eng. Ind. Aerod. 96,
+1667–1677.
+Mochida, A., Iizuka, S., Tominaga, Y., Lun, I.Y.-F., 2011. Up-scaling CWE models to
+include mesoscale meteorological influences. J. Wind Eng. Ind. Aerod. 99, 187–198.
+Moen, A., Mauri, L., Narasimhamurthy, V.D., 2019. Comparison of k-ε models in gaseous
+release and dispersion simulations using the CFD code FLACS. Process Saf. Environ.
+Protect. 130, 306–316. https://doi.org/10.1016/j.psep.2019.08.016.
+Montazeri, H., 2011. Experimental and numerical study on natural ventilation
+performance of various multi-opening wind catchers. Build. Environ. 46 (2),
+370–378. https://doi.org/10.1016/j.buildenv.2010.07.031.
+Montazeri, H., Montazeri, F., 2018. CFD simulation of cross-ventilation in buildings using
+rooftop wind-catchers: impact of outlet openings. Renew. Energy 118, 502–520.
+https://doi.org/10.1016/j.renene.2017.11.032.
+Mooneghi, M.A., Kargarmoakhar, R., 2016. Aerodynamic mitigation and shape
+optimization of buildings. J. Build. Eng. 6, 225–235.
+Motamedi, H., Shirzadi, M., Tominaga, Y., Mirzaei, P.A., 2022. CFD modeling of airborne
+pathogen transmission of COVID-19 in confined spaces under different ventilation
+strategies. Sustain. Cities Soc. 76, 103397 https://doi.org/10.1016/j.
+scs.2021.103397.
+Mouzakis, F., Morfiadakis, E., Dellaportas, P., 1999. Fatigue loading
+parameteridentification of a wind turbine operating in complex terrain. J. Wind Eng.
+Ind. Aerod. 82, 69–88.
+Murakami, S., 1990. Computational wind engineering. J. Wind Eng. Ind. Aerod. 36,
+517–538.
+Murakami, S., 1993. Comparison of various turbulence models applied to a bluff body.
+In: Comput. Wind Eng., vol. 1. Elsevier, pp. 21–36.
+Murakami, S., 1997. Current status and future trends in computational wind engineering.
+J. Wind Eng. Ind. Aerod. 67 & 68, 3–34.
+Murakami, S., Uehara, K., Komine, H., 1979. Amplification of wind speed at ground level
+due to construction of high-rise building in urban area. J. Wind Eng. Ind. Aerod. 4,
+343–370.
+Murakami, S., Mochida, A., Hayashi, Y., 1990. Examining the k-ε model by means of a
+wind tunnel test and large-eddy simulation of the turbulence structure around a
+cube. J. Wind Eng. Ind. Aerod. 35, 87–100.
+Murakami, S., Mochida, A., Hayashi, Y., Sakamoto, S., 1992. Numerical study on
+velocity-pressure field and wind forces for bluff bodies by k-e, ASM and LES. J. Wind
+Eng. Ind. Aerod. 41–44, 2841–2852.
+Murakami, S., Mochida, A., Ooka, R., Kato, Iizuka, S., 1996. Numerical prediction of flow
+around a building with various turbulence models - comparison of k-ε EVM, ASM,
+DSM, and LES with wind tunnel tests -. Build. Eng. 102 (Part1), 741–753.
+Murakami, S., Mochida, A., Kato, S., 2003. Development of local area wind prediction
+system for selecting suitable site for windmill. J. Wind Eng. Ind. Aerod. 91,
+1759–1776.
+
+Murakami, Y., Ikegaya, N., Hagishima, A., Tanimoto, J., 2018. Coupled simulations of
+indoor-outdoor flow fields for cross-ventilation of a building in a simplified urban
+array. Atmosphere 9, 217.
+Naaim, M., Naaim-Bouvet, F., Martinez, H., 1998. Numerical simulation of drifting snow:
+erosion and deposition models. Ann. Glaciol. 26, 191–196.
+Nakayama, H., Jurcakova, K., Nagai, H., 2013. Large-eddy simulation of plume
+dispersion within various actual urban areas. Adv. Sci. Res. 10, 33–41. https://doi.
+org/10.5194/asr-10-33-2013.
+Neophytou, M., Britter, R., 2005. Modelling the wind flow in complex urban
+topographies: a computational-fluid-dynamics simulation of the central London area.
+In: Proc of the 5th GRACM Inter Congress on Comput Mech. Limassol, Cyprus, 29
+June–1 July, 2005.
+Ng, E., 2009. Policies and technical guidelines for urban planning of high-density cities air ventilation assessment (AVA) of Hong Kong. Build. Environ. 44 (7), 1478–1488.
+https://doi.org/10.1016/j.buildenv.2008.06.013.
+Nicoud, F., Ducros, F., 1999. Subgrid-scale stress modelling based on the square of the
+velocity gradient tensor. Flow, Turbul. Combust. 62, 183–200.
+NIST, 2003. https://www.nist.gov/el/materials-and-structural-systems-division-73100/
+nist-aerodynamic-database. retrieved 2022.12.13.
+Nozawa, K., 2003. Numerical prediction of pressure on a high-rise building immersed in
+a turbulent boundary layer using LES. Proc. Annual Meeting of JACWE 95. https://
+cir.nii.ac.jp/crid/1572824500080232448.
+Nozawa, K., Tamura, T., 2002. Large eddy simulation of the flow around a low-rise
+building immersed in a rough-wall turbulent boundary layer. J. Wind Eng. Ind.
+Aerod. 90 (10), 1151–1162. https://doi.org/10.1016/S0167-6105(02)00228-3.
+Nozu, T., Tamura, T., Takeshi, K., Akira, K., 2015. Mesh-adaptive LES for wind load
+estimation of a high-rise building in a city. J. Wind Eng. Ind. Aerod. 144, 62–69.
+https://doi.org/10.1016/J.JWEIA.2015.05.007.
+Oberkampf, W.L., Trucano, T.G., 2002. Verification and validation in computational
+fluid dynamics. Prog. Aero. Sci. 38 (3), 209–272. https://doi.org/10.1016/S03760421(02)00005-2.
+Oberkampf, W.L., Trucano, T.G., Hirsch, C., 2004. Verification, validation, and
+predictive capability in computational engineering and physics. Appl. Mech. Rev. 57
+(5), 345–384.
+OECD, 2012. OECD Environmental Outlook to 2050: the Consequences of Inaction.
+OECD Publishing.
+Okaze, T., Kikumoto, H., Ono, H., Imano, M., Ikegaya, N., Hasama, T., Nakao, K.,
+Kishida, T., Tabata, Y., Nakajima, K., Yoshie, R., Tominaga, Y., 2021. Large-eddy
+simulation of flow around an isolated building: a step-by-step analysis of influencing
+factors on turbulent statistics. Build. Environ. 202, 108021 https://doi.org/10.1016/
+j.buildenv.2021.108021.
+Oke, T.R., 1987. Boundary Layer Climates, second ed. Routledge, London, p. 435.
+Olvera, H.A., Choudhuri, A.R., Li, W.-W., 2008. Effects of plume buoyancy and
+momentum on the near-wake flow structure and dispersion behind an idealized
+building. J. Wind Eng. Ind. Aerod. 96, 209–228.
+Ong, R.H., Patruno, L., Yeo, D., He, Y., Kwok, K.C.S., 2020. Numerical simulation of
+wind-induced mean and peak pressures around a low-rise structure. Eng. Struct. 214,
+110583 https://doi.org/10.1016/J.ENGSTRUCT.2020.110583.
+Ono, Y., Tamura, T., Kataoka, H., 2008. LES analysis of unsteady characteristics of
+conical vortex on a flat roof. J. Wind Eng. Ind. Aerod. 96 (10–11), 2007–2018.
+https://doi.org/10.1016/J.JWEIA.2008.02.021.
+Orlanski, I., 1975. A rational subdivision of scales for atmospheric process. Bull. Am.
+Meteorol. Soc. 56, 527–530.
+Panagiotou, I., Neophytou, M.K.A., Hamlyn, D., Britter, R.E., 2013. City breathability as
+quantified by the exchange velocity and its spatial variation in real inhomogeneous
+urban geometries: an example from central London urban area. Sci. Total Environ.
+442, 466–477.
+Papp, B., Kristóf, G., Gromke, C., 2021. Application and assessment of a GPU-based LES
+method for predicting dynamic wind loads on buildings. J. Wind Eng. Ind. Aerod.
+217, 104739 https://doi.org/10.1016/J.JWEIA.2021.104739.
+Parente, A., Gorlé, C., van Beeck, J., Benocci, C., 2011. Improved k-ε model and wall
+function formulation for the RANS simulation of ABL flows. J. Wind Eng. Ind. Aerod.
+99 (4), 267–278. https://doi.org/10.1016/j.jweia.2010.12.017.
+Pasquill, F., Smith, F.B., 1983a. Atmospheric Diffusion, third ed. Ellis Horwood Ltd.,
+Chichester, England.
+Pasquill, F., Smith, F.B., 1983b. Atmospheric Diffusion, third ed. Ellis Horwood Ltd,
+Chichester, England.
+Paterson, D.A., 1993. Predicting r.m.s. pressures from computed velocities and mean
+pressures. J. Wind Eng. Ind. Aerod. 46–47, 431–437. https://doi.org/10.1016/01676105(93)90309-C.
+Patnaik, G., Boris, J.P., Young, T.R., 2007. Large scale urban contaminant transport
+simulations with Miles. J. Fluid Eng. 129, 1524–1532.
+Patruno, L., de Miranda, S., 2020. Unsteady inflow conditions: a variationally based
+solution to the insurgence of pressure fluctuations. Comput. Methods Appl. Mech.
+Eng. 363, 112894 https://doi.org/10.1016/J.CMA.2020.112894.
+Patruno, L., Ricci, M., 2018. A systematic approach to the generation of synthetic
+turbulence using spectral methods. Comput. Methods Appl. Mech. Eng. 340,
+881–904. https://doi.org/10.1016/J.CMA.2018.06.028.
+Pierik, J.T.G., Dekker, J.W.M., Braam, H., Bulder, B.H., Winkelaar, D., Larsen, G.C.,
+Morfiadakis, E., Chaviaropoulos, P., Derrick, A., Molly, J.P., 1999. Wind energy for
+the next millennium. In: Proceedings of the European Wind Turbine Standards II
+(EWTS-II). James and James Science Publishers, London.
+Piringer, M., Joffre, S., Baklanov, A., et al., 2007. The surface energy balance and the
+mixing height in urban areas—activities and recommendations of COST-Action 715.
+Bound. Layer Meteorol 124, 3–24. https://doi.org/10.1007/s10546-007-9170-0.
+
+21
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Poletto, R., Craft, T., Revell, A., 2013. A new divergence free synthetic eddy method for
+the reproduction of inlet flow conditions for les. Flow, Turbul. Combust. 91 (3),
+519–539. https://doi.org/10.1007/S10494-013-9488-2.
+Potsis, T., Stathopoulos, T., 2022. A novel computational approach for an improved
+expression of the spectral content in the lower atmospheric boundary layer.
+Buildings 12 (6). https://doi.org/10.3390/buildings12060788.
+Prakash, D., Ravikumar, P., 2015. Analysis of thermal comfort and indoor air flow
+characteristics for a residential building room under generalized window opening
+position at the adjacent walls. Int. J. Sustain. Built Environ. 4, 42–57. https://doi.
+org/10.1016/j.ijsbe.2015.02.003.
+Qingyan, C., 2009. Ventilation performance prediction for buildings: a method overview
+and recent applications. Build. Environ. 44 (4), 848–858.
+Ramponi, R., Blocken, B., 2012a. CFD simulation of cross-ventilation for a generic
+isolated building: impact of computational parameters. Build. Environ. 53, 34–48.
+Ramponi, R., Blocken, B., 2012b. CFD simulation of cross-ventilation flow for different
+isolated building configurations: validation with wind tunnel measurements and
+analysis of physical and numerical diffusion effects. J. Wind Eng. Ind. Aerod.
+104–106, 408–418.
+Rezaeiha, A., Montazeri, H., Blocken, B., 2020. A framework for preliminary large-scale
+urban wind energy potential assessment: rouf-mounted wind turbines. Energy
+Convers. Manag. 214, 112770.
+Ricci, M., Patruno, L., de Miranda, S., 2017. Wind loads and structural response:
+benchmarking LES on a low-rise building. Eng. Struct. 144, 26–42. https://doi.org/
+10.1016/J.ENGSTRUCT.2017.04.027.
+Ricci, M., Patruno, L., Kalkman, I., de Miranda, S., Blocken, B., 2018. Towards LES as a
+design tool: wind loads assessment on a high-rise building. J. Wind Eng. Ind. Aerod.
+180, 1–18. https://doi.org/10.1016/J.JWEIA.2018.07.009.
+Richards, P.J., Hoxey, R.P., 1992. Computational and wind tunnel modelling of mean
+wind loads on the Silsoe structures building. J. Wind Eng. Ind. Aerod. 43 (1–3),
+1641–1652. https://doi.org/10.1016/0167-6105(92)90574-T.
+Richards, P.J., Hoxey, R.P., 1993. Appropriate boundary conditions for computational
+wind engineering models using the k-ε turbulence model. J. Wind Eng. Ind. Aerod.
+46-47, 145–153. https://doi.org/10.1016/0167-6105(93)90124-7.
+Richards, P.J., Norris, S.E., 2011. Appropriate boundary conditions for computational
+wind engineering models revisited. J. Wind Eng. Ind. Aerod. 99 (4), 257–266.
+https://doi.org/10.1016/j.jweia.2010.12.008.
+Richards, P., Norris, S., 2015. LES modelling of unsteady flow around the Silsoe cube.
+J. Wind Eng. Ind. Aerod. 144, 70–78. https://doi.org/10.1016/J.
+JWEIA.2015.03.018.
+Robins, A.G., Hall, R., Cowan, I.R., Bartzis, J.G., Albergel, A., 2000. Evaluating modelling
+uncertainty in CFD predictions of building affected dispersion. Int. J. Environ. Pollut.
+14, 52–64.
+Rodi, W., 1997. Comparison of LES and RANS calculations of the flow around bluff
+bodies. J. Wind Eng. Ind. Aerod. 69–71, 55–75.
+Rogers, M.M., Mansour, N.N., Reynolds, W.C., 1989. An algebraic model for the
+turbulent flux of a passive scalar. J. Fluid Mech. 203, 77–101.
+Rossi, R., Iaccarino, G., 2009. Numerical simulation of scalar dispersion downstream of a
+square obstacle using gradient-transport type models. Atmos. Environ. 43,
+2518–2531.
+Rossi, D., Philips, D., Iaccarino, G., 2010. A numerical study of scalar dispersion
+downstream of a wall-mounted cube using direct simulations and algebraic flux
+models. Int. J. Heat Fluid Flow 31, 805–819.
+Rotach, M.W., Vogt, R., Bernhofer, C., Batchvarova, E., Christen, A., Clappier, A.,
+Feddersen, B., Gryning, S.-E., Martucci, G., Mayer, H., Mitev, V., Oke, T.R.,
+Parlow, E., Richner, H., Roth, M., Roulet, Y.A., Ruffieux, D., Salmond, J.,
+Schatzmann, M., Voogt, J.A., 2005. Bubble – an urban boundary layer meteorology
+project. Theor. Appl. Climatol. 81, 231–261.
+Salim, S.M., Buccolieri, R., Chan, A., Di Sabatino, S., 2011. Numerical simulations of
+atmospheric pollutant dispersion in an urban street canyon: comparison between
+RANS and LES. J. Wind Eng. Ind. Aerod. 99, 103–113.
+Salim, M.H., Schlünzen, K.H., Grawe, D., 2015. Including trees in the numerical
+simulations of the wind flow in urban areas: should we care? J. Wind Eng. Ind.
+Aerod. 144, 84–95. https://doi.org/10.1016/j.jweia.2015.05.004.
+San José, R., Pérez, J.L., Gonzalez-Barras, R.M., 2021. Assessment of mesoscale and
+microscale simulations of a NO2 episode supported by traffic modelling at
+microscopic level. Sci. Total Environ. 752, 141992.
+Santos, J.M., Reis, N.C., Goulart, E.V., Mavroidis, I., 2009. Numerical simulation of flow
+and dispersion around an isolated cubical building: the effect of the atmospheric
+stratification. Atmos. Environ. 43, 5484–5492.
+Scargiali, F., Grisafi, F., Busciglio, A., Brucato, A., 2011. Modeling and simulation of
+dense cloud dispersion in urban areas by means of computational fluid dynamics.
+J. Hazard Mater. 197, 285–293.
+Schatzmann, M., Olesen, H., Franke, J., 2010. Cost 732 Model Evaluation Case Studies:
+Approach and Results, COST Action 732. University of Hamburg.
+Selvam, R.P., 1992. Computation of pressures on Texas Tech building. J. Wind Eng. Ind.
+Aerod. 43 (1–3), 1619–1627. https://doi.org/10.1016/0167-6105(92)90572-R.
+Selvam, R.P., 1997. Computation of pressures on Texas Tech University building using
+large eddy simulation. J. Wind Eng. Ind. Aerod. 67, 647–657. https://doi.org/
+10.1016/S0167-6105(97)00107-4, 68.
+Shetabivash, H., 2015. Investigation of opening position and shape on the natural cross
+ventilation. Energy Build. 93, 1–15. https://doi.org/10.1016/j.enbuild.2014.12.053.
+Shih, T.H., Liou, W.W., Shabbir, A., Yang, Z., Zhu, J., 1995. A new k-ε eddy viscosity
+model for high Reynolds Number turbulent flows—model development and
+validation. Comput. Fluids 24 (3), 227–238.
+
+Shirzadi, M., Tominaga, Y., 2021. Multi-fidelity shape optimization methodology for
+pedestrian-level wind environment. Build. Environ. 204, 108076 https://doi.org/
+10.1016/j.buildenv.2021.108076.
+Shirzadi, M., Tominaga, Y., 2022. CFD evaluation of mean and turbulent wind
+characteristics around a high-rise building affected by its surroundings. Build.
+Environ. 225, 109637 https://doi.org/10.1016/j.buildenv.2022.109637.
+Shirzadi, M., Tominaga, Y., Mirzaei, P.A., 2020a. Experimental and steady-RANS CFD
+modelling of cross-ventilation in moderately-dense urban areas. Sustain. Cities Soc.
+52, 101849 https://doi.org/10.1016/j.scs.2019.101849.
+Shirzadi, M., Mirzaei, P.A., Tominaga, Y., 2020b. CFD analysis of cross-ventilation flow
+in a group of generic buildings: comparison between steady RANS, LES and wind
+tunnel experiments. Build. Simulat. 13, 1353–1372. https://doi.org/10.1007/
+s12273-020-0657-7.
+Shirzadi, M., Mirzaei, P.A., Tominaga, Y., 2020c. RANS model calibration using
+stochastic optimization for accuracy improvement of urban airflow CFD modeling.
+J. Build. Eng. 32, 101756 https://doi.org/10.1016/j.jobe.2020.101756.
+Shirzadi, M., Mirzaei, P.A., Tominaga, Y., 2021. LES Analysis of turbulent fluctuation in
+cross-ventilation flow in highly dense urban areas. J. Wind Eng. Ind. Aerod. 209,
+104494 https://doi.org/10.1016/j.jweia.2020.104494.
+Sini, J.-F., Anquetin, S., Mestayer, P.G., 1996. Pollutant dispersion and thermal effects in
+urban street canyons. Atmos. Environ. 30, 2659–2677.
+Smagorinsky, J., 1963. General circulation experiments with the primitive equations I.
+The basic experiment. Mon. Weather Rev. 91 (3), 99–164.
+Smirnov, A., Shi, S., Celik, I., 2001. Random flow generation technique for large eddy
+simulations and particle-dynamics modeling. J. Fluid Eng. 123 (2), 359–371.
+https://doi.org/10.1115/1.1369598.
+Smith, W.S., Reisner, J.M., Kao, C.-Y.J., 2001. Simulations of flow around a cubical
+building: comparison with towing-tank data and assessment of radiatively induced
+thermal effects. Atmos. Environ. 35, 3811–3821.
+Snyder, W.H., 1972. Similarity criteria for the application of fluid models to the study of
+air pollution meteorology. Bound. Layer Meteorol. 3 (1), 113–134.
+Snyder, W.H., 1979. Guideline for Fluid Modeling of Atmospheric Diffusion (No. EPA450/4-79-016 (Draft)). Environmental Protection Agency, Research Triangle Park,
+NC, U.S.A.
+Solari, G., Burlando, M., Repetto, M.P., 2020. Detection, simulation, modelling and
+loading of thunderstorm outflows to design wind-safer and cost-efficient structures.
+J. Wind Eng. Ind. Aerod. 200, 104142 https://doi.org/10.1016/J.
+JWEIA.2020.104142.
+Stathopoulos, T., 1997. Computational wind engineering: past achievements and future
+challenges. J. Wind Eng. Ind. Aerod. 67–68, 509–532. https://doi.org/10.1016/
+S0167-6105(97)00097-4.
+Stathopoulos, T., 2002. The numerical wind tunnel for industrial aerodynamics-Real or
+virtual in the new millennium? Wind Struct. 5 (2–4), 193–208.
+Stathopoulos, T., Zhou, Y.S., 1993. Numerical simulation of wind-induced pressures on
+buildings of various geometries. J. Wind Eng. Ind. Aerod. 46, 419–430. https://doi.
+org/10.1016/0167-6105(93)90308-B, 47.
+Stathopoulos, T., Zhou, Y.S., 1995. Numerical evaluation of wind pressures on flat roofs
+with the k-ε model. Build. Environ. 30 (2), 267–276. https://doi.org/10.1016/03601323(94)00038-T.
+Stathopoulos, T., Hajra, B., Bahloul, A., 2008. Analytical Evaluation of Dispersion of
+Exhaust from Rooftop Stacks on Buildings. IRSST Research Report R-576. Institut de
+recherche Robert-Sauvé en santé et en sécurité du travail, Montreal, Canada.
+Stathopoulos, T., Alrawashdeh, H., Al-Quraan, A., Blocken, B., Dilimulati, A.,
+Paraschivoiu, M., Pilay, P., 2018. Urban wind energy: some views on potential and
+challenges. J. Wind Eng. Ind. Aerod. 179, 146–157. https://doi.org/10.1016/j.
+jweia.2018.05.018.
+Sundsbø, P.A., 1998. Numerical simulations of wind deflection fins to control snow
+accumulation in building steps. J. Wind Eng. Ind. Aerod. 74–76, 543–552.
+Tamura, T., 1999. Reliability on CFD estimation for wind-structure interaction problems.
+J. Wind Eng. Ind. Aerod. 81 (1–3), 117–143. https://doi.org/10.1016/S0167-6105
+(99)00012-4.
+Tamura, T., 2008. Towards practical use of LES in wind engineering. J. Wind Eng. Ind.
+Aerod. 96 (10–11), 1451–1471. https://doi.org/10.1016/j.jweia.2008.02.034.
+Tamura, T., Kawai, H., Kawamoto, S., Nozawa, K., Sakamoto, S., Ohkuma, T., 1997.
+Numerical prediction of wind loading on buildings and structures — activities of AIJ
+cooperative project on CFD. J. Wind Eng. Ind. Aerod. 67–68, 671–685. https://doi.
+org/10.1016/S0167-6105(97)00109-8.
+Tamura, T., Nozawa, K., Kondo, K., 2008. AIJ guide for numerical prediction of wind
+loads on buildings. J. Wind Eng. Ind. Aerod. 96 (10–11), 1974–1984. https://doi.
+org/10.1016/J.JWEIA.2008.02.020.
+Tanaka, H., Matsuoka, Y., Kawakami, T., Azegami, Y., Yamamoto, M., Ohtake, K.,
+Sone, T., 2019. Optimization calculations and machine learning aimed at reduction
+of wind forces acting on tall buildings and mitigation of wind environment. Int. J.
+High-Rise Build. 8, 291–302.
+Thiis, T.K., 2000. A comparison of numerical simulations and full-scale measurements of
+snowdrifts around buildings. Wind Struct. 3 (2), 73–81.
+Thiis, T.K., 2003. Large scale studies of development of snowdrifts around buildings.
+J. Wind Eng. Ind. Aerod. 91 (6), 829–839. https://doi.org/10.1016/S0167-6105(02)
+00474-9.
+Thordal, M.S., Bennetsen, J.C., Capra, S., Koss, H.H.H., 2020. Towards a standard CFD
+setup for wind load assessment of high-rise buildings: Part 1 – benchmark of the
+CAARC building. J. Wind Eng. Ind. Aerod. 205, 104283 https://doi.org/10.1016/J.
+JWEIA.2020.104283.
+Tieleman, H.W., Reinhold, T.A., Hajj, M.R., 1997. Importance of turbulence for the
+prediction of surface pressures on low-rise structures. J. Wind Eng. Ind. Aerod. 6971, 519–528. https://doi.org/10.1016/S0167-6105(97)00182-7.
+
+22
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+T. Potsis et al.
+Toja-Silva, F., Peralta, C., Lopez-Garcia, O., Navarro, J., Cruz, I., 2015. Roof region
+dependent wind potential assessment with different RANS turbulence models.
+J. Wind Eng. Ind. Aerod. 142, 258–271.
+Toja-Silva, F., Kono, T., Peralta, C., Lopez-Garcia, O., Chen, J., 2018. A review of
+computational fluid dynamics (CFD) simulations of the wind flow around buildings
+for urban wind energy exploitation. J. Wind Eng. Ind. Aerod. 180, 66–87. https://
+doi.org/10.1016/j.jweia.2018.07.010.
+Tokyo Polytechnic University, 2013. TPU aerodynamic database. http://wind.arch.t-ko
+ugei.ac.jp/system/eng/contents/code/tpu. retrieved 2022.12.13.
+Tominaga, Y., 2018. Computational fluid dynamics simulation of snowdrift around
+buildings: past achievements and future perspectives. Cold Reg. Sci. Technol. 150,
+2–14. https://doi.org/10.1016/j.coldregions.2017.05.004.
+Tominaga, Y., Blocken, B., 2015. Wind tunnel experiments on cross-ventilation flow of a
+generic building with contaminant dispersion in unsheltered and sheltered
+conditions. Build. Environ. 92, 452–461.
+Tominaga, Y., Blocken, B., 2016. Wind tunnel analysis of flow and dispersion in crossventilated isolated buildings: impact of opening positions. J. Wind Eng. Ind. Aerod.
+155, 74–88. https://doi.org/10.1016/j.jweia.2016.05.007.
+Tominaga, Y., Stathopoulos, T., 2007. Turbulent Schmidt numbers for CFD analysis with
+various types of flowfield. Atmos. Environ. 41, 8091–8099.
+Tominaga, Y., Stathopoulos, T., 2009. Numerical simulation of dispersion around an
+isolated cubic building: comparison of various types of k-ε models. Atmos. Environ.
+43, 3200–3210.
+Tominaga, Y., Stathopoulos, T., 2010. Numerical simulation of dispersion around an
+isolated cubic building: model evaluation of RANS and LES. Build. Environ. 45,
+2231–2239.
+Tominaga, Y., Stathopoulos, T., 2011. CFD modeling of pollution dispersion in a street
+canyon: comparison between LES and RANS. J. Wind Eng. Ind. Aerod. 99 (4),
+340–348.
+Tominaga, Y., Stathopoulos, T., 2013. CFD simulation of near-field pollutant dispersion
+in the urban environment: a review of current modeling techniques. Atmos. Environ.
+79, 716–730.
+Tominaga, Y., Stathopoulos, T., 2016. Ten questions concerning modeling of near-field
+pollutant dispersion in the built environment. Build. Environ. 105, 390–402.
+Tominaga, Y., Stathopoulos, T., 2017. Steady and unsteady RANS simulations of
+pollutant dispersion around isolated cubical buildings: effect of large-scale
+fluctuations on the concentration field. J. Wind Eng. Ind. Aerod. 165, 23–33. https://
+doi.org/10.1016/j.jweia.2017.02.001.
+Tominaga, Y., Stathopoulos, T., 2018. CFD simulations of near-field pollutant dispersion
+with different plume buoyancies. Build. Environ. 131, 128–139. https://doi.org/
+10.1016/j.buildenv.2018.01.008.
+Tominaga, Y., Stathopoulos, T., 2020. CFD simulations can be adequate for the
+evaluation of snow effects on structures. Build. Simulat. 13, 729–737. https://doi.
+org/10.1007/s12273-020-0643-0.
+Tominaga, Y., Mochida, A., Murakami, S., Sawaki, S., 2008a. Comparison of various
+revised k-ε models and LES applied to flow around a high-rise building model with 1:
+1:2 shape placed within the surface boundary layer. J. Wind Eng. Ind. Aerod. 96,
+389–411.
+Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T., Yoshikawa, M.,
+Shirasawa, T., 2008b. AIJ guidelines for practical applications of CFD to pedestrian
+wind environment around buildings. J. Wind Eng. Ind. Aerod. 96, 1749–1761.
+Tominaga, Y., Okaze, T., Mochida, A., 2011. CFD modeling of snowdrift around a
+building: an overview of models and evaluation of a new approach. Build. Environ.
+46 (4), 899–910. https://doi.org/10.1016/j.buildenv.2010.10.020.
+Tominaga, Y., Okaze, T., Mochida, A., 2018. Wind tunnel experiment and CFD analysis of
+sand erosion/deposition due to wind around an obstacle. J. Wind Eng. Ind. Aerod.
+182, 262–271. https://doi.org/10.1016/j.jweia.2018.09.008.
+Tong, Z., Chen, Y., Malkawi, A., 2016. Defining the Influence Region in neighborhoodscale CFD simulations for natural ventilation design. Appl. Energy 182, 625–633.
+Toparlar, Y., Blocken, B., Maiheu, B., van Heijst, G., 2019. CFD simulation of the nearneutral atmospheric boundary layer: new temperature inlet profile consistent with
+wall functions. J. Wind Eng. Ind. Aerod. 191, 91–102. https://doi.org/10.1016/j.
+jweia.2019.05.016.
+Touchaei, A.G., Wang, Y., 2015. Characterizing urban heat island in Montreal
+(Canada)—effect of urban morphology. Sustain. Cities Soc. 19, 395–402. https://doi.
+org/10.1016/j.scs.2015.03.005.
+Touloupaki, E., Theodosiou, T., 2017. Performance simulation integrated in parametric
+3D modeling as a method for early stage design optimization—a review. Energies 10,
+637.
+Tsang, C.W., Kwok, K.C.S., Hitchcock, P.A., 2012. Wind tunnel study of pedestrian level
+wind environment around tall buildings: effects of building dimensions, separation
+and podium. Build. Environ. 49, 167–181.
+Tseng, Y.H., Meneveau, C., Parlange, M.B., 2006. Modeling flow around bluff bodies and
+predicting urban dispersion using large eddy simulation. Environ. Sci. Technol. 40,
+2653–2662.
+Tsuchiya, M., Murakami, S., Mochida, A., Kondo, K., Ishida, Y., 1997. Development of a
+new k-ε, model for flow and pressure fields around bluff body. J. Wind Eng. Ind.
+Aerod. 67 & 68, 169–182. https://doi.org/10.1016/S0167-6105(97)00071-8.
+Tsuchiya, M., Tomabechi, T., Hongo, T., Ueda, H., 2002. Wind effects on snowdrift on
+stepped flat roofs. J. Wind Eng. Ind. Aerod. 90, 1881–1892.
+Turner, D.B., 1994. Workbook of Atmospheric Dispersion Estimates: an Introduction to
+Dispersion Modeling, second ed. CRC Press, ISBN 1-56670-023-X.
+Uematsu, T., Nakata, T., Takeuchi, K., Arisawa, Y., Kaneda, Y., 1991. Three-dimensional
+numerical simulation of snowdrift. Cold Reg. Sci. Technol. 20, 65–73.
+Uematsu, Y., Yamada, M., Higashiyama, H., Orimo, T., 1992. Effects of the corner shape
+of high-rise buildings on the pedestrian level wind environment with consideration
+
+for mean and fluctuating wind speeds. J. Wind Eng. Ind. Aerod. 44 (1–3),
+2289–2300.
+van Druenen, T., van Hooff, T., Montazeri, H., Blocken, B., 2019. CFD evaluation of
+building geometry modifications to reduce pedestrian-level wind speed. Build.
+Environ. 163, 106293 https://doi.org/10.1016/j.buildenv.2019.106293.
+Van Hooff, T., Blocken, B., Tominaga, Y., 2017. On the accuracy of CFD simulations of
+cross-ventilation flows for a generic isolated building: comparison of RANS, LES and
+experiments. Build. Environ. 114, 148–165. https://doi.org/10.1016/j.
+buildenv.2016.12.019.
+Versteeg, H.K., Malalasekera, W., 2007. An Introduction to Computational Fluid
+Dynamics, second ed. Pearson Education, ISBN 978-0-13-127498-3.
+Vita, G., Shu, Z., Jesson, M., Quinn, A., Hemida, H., Sterling, M., Baker, C., 2020. On the
+assessment of pedestrian distress in urban winds. J. Wind Eng. Ind. Aerod. 203,
+104200 https://doi.org/10.1016/j.jweia.2020.104200.
+von Kármán, T., 1948. Progress in the statistical theory of turbulence. Proc. Natl. Acad.
+Sci. U.S.A. 34 (11), 530–539. https://doi.org/10.1073/pnas.34.11.530.
+Vranešević, K.K., Vita, G., Bordas, S.P.A., Glumac, A.Š., 2022. Furthering knowledge on
+the flow pattern around high-rise buildings: LES investigation of the wind energy
+potential. J. Wind Eng. Ind. Aerod. 226, 105029 https://doi.org/10.1016/J.
+JWEIA.2022.105029.
+Wang, Y., Chen, X., 2020. Simulation of approaching boundary layer flow and wind loads
+on high-rise buildings by wall-modeled LES. J. Wind Eng. Ind. Aerod. 207, 104410
+https://doi.org/10.1016/J.JWEIA.2020.104410.
+Wang, Z., Huang, N., Pähtz, T., 2019. The effect of turbulence on drifting snow
+sublimation. Geophys. Res. Lett. 46 (20), 11568–11575.
+Xie, Z.-T., 2010. Large-eddy simulation of stratification effects on dispersion in urban
+environments. J. Hydrodyn. B 22 (1), 1003–1008.
+Xie, Z.-T., 2011. Modelling of street-scale flows and dispersion in realistic winds -towards
+coupling with mesoscale meteorological models. Bound.-Layer Meteor. 141, 53–75.
+Xie, Z.-T., Castro, I.P., 2009. Large-eddy simulation for flow and dispersion in urban
+streets. Atmos. Environ. 43, 2174–2185.
+Xie, X., Huang, Z., Wang, J., Xie, Z., 2005. The impact of solar radiation and street layout
+on pollutant dispersion in street canyon. Build. Environ. 40, 201–212.
+Yakhot, V., Orszag, S.A., Thangam, S., Gatski, T.B., Speziale, C.G., 1992. Development of
+turbulence models for shear flows by a double expansion technique. Phys. Fluids A4,
+1510–1520.
+Yan, B.W., Li, Q.S., 2015. Inflow turbulence generation methods with large eddy
+simulation for wind effects on tall buildings. Comput. Fluids 116, 158–175. https://
+doi.org/10.1016/J.COMPFLUID.2015.04.020.
+Yan, B., Yuan, Y., Ma, C., Dong, Z., Huang, H., Wang, Z., 2022. Modeling of downburst
+outflows and wind pressures on a high-rise building under different terrain
+conditions. J. Build. Eng. 48, 103738 https://doi.org/10.1016/J.
+JOBE.2021.103738.
+Yang, L., Li, Y., 2011. Thermal conditions and ventilation in an ideal city model of Hong
+Kong. Energy Build. 43, 1139–1148. https://doi.org/10.1016/j.
+enbuild.2010.06.005.
+Yang, Y., Gu, M., Chen, S., Jin, X., 2009. New inflow boundary conditions for modelling
+the neutral equilibrium atmospheric boundary layer in computational wind
+engineering. J. Wind Eng. Ind. Aerod. 97, 88–95.
+Yang, L., Li, T., Wong, S.C., Shu, C.-W., Zhang, M., 2019. Modeling and simulation of
+urban air pollution from the dispersion of vehicle exhaust: a continuum modeling
+approach. Int. J. Sustain. Transp. 13, 722–740. https://doi.org/10.1080/
+15568318.2018.1510563.
+Yoshie, R., Mochida, A., Tominaga, Y., Kataoka, H., Harimoto, K., Nozu, T.,
+Shirasawa, T., 2007. Cooperative project for CFD prediction of pedestrian wind
+environment in the Architectural Institute of Japan. J. Wind Eng. Ind. Aerod. 95
+(9–11), 1551–1578. https://doi.org/10.1016/j.jweia.2007.02.023.
+Yoshie, R., Jiang, G., Shirasawa, T., Chung, J., 2011. CFD simulations of gas dispersion
+around high-rise building in non-isothermal boundary layer. J. Wind Eng. Ind.
+Aerod. 99 (4), 279–288. https://doi.org/10.1016/j.jweia.2011.01.006.
+Younis, B.A., Speziale, C.G., Clark, T.T., 2005. A rationale model for the turbulent scalar
+fluxes. Proc. Math. Phys. 461, 575–594.
+Yu, Y., Yang, Y., Xie, Z., 2018. A new inflow turbulence generator for large eddy
+simulation evaluation of wind effects on a standard high-rise building. Build.
+Environ. 138, 300–313. https://doi.org/10.1016/J.BUILDENV.2018.03.059.
+Yu, Z., Zhu, F., Cao, R., Chen, X., Zhao, L., Zhao, S., 2019. Wind tunnel tests and CFD
+simulations for snow redistribution on 3D stepped flat roofs. Wind Struct. 28 (1),
+31–47. https://doi.org/10.12989/was.2019.28.1.031.
+Yuan, C., Ng, E., Norford, L.K., 2014. Improving air quality in high-density cities by
+understanding the relationship between air pollutant dispersion and urban
+morphologies. Build. Environ. 71 (2), 245–258. https://doi.org/10.1016/j.
+buildenv.2013.10.008.
+Zhang, Y.Q., Arya, S.P., Snyder, W.H., 1996. A comparison of numerical and physical
+modeling of stable atmospheric flow and dispersion around a cubical building.
+Atmos. Environ. 30, 1327–1345.
+Zhang, X., Tse, K.T., Weerasuriya, A.U., Kwok, K.C.S., Niu, J., Lin, Z., Mak, C.M., 2018.
+Pedestrian-level wind conditions in the space underneath lift-up buildings. J. Wind
+Eng. Ind. Aerod. 179, 58–69. https://doi.org/10.1016/j.jweia.2018.05.015.
+Zhang, X., Weerasuriya, A.U., Lu, B., Tse, K.T., Liu, C.H., Tamura, Y., 2020. Pedestrianlevel wind environment near a super-tall building with unconventional
+configurations in a regular urban area. Build. Simulat. 13, 439–456.
+
+23
+
+T. Potsis et al.
+
+Journal of Wind Engineering & Industrial Aerodynamics 234 (2023) 105346
+
+Zhou, X., Zhang, Y., Kang, L., Gu, M., 2019. CFD simulation of snow redistribution on
+gable roofs: impact of roof slope. J. Wind Eng. Ind. Aerod. 185, 16–32. https://doi.
+org/10.1016/j.jweia.2018.12.008.
+Zhou, X., Zhang, Y., Kang, L., et al., 2020. RANS CFD simulations can be successfully
+used for simulating snowdrift on roofs in a long period of snowstorm. Build. Simulat.
+13, 1157–1163. https://doi.org/10.1007/s12273-020-0651-0.
+
+Zwaaftink, C.D.G., Diebold, M., Horender, S., Overney, J., Lieberherr, G., Parlange, M.B.,
+Lehning, M., 2014. Modelling small-scale drifting snow with a Lagrangian stochastic
+model based on large-eddy simulations. Bound.-Layer Meteor. 153 (1), 117–139.
+https://doi.org/10.1007/s10546-014-9934-2.
+
+24
+
+

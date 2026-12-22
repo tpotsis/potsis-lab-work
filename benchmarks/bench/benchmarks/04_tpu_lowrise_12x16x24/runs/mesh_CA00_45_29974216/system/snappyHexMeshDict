@@ -1,0 +1,136 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    object          snappyHexMeshDict;
+}
+
+castellatedMesh false;
+
+snap            false;
+
+addLayers       true;
+
+geometry
+{
+    target.stl
+    {
+        name            cylinder;
+        type            triSurfaceMesh;
+    }
+}
+
+castellatedMeshControls
+{
+    locationInMesh  ( 0.01 0.5 0.1 );
+    maxLocalCells   30000000;
+    maxGlobalCells  100000000;
+    nCellsBetweenLevels 8;
+    minRefinementCells 0;
+    maxLoadUnbalance 0.5;
+    resolveFeatureAngle 20;
+    planarAngle     30;
+    allowFreeStandingZoneFaces true;
+    features        ( );
+    refinementSurfaces
+    {
+        cylinder
+        {
+            level           ( 3 3 );
+            patchInfo
+            {
+                type            wall;
+            }
+        }
+    }
+    refinementRegions
+    {
+        cylinder
+        {
+            mode            distance;
+            levels          ( ( 0.003 4 ) ( 0.0075 3 ) ( 0.015 2 ) );
+        }
+    }
+}
+
+snapControls
+{
+    nSmoothPatch    5;
+    tolerance       2;
+    nSolveIter      100;
+    nRelaxIter      20;
+    nFeatureSnapIter 10;
+    explicitFeatureSnap false;
+    implicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes   false;
+    expansionRatio  1.1;
+    firstLayerThickness 0.001;
+    minThickness    1e-10;
+    layers
+    {
+        cylinder
+        {
+            nSurfaceLayers  10;
+            expansionRatio  1.05;
+            firstLayerThickness 2e-05;
+            minThickness    1e-10;
+        }
+        rc
+        {
+            nSurfaceLayers  5;
+        }
+    }
+    nGrow           0;
+    featureAngle    180;
+    maxFaceThicknessRatio 0.5;
+    nSmoothSurfaceNormals 10;
+    nSmoothThickness 10;
+    minMedialAxisAngle 90;
+    maxThicknessToMedialRatio 0.3;
+    nSmoothNormals  15;
+    slipFeatureAngle 90;
+    nLayerIter      40;
+    nRelaxedIter    25;
+    nRelaxIter      10;
+    nBufferCellsNoExtrude 0;
+    additionalReporting true;
+}
+
+meshQualityControls
+{
+    maxNonOrtho     90;
+    maxBoundarySkewness 50;
+    maxInternalSkewness 50;
+    maxConcave      80;
+    minVol          1e-20;
+    minTetQuality   -1;
+    minArea         1e-20;
+    minTwist        -1;
+    minDeterminant  -1;
+    minFaceWeight   -1;
+    minVolRatio     -1;
+    minTriangleTwist -1;
+    nSmoothScale    4;
+    errorReduction  0.75;
+}
+
+writeFlags      ( scalarLevels layerSets layerFields );
+
+mergeTolerance  1e-06;
+
+
+// ************************************************************************* //

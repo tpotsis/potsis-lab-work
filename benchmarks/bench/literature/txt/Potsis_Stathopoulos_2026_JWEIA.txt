@@ -1,0 +1,1059 @@
+                                                 Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+                                                                    Contents lists available at ScienceDirect
+
+
+                              Journal of Wind Engineering & Industrial Aerodynamics
+                                                           journal homepage: www.elsevier.com/locate/jweia
+
+
+
+
+Wind flow and wind loading by using the Dynamic Terrain approach☆
+Theodore Potsis * , Ted Stathopoulos
+Department of Building, Civil and Environmental Engineering, Concordia University, Montreal, Canada
+
+
+
+
+A R T I C L E I N F O                                     A B S T R A C T
+
+Keywords:                                                 This paper extends the knowledge and methodologies in structural Computational Wind Engineering (CWE)
+Large eddy simulations                                    applications in urban environments. A newly developed inflow turbulence generation technique is utilized that
+Atmospheric boundary layer                                combines efficiency and accuracy in LES modeling – the so-called Dynamic Terrain (LES-DT). Main aspects of
+Wind-induced peak pressures
+                                                          inflow turbulence generation for LES are discussed, and the differences between state-of-the-art techniques and
+Urban environment
+Dynamic terrain
+                                                          the LES-DT are put into perspective. LES-DT is an engineering-based method, and it is applied for isolated and
+                                                          urban configurations, while the accuracy of the local wind induced peak pressures on the entire building en­
+                                                          velope is evaluated, based on experiments from TPU for perpendicular and oblique wind. The impact of energy
+                                                          fluctuations of high frequency content on the incident flow and to mean and peak wind-induced pressures is
+                                                          discussed. LES-DT provides control over these fluctuations and can lead to accurate results via an efficient
+                                                          framework. Conclusions are drawn on sheltering effects for buildings in neighbors’ wakes, with LES-DT accu­
+                                                          rately capturing complex interference effects through validation metrics. An open-source code is available to
+                                                          facilitate its usage (https://github.com/tpotsis/DTv1.0). Given the current efforts to codify the use of CWE for
+                                                          structural applications internationally, this paper offers experimental and numerical insights to support this
+                                                          direction.
+
+
+
+
+1. Introduction                                                                                 it is impossible to resolve this type of simulation within a reasonable
+                                                                                                time, given the high Reynolds number of typical ABL wind flows. Thus,
+   Wind in the atmosphere can be considered a friend and an enemy. On                           the community of Computational Wind Engineering has turned its
+the one hand, wind energy and natural ventilation of cities can be im­                          attention to Large Eddy Simulations (LES) and how the inlet conditions
+pactful and beneficial to society. On the other side, wind can act as a                         can be utilized in order to make the computational cost more practical.
+decisive load on structures and influence their performance and the                                 In the state-of-the-art of CWE for structural applications, there are
+design decisions. Although wind engineering is a relatively young                               three main categories of techniques to model the inflow turbulence for
+research field, it is widely accepted by the community that wind tunnel                         efficient computational methods. Those are the recycling techniques
+experiments are vital to estimate the aspects of wind as both a friend and                      (Lund et al., 1998), synthetic techniques (Kim et al., 2013; Aboshosha
+an enemy. Since computers have developed so much during the last                                et al., 2015; Lamberti et al., 2018; Ricci et al., 2017; Melaku and Bit­
+decades, it is only reasonable to question: Can they aid in modeling the                        suamlak, 2021), and virtual wind tunnel. The last section is further
+wind in the ABL as well?                                                                        decomposed to precursor method (Thordal et al., 2020b), where the data
+   The answer to the above question is yes, but there is one very                               from the initial analysis is fed into the inflow of a secondary one, and
+important limitation. Wind turbulence in the lower Atmospheric                                  entire wind tunnel modeling (Geleta and Bitsuamlak, 2022; Vranešević
+Boundary Layer (ABL) interacts with human works and creates random                              et al., 2022). A comprehensive comparison of all these methods can be
+and flow patterns. In order to have an accurate computational repre­                            found in Vasaturo et al. (2018), Potsis and Stathopoulos (2022), Potsis
+sentation of this interaction, Direct Numerical Simulations are neces­                          et al. (2023). In all methods available in the state-of-the-art, four aspects
+sary. Even with the most advanced High-Performance Computers (HPC),                             need to be evaluated to have a representative wind flow according to the
+
+
+
+ This article is part of a special issue entitled: BBAA9 conference_invited only published in Journal of Wind Engineering & Industrial Aerodynamics.
+    ☆
+      Given their role as Receiving Editor, Ted Stathopoulos had no involvement in the peer review of this article and has no access to information regarding its peer-
+review. Full responsibility for the editorial process for this article was delegated to another journal editor.
+  * Corresponding author.
+    E-mail address: theodore.potsis@concordia.ca (T. Potsis).
+
+https://doi.org/10.1016/j.jweia.2025.106295
+Received 25 August 2025; Accepted 13 November 2025
+Available online 27 November 2025
+0167-6105/© 2025 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+T. Potsis and T. Stathopoulos                                                                  Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+natural wind:                                                                     2. Aspects of inflow turbulence modeling for LES in the ABL
+
+   (a) source of velocity time series                                                In this section, the main aspects of wind inflow modeling for wind-
+   (b) temporal and spatial discretization of the inflow                          induced loads are discussed. The assumptions of the LES-DT are pre­
+   (c) incident flow profiles                                                     sented in contrast with similar assumptions in the state-of-the-art, based
+   (d) pressure time series extraction techniques from the computational          on recycling, synthetic inlet, and virtual wind tunnel techniques.
+       domain
+                                                                                  2.1. Source of velocity time series
+    The above aspects need to be combined with decisions of the
+computational set-up, such as subgrid model, mesh size, time step, so­                Conducting LES for ABL flow to model peak and not only mean flow
+lution, and discretization schemes. All in all, there is high complexity in       and load properties, changes the inlet conditions tremendously when
+order to conduct numerical analyses that are capable of replicating the           compared with the standard ones for steady-RANS (Potsis et al., 2023).
+natural wind in the same manner as wind tunnels do and have good                  Due to that, new inlet conditions have been researched since the mile­
+validation metrics. International wind loading provisions, such as the            stone work by Kondo et al. (1997). A first question that arises is; what is
+Architectural Institute of Japan (AIJ), Eurocode (EN), and the American           the source of the velocity time series at the inlet? Two answers can come
+Society of Civil Engineers (ASCE), are actively trying to document these          into mind based on techniques in the literature; numerical (from pre­
+aspects to generate practical guidelines for the usage of CWE for struc­          cursor analysis that uses an inlet similar to steady-RANS), analytical, or
+tural applications. In order to achieve this, as highlighted by AIJ-2019,         experimental. The first approach is used by any precursor domain
+2019, it is important to model and validate wind-induced loads in both            method and the Virtual Wind Tunnel. These methods have proven to
+isolated and non-isolated conditions.                                             provide great results, although the very fine mesh, huge computational
+    A novel computational methodology has been recently developed                 domains, and inability to modify the incident flow efficiently make them
+that relies on simple steps to estimate wind loads on buildings via HPC,          inapplicable for practical applications as well (Potsis and Stathopoulos,
+the so-called Dynamic Terrain (LES-DT). It regards an inflow generation           2022, 2024). Synthetic methods utilize the second approach by using
+method that is combined with the widely adopted LES in order to                   various analytical expressions in order to create time series that repre­
+numerically calculate the wind flow in the lower ABL and its interaction          sent the wind flow. Mainly due to the need for divergence-free inflow,
+with buildings. Validation of LES-DT regarding wind loads on roofs of             synthetic inflow data have to undergo secondary complicated modifi­
+isolated structures with various exposures has been previously presented          cation in order to have meaningful results. For this reason, and due to
+in Potsis and Stathopoulos (2024). The accuracy was found above the               the need for very fine mesh, synthetic techniques are not yet adequate
+thresholds established by comparing results from different wind tunnels           for practical use but have provided valuable insights in the CWE field (e.
+(NIST, TPU, and Concordia Wind Tunnel). At the same time, time effi­              g., Melaku and Bitsuamlak, 2024).
+ciency was improved, while the steps of LES-DT are less complex than                  In contrast to all the above techniques, the LES -DT method uses a
+similar approaches in the state-of-the-art. The reliability of the method         third approach as a source of velocity time series for inflow; experi­
+for environmental application has also been presented in Potsis et al.            mental data. Velocity time series from the Concordia Wind Tunnel are
+(2024).                                                                           included in a public database, whose detailed information is presented
+    This paper extends the LES–DT framework from a roof-only assess­              in (https://github.com/tpotsis/DTv1.0) and used to generate the inflow
+ment to the entire building envelope, thereby enabling a more                     condition. In this way, they have a strong physical meaning since they
+comprehensive evaluation of wind-induced loads that is directly rele­             come from experimental measurements that are validated in various
+vant for structural integrity and façade design. In doing so, the study not       studies (e.g., Stathopoulos, 1997; and more recently in Chavez et al.,
+only validates local peak pressures within dense urban configurations             2022). Also, an important aspect of this method is that the inlet
+but also demonstrates that the LES-DT approach can move beyond                    boundary condition is set as a quasi-steady, in the sense that the various
+environmental flow metrics (e.g., mean velocities and turbulence kinetic          velocity values are kept constant for a specific duration and then sud­
+energy) to provide actionable information for building performance and            denly change. This means that by definition the inflow is divergence-free
+safety. This is done by firstly presenting its assumptions and simple             and mass-corrected (based on the definitions of Kim et al., 2013) at the
+steps, based on the aforementioned aspects of inflow turbulence gen­              durations where the inflow data are constant. Each constant profile is
+eration in the ABL. At the same time, these steps are presented in parallel       convected downstream and interacts with the building of interest. Each
+with similar ones found from various studies in the state-of-the-art. This        profile can be considered as a mean profile of a different terrain for a
+provides a comprehensive view of the complexities in ABL turbulence               specific duration, while the ensemble of the interaction of all terrains
+modelling. Second, a unique public database that is formed for the                can be considered a Dynamic Terrain, thus the selection of the termi­
+practical usage of LES-DT is presented, which can facilitate its applica­         nology. More information regarding the experimental data that act as
+bility in real-life projects. Third, the paper presents further validation        the source of the velocity time series can also be found in Potsis and
+studies based on local wind-induced loads on a low-rise structure in the          Stathopoulos (2022, 2024).
+entire building envelope (roof and walls) for perpendicular and oblique               Using experimental data as a source of velocity time series offers
+winds, in isolated and non-isolated conditions. In this way, the scopes of        several advantages over precursor domain techniques and synthetic
+accuracy defined by AIJ are also included in the LES-DT methodology,              methods. Unlike precursor domains, experimental data do not require
+while the findings in this paper can aid in the current efforts of doc­           additional computational analysis to generate the inflow, thus removing
+umenting structural CWE for inclusion in code provisions (Scott et al.,           a big part of the workload. Compared to synthetic methods, experi­
+2023; Bruno et al., 2023).                                                        mental data avoids the need for complex assumptions about how to
+    In Section 2, the procedure of the novel LES-DT method is presented           create wind fields that resemble real physical conditions. Furthermore,
+in parallel to other methods in the state-of-the-art regarding the main           the quasi-steady nature of the incoming wind of LES-DT is beneficial, as
+aspects of inflow turbulence generation in the ABL. Section 3 regards the         it eliminates the need for complicated procedures to ensure divergence-
+experimental results from TPU that are used for the validation of LES-            free inflow and mass-flow correction, which is required in synthetic
+DT. In Section 4, the application of the LES-DT methodology is dis­               turbulence generation. This leads to an increase in efficiency to generate
+played in order to model a suburban exposure for a low-rise building in           the inflow data up to 6 times (about 20 min for LES-DT and about 2–3 h
+isolated and non-isolated conditions. Finally, the paper concludes in             for synthetic inflow) based on the author’s experience.
+Section 5 with the main findings.
+
+
+                                                                              2
+T. Potsis and T. Stathopoulos                                                                     Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+2.2. Temporal and spatial discretization of inflow
+
+    Temporal and spatial discretization of the inflow data is a vital step
+in order to accurately express the ABL via LES. It regards the choices of
+how fast the data will be introduced at the inlet (temporal aspects) and
+how they will be introduced in the lateral direction (spatial aspects). The
+assumptions used by various authors and methodologies differ, or in
+many cases, they are not even explicitly defined in their studies, which
+creates a drawback in CWE.
+    The most usual practice in the precursor domain method is to map
+the velocity at the sampling plane for each time step of the precursor
+analysis. These data are saved for each cell of the plane and fed to the
+main analysis. The mesh of the sampling and inlet planes needs to be
+identical, which might create an extra computational restriction. Similar
+to the Virtual Wind Tunnel approach, it is impossible to modify the time
+or spatial discretization of the inflow data; thus, these two methodolo­
+gies lack the flexibility of introducing time series with different time
+steps or adjusting the lateral values according to the target.
+    On the other side, synthetic methods use various assumptions
+regarding the temporal and spatial discretization of the inflow.
+Regarding the temporal discretization, it should be noted that most of
+the methodologies correlate the temporal discretization of the inflow
+with the computational time step, but do not have a clear proposal for
+these values, since they are dependent on the mesh size. For example, in
+the CDRFG (Aboshosha et al., 2015), there is no restriction regarding the
+proper temporal discretization of the inlet data, thus they can be
+generated for any choice of the user. Besides that, the authors defined
+the fmax parameter as the maximum frequency that the inflow could
+resolve. Similar assumptions are used by various synthetic methods
+techniques such as (Kim et al., 2013; Yu et al., 2018; Lamberti et al.,              Fig. 1. Spectrum of longitudinal velocity at inflow (blue) and incident flow
+2018; Bervida et al., 2020). Melaku and Bitsuamlak (2021) assumed an                 (black) via (a) not tuned and (b) tuned process.
+inlet frequency of 1250 Hz, which matched the computational time step
+based on the frequency limit after which the spectrum of the longitu­
+                                                                                     numerical setup, so that an augmented spectrum is assumed at the inlet.
+dinal component can be assumed to be zero. More recently, in Al-Cha­
+                                                                                     When these fluctuations dissipate due to the filtering process of LES, the
+labi et al. (2024), the CDRFG method was utilized for a parametric study
+                                                                                     spectrum inside the computational domain agrees very well with the
+of the fmax parameter that showed the sensitivity of the spectrum at the
+                                                                                     target von Karman spectrum – see Fig. 1b. Similar results have been
+inlet and the pressures on building envelopes.
+                                                                                     presented in Potsis and Stathopoulos (2022), (2024), Potsis et al. (2024).
+    In contrast to the above, the LES-DT method decouples the time step
+                                                                                     This can be considered the main difference between the rest of the
+of the analysis and the time discretization of the inlet (hereafter, inlet
+                                                                                     synthetic methods in the state-of-the-art and the LES-DT methodology.
+frequency), for two reasons. First, due to the fact that the data are
+                                                                                         Regarding the spatial discretization of the inflow, precursor domain
+introduced at the inlet in a quasi-steady manner, the analysis needs to
+                                                                                     methods use as control points all the mesh of the inlet plane, while for
+conduct more time steps for each terrain at the inlet (usually more than
+                                                                                     the Virtual Wind Tunnel method, the inflow is uniform in the lateral
+5) to extract appropriately the time series. Second, by adjusting (tuning)
+                                                                                     direction. Similarly, synthetic methods calculate analytically the inlet
+properly the inlet frequency, an increased energy at the inflow can be
+                                                                                     time series in all meshes at the inlet and provide different instantaneous
+achieved that, when dissipated due to the filtering of LES, results in a
+                                                                                     values. Still, these values should have the same statistical properties in
+match at the high frequencies of the velocity spectrum inside the
+                                                                                     the later direction as to generate a uniform flow with insignificant dif­
+computational domain. To expand on that, starting on the theoretical
+                                                                                     ferences in the mean and turbulence intensity profiles in the lateral
+aspect, high-frequency velocity fluctuations are closely related to peak
+                                                                                     direction.
+values on the building envelopes. This means that their representation is
+                                                                                         Via the LES-DT method, the flow that is generated can be both uni­
+vital both in wind tunnel experiments and numerical simulations. More
+                                                                                     form and non-uniform (depending on the setup) in the lateral direction
+specifically, Morrison and Kopp (2018) concluded that the normalized
+                                                                                     by assuming similar sets of control points located next to each other. The
+frequency range of 0.1<n = f*H/U < 2 is very important in order to have
+                                                                                     heights where the experimental velocity time series are extracted are
+proper development of peak wind-induced pressures. This means that
+                                                                                     considered as the z values of the control points, while the y values are
+the cut-off frequency limit of LES should either be above this threshold,
+                                                                                     equally spaced in the inlet plane. The control points feed the neigh­
+or different actions should be taken that utilize the inflow conditions to
+                                                                                     boring numerical cells of the inlet plane with the appropriate data for
+achieve that. If the cut-off filter of LES (indirectly the mesh size) is to be
+                                                                                     each time step. For the purposes of this paper, the flow was considered
+selected above this range, the mesh size will become so small that it will
+                                                                                     uniform in the lateral direction, and more focus is given to the longi­
+be impossible to apply it to practical applications. This explains why in
+                                                                                     tudinal turbulence features than the lateral, which can be considered a
+most of the studies found in the literature (in which the authors present
+                                                                                     limitation of the current work. This leads to using 22 control points, like
+this data), the cut-off frequency of LES is less than or close to 1 (Geleta
+                                                                                     the wind tunnel heights in the dataset were created in step 1. This
+and Bitsuamlak, 2022; Vranešević et al., 2022).
+                                                                                     significantly reduces the amount of data needed to generate the inflow
+    Keeping the above in mind, in all of the studies found in the litera­
+                                                                                     compared to precursor domain approaches, where, in most cases, every
+ture, either with synthetic inlet, precursor, or virtual wind tunnel
+                                                                                     cell of the inlet is accounted for in the dataset. More details regarding
+methods, a “dive-in” of the velocity spectrum is noticed at the incident
+                                                                                     these implementations and the inflow frequency tuning can be found in
+flow, similar to what is presented in Fig. 1a. The LES-DT proposes that
+                                                                                     the guidelines in the online database https://github.com/tpotsis
+the inlet frequency can be adjusted according to the mesh size and the
+
+                                                                                 3
+T. Potsis and T. Stathopoulos                                                                     Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+/DTv1.0.                                                                            scale) multiplied by the mean velocity profile. Since the autocorrelation
+                                                                                    has an accurate physical meaning and the mean profile is properly
+                                                                                    adjusted at step 3, the integral length scales produced by the LES-DT are
+2.3. Incident flow modification                                                     also closely related to experimental and empirical results, within the
+                                                                                    acceptable marginal error defined in ASCE 49–21. Due to this, but also
+    Besides the spectral content, the pressures on building envelopes are           due to the complexity of adjusting them, they are not considered as a
+closely related to the incident flow statistical profiles. Thus, it is also         target profile in the modification step 3, which is a limitation of this step.
+important to ensure that the incident profiles are as close as possible to          This is further discussed in Section 4, where integral length scales
+the target exposure. The main problem with easily achieving the target              calculated by step 3 are presented in contrast with theoretical profiles
+incident profiles is the fact that turbulence tends to dissipate along the          from ASCE 49–21 and Concordia Wind Tunnel.
+computational domain, that is, from the inlet plane until the incident
+profile location.
+    Due to that, in various synthetic, precursor, and virtual wind tunnel           2.4. Pressure time series extraction
+methods, physical elements that resemble wind tunnel roughness blocks
+are placed on the floor (Ricci et al., 2017). Although this can help                     From a structural engineering perspective, a CFD tool is helpful only
+achieve the target statistics at the incident flow, it is not as efficient as       if it can provide accurate and reliable results regarding the peak wind-
+modifying the exposure conditions, and many iterations are needed to                induced pressures. In this Subsection, the methodology of LES-DT to
+achieve the appropriate flow. Besides that, roughness elements neces­               extract the pressure time series is presented. This step is vital for LES-DT,
+sitate more mesh in the final computational domain, thus reducing the               but it is not explicitly defined in other methods found in the state-of-the-
+efficiency even further. Other approaches used modification of the                  art, which might lead to misunderstandings from a practical point of
+synthetic inlet parameters (e.g., mean values, shear stresses, length, and          view.
+time scales) to achieve various exposures to the incident flow. Most                     As mentioned in 2.1, the inflow data of LES-DT have a quasi-steady
+characteristic is the optimization process presented in Lamberti et al.             character, thus there is an inherent discontinuity in the incoming
+(2018) and the parametrization procedure of Al-Chalabi et al. (2024),               wind. In order to compensate for the sudden change of the incoming
+also discussed in 2.2. Melaku and Bitsuamlak (2024) used a stress model             flux, a pressure gradient is created for the time steps close to the tran­
+as a ground boundary condition in order to sustain the turbulence                   sition of the terrains. After various parametric studies of the behavior of
+characteristics from the inlet until the incident flow, based on previous           the convergence of the pressure term in the system of equations (Navier-
+findings by Porté-Agel et al. (2011). Wang and Chen (2020) used a                  Stokes), the LES-DT method proposes a process defined in Fig. 4 to
+similar procedure to model the incident flow via a wall function. Forcing           extract pressures that have a valid physical meaning and can inform
+methods have also proven to be able to modify the incident flow char­               structural engineers regarding the peak pressure during a wind event.
+acteristics by introducing a new forcing term in the N-S at the fetch close         The scope is to first extract the time series for every time step from
+to the inlet plane (e.g., Wang et al., 2023). A more straightforward                OpenFOAM, then discard the data that comes from time steps close to
+approach to modifying the inflow parameters to adjust the incident                  the transition of terrain, thus keeping the data that corresponds to a
+profiles was presented for the first time in (Guichard, 2019). In this case,        steady inlet. Finally, a new moving average window is imposed on the
+a modification of the mean and std profiles at the inlet was enough to              time series to account for the target output frequency. For example, with
+adjust the incident profile accordingly. Similar assumptions have been              a target output frequency of 500 Hz, pressure values for consecutive
+used by Melaku et al. (2022), Xing (2023), and Sun et al. (2024).                   time windows with a duration of 0.02 s are averaged, and a new time
+    Given the fact that LES-DT is an engineering-based tool, the target is          series is generated. Usually, in wind tunnels, this output frequency can
+to provide a procedure capable of being used by different computational             range from 200 Hz–1000 Hz, so this moving average needs to be
+setups, which at the same time can be efficient. For that reason, the               adjusted accordingly. This can be done by a code available for open use
+process of Fig. 2 is used. The concept is to first modify the mean wind             in the online database (https://github.com/tpotsis/DTv1.0).
+data at the inlet to match the target incident mean profile, similar to                  To explain this process further, Fig. 5a presents the instantaneous
+(Guichard, 2019). After this is achieved, the values of the time series are         flow field around a low-rise structure, and Fig. 5b zooms in close to it. By
+modified (scaled), which indirectly adjusts the std of the time series. A           utilizing the procedure presented in this subsection, pressure time series
+comparison of the turbulence intensity is also needed to make sure that             can be extracted like the ones presented in Fig. 5c. This regards a
+the turbulence intensity profile is accurate. The above process is pre­             pressure tap on the corner roof of the building (displayed with an x in
+sented in Fig. 3, by targeting a suburban exposure (A/B exposure based              Fig. 5b) and an output frequency of 500 Hz for a total duration of 18 s.
+on ASCE 49–21). Similar results have been presented in Potsis and                   Clearly, the time series has the characteristic skewness that is expected
+Stathopoulos (2024). The modification process is done by using the                  and measured in various experimental and numerical studies (e.g.,
+source code in C++, and more details are found in https://github.                   Ciarlatani et al., 2023). The pressure time series must undergo statistical
+com/tpotsis/DTv1.0.                                                                 analysis to extract mean, std and peak values.
+    Longitudinal integral length scales are of great importance as well
+and need to be validated properly at the incident flow. They are sensitive          3. Experimental setup of case studies
+to the inflow frequency selected at step 2 and to the modification setup
+of step 3 of the LES-DT framework. One of the advantages of utilizing                   The TPU database provides wind-induced pressure time series for a
+experimental velocity time series as the inlet (step 1) is that they have a         range of urban configurations of low-rise buildings based on the density
+physical autocorrelation. According to the frozen turbulence hypothesis             of buildings around the tested structure. Although these configurations
+of Taylor (Simiu and DongHun, 2019), the integral length scale is                   are “idealistic” in the sense that they do not represent a specific urban
+calculated based on the integral of the normalized autocorrelation (time            environment, they can be very informative in terms of interference
+
+
+
+
+                                         Fig. 2. Diagrammatic representation of incident flow modification of LES-DT.
+
+                                                                                4
+T. Potsis and T. Stathopoulos                                                                      Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+                                Fig. 3. Example of initial and modified incident profiles for mean (a) and turbulence intensity (b).
+
+
+
+
+                                        Fig. 4. Diagrammatic representation of pressure time series extraction of LES-DT.
+
+
+effects. Since the height variation of the building is zero, the target              experiments discussed in Section 3. The second subsection (4.2) is
+building is fully submerged in the wake of its neighbors. A compre­                  further divided in order to discuss some important aspects of mean and
+hensive study of the variation of building heights in various city centers           peak wind-induced pressures validation on the isolated building case
+has shown that the mean building height is about constant far from the               (CA = 0). In subsection 4.2.1, the impact of the inflow frequency on
+downtown areas (Schläpfer et al., 2015). This may conclude that the                 incident profiles, spectrum, mean, and peak pressures is discussed. In
+configurations selected for this study are typically found in the majority           subsection 4.2.2, the results of LES-DT regarding the configuration of the
+of urban or suburban environments worldwide. The scope of this paper                 isolated building are presented for perpendicular and oblique winds of
+is to estimate the degree of importance of interference effects for local            45◦ and validated with TPU. Finally, in Section 4.3, mean and peak
+peak wind-induced pressures and establish the reliability of LES-DT in               pressures are validated on the same building, inside the non-isolated
+isolated and urban configurations.                                                   configurations of CA = 0.1 and CA = 0.3, for perpendicular and obli­
+    The selected experimental cases are presented in Fig. 6. In TPU the              que wind directions of 45◦ .
+density of buildings around the target building are calculate based on a
+                 b⋅d
+parameter CA = B⋅D   , where b and d are the dimensions of the building at x         4.1. Incident flow profiles
+and y respectively and B and D are the dimensions of the area without
+any other buildings at the x and y respectively. This is illustrated in Fig. 6           Information on the incident flow profiles is vital in order to estimate
+as well. From the above cases, for the purposes of this paper, the CA =              the wind characteristics that interact with the building (or cluster of
+0 (isolated), CA = 0.1, and 0.3 were selected for validation of the LES-DT           buildings) of interest. Due to that, the incident flow is measured inside
+method.                                                                              the computational domain without any obstacles, before any building is
+                                                                                     placed. This is the most accurate approach for CWE applications in order
+4. Validation of LES-DT                                                              to validate the incident flow, as mentioned in Stathopoulos (1997) and
+                                                                                     in (Blocken et al., 2007). Besides that, this approach is used in wind
+    Low-rise buildings were selected as case studies because the flow                tunnel measurements as well, since the incident profiles are measured in
+field has a strong three-dimensional character in contrast to high-rise              the center of the turntable, without any structures present.
+buildings, where the flow field tends to be more two-dimensional.                        The computational domain that is used for all results in this sub­
+This gives an extra level of difficulty in this modelling approach. In               section is presented in Fig. 7. In the streamwise direction, the length is 2
+addition, low-rise buildings are exposed to more turbulence since they               m, and the computational domain is divided into 150 volumes. In the
+are closer to the ground. Combining both reasons, the accuracy of the                lateral the length is selected as 1.8 m and divided into 90 vol, while in
+LES-DT will be scrutinized under complex and realistic scenarios.                    the vertical 0.5 m length is divided into 95 vol, inflated near the ground
+    Section 4.1 is divided into three subsections. In subsection 4.1.1, the          with a ratio of 1.08. This leads to a total mesh of 1.28 million finite
+three-dimensional incident flow profiles are validated based on the                  volumes.
+Concordia Wind Tunnel and ASCE 49–21. Then, in subsection 4.1.2, the                     Regarding the velocity boundary conditions: at the inlet, a time-
+incident profiles are validated for the longitudinal components based on             varying inflow profile is applied based on external data (time­
+ASCE 49–21 and the exposure of TPU, which corresponds to the                         VaryingMappedFixedValue); the left, right, and top boundaries are
+
+                                                                                 5
+T. Potsis and T. Stathopoulos                                                                     Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+                                                                                    building (or buildings) around 72 h. All analyses were run in parallel
+                                                                                    CPUs of the High-Performance Computing Cluster of the Digital
+                                                                                    Research Alliance of Canada.
+
+                                                                                    4.1.1. Validation of profiles based on ASCE and Concordia Wind Tunnel
+                                                                                        Following the framework presented in Section 2 and using the mesh
+                                                                                    and numerical set discussed in Section 4, LES-DT profiles at the incident
+                                                                                    flow are presented in Fig. 8 in comparison with ASCE 49–21 provisions
+                                                                                    and the Concordia Wind Tunnel. To achieve these results, the detailed
+                                                                                    information from the Concordia Wind Tunnel was selected as target
+                                                                                    profiles in the LES-DT step 3. All results are presented as per the ASCE
+                                                                                    49-21 guidelines, with zref = 10 m full-scale.
+                                                                                        First, in Fig. 8a, the mean profile is presented, and good accuracy can
+                                                                                    be achieved based on exposure B. As discussed also in Section 2, the
+                                                                                    modification of the mean and std of the incoming profiles to account for
+                                                                                    turbulence losses is done independently. Next, in Fig. 8b, c, and d, the
+                                                                                    turbulence intensity in the three directions is presented (streamwise,
+                                                                                    lateral, and vertical). Initially, after the modification of the mean profile,
+                                                                                    the modification of the streamwise turbulence intensity is conducted,
+                                                                                    and the lateral and vertical modifications can be conducted indepen­
+                                                                                    dently as well. This gives the ability to model incident flow profiles that
+                                                                                    can achieve target values in all wind directions, as seen in Fig. 8c and d.
+                                                                                    Especially regarding the vertical wind direction, good accuracy is ach­
+                                                                                    ieved except close to the ground. This is because vertical fluctuations are
+                                                                                    null in the first computational cell of the domain, leading to null std.
+                                                                                    These findings from similar LES analysis have also been reported in
+                                                                                    Wang et al. (2023), where they are further discussed. Also, the Con­
+                                                                                    cordia Wind Tunnel results seem to agree more with the exposure A for
+                                                                                    this case, while the LES-DT can achieve the same distribution with the
+                                                                                    target as well.
+                                                                                        Focusing on Fig. 8e, f, and g, the normalized integral length scales in
+                                                                                    streamwise, lateral, and vertical wind directions are presented, again
+                                                                                    based on the provisions of ASCE 49–21. In these cases, xLuref was 82 m
+Fig. 5. Instantaneous flow field around a low building with instantaneous
+                                                                                    based on ASCE 49–21, 94 m based on Concordia Wind Tunnel, and 66 m
+streamlines (a) entire computational domain, (b) zoomed. (c) Pressure coeffi­
+                                                                                    based on LES-DT. In all wind directions, very good accuracy is achieved
+cient time series of LES-DT on the building roof.
+                                                                                    regarding the integral length scales, which can be attributed to the fact
+                                                                                    that the source of the velocity time series comes from physically
+treated as mirror planes that prevent flux across them (symmetry) as to
+                                                                                    informed data via a wind tunnel (Step 1). As seen, even by utilizing the
+not affect the flow; the ground and building surfaces impose a no-slip
+                                                                                    relatively coarse mesh from the inlet until the incident flow location, the
+condition, enforcing zero velocity (noSlip); and at the outlet, a zero
+                                                                                    turbulence features are sustained effectively and agree very well with
+normal gradient condition allows the flow to exit freely (zeroGradient).
+                                                                                    the targets that are set in the LES-DT framework for this example.
+For pressure boundary conditions: the inlet and ground boundaries
+allow pressure to adjust freely according to the flow (zeroGradient); the
+                                                                                    4.1.2. Validation of streamwise profiles based on ASCE and TPU profiles
+side and top boundaries mirror the pressure field across the domain
+                                                                                        Since the target of this paper is to validate wind-induced pressures,
+boundary (symmetry); and the outlet enforces a fixed reference value
+                                                                                    the incident flow needs to be validated for the experimental results of
+(set to 0) to anchor the pressure field (fixedValue).
+                                                                                    TPU as well. The results of this subsection are different from the results
+    Regarding the solution schemes: the pressure field is solved using a
+                                                                                    of Section 4.1.1, since in this case the TPU data are put as target profiles
+geometric-algebraic multigrid method (GAMG), and the velocity field is
+                                                                                    in the LES-DT framework. Mean, turbulence intensity, and integral
+solved using an iterative solver optimized for smooth convergence
+                                                                                    length scale profiles of the incident flow are presented in Fig. 9 and
+(smoothSolver). For discretization schemes: a second-order implicit
+                                                                                    compared with the target experimental results from the TPU public
+scheme is used for time advancement (backward), central differencing
+                                                                                    database and exposure B of ASCE 49–21. Uref was selected as the mean
+for gradient and divergence terms (Gauss linear), a corrected scheme for
+                                                                                    velocity at 10 m height, as per the provisions of ASCE 49–21. The ac­
+Laplacian terms to handle non-orthogonality (Gauss linear corrected),
+                                                                                    curacy of the numerical (LES-DT) and experimental results from TPU is
+linear interpolation for field values (linear), and a corrected method for
+                                                                                    within an acceptable margin of maximum error of 15 %. It is important
+normal gradient calculations at boundaries (corrected). The subgrid
+                                                                                    to mention that turbulence in the streamwise direction is the most
+turbulence model used was the WALE model (Nicoud and Ducros, 1999),
+                                                                                    critical parameter in peak wind-induced local pressures, as per Tieleman
+but the Smagorinsky (Smagorinsky, 1963) model has provided similar
+                                                                                    et al. (1997); thus, focus is given only to the longitudinal turbulence
+results, thus it can also be employed with the LES-DT framework. A
+                                                                                    intensity and the spectral content. Data regarding streamwise integral
+similar numerical setup was already utilized in Potsis and Stathopoulos
+                                                                                    length scales and all features of lateral and vertical profiles from TPU are
+(2024), and it has been used for all results presented in this paper, in an
+                                                                                    not available, thus they are not presented nor took part in the framework
+empty computational domain and with building configurations inside.
+                                                                                    of the incident flow modification.
+    The time step of the analysis was chosen based on a maximum CFL
+number of 0.4, while the total duration corresponds to 1 h in full-scale.
+                                                                                    4.2. Wind loads on an isolated building
+This ensures the proper convergence of the numerical analysis and the
+stationarity of the output data. The analysis of the empty computational
+                                                                                       Firstly, an application of LES-DT was done for an isolated building
+domain took about 8 h each, while the ones for the domains with
+                                                                                    with full-scale dimensions H x B x D = 12 m × 16 m x 24 m. The
+
+                                                                                6
+T. Potsis and T. Stathopoulos                                                                   Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+                                          Fig. 6. Case studies in TPU for non-isolated low-rise buildings (from TPU).
+
+
+
+
+                                               Fig. 7. Empty computational domain and incident flow location.
+
+
+turbulence intensity at roof height is close to 22 % with a mean velocity          volumes around the building, like in Potsis and Stathopoulos (2024);
+of 7.8 m/s, in both experiments and numerical modeling. The length                 Ricci et al. (2017). The total number of mesh elements is around 1.8
+scale was selected as 1:400. The output frequency of the LES-DT results            million, and it was subjected to perpendicular and oblique wind. It
+was selected as 500 Hz to match the experimental data of TPU, based on             should be mentioned that regarding the oblique wind, the mesh is
+the procedure of Section 2.4. The dimensions of the computational                  slightly different only close to the building, because the volumes are not
+domain are presented in Section 4.1, and relatively to the studied                 orthogonal to the surrounding mesh. This results in a slight increase in
+building, they are 40 H upstream, 30 H on the sides, 16H on the top, and           the total number of cells to 2.2 million elements.
+26 H downstream from the building. Although there are no guidelines at                 In order to validate wind-induced pressures between LES-DT and
+the moment for LES in CWE, these dimensions ensure that the bound­                 TPU, three metrics are used. These are the coefficient of determination
+aries do now interfere with the flow field, based on empirical knowledge           (R2), the Percentage of Root Mean Square Error (PRMSE) presented in
+and similar guidelines from Tominaga et al. (2008).                                Equation (1), and the Normalized Absolute Error (NAE) presented in
+    The building is located at the incident flow, defined in Fig. 7, and the       Equation (2), where Cp,a,i is the pressure coefficient from experiments,
+mesh around it is presented in Fig. 10, with inflation of three separate           and Cp,b, i from LES-DT for tap i, Cp,max and Cp,min are maximum and
+
+                                                                               7
+T. Potsis and T. Stathopoulos                                                                                 Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 8. Incident profiles of (a) normalized mean streamwise velocity U, (b) streamwise turbulence intensity Ix, (c) lateral turbulence intensity Iy, (d) vertical tur­
+bulence intensity Iz, (e) streamwise normalized integral length scales xLu, (f) lateral normalized integral length scales yLu, (g) vertical normalized integral length
+scales zLu.
+
+
+
+
+Fig. 9. (a) Normalized mean velocity profile, (b) turbulence intensity profile, (c) normalized integral length scale based on incident flow of LES-DT, TPU, and ASCE
+49–21 exposure B.
+
+
+minimum values in the experimental time series and N is the total                                      ⃒                ⃒
+                                                                                                       ⃒Cp,a,i − Cp,b,i ⃒
+number of pressure taps analyzed. The pressure coefficients regard the                      NAE = ⃒⃒                      ⃒                                            Equation 2
+mean and peak values in all locations on the envelope of the studied                                   Cp,max − Cp,min ⃒
+building. The peaks were calculated by dividing the time series into 10
+segments and calculating the peak in each of them. Then the peaks were                      4.2.1. Impact of inflow frequency to incident flow and local wind pressures
+fitted into a Gumbel distribution (Type 1). The Best Linear Unbiased                            In this subsection, the impact of the inflow frequency to the incident
+Estimator (BLUE) was used to calculate the necessary fitting parameters,                    flow and local wind pressures is discussed. This is done by using the
+and the percentage of non-exceedance was chosen as 78 % (Tokyo                              same modification setup of step 3 but adjusting the inflow frequency
+Polytechnic University, 2013).                                                              relatively to the cut-off frequency of LES accordingly. Two inflow fre­
+                                                     √̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅       quencies are accounted for, which correspond to 10 fc and 50fc, where fc
+                                                      (                         )2
+                RMSE                  1            N
+                                                   ∑    Cp,a,i − Cp,b,i                     is the cut-off frequency of LES at roof height.
+PRMSE = ⃒ ⃒                 ⃒ = ⃒              ⃒ ⋅                                              First, the incident flow profiles are presented in Fig. 11 for stream­
+            Cp,max − Cp,min ⃒ ⃒Cp,max − Cp,min ⃒ 1                 N
+                                                                                            wise normalized mean, turbulence intensity, and normalized integral
+                                                                       Equation 1
+                                                                                            length scales. The mean flow seems to have very small deviations be­
+                                                                                            tween the 10fc and 50fc inflow frequencies, mainly found in the upper
+                                                                                            layer. The turbulence intensity of the 10fc case, on the other hand, seems
+
+
+                                                                                        8
+T. Potsis and T. Stathopoulos                                                                     Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+                                                           Fig. 10. Mesh around the isolated building.
+
+
+
+
+Fig. 11. (a) Normalized mean velocity profile, (b) turbulence intensity profile, (c) normalized integral length scale based on incident flow of LES-DT for 10fc and
+50fc inflow frequencies, TPU and ASCE 49–21 exposure B.
+
+
+to provide smaller values than the TPU and the 50fc inflow frequency in
+the entire boundary layer. At roof height (z = 12 m), the turbulence
+intensity of 10fc is 0.2, while that of TPU and 50fc is 0.25. These profiles
+are similar enough to ensure a similar exposure. The incident profile of
+the normalized integral length scales provides even larger differences,
+especially in the upper region of the boundary layer, while the charac­
+teristic values at building height are 82 m based on ASCE 49-21 B, 66 m
+based on inflow frequency of 50fc, and 98 m based on inflow frequency
+of 10fc.
+    The impact of the inflow frequency is also evident in the spectrum at
+the incident flow. In Fig. 12, these results are presented for the height of
+the building of z = 12 m. As seen, increasing the inflow frequency can
+lead to higher energy fluctuations at the incident flow after the cut-off
+frequency of LES, which is also displayed in Fig. 12 and was calcu­
+lated based on the procedure of Pope (2000), also explained in Potsis
+                                                                                     Fig. 12. Spectrum of longitudinal velocity of von Karman (dotted grey line),
+et al. (2024). In this case, this value is 0.39, and the energy of the lon­
+                                                                                     Concordia Wind Tunnel (solid grey line), and LES- DT 50fc (solid black line)
+gitudinal fluctuations agrees with the von Karman spectrum (von                      and LES- DT 10fc (solid blue line) for h = 12 m in full scale.
+Kármán, 1948) even after this limit. In this way, the criteria mentioned
+by Tieleman et al. (1997) and Morrison and Kopp (2018) on the proper
+                                                                                     Section 2.2, and can have an impact on the results of the local loads as
+modeling of the incident flow to capture local peak wind-induced
+                                                                                     well. Although this is expected to relate more to the larger eddies that
+pressures on low buildings are met in the computational domain, as
+                                                                                     correspond to the mean pressure distribution, rather than the peaks. This
+done in wind tunnel experiments.
+                                                                                     is also correlated with the fact that the LES-DT 50fc has smaller integral
+    The spectrum underestimates the energy of the fluctuations in the
+                                                                                     length scales than LES-DT 10fc and Concordia Wind Tunnel results
+range from 10− 3 to 10− 1, while it slightly overestimates this energy from
+                                                                                     presented in Fig. 8. According to ASCE 49–21 provisions, these differ­
+10− 1 until the normalized cut-off frequency of 0.39. This is mainly due
+                                                                                     ences should not be influential for the peak values; thus, they are
+to the process of increasing the energy at the inlet, as presented in
+                                                                                     considered acceptable.
+
+
+                                                                                 9
+T. Potsis and T. Stathopoulos                                                                     Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+    The parametric study of inflow frequencies is extended to local mean             experimental data to validate this behaviour, it is very informative
+and peak pressures on the entire building envelope in Figs. 13 and 14,               regarding the pressures that will be developed on the building envelope,
+for perpendicular wind. First, in Fig. 13, the mean (first row) and peaks            i.e. detached flow regions with negative values and attached flow re­
+(second row) are presented based on TPU and LES-DT 10fc. The color                   gions with positive pressure values. The main validation metric avail­
+bar can also be found inside the figure. In the third column, the NAE is             able is the pressure time series from 240 locations on the entire building
+presented, as defined in Equation (2), and the color bar is presented to             envelope. These results are compared between LES-DT and TPU in
+the left from 0 to 0.4. Similar results are presented in Fig. 14 for the LES-        Fig. 16, for both mean and peaks, and their accuracy is estimated based
+DT with 50fc inflow frequency.                                                       on the Percentage of Root Mean Square Error (PRMSE) (Equation (1))
+    Clearly, the increase of the inflow frequency from 10fc to 50fc con­             and the coefficient of determination (R2).
+tributes to more accurate aerodynamic behaviour of the pressure coef­                    First, in Fig. 16, the mean values are compared, and good accuracy is
+ficient, both for means and peaks. Especially, in the detached region at             achieved, besides the lower energy of the low-frequency fluctuations
+the corner of the roof, LES-DT 50fc agrees a lot more with TPU, with                 seen in Fig. 12 (10− 3<n < 10− 1) at the incident spectrum and discussed
+MNEA close to 0.05 compared to 0.25 of LES-DT10fc. This validates the                in Section 2.2.1. As also seen by the NAE of Fig. 14, the larger inac­
+findings of Morrison and Kopp (2018) about the influence of energy                   curacies are found on the Peak values also seem to have good accuracy in
+fluctuations in the high end of the spectrum relative to peak                        all 240 locations with a PRMSE of 5.41 % - see Fig. 16. Each side of the
+wind-induced pressures. Also, this highlights the control that the LES-DT            building is displayed with a different color that is displayed in the
+framework can provide to this parameter, which can not be found in                   subfigures of Fig. 16. The LES-DT results overestimate slightly the peaks
+other state-of-the-art tools.                                                        on the windward side, but the entirety of the errors fall within the
+    It is also important to notice that the experiments of TPU, as any               margins of acceptable variations, as established by comparing various
+wind tunnel experimental procedure, are not ideal and have high un­                  wind tunnel results (Chavez et al., 2022; Shelley et al., 2023; Potsis and
+certainty. For example, various studies that have compared peak wind-                Stathopoulos, 2024). The location of the larger differences can also be
+induced pressures on low-rise buildings have highlighted local differ­               highlighted in Fig. 14 via the NAE metric and observed at the upper side
+ences up to 50 % in locations near the edges (e.g., Shelley et al., 2023).           (blue region) and the bottom left side of the roof (black region). It is
+Slight differences in the incoming flow contribute to a great extent to              interesting to notice that in the symmetrical side of the roof (upper left),
+these variations of peaks, and this can also be seen by comparing the                compared to the wind direction, the values agree much better with
+LES-DT 10fc and 50fc, since the incident profiles of Ix and xLu are not              LES-DT, which highlights the non-absolute symmetry of the distribution
+identical. This means that this comparison of the peaks is biased to some            of mean pressures from TPU experiments. This kind of inaccuracies can
+extent, but this can not be overcome easily, since achieving identical               be attributed more to physical reasons (experimental) than numerical.
+incident profiles with different inflow frequencies would need many                      Peak local pressures from LES-DT seem to overestimate the load at
+iterations. From this assessment, the LES-DT can easily contribute to                the windward wall, which might be attributed to the slight differences in
+parametric studies that have a small variation of the incident turbulence            the incident flow profiles for the turbulence intensity at roof height. This
+features to evaluate the sensitivity of results and create a robust Un­              can also be seen in Fig. 14 by the NAE metric. Besides that, the peak
+certainty Quantification framework.                                                  pressures on the roof agree to a great extent near the corners, except for
+    The inflow (and corresponding incident flow) of LES-DT 50fc has                  one tap located at the bottom left corner (like the mean values). Again,
+been used for all results found in the rest of the section, since it has             we can attribute this inaccuracy to physical reasons, more than nu­
+proven more accurate based on incident flow profiles, spectral content,              merical, due to the non-symmetrical distribution of the peak loading
+and normalized mean absolute error with TPU.                                         from TPU experiments. The coefficients of determination for both mean
+                                                                                     and peak are above 0.9, which further elaborates the accuracy of the
+4.2.2. Validation of mean and peak pressures with experiments of TPU                 general trend of the aerodynamic character of the pressures.
+    In Fig. 15, the mean flow around the building with the mean                          Regarding the oblique wind direction of 45◦ , results can be found in
+streamlines is presented in order to quantify the flow around the                    Fig. 17 for mean and peaks, like the perpendicular wind of Fig. 16.
+building subjected to the wind. As can be seen, there is a horseshoe                 Regarding the mean values, the PRMSE metric seems to decrease
+standing vortex in front of the building, a detached vortex on the roof,             slightly, while most of the values are found within the 40 % absolute
+and a detached vortex on the lee ward. Although there are no                         error. The trend of the LES-DT values agrees with the TPU results for the
+
+
+
+
+                     Fig. 13. Mean and peak local pressures from TPU and LES-DT 10fc and the NAE distribution on the entire building envelope.
+
+                                                                                10
+T. Potsis and T. Stathopoulos                                                                     Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+                     Fig. 14. Mean and peak local pressures from TPU and LES-DT 50fc and the NAE distribution on the entire building envelope.
+
+
+
+
+                                Fig. 15. Contour of mean wind velocity magnitude and mean streamlines around an isolated building.
+
+
+two faces with positive values (magenta and red colors). Near the                    perpendicular and oblique wind direction. The larger inaccuracies be­
+conical vortices that are developed, the mean values of LES-DT under­                tween LES-DT and TPU are found in the bottom left side of the green
+estimate TPU results significantly. This might be related to the integral            region (leeward side) and in the middle of the interior side of the roof,
+length scale at the incident flow of LES-DT, which might be different                with absolute errors close to the 40 % threshold.
+from the equivalent value at TPU (which is not publicly known).                          Another important validation metric of peak wind-induced pressures
+    Similar accuracy is presented for the peak values in Fig. 16. Most of            is the Probability Density Function (PDF), which is shown in Fig. 18, for
+the errors are within the 20 % limit of absolute error, while the PRMSE is           perpendicular wind direction: a) on the windward side, b) on the roof,
+close to 5.5 %. This can be considered as an acceptable value based on               and for oblique wind direction, c) on the windward and d) on the roof.
+findings in Potsis and Stathopoulos (2024) regarding the comparisons of              On the x-axis, the pressure coefficients are normalized by subtracting the
+experimental results between TPU, NIST, and Concordia Wind tunnel.                   mean and dividing by the std, to compare unbiased results.
+The experimental results provided PRMSE from 9 % to 12 % for oblique                     Regarding the windward side (Fig. 18a–c), the PDF is skewed to­
+winds, which is above the accuracy of LES-DT. The coefficient of                     wards the positive values, since the flow is attached to the building
+determination is also relatively high, with a value of 0.93 for                      surface, and the majority of the pressure values in the time series are
+
+
+                                                                                11
+T. Potsis and T. Stathopoulos                                                                   Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 16. Comparison between LES-DT (y-axis) and TPU (x-axis) of mean (left) and peak (right) pressure coefficient on the isolated building envelope for perpen­
+dicular wind. Colors correspond to different sides of the building.
+
+
+
+
+Fig. 17. Comparison between LES-DT (y-axis) and TPU (x-axis) of mean (left) and peak (right) pressure coefficient on the isolated building envelope for oblique
+wind. Colors correspond to different sides of the building.
+
+
+larger than the mean value. In contrast, the roof of the data is skewed            location are captured appropriately. Regarding the PDF of the corner tap
+towards the negative values -see Fig. 18b, d-because the flow is de­               of the roof, LES-DT has a general agreement with TPU, but slightly un­
+tached, thus a larger number of pressure values are smaller than the               derestimates the negative extremes. As seen in Fig. 17, the peak value in
+mean value at this location. It is evident by comparing the results of             the corner is in relatively good agreement (− 4.7 from LES-DT and − 4.8
+Fig. 18a and b that the detached region is more skewed toward the                  at TPU), above the threshold of accuracy discussed in this work. Given
+negative side than the positive region to the negative. This relates to the        the complex nature of the physical and numerical modeling due to high
+strong non-Gaussian character of the pressures.                                    turbulence structures interacting with the building, it is difficult to
+     Seeing the results of the perpendicular wind direction in more detail,        attribute these differences to the former or the latter. All in all, the
+it is apparent that they agree very well with the TPU data, even for the           comparisons of PDFs can be considered good, also considering the effi­
+sides of the PDF, which relate to the extreme values. Especially, at               ciency of the computational setup.
+Fig. 18b, exactly at the corner of the roof, LES-DT is able to capture the
+strong non-Gaussian character of the pressure time series. Regarding the
+                                                                                   4.3. Wind loads on a building inside an urban canyon
+oblique wind, the PDF from LES-DT of the side pressure tap at the corner
+of the wall (Fig. 18c) seems to provide good accuracy with TPU on both
+                                                                                       In this Subsection, wind-induced loads via LES-DT on the same low-
+sides of the PDF. Thus, both positive and negative extreme values at this
+                                                                                   rise building are validated for two different urban street canyon
+
+                                                                              12
+T. Potsis and T. Stathopoulos                                                                    Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 18. PDF of pressure coefficients acting on an isolated building for perpendicular wind (a) windward side, (b) roof, and oblique wind (c) windward side and
+(d) roof.
+
+
+configurations. The mesh configurations can be seen in Fig. 19a and b,              mesh, similar to what was discussed in Section 4.2.
+which correspond to densities of CA 0.1 and 0.3, as discussed in Section                As also seen in Section 4.2.2, the mean velocity with the corre­
+3. This mesh configuration resides inside the computational domain                  sponding mean streamlines is presented in Fig. 20 for the flow inside the
+presented in Section 4.1, at the incident location. The building analyzed           street canyon with density CA = 0.1. Recirculating vortices can be seen
+is the one in the middle, and the mesh close to it was kept identical to the        between the buildings with similar lengths between the canyons. As
+isolated case (see Fig. 10). The surrounding buildings have the same                already mentioned, there are no experimental results to validate these
+dimensions as the main building, thus creating a suburban landscape                 numerical data, which poses a big problem in the proper validation of
+with zero building height variation. The output frequency of the pres­              CWE. Due to that, validation of numerical results is conducted with 256
+sure time series was selected as 782 Hz, to match the TPU data, based on            pressure taps located on the building envelope of the target building that
+the extraction process of pressures of LES-DT, presented in Section 2.4.            resides in the middle of the canyon.
+    The computational domain, numerical setup, inflow, and incident                     Mean and peak local pressure coefficients are validated with TPU in
+profiles are the same as the ones discussed previously, but due to the              Fig. 21, and the PRMSE and R2 metrics are shown in each subfigure. In
+surrounding buildings, the mesh has a total number of 2.3 million ele­              contrast to the mean correlation graphs for the isolated building
+ments for CA = 0.1 (Figs. 19a) and 2.6 million for CA = 0.3 (Fig. 19b) for          configuration, the corresponding graphs for the non-isolated cases were
+the perpendicular wind. For the oblique wind, the total number in­                  zoomed by a factor of 2.5 (new range from − 2 to 1), to inspect closely
+creases to 2.7 million elements for CA = 0.1 and 3 million elements for             the mean values that are decreased and have a more meaningful visual
+CA = 0.3, since the inflated mesh is not perpendicular to the surrounding           comparison. As seen, the accuracy is more or less similar to the isolated
+
+
+                                                                               13
+T. Potsis and T. Stathopoulos                                                                         Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+                                                                                             The correlation of the oblique wind direction between LES-DT and
+                                                                                         TPU for the urban configuration of CA = 0.1 is presented in Fig. 22. The
+                                                                                         PRMSE and R2 metrics in this case are similar to those in Fig. 21.
+                                                                                         Regarding the mean values, a general underestimation is observed at the
+                                                                                         roof near the edge of the conical vortices, and at the entire leeward walls
+                                                                                         (blue and green dots). As for the peak values, a slight overestimation of
+                                                                                         the pressure at the windward side (magenta) for the peaks can be
+                                                                                         noticed (see Fig. 22), while the rest of the windward side (red) agrees
+                                                                                         very well with the experiments of TPU. This is also the case for the roof
+                                                                                         and lee ward sides (blue and green), with a few exceptions in pressure
+                                                                                         taps located near the ground. Although a decrease is noticed in the R2
+                                                                                         metric compared to the perpendicular wind, due mainly to the contri­
+                                                                                         bution of the small peak values at the lee side, the PRMSE and R2 show
+                                                                                         good agreement.
+                                                                                             PDF distributions for the perpendicular and oblique wind directions
+                                                                                         of the CA = 0.1 case are presented in Fig. 23, like Section 4.2 for the
+                                                                                         isolated building. Despite the interference effects, the accuracy of LES-
+                                                                                         DT is very good in the windward wall as seen in Fig. 23a and c, as
+                                                                                         also seen with the magenta dots in Figs. 21 and 22. Regarding the roof,
+                                                                                         the accuracy is again in acceptable margins, in the majority of the
+                                                                                         normalized pressure distribution, although LES-DT seems to underesti­
+                                                                                         mate the negative side for the perpendicular wind (Fig. 23b). This is
+                                                                                         reflected in the value of the peak, which is calculated as − 2.61 from TPU
+                                                                                         and − 2.45 in LES-DT.
+                                                                                             Concentrating on the oblique wind, the PDF of LES-DT at the side
+                                                                                         wall agrees very well with TPU for the entire distribution – see Fig. 23c.
+                                                                                         At the edge of the roof (Fig. 23d), where the conical vortex is developed,
+                                                                                         the two PDFs are again in good agreement, except at the negative side of
+                                                                                         the distribution, where LES-DT underestimates slightly the PDF of TPU.
+Fig. 19. Mesh close to the urban canyon with building density (a) CA = 0.1 and
+(b) CA = 0.3.                                                                            All in all, the non-Gaussian character of the pressure time series is
+                                                                                         captured accurately.
+                                                                                             Next, similar results are presented for the urban street canyon with
+building case at Section 4.2.2, with both PRMSE and R2 slightly
+                                                                                         density CA = 0.3. First, in terms of mean flow streamlines and contour,
+decreasing compared to Fig. 16. The differences seen at the magenta side
+                                                                                         the results can be found in Fig. 24. Compared to the less dense urban
+(windward) are mainly found near the top edges of the building (up and
+                                                                                         canyon of Fig. 20, the mean vortices have smaller lengths, and the mean
+down), close to the separation zone. Regarding the peaks, the validation
+                                                                                         streamwise flow is negative for almost the entire height of the building
+metrics are again slightly reduced compared to the isolated building
+                                                                                         of interest in the middle. This characteristic insinuates that mean pres­
+configuration presented in Fig. 16. The trend of the results between LES-
+                                                                                         sures might be relatively small values on the building envelope, due to
+DT and TPU is good, and the aerodynamic characteristics of the peaks
+                                                                                         the fact that the streamwise flow has not recovered from the upwind
+are captured with good accuracy (R2 = 0.92). The higher differences are
+                                                                                         building. Indeed, this is noticed in Fig. 25, where the mean and peak of
+found in the first row of the pressure taps of the sides (blue and red) and
+                                                                                         256 pressure taps are compared between LES-DT and TPU. As seen, the
+on the roof (black), but only near the bottom area. The source of this
+                                                                                         mean pressure has an absolute value less than 0.2 on the entire building
+difference could be potentially related to experimental more than nu­
+                                                                                         envelope, and much smaller than the less dense street canyon of Fig. 21.
+merical uncertainty, since the taps in the upper region of the roof,
+                                                                                         LES-DT seems to underestimate them slightly even further. For example,
+exactly at the edge, behave much better in terms of accuracy. A decrease
+                                                                                         on the roof near the separation, TPU provides a maximum mean value of
+in the mean and peak pressures, compared to the isolated case, is
+                                                                                         − 0.49, while LES-DT provides a value of − 0.32, which is above the 40 %
+observed, which is expected due to the interference effects of the sur­
+                                                                                         absolute error threshold. Although there are no more experimental re­
+roundings. This reduction of pressures is captured well by LES-DT for the
+                                                                                         sults (from another wind tunnel) available to verify the uncertainty of
+perpendicular wind direction, according to the results of Fig. 21.
+                                                                                         these mean pressures from TPU, the PRMSE metric between LES-DT and
+
+
+
+
+                                Fig. 20. Contour of mean flow and mean streamlines inside the urban canyon with building density CA = 0.1.
+
+                                                                                    14
+T. Potsis and T. Stathopoulos                                                                    Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 21. Comparison between LES-DT (y-axis) and TPU (x-axis) of mean (left) and peak (right) pressure coefficient on building inside canyon with density CA = 0.1
+for perpendicular wind. Colors correspond to different sides of the building.
+
+
+
+
+Fig. 22. Comparison between LES-DT (y-axis) and TPU (x-axis) of mean (left) and peak (right) pressure coefficient on building inside canyon with density CA = 0.1
+for oblique wind. Colors correspond to different sides of the building.
+
+
+TPU is relatively low, which insinuates that the mean aerodynamics on               ward side (green side). The accuracy of the correlation of the peaks also
+the building surface are captured properly.                                         decreased compared to the perpendicular wind regarding the R2 metric,
+    On the other side, the peak values are well within the 40 % absolute            while the PRMSE is slightly improved. The main differences are found in
+error and provide a PRMSE metric of 4.47 %, which is even improved                  the corner of the roof and in the lee side (similar locations where the
+compared to the less dense street canyon of Fig. 21. Nevertheless, the              mean differences are spotted).
+peak values are tremendously decreased compared to the previous case,                   PDF distribution in similar pressure taps as previously reported is
+due to the interference effects, both on the windward side and the de­              presented in Fig. 27 for the CA = 0.3. Regarding the perpendicular wind,
+tached flow surfaces (roof and side walls).                                         the PDFs of LES-DT and TPU both for the windward wall (Fig. 27a) and
+    Similar accuracy is achieved for the oblique wind, and the results are          the roof (Fig. 27b) exhibit very similar behavior. For the oblique wind,
+presented in Fig. 26. Mean values are underestimated, especially near               the PDF of the windward side from LES-DT captures well the distribution
+the conical vortex of the roof and in the lee ward side (green dots). The           of TPU at the positive side of the range but slightly underestimates it at
+general trends of the results are well within the acceptable margins, as            the negative side. It is very interesting to see that in the CA = 0.3 case,
+seen by linear regression metrics of 3.06 % although the R2 metric is               the PDF of the windward wall from TPU is mainly skewed towards the
+slightly decreased compared to the perpendicular case (0.85 from 0.86),             negative side, while this is not the case for the LES-DT results. This
+mainly due to the contributions of the small negative values at the lee             seemingly small difference can have a huge impact on the sign of the
+
+
+                                                                               15
+T. Potsis and T. Stathopoulos                                                                        Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 23. PDF of pressure coefficients acting on a building inside an urban canyon with density CA = 0.1 for perpendicular wind (a) windward side, (b) roof, and
+oblique wind (c) windward side and (d) roof.
+
+
+
+
+                                Fig. 24. Contour of mean flow and mean streamlines inside the urban canyon with building density CA = 0.3.
+
+
+
+
+                                                                                    16
+T. Potsis and T. Stathopoulos                                                                    Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 25. Comparison between LES-DT (y-axis) and TPU (x-axis) of mean (left) and peak (right) pressure coefficient on building inside canyon with density CA = 0.3
+for perpendicular wind. Colors correspond to different sides of the building.
+
+
+
+
+Fig. 26. Comparison between LES-DT (y-axis) and TPU (x-axis) of mean (left) and peak (right) pressure coefficient on building inside canyon with density CA = 0.3
+for oblique wind. Colors correspond to different sides of the building.
+
+
+final peak value. In this case, only the positive peaks were studied at the         be studied, even during the lifetime of the structure, by largely reducing
+windward side, which seem to be in good agreement as seen in Fig. 26.               the experimental needs.
+At the roof corner, the distribution of both PDFs is very similar
+(Fig. 27d), and the strong non-Gaussian character is evident again.                 5. Summary and conclusions
+    The accuracy of the LES-DT for peak wind-induced pressures is
+within acceptable margins for all cases that were studied, both in terms               This paper aims to inform users regarding the Dynamic Terrain
+of linear regression metrics and total error, with the majority of the              methodology via LES to model wind flow and wind-induced loads on
+pressure taps found within 20 %. Also, the non-Gaussian PDF distribu­               buildings in the ABL. Main aspects of turbulence modeling of wind in the
+tions were modeled properly in LES-DT. Given the nature of the                      ABL are discussed, through the scope of benefits and guidelines of LES-
+complicated interaction of wind and structures in such low heights of the           DT, which can be summarised as follows:
+ABL, these results can assess LES-DT as a trustworthy tool, considering
+particularly the simplicity and efficiency of extracting these results.              • Source of velocity time series from experimental data sets is an
+Also, its accuracy in capturing the interference effect further extends its            efficient alternative compared to numerical (precursor domain) or
+reliability for urban applications. For example, in a realistic scenario,              analytical (synthetic inflow) approaches (step 1).
+various configurations of additional buildings or removed buildings can
+
+
+                                                                               17
+T. Potsis and T. Stathopoulos                                                                    Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+
+
+Fig. 27. PDF of pressure coeffects on a building inside an urban canyon with density CA = 0.3 for perpendicular wind (a) windward side, (b) roof and oblique wind
+(c) windward side, and (d) roof.
+
+
+ • Tuning of energy fluctuations of the inflow by increasing the inflow             experimental results, within the accuracy bounds commonly reported in
+   frequency and not relating it with the time step of the analysis can be          structural CWE studies, with efficient mesh and simple modeling tech­
+   used to achieve energy velocity fluctuations at the incident flow with           niques. Main findings can be summarised as follows:
+   good correlation to experiments and theoretical von Karman spec­
+   trum, even after the cut-off frequency of LES (step 2). This range of             • Mesh and efficiency:
+   fluctuations is closely related to peak wind-induced pressures, on
+   which the LES-DT can provide further control than other methods in                  The target incident profiles and spectral content via the LES-DT can
+   the state-of-the-art (e.g., synthetic or precursor domain)                       be achieved with a coarser mesh (LES normalized cut-off frequency less
+ • Modification of mean and turbulence intensity profiles at the inci­              than 1), which largely reduces the computational time. Furthermore, the
+   dent flow by scaling the incoming wind profiles can be used to                   simplicity of the steps of LES-DT provides a clearer and more straight­
+   achieve target exposures that match experimental conditions from                 forward approach than synthetic inflow generation techniques and
+   TPU and theoretical profiles by ASCE 49–21 (step 3).                             precursor domain methods.
+
+   Three validation case studies are presented: one for an isolated                  • Pressure time series extraction (step 4):
+building and two for a building in a street canyon with different building
+densities for perpendicular and oblique winds. The incident flow and                    The proposed procedure ensures wind-induced pressure signals that
+local mean and peak pressures are validated from publicly available                 reflect the natural interaction of wind and buildings, while at the same
+experiments. Good accuracy is achieved between numerical and                        time, output frequencies can match target experimental results.
+
+
+                                                                               18
+T. Potsis and T. Stathopoulos                                                                                    Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+
+ • Validation of mean and peak local loads:                                                      Al-Chalabi, R., Elshaer, A., Aboshosha, H., 2024. Enhancing LES efficacy in wind load
+                                                                                                     evaluation of low-rise buildings using synthesized inflow turbulence. J. Build. Eng.
+                                                                                                     95, 110233. https://doi.org/10.1016/J.JOBE.2024.110233.
+    Local wind-induced loads were tested in both an isolated building                            Bervida, M., Patruno, L., Stanič, S., de Miranda, S., 2020. Synthetic generation of the
+configuration and a building inside an urban configuration with two                                  atmospheric boundary layer for wind loading assessment using spectral methods.
+different densities. Results of normalized root mean square error are                                J. Wind Eng. Ind. Aerod. 196, 104040. https://doi.org/10.1016/J.
+                                                                                                     JWEIA.2019.104040.
+below 6 % for all cases studied, while the PDF agrees with the experi­                           Blocken, B., Stathopoulos, T., Carmeliet, J., 2007. CFD simulation of the atmospheric
+mental distributions, even at the conical vortex region.                                             boundary layer: wall function problems. Atmos. Environ. 41 (2), 238–252. https://
+                                                                                                     doi.org/10.1016/J.ATMOSENV.2006.08.019.
+                                                                                                 Bruno, L., Coste, N., Mannini, C., Mariotti, A., Patruno, L., Schito, P., Vairo, G., 2023.
+ • Applicability to other wind engineering problems:                                                 Codes and standards on computational wind engineering for structural design: state
+                                                                                                     of art and recent trends. Wind Struct. 37 (2), 133–151. https://doi.org/10.12989/
+    Validation of LES-DT in idealistic urban environments gives prom­                                WAS.2023.37.2.133.
+                                                                                                 Chavez, M., Baskaran, A., Aldoum, M., Stathopoulos, T., Geleta, T.N., Bitsuamlak, G.T.,
+ising results regarding the applicability of this approach in realistic                              2022. Wind loading on a low-slope gabled roof: Comparison of field measurements,
+urban environments as well. Using LES-DT for those complicated flow                                  wind tunnel data, and code provisions. Eng. Struct. 267, 114646. https://doi.org/
+and structure interactions could potentially aid in informative and                                  10.1016/j.engstruct.2022.114646.
+                                                                                                 Ciarlatani, M.F., Huang, Z., Philips, D., Gorlé, C., 2023. Investigation of peak wind
+practical design, considering interference effects of surrounding struc­                             loading on a high-rise building in the atmospheric boundary layer using large-eddy
+tures in urban areas and the increased efficiency of LES-DT compared to                              simulations. J. Wind Eng. Ind. Aerod. 236, 105408. https://doi.org/10.1016/J.
+other available tools. Different exposure conditions, pressures on high-                             JWEIA.2023.105408.
+                                                                                                 Geleta, T.N., Bitsuamlak, G., 2022. Validation metrics and turbulence frequency limits
+rise buildings and flow field statistics inside street canyons are also
+                                                                                                     for LES-based wind load evaluation for low-rise buildings. J. Wind Eng. Ind. Aerod.
+achievable with this approach and will be the target of future studies.                              231, 105210. https://doi.org/10.1016/j.jweia.2022.105210.
+    Furthermore, given the current trajectory of structural CWE to be                            Guichard, R., 2019. Assessment of an improved Random Flow Generation method to
+considered as a design tool for practical wind engineering applications,                             predict unsteady wind pressures on an isolated building using Large-Eddy
+                                                                                                     Simulation. J. Wind Eng. Ind. Aerod. 189, 304–313. https://doi.org/10.1016/J.
+the proper guidelines for inflow turbulence modeling are a vital aspect.                             JWEIA.2019.04.006.
+LES-DT method and the aspects presented in Sections 2 and 4 of this                              Kim, Y., Castro, I.P., Xie, Z.T., 2013. Divergence-free turbulence inflow conditions for
+paper can aid towards this direction, while its documentation and                                    large-eddy simulations with incompressible flow solvers. Comput. Fluid 84, 56–68.
+                                                                                                     https://doi.org/10.1016/J.COMPFLUID.2013.06.001.
+guidelines can be openly accessed and used to achieve confident results                          Kondo, K., Murakami, S., Mochida, A., 1997. Generation of velocity fluctuations for
+for local wind-induced peaks. The open documentation and code of LES-                                inflow boundary condition of LES. J. Wind Eng. Ind. Aerod. 67–68, 51–64. https://
+DT can be found at https://github.com/tpotsis/DTv1.0 with further                                    doi.org/10.1016/S0167-6105(97)00062-7.
+                                                                                                 Lamberti, G., García-Sánchez, C., Sousa, J., Gorlé, C., 2018. Optimizing turbulent inflow
+guidelines for its utilization and case setup information in OpenFOAM.                               conditions for large-eddy simulations of the atmospheric boundary layer. J. Wind
+                                                                                                     Eng. Ind. Aerod. 177, 32–44. https://doi.org/10.1016/J.JWEIA.2018.04.004.
+                                                                                                 Lund, T.S., Wu, X., Squires, K.D., 1998. Generation of turbulent inflow data for spatially-
+CRediT authorship contribution statement
+                                                                                                     developing boundary layer simulations. J. Comput. Phys. 140 (2), 233–258. https://
+                                                                                                     doi.org/10.1006/JCPH.1998.5882.
+    Theodore Potsis: Conceptualization, Data curation, Formal anal­                              Melaku, A.F., Bitsuamlak, G.T., 2021. A divergence-free inflow turbulence generator
+                                                                                                     using spectral representation method for large-eddy simulation of ABL flows. J. Wind
+ysis, Investigation, Methodology, Resources, Software, Validation,
+                                                                                                     Eng. Ind. Aerod. 212, 104580. https://doi.org/10.1016/J.JWEIA.2021.104580.
+Visualization, Writing – original draft, Writing – review & editing. Ted                         Melaku, A.F., Bitsuamlak, G.T., 2024. Prospect of LES for predicting wind loads and
+Stathopoulos: Conceptualization, Funding acquisition, Methodology,                                   responses of tall buildings: a validation study. J. Wind Eng. Ind. Aerod. 244, 105613.
+Project administration, Resources, Supervision, Writing – review &                                   https://doi.org/10.1016/J.JWEIA.2023.105613.
+                                                                                                 Melaku, A.F., Doddipatla, L.S., Bitsuamlak, G.T., 2022. Large-eddy simulation of wind
+editing.                                                                                             loads on a roof-mounted cube: application for interpolation of experimental
+                                                                                                     aerodynamic data. J. Wind Eng. Ind. Aerod. 231, 105230. https://doi.org/10.1016/
+                                                                                                     j.jweia.2022.105230.
+                                                                                                 Morrison, M.J., Kopp, G.A., 2018. Effects of turbulence intensity and scale on surface
+Declaration of competing interest
+                                                                                                     pressure fluctuations on the roof of a low-rise building in the atmospheric boundary
+                                                                                                     layer. J. Wind Eng. Ind. Aerod. 183, 140–151. https://doi.org/10.1016/J.
+    The authors declare that they have no known competing financial                                  JWEIA.2018.10.017.
+interests or personal relationships that could have appeared to influence                        Nicoud, F., Ducros, F., 1999. Subgrid-scale stress modelling based on the square of the
+                                                                                                     velocity gradient tensor. Flow Turbul. Combust. 62.
+the work reported in this paper.                                                                 Pope, S.B., 2000. Turbulent Flows. Cambridge University Press. https://doi.org/
+                                                                                                     10.1017/CBO9780511840531.
+                                                                                                 Porté-Agel, F., Wu, Y.T., Lu, H., Conzemius, R.J., 2011. Large-eddy simulation of
+Acknowledgements                                                                                     atmospheric boundary layer flow through wind turbines and wind farms. J. Wind
+                                                                                                     Eng. Ind. Aerod. 99 (4), 154–168. https://doi.org/10.1016/J.JWEIA.2011.01.011.
+    This paper is an enhanced version of the paper presented in Bluff                            Potsis, T., Stathopoulos, T., 2022. A novel computational approach for an improved
+                                                                                                     expression of the spectral content in the lower atmospheric boundary layer.
+Body Aerodynamics and Applications Conference (BBAA IX), that took                                   Buildings 12 (6). https://doi.org/10.3390/buildings12060788.
+place in Birmingham in July 2024. The authors are thankful to Prof.                              Potsis, T., Stathopoulos, T., 2024. Wind induced peak pressures on low-rise building
+Hassan Hemida for his invitation to this Special Issue. Numerical results                            roofs via dynamic terrain computational methodology. J. Wind Eng. Ind. Aerod. 245,
+                                                                                                     105630. https://doi.org/10.1016/J.JWEIA.2023.105630.
+presented in this paper were obtained via High Performance Computing
+                                                                                                 Potsis, T., Tominaga, Y., Stathopoulos, T., 2023. Computational wind engineering: 30
+clusters from the Digital Research Alliance of Canada, and their support                             years of research progress in building structures and environment. J. Wind Eng. Ind.
+is deeply appreciated.                                                                               Aerod. 234, 105346. https://doi.org/10.1016/j.jweia.2023.105346.
+                                                                                                 Potsis, T., Ricci, A., Stathopoulos, T., 2024. On the reliability of the dynamic terrain
+                                                                                                     method to generate ABL winds for environmental applications. Meccanica. https://
+Data availability                                                                                    doi.org/10.1007/s11012-024-01810-5.
+                                                                                                 Ricci, M., Patruno, L., de Miranda, S., 2017. Wind loads and structural response:
+    Data will be made available on request.                                                          benchmarking LES on a low-rise building. Eng. Struct. 144, 26–42. https://doi.org/
+                                                                                                     10.1016/J.ENGSTRUCT.2017.04.027.
+                                                                                                 Schläpfer, M., Lee, J., Bettencourt, L., 2015. Urban skylines: building heights and shapes
+References                                                                                           as measures of city size. arXiv preprint arXiv:1512.00946.
+                                                                                                 Scott, D., Goupil, J., Burton, M., Gorle, C., Kareem, A., Stathopoulos, T., Young, B., 2023.
+                                                                                                     Advancements in Computational Wind Engineering: Workshop Report. National
+Aboshosha, H., Elshaer, A., Bitsuamlak, G.T., el Damatty, A., 2015. Consistent inflow
+                                                                                                     Institute of Standards and Technology, Gaithersburg, MD. https://doi.org/10.6028/
+    turbulence generator for LES evaluation of wind-induced responses for tall buildings.
+                                                                                                     NIST.GCR.23-047. NIST Grant Contractor Report (GCR) NIST GCR 23-047.
+    J. Wind Eng. Ind. Aerod. 142, 198–216. https://doi.org/10.1016/J.
+                                                                                                 Shelley, E., Hubbard, E., Zhang, W., 2023. Comparison and uncertainty quantification of
+    JWEIA.2015.04.004.
+                                                                                                     roof pressure measurements using the NIST and TPU aerodynamic databases.
+AIJ-2019, 2019. AIJ Recommendations for Loads on Buildings, 2015. Architectural
+    Institute of Japan. ISBN978-4-8189-5003-0.
+
+
+                                                                                            19
+T. Potsis and T. Stathopoulos                                                                                    Journal of Wind Engineering & Industrial Aerodynamics 268 (2026) 106295
+
+    J. Wind Eng. Ind. Aerod. 232, 105246. https://doi.org/10.1016/j.                             Vasaturo, R., Kalkman, I., Blocken, B., van Wesemael, P.J.V., 2018. Large eddy
+    jweia.2022.105246.                                                                               simulation of the neutral atmospheric boundary layer: performance evaluation of
+Simiu E., DongHun Y., Wind Effects on Structures, fourth ed., © 2019 John Wiley Sons                 three inflow methods for terrains with different roughness. J. Wind Eng. Ind. Aerod.
+    Ltd.                                                                                             173, 241–261. https://doi.org/10.1016/J.JWEIA.2017.11.025.
+Smagorinsky, J., 1963. General circulation experiments with the primitive equations: I.          von Kármán, T., 1948. Progress in the statistical theory of turbulence. Proc. Natl. Acad.
+    the basic experiment. Mon. Weather Rev. 91 (3), 99–164.                                          Sci. 34 (11), 530–539. https://doi.org/10.1073/pnas.34.11.530.
+Stathopoulos, T., 1997. Computational wind engineering: past achievements and future             Vranešević, K.K., Vita, G., Bordas, S.P.A., Glumac, A.Š., 2022. Furthering knowledge on
+    challenges. J. Wind Eng. Ind. Aerod. 67–68, 509–532. https://doi.org/10.1016/                    the flow pattern around high-rise buildings: LES investigation of the wind energy
+    S0167-6105(97)00097-4.                                                                           potential. J. Wind Eng. Ind. Aerod. 226, 105029. https://doi.org/10.1016/J.
+Sun, L., Wu, J., Tamura, Y., 2024. Large eddy simulation of aerodynamic wind pressure                JWEIA.2022.105029.
+    on a tall rectangular building by modified synthetic volume forcing method. J. Wind          Wang, Y., Chen, X., 2020. Simulation of approaching boundary layer flow and wind loads
+    Eng. Ind. Aerod. 247, 105697. https://doi.org/10.1016/J.JWEIA.2024.105697.                       on high-rise buildings by wall-modeled LES. J. Wind Eng. Ind. Aerod. 207, 104410.
+Thordal, M.S., Bennetsen, J.C., Capra, S., Koss, H.H.H., 2020. Engineering approach for a            https://doi.org/10.1016/J.JWEIA.2020.104410.
+    CFD inflow condition using the precursor database method. J. W. Ind. Aerod. 203,             Wang, J., Li, C., Huang, S., Zheng, Q., Xiao, Y., Ou, J., 2023. Large eddy simulation of
+    104210. https://doi.org/10.1016/j.jweia.2020.104210.                                             turbulent atmospheric boundary layer flow based on a synthetic volume forcing
+Tieleman, H.W., Reinhold, T.A., Hajj, M.R., 1997. Importance of turbulence for the                   method. J. Wind Eng. Ind. Aerod. 233, 105326. https://doi.org/10.1016/j.
+    prediction of surface pressures on low-rise structures. J. Wind Eng. Ind. Aerod.                 jweia.2023.105326.
+    69–71, 519–528. https://doi.org/10.1016/S0167-6105(97)00182-7.                               Xing, J., 2023. Simulation of a ground-mounted prism in ABL flow using LES: on
+Tokyo Polytechnic University, 2013. TPU aerodynamic database. http://wind.arch.t-ko                  overview of error metrics and distribution. Adv. Aerodyn. 5 (1), 9. https://doi.org/
+    ugei.ac.jp/system/eng/contents/code/tpu. (Accessed 13 December 2022).                            10.1186/s42774-023-00139-z.
+Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T., Yoshikawa, M.,                     Yu, Y., Yang, Y., Xie, Z., 2018. A new inflow turbulence generator for large eddy
+    Shirasawa, T., 2008. AIJ guidelines for practical applications of CFD to pedestrian              simulation evaluation of wind effects on a standard high-rise building. Build.
+    wind environment around buildings. J. Wind Eng. Ind. Aerod. 96 (10–11),                          Environ. 138, 300–313. https://doi.org/10.1016/J.BUILDENV.2018.03.059.
+    1749–1761. https://doi.org/10.1016/J.JWEIA.2008.02.058.
+
+
+
+
+                                                                                            20
+

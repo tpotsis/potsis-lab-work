@@ -1,0 +1,18 @@
+read 29,547,944 cells in 20 s
+  Montreal0_it7run_xz_y0_full.png: 138,343 edges
+  Montreal0_it7run_xz_y0_x0-3.5.png: 117,743 edges
+  Montreal0_it7run_xz_y0_x0.6-1.6.png: 14,553 edges
+  Montreal0_it7run_xz_y0_buildings.png: 112,247 edges
+  Montreal0_it7run_xy_z004mm.png: 524,604 edges
+  Montreal0_it7run_xy_z004mm_detail.png: 52,028 edges
+  Montreal0_it7run_xy_z020mm.png: 597,489 edges
+  Montreal0_it7run_xy_z060mm.png: 659,871 edges
+  Montreal0_it7run_xy_z150mm.png: 471,419 edges
+  Montreal0_it7run_xy_z310mm.png: 442,856 edges
+  Montreal0_it7run_yz_x0.5m_full.png: 6,244 edges
+  Montreal0_it7run_yz_x0.5m_ground.png: 172 edges
+  Montreal0_it7run_yz_x1.0m_full.png: 27,458 edges
+  Montreal0_it7run_yz_x1.0m_ground.png: 2,275 edges
+  Montreal0_it7run_yz_x2.0m_full.png: 133,385 edges
+  Montreal0_it7run_yz_x2.0m_ground.png: 27,965 edges
+done

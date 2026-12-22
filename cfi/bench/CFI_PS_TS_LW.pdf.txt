@@ -1,0 +1,207 @@
+Project Description
+
+Project Number: #48097
+
+Next-Generation ABL Wind Tunnel:
+Robotics-Integrated Autonomous Experimentation and Data-Assimilated 3D Wind Twin
+Overview of Research and Technology Development
+This project transforms Concordia University's Atmospheric Boundary Layer (ABL) wind tunnel, which
+is the first dedicated ABL facility in Quebec and one of the very few in Canadian universities, into a
+Robotics-Integrated Autonomous (RIA) research platform with a continuously growing DataAssimilated Wind Twin (DAWT). The proposed infrastructure addresses a fundamental limitation of
+conventional wind tunnel research: the reliance on manual, labor-intensive configuration and
+measurement processes that restrict experimental throughput, repeatability, and the capacity to generate
+the large-scale datasets demanded by modern data-driven research.
+The research program enabled by this infrastructure rests on three interconnected pillars. The first is
+advanced atmospheric simulation, where a programmable active grid and motorized roughness
+elements, governed by continuous monitoring from real-time state-of-the-art instrumentation,
+autonomously converge toward prescribed wind profiles, including extreme non-synoptic events such as
+thunderstorm downbursts and gust fronts that no facility in Quebec can currently reproduce. The second
+pillar is robotics-integrated autonomous experimentation, in which dual six-axis robotic arms,
+coordinated by reinforcement learning and active learning algorithms, autonomously execute full
+measurement campaigns across urban configurations, replacing weeks of manual effort with hours of
+unattended operation. The third pillar is the Data-Assimilated Wind Twin, a living digital replica of
+urban wind environments that assimilates probe measurements, ProCAP three-dimensional velocity
+reconstructions, and neural-field models derived from multi-view smoke imagery into a persistent,
+queryable, and expandable research resource.
+The anticipated research outcomes span multiple disciplines. In structural wind engineering, the
+facility will produce high-resolution wind loading datasets for code development and validation under
+both conventional and extreme wind scenarios (Profs. Wang, Stathopoulos, Doudak). In environmental
+wind engineering, it will enable systematic investigation of pedestrian-level wind comfort, natural
+ventilation, pollutant dispersion, and urban heat island dynamics under controlled thermal stratification
+(Profs. Wang, Ge, Snaiki, Qi). In turbulent flows and data assimilation, the DAWT will support
+fundamental research on urban turbulence structure and neural-field-based flow reconstruction (Profs.
+Wang, Stathopoulos, Poullis). In extreme weather modelling, such as thunderstorm downburst outflows
+and gust fronts (Profs., Stathopoulos, Romanic). In autonomous systems and AI, the facility serves as
+a testbed for reinforcement learning, active learning, and robotics coordination in physical experimental
+environments (Profs. Hernandez-Garcia, Wong). The DAWT itself constitutes a national resource as a
+comprehensive, openly accessible experimental database for model validation, data-driven urban design,
+and AI training across the Canadian research community.
+The infrastructure will generate new research revenue through NSERC Alliance and CREATE programs,
+FRQNT strategic initiatives, industrial partnerships with engineering consulting firms and municipalities,
+and a structured model for external academic and industrial users. The project aligns with Concordia's
+2023–2028 Strategic Research Plan (Theme 1: Digital Technologies; Theme 4: Sustainable and CarbonNeutral Future) and with Canada's Departmental Sustainable Development Strategy on climate
+adaptation and resilient communities.
+
+Project Description
+
+Project Number: #48097
+
+Requested Infrastructure
+
+Figure 1: Schematic of modules
+Table 1. List of modules, equipment, quotes, specifications, vendors and amount in CAD after taxes.
+Infrastructure
+Module
+
+Equipment
+
+a) Active Grid
+Module 1
+
+b) Roughness elements
+c) Flow monitoring system
+a) ProCAP
+
+Module 2
+
+b) Smoke generators
+c) Helium
+
+Module 3
+
+a) Robotic arms
+
+Description
+10×10 motorized flap array at
+wind tunnel inlet for
+programmable flow generation
+72 motorized prisms on tunnel
+floor for automated terrain
+simulation
+5 multi-hole probes at
+turntable entrance for real-time
+closed-loop feedback
+Probe-camera platform for 3D
+mean velocity field
+reconstruction
+Flow visualization and neural
+field mapping
+Compressed helium for
+thermal stratification
+simulation
+2 six-axis robotic arms for
+autonomous probe positioning
+
+Amount (CAD)
+
+$165,423
+
+$ 124,706
+$ 103,453
+$ 190,521
+$ 7,590
+$ 3,200
+$ 249,160
+
+Project Description
+
+Project Number: #48097
+b) High precision probes
+c) Cameras
+
+Module 4
+
+a) Data Assimilated Wind
+Twin
+
+14-hole probes for complex
+turbulent flow measurement
+5 cameras for robotic
+monitoring and neural field
+imaging
+4 × NVIDIA H200 NVL GPUs
+for autonomous control and
+data assimilation
+
+Personnel Costs and Software
+Software, integration and installation services for Data
+5.
+Assimilated Wind Twin
+Renovation
+6.
+Renovation – Placeholder Estimate
+TOTAL
+
+$127,312
+$ 2,705
+$305,930
+
+$50,000
+$150,000
+$ 1,480,000
+
+Planned Partners
+Organization
+Concordia University (BCEE)
+Concordia University (MIAE)
+Concordia University (CSSE)
+McGill University
+University of Ottawa
+École de technologie supérieure
+(ETS)
+Université de Sherbrooke
+MILA (Quebec AI Institute),
+University de Montreal
+Electromate Inc. (Canada)
+HangHua (China)
+Evolution Measurement (UK)
+Ultratec (Canada)
+Air Liquide (Canada)
+Vention (Canada)
+Edmund Optics (Canada)
+
+Individual(s)
+Prof. Ted Stathopoulos (coleader), Prof. Leon Wang (coleader), Dr. Hua Ge
+Dr. Christopher Yee Wong
+Dr. Charalambos Poullis
+Dr. Djordje Romanic
+Dr. Ghasan Doudak
+
+Role
+Co-leaders, co-applicant
+Co-applicants
+Co-applicants
+Co-applicant
+Co-applicant
+
+Dr. Reda Snaiki
+
+Co-applicants
+
+Dr. Dahai Qi
+
+Co-applicant
+
+Dr. Alex Hernandez-Garcia
+
+Co-applicant
+
+—
+—
+—
+—
+—
+—
+—
+—
+
+Equipment vendor (Modules 1a, 1b)
+Equipment vendor (Module 1c)
+Equipment vendor (Modules 2a, 3b)
+Equipment vendor (Module 2b)
+Equipment vendor (Module 2c)
+Equipment vendor (Module 3a)
+Equipment vendor (Module 3c)
+Equipment vendor (Module 4a)
+
+

@@ -1,0 +1,1745 @@
+Meccanica
+https://doi.org/10.1007/s11012-024-01810-5
+
+RESEARCH
+
+On the reliability of the dynamic terrain method to generate
+ABL winds for environmental applications
+Theodore Potsis · Alessio Ricci · Ted Stathopoulos
+
+Received: 29 February 2024 / Accepted: 19 April 2024
+© Springer Nature B.V. 2024
+
+Abstract Computational fluid dynamics (CFD)
+has been developing rapidly during the last decades
+for usage in wind engineering. OpenFOAM plays
+a big role in this respect since it is a reliable opensource tool frequently used in state-of-the-art applications. In the present research study, the focus is given
+to the analysis of wind flow, mean, and fluctuating
+properties of two environmental cases using a novel
+inflow generator method for Large-eddy simulation
+(LES) in OpenFOAM. This refers to the dynamic
+terrain (DT) method for the generation and propagation of turbulence in the computational domain. LES
+simulations are carried out with the DT method on
+two wind-tunnel (WT) benchmark case studies proposed by the Architectural Institute of Japan (AIJ)
+and widely adopted in the scientific literature: (1) an
+isolated building (2) a cluster of buildings. Then, the
+LES results are compared to the WT results of AIJ.
+A good agreement is found in terms of the mean
+and turbulence properties of the wind velocity for
+the two case studies. The level of accuracy achieved
+
+T. Potsis (*) · T. Stathopoulos
+Department of Building, Civil and Environmental
+Engineering, Concordia University, Montreal, QC, Canada
+e-mail: theodore.potsis@concordia.ca
+A. Ricci
+Department of Science, Technology and Society,
+University School for Advanced Studies IUSS Pavia,
+Pavia, Italy
+
+from the LES-DT results establishes its reliability
+for wind flow modeling for various environmental
+applications.
+Keywords Atmospheric boundary layer · LES ·
+Dynamic terrain · Pedestrian level wind · Wind flow ·
+OpenFOAM
+1 Introduction
+Wind in the atmospheric boundary layer (ABL) can
+have positive and negative impact on the urban environment. On one side, wind can act as the primary
+horizontal load and dictate the final design decisions for various buildings and bridges. It can also
+create discomfort in pedestrians when high-velocity
+winds are convected near the ground. On the other
+side, it can act as a medium to remove pollutants
+from densely populated centers, it can be harvested
+for urban wind energy, it can act as a natural ventilation technique [1]. In order to prevent the negative
+and take advantage of these positive scenarios, it is
+important to deeply investigate and understand the
+complex nature of wind flows.
+The wind tunnel (WT) technique is considered
+among the most used for wind engineering and urban
+physics applications since it has been established for
+more than 5 decades to reproduce wind flows [2]. In
+this new era of computational evolution, Computational Fluid Dynamics (CFD) is a very powerful tool
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+that can enhance complementary existing experimental techniques [3]. In general, for a wide range of environmental applications (e.g. pedestrian-level wind
+comfort), the mean wind velocity can be meaningful
+even more than the fluctuating properties (such as turbulence gusts, and intensity). It justifies the large use
+of the steady state Reynolds-averaged Navier–Stokes
+(RANS) approach during the last decades in building
+environment research and applications [4, 5]. Nevertheless, there are applications (e.g. wind loading)
+that explicitly require the knowledge of turbulence
+characteristics (such as turbulence intensity, turbulence length scale, peaks, etc.). On this subject, the
+transient LES approach is vital to obtain time series.
+Comparison of the advantages and disadvantages of
+RANS and LES for indoor/outdoor environmental
+simulations can be found by Blocken [4].
+A seminal endeavor towards modeling efficiently
+with RANS and LES the wind flow characteristics
+around an isolated building was conducted by Tominaga et al. [6]. The authors presented a series of parametric studies and concluded the advantages of LES
+versus RANS for capturing the flow field accurately,
+both in terms of mean characteristics and turbulent
+kinetic energy (k). The numerical results were compared with experiments by AIJ, here referred to as
+Case study I (see Sect. 3). Gousseau et al. [7] analyzed the isolated building of Case study I by AIJ
+using LES simulations with focus on the mean and
+fluctuating wind flow properties. In order to assess
+the accuracy of LES, the authors utilized a method
+first introduced by Celik et al. [8], named LES_IQ.
+The main concept of this method is to parametrize the
+grid size that corresponds to an LES cut-off filter and
+quantify the percentage of turbulent kinetic energy
+(kres) that is resolved in it. The target is to utilize a
+computational grid that can resolve more than 80% of
+the total kinetic energy (ktot). This method is also used
+in the present study to assess the quality of the grid of
+the two case studies (i.e. Case study II), presented in
+Sects. 3 and 4.
+A similar study through LES was conducted by
+Ai et al. [9] who investigated the wind flow field and
+pollutant concentration around an isolated building
+with aspect ratio B:D:H = 1.25:1.25:1. The impact
+of various numerical parameters (e.g. inflow fluctuating algorithm, grid resolution, length of sampling
+period, subgrid model) on the results was analyzed.
+In the conclusions, the authors remarked on the
+Vol:. (1234567890)
+
+13
+
+higher accuracy of results when the Vortex Method
+was utilized as an inlet condition for turbulence generation. Liu and Niu [10] adopted RANS, LES, and
+delayed detached-eddy simulation (DDES) to simulate the wind flow around the isolated building of
+Case study I by AIJ. The inability of RANS to predict
+the wake region and the reattachment length compared to LES was evident (e.g. [11]). Most recently,
+Ikegaya et al. [12] carried out a thorough review of
+previously conducted LES simulations on a building with an aspect ratio 1:1:2 (similar to the Case
+study I of AIJ) to investigate the impact of different
+advection schemes on mean and fluctuating velocity
+properties. The accuracy of LES results with respect
+to experiments was estimated employing of hit rate
+(q) and factor of two of the observations (FAC2)
+parameters. Okaze et al. [13] performed a research
+study by LES on an isolated building with the same
+aspect ratio of [12]. The authors conducted a sensitivity study on some numerical parameters, such as
+the discretization of convection term and gird sizes,
+and turbulence subgrid models. They concluded that
+grid size of H/Δ = 20, where H is the building height
+and Δ the grid size (also filter in LES), was appropriate to obtain sufficiently accurate results compared to
+experiments.
+The choice of the inflow method generator in LES
+simulations for wind engineering applications plays
+an important role. Various techniques were developed
+during the last decades to introduce the proper fluctuations in the computational domain and simulate
+accurately the incident flow (e.g. [14, 15]). In particular, synthetic turbulence generation became a very
+interesting field of research, especially to develop
+ABL wind for wind engineering applications (e.g.
+[16–18]). Another approach also commonly used
+(e.g. [13, 19, 20]) is to reproduce the entire WT test
+section or a portion of it and extract the data from a
+certain plane usually located upstream of the turntable (where the prototype is mounted). On the one
+hand, this approach has provided the most accurate
+results so far, on the other hand, it can only be used
+to replicate previously (available) WT tests performed at reduced scale and it may be very computationally demanding for engineering applications
+[5]. Hence, despite the great effort made by the scientific community in the last decades, an engineering tool to accurately reproduce the atmospheric
+turbulence characteristics of ABL wind simulations
+
+Meccanica
+
+is still required. Recently, an innovative engineering
+tool, the so-called “Dynamic Terrain” (DT), has been
+developed to combine both accuracy and efficiency
+by reducing the computational resources required for
+the CFD preprocessing, simulation, and postprocessing phases. A detailed description of the tool is provided by Potsis and Stathopoulos [21] and also briefly
+recapped in Sect. 2. As a first attempt, this tool was
+used to simulate by LES wind flow and induced loads
+on isolated low-rise buildings. The LES results were
+then validated with corresponding WT data. On this
+subject, the reliability of the novel inflow generator method DT is expanded in the present paper with
+two different experimental benchmarks widely used
+in the environmental wind engineering field for various purposes: (1) an isolated high-rise building (Case
+study I) and (2) a cluster of buildings (Case study II).
+While Case study I can be considered one of the most
+essential scenarios to assess the wind flow field, Case
+study II includes a higher level of complexity and is
+meaningful for pedestrian-level wind comfort assessment (one of the most important CWE topics). Thus,
+the performance of the DT method is here tested to
+deeply understand its potential reliability on a range
+of practical wind engineering applications in complex
+urban environments.
+The structure of the paper is as follows. In Sect. 2,
+a brief description of the DT inflow method is presented. Section 3 is dedicated to Case study I with
+details such as the computational settings, and the
+verification and validation of the DT method. In
+Sect. 4, Case study II is introduced, and comparisons
+between LES-DT and AIJ are provided, in a similar
+manner. Section 5 closes the paper with a summary
+and conclusions.
+2 Dynamic terrain inflow method
+As explained in [21], fully dedicated to the development of the DT, this inflow turbulence generation
+method can be applied in four steps. In the first step,
+the WT velocity data are extracted from the database
+of Concordia Wind Tunnel, which is under development at the moment. To the best knowledge of the
+authors, this database will have a unique feature since
+it gathers a large number of time series of incident
+profiles collected with a multi-hole pressure probe
+(i.e. Cobra probe) and made publicly available for the
+
+scientific community. Next, the collected time series
+at various heights from the WT floor are imposed on
+the inlet face of the computational domain at corresponding heights in a quasi-steady manner, by keeping the same inlet frequency as the one that they were
+extracted with the Cobra probe (i.e. 1000 Hz). In the
+second step, the inlet frequency is parameterized to
+capture the energy fluctuations at the high-frequency
+range. In this way, the energy dissipation after the
+cut-off frequency limit does not decay abruptly as
+observed in other LES studies (e.g., [31]), but it follows more clearly experimental and theoretical distributions (e.g. von Kármán spectrum). In the third step,
+the mean and standard deviation profiles at the inlet
+face are modified in order to adjust the corresponding values at the incident flow. This necessitates having available the target exposure conditions for mean
+and turbulence intensity profiles. Through this scaling
+technique, the incident flow can be calibrated according to the target profiles. The fourth and final step
+refers to the pressure time series acquisition, which is
+mainly relevant for structural applications, thus it was
+not performed for this study. The above steps will be
+presented in detail in the documentation of the database, that will be soon available, with examples of
+how to implement them.
+3 Case study I: wind flow around an isolated
+building
+3.1 Case study, computational domain, grid and
+other settings
+The AIJ is a unique database of experimental results
+that have been used to validate CFD data for almost
+two decades. The first case that was used in the present study for verification and validation of simulated
+data is an isolated high-rise building here named
+Case study I [22]. The building has full-scale dimensions of 100 m × 100 m × 200 m (B × D × H) and was
+reproduced by AIJ at the reduced scale 1:1000 for
+WT tests, thus, the scaled dimensions of the building
+were 0.1 m × 0.1 m × 0.2 m (B × D × H): something
+that was also used for numerical purposes. For Case
+study I, two experimental campaigns were carried out
+and available in the AIJ database: Case A from experiments also found by Meng and Hibi [23] and Case H
+[22]. In the presented study, experiments of the latter
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+case were used for comparisons with numerical findings, since they present results for more probe locations and were conducted more recently, which makes
+their documentation more descriptive.
+The computational domain was built based on
+previous building aerodynamics studies conducted
+with LES [18, 21] and by following the best practice
+guidelines of CFD in wind engineering and urban
+physics (e.g. [24, 25]). Note that, the guidelines
+mentioned above refer to RANS approach. Similar
+comprehensive documentations are almost missing
+for the LES approach, except for some initial efforts
+by Tamura [26] and Tamura et al. [27]. The computational geometry, domain, and imposed boundary conditions are depicted in Fig. 1. In particular,
+the building is located at 6H from the inlet face and
+at 4H from the outlet face of the domain. Parametric studies to define the most appropriate location
+of the outlet face (with respect to the building position) were conducted. Results showed insignificant
+differences in all probe locations between a distance
+of 4H and 10H (value proposed in RANS guidelines
+[24]). Keeping in mind the necessity to reduce the
+computational burden as much as possible for the
+practical application of urban wind flow via the LESDT method, the value of 4H was selected. This also
+
+highlights the necessity for additional guidelines for
+LES modeling and the range of differences practitioners might expect, compared to RANS guidelines that
+are available. Also, the building should not obstruct
+the flow field in order to achieve a physically meaningful interaction between wind and the solid surface,
+thus, a maximum blockage ratio is considered equal
+to 5% both for experimental [28] and numerical studies [4]. Therefore, the height of the domain is defined
+as 2.5H, leading to a blockage ratio of 2.2%.
+In the first stage, an empty computational domain
+(without the building) was constructed to characterize the incident flow. This is defined as the wind
+flow profile at the location where the building will be
+placed. This step is of great importance in order to
+reproduce numerically the interaction between building and wind flow previously observed experimentally (e.g. [29, 30]). In this study, the incident flow is
+located at x = 6H from the inlet face. The properties
+of interest relate to the mean speed profile, turbulence
+intensity profile, and spectral content of longitudinal
+velocity.
+Regarding the spatial discretization, six grids
+were constructed in total. Five structured conformal
+grids (Grid #1–#5) were used to assess the quality
+of the LES simulations on the empty computational
+
+Fig. 1  a Computational geometry of Case study I with the indication of main dimensions of the computational domain and b building. Boundary conditions are also reported in the figure
+Vol:. (1234567890)
+
+13
+
+Meccanica
+
+Fig. 2  Grid #1–#5 of the empty domain with the building indicated for clarity but not modeled, and Grid #3B including the building
+
+domain. Then, the best-performing grid (i.e. Grid
+#3) was converted to a non-conformal grid to
+include the building (i.e. Grid #3B) and used for further analyses (Fig. 2). Grid #1 consists of 0.38 × ­106
+cells uniformly spaced with dimension Δ = H/12,
+where Δ is the cut-off length of LES calculated as
+the cubic root of the cell volumes. Grid #2 consists
+of 0.92 × ­106 cells uniformly spaced with Δ = H/16.
+Grid #3 consists of 1.28 × ­106 cells that are not uniformly spaced. Here, the domain is divided into 150
+cells in the x-direction, 90 cells in the y-direction,
+and 95 cells in the z-direction, leading to cells with
+aspect ratios 1:1.5:0.4 in the corresponding x-, yand z-direction, respectively. The computational
+grid is further inflated close to the ground surface
+with an aspect ratio of 1.08. This makes Δ vary
+with height, as discussed in subSect. 3.2.1. Grid #4
+consists of 2.39 × ­106 cells uniformly spaced with
+Δ = H/22. Grid #5 consists of 6.07 × ­106 cells uniformly spaced with Δ = H/30. In Fig. 2, the building
+is also presented for clarity, although the computational domains #1–#5 are empty. The LES quality assessment in the empty domain is discussed in
+subSect. 3.2.1. In the second stage, the building is
+included in the computational domain and the grid
+is further refined near the building surface (Grid
+#3B). Similar to previous scientific studies dealing
+with wind engineering applications (e.g. [19]) the
+grid is divided into three main zones of refinement
+(see Fig. 2). More specifically, in the volume outside of the inflated region, the grid size is the same
+as Grid #3: Δ = Η/40 is used within a radius of 0.5H
+from the building; Δ = Η/80 is used within a radius
+
+0.2H from the building; Δ = Η/160 is used within
+a radius 0.05H from the building. The final grid
+counts about 2.50 × ­106 cells.
+In addition to the inlet for which the DT method
+was used, for the outlet face the zero-gauge pressure was set. At the sides and top of the domain,
+the symmetry condition is imposed. On the bottom
+and the building no-slip condition was imposed.
+The Pressure Implicit with Splitting Operators (PISO) algorithm [32] was used for pressure
+velocity coupling. The time-step size was defined
+based on the maximum Courant (Co) number
+through the domain, here equal to 0.4. The average y + was found to be smaller than 5 through
+the domain for the whole duration of the simulation. For the solution schemes, the GAMG solver
+was used for pressure, while the smoothSolver
+was used for velocity. Regarding the discretization
+schemes in order to solve each term of the N–S,
+second-order schemes were selected for the time,
+gradient, divergent, and Laplacian terms, that correspond to backward, Gauss linear, and Gauss lin‑
+ear corrected. The WALE model [33] was used for
+the sub-grid turbulence model. All the results presented hereafter refer to a 14-s duration of analysis corresponding to more than 1 h of equivalent
+full-scale data to ensure that there are no significant differences on the considered statistics of the
+time series. The simulations were carried out with
+OpenFOAM v2012 [34] using the Beluga Cluster
+of the Digital Research Alliance of Canada.
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+3.2 Results
+3.2.1 LES‑DT quality assessment in the empty
+domain
+This subsection discusses the quality assessment of
+the grids mentioned above using the LES_IQ method
+proposed by Celik et al. [8]. The target is to demonstrate the capacity of the mesh to resolve above 80%
+of the total kinetic energy (ktot ), as also mentioned by
+Pope [35]. Note that, although this method was proposed for uniformly structured grids or grids admitting very small stretching ratios, it was used here also
+on non-conformal structured grids.
+Figure 3a shows the H/Δ ratios utilized for the
+LES_IQ quality assessment as a function of the height
+of the domain. It can be observed that the selected
+grid (i.e. Grid #3) has a H/Δ = 12 at the top of the
+domain and H/Δ = 26 near the ground. The LES_IQ
+relative index was calculated based on Eqs. (1) and
+(2), where kres is the resolved turbulence at each probe
+location estimated as the sum of covariance of the
+velocity in the three directions, Δ is the grid size and
+
+Fig. 3  a Cut-off filter length (H/Δ) applied by LES through
+the five different computational grids; b resolved turbulence kinetic energy c LES_IQ index calculated in the empty
+Vol:. (1234567890)
+
+13
+
+p is the order of accuracy of the numerical scheme
+(equal to 2 in this study).
+
+LES_IQk =
+
+ak =
+
+kres
+kres
+kres
+=
+=
+ktot
+kres + ksgs
+kres + ak Δp
+
+[ res
+res ]
+1 k2 − k1
+Δp ap − 1
+
+(1)
+
+where a = Δ1 ∕Δ2 > 1
+(2)
+
+In Fig. 3b, the contours of the resolved kinetic energy
+(kres) for grids #1–#5 in the central section are presented. Clearly, near the inlet the amount of kres is
+similar in all grids due to the nature of modeling that
+postulates introducing high turbulence that propagates inside the computational domain. Near the
+ground, the resolved amount of the turbulence kinetic
+energy is also similar for all grids, due to the solid
+ground surface and the nature of the incoming wind
+profiles that comply with the wind tunnel measurements, as discussed in Sect. 2.
+Figure 3c shows the LES_IQ index calculated
+based on Eqs. (1) and (2) for the five grids listed
+
+domain. The building location and the probe locations (black
+dots) are also reported for clarity
+
+Meccanica
+
+above. Regarding Grid #1, the LES_IQ was calculated relative to Grid #2, while for Grid #2–#5, it was
+relative to Grid #1. The locations where the velocity
+data were detected in the domain are also indicated
+with black dots in Fig. 3b, c.
+According to what was observed in Fig. 3b, large
+values of the relative LES_IQ metric are noticed
+close to the inlet boundary and near the ground. It
+indicates that this relative metric might not be the
+ideal way to verify the accuracy of the mesh for
+these locations when modeling ABL flows. Also, it
+can be observed that Grid #1 was unable to consistently resolve more than 80% of ktot , which is reasonable due to the low total number of cells. Grid #2-#5
+showed a better performance in capturing the k as
+the grid becomes finer. In particular, Grid #4 with a
+uniform grid size of H/22 consistently provided high
+LES_IQ, as also observed in a similar study by Okaze
+et al. [13]. Grid #3 showed generally a LES_IQ index
+higher than 80% throughout the whole computational
+domain, except for small zones near the outlet where
+the LES_IQ value was about 77%. Also, in Grid #3,
+the LES_IQ index increased near the ground, where
+the cut-off filter of LES is smaller (i.e. smaller grid
+size) due to the inflation of the grid.
+The inlet conditions for all results in this subsection are those extracted during the second step of
+the DT procedure, discussed in Sect. 2. Step 3 of
+the procedure is applied once the appropriate grid is
+selected. In this case, considering a reasonable compromise between accuracy and computational efficiency Grid #3 was used for all the results that will be
+further presented in this paper.
+3.2.2 Incident flow in the empty computational
+domain
+In this subsection, the comparison of the incident
+flow profiles (where the building would be located)
+between the LES simulation carried out on the empty
+domain (using the DT method) and experimental data
+from AIJ and Concordia Wind Tunnel is discussed. In
+particular, the mean velocity profiles and turbulence
+intensity profiles are compared with the AIJ data,
+while the power density spectrum is compared to
+Concordia Wind Tunnel data.
+Figure 4 shows the normalized mean and turbulence intensity profiles at specific locations reported
+in the AIJ database [22] and LES-DT results. Both
+
+Fig. 4  Comparison of the normalized mean (U) and streamwise turbulence intensity (ú) profiles at the incident flow position (i.e. building’s position) between AIJ and LES-DT
+
+represent a “suburban” terrain category exposure
+with an exponent α = 0.2. Turbulence intensity is
+calculated as the fraction between the first statistical
+moment and the mean longitudinal velocity at each
+point. It is important to note that in contrast with
+RANS modeling, the velocity time series extracted
+from LES consider both the resolved and the modeled (sub-grid) velocity stresses. Thus, the effect of
+the sub-grid fluctuations is accounted for. In general,
+the LES-DT and AIJ profiles show a good agreement
+through the entire height, with more significant differences noticed around z/H = 0.1 (20 m in full scale).
+Figure 5 shows the comparison between LES-DT
+and Concordia Wind Tunnel in terms of power spectral density of the streamwise velocity component
+(x-direction) calculated at the incident flow position
+for z = H, where H is equal to 200 m in full scale. The
+von Kármán model and the normalized cut-off frequency (nc) of LES-DT are also reported in the figure as a reference. The nc is calculated based on procedures from Pope [35] and Sagaut [42] by using an
+iterative algorithm in MATLAB, and in this case, the
+normalized cut-off frequency is equal to 1.77. Appendix A is dedicated to thoroughly presenting the mathematical justification of this process. The velocity
+Vol.: (0123456789)
+
+13
+
+Meccanica
+Fig. 5  Comparison of
+normalized power density
+spectrum of the streamwise velocity component
+(x-direction) made at x = 6H
+(building location), y = 0,
+and z = H between the Concordia Wind Tunnel and
+LES-DT. The von Karman
+model and the normalized
+frequency nc = 1.77 (indicating the cut-off frequency
+defined by LES) are also
+reported in the graph as a
+reference
+
+time series from LES-DT was extracted at x = 6H,
+y = 0, and z = H. According to previous findings, the
+inlet frequency should be about 50–100 times larger
+than the cut-off frequency of LES (fc), to introduce
+small-scale turbulence in the computational domain.
+In the presented study, the inlet frequency was
+selected as 70·fc (calculated at H), and the energy of
+small-scale turbulence is maintained throughout the
+whole computational domain.
+In general, a very good agreement between WT
+and LES-DT is found for the entire spectrum. An
+overestimation of a small region in the medium normalized frequency range (i.e. 0.2 < nc < 0.6) was
+found, similar to previous findings [18]. The innovative contribution of the present DT method resides in
+the satisfactory agreement found between LES-DT
+and WT in the portion of the spectrum characterized
+by the high frequencies (i.e. larger than nc = 1.77),
+where most of the inflow methods previously proposed in the literature were less accurate.
+Overall, the DT method shows the potential to
+provide accurate incident flow conditions to be used
+for a large number of wind engineering applications.
+On this subject, the incident profiles obtained in the
+empty domain are then used to simulate by LES the
+wind flow field around the isolated high-rise building
+of Case study I.
+3.2.3 Contours of LES‑DT for case study I
+In order to provide the reader with a more comprehensive distribution of the flow field around
+the analyzed building of Case study I, contours of
+normalized longitudinal mean velocity magnitude
+Vol:. (1234567890)
+
+13
+
+( U∕Uref ) and turbulence kinetic energy ( k∕Uref 2 ),
+with superimposed streamlines of the mean velocity, are shown in Fig. 6. The contours are made at
+three different heights (i.e. z = 0.5H and z = 0. 25H)
+and along a vertical plane (i.e. y = 0).
+About the normalized mean velocity magnitude on the vertical plane (Fig. 6a), the recirculation region above and in the wake of the building
+is evident. In the front of the building the “standing vortex” is also visualized. The vortices that
+are generated at the sides and the wake region are
+demonstrated in the horizontal planes of z = 0.5H
+and z = 0.25H in Fig. 6b, c. In general, the vortices
+become smaller as the flow reaches lower heights.
+Small differences are found in the normalized
+velocity values between these two heights.
+Regarding turbulence kinetic energy in the vertical plane (Fig. 6d), the larger values are found
+above the roof of the building, while they dissipate
+in the wake region. The spatial correlation between
+the mean vortices and the turbulence kinetic energy
+is also interesting – recirculation is closely related
+to turbulence values. In the horizontal planes
+(Figs. 6e, f), the turbulence kinetic energy becomes
+smaller as the height decreases, similar to the vortices size. Also, it is interesting to see the smaller
+values of turbulence near the leeward side of the
+building.
+Overall, the flow achieved in the computational
+domain by utilizing the LES-DT method seems to
+have accurate physical meaning in terms of vortical
+structures, mean longitudinal velocity, and turbulence kinetic energy.
+
+Meccanica
+
+Fig. 6  Contours of mean velocity magnitude with superimposed streamlines of mean velocity, made at a y = 0, b
+z = 0.5H, and c z = 0.25H. Contours of normalized turbulence
+
+3.2.4 Comparison of LES‑DT and AIJ results
+for case study I
+To better characterize the wind flow development
+throughout the whole domain, LES-DT and WT of
+AIJ results are compared in terms of vertical and
+horizontal profiles (Figs. 7 and 8). Figure 7a shows
+the probe locations used to sample AIJ and LES-DT
+data along the z-direction on the xz-plane made at
+y = 0. Figure 8a shows the probe locations used to
+sample AIJ and LES data along the y-direction on
+the xy-plane made at z = 0.25H. The schematic of
+Figs. 7a and 8a are generated based on the probe
+locations provided by the AIJ database [22]. Figures 7b and 8b show the profiles in terms of (first
+row) normalized mean velocity (U∕Uref ), (second
+row), normalized longitudinal velocity stress
+�2
+
+kinetic energy with superimposed streamlines of the mean
+velocity, made at d y = 0, e z = 0.5H and f z = 0.25H
+
+�2
+
+2
+). The reference mean velocity
+ity stress ( w ∕Uref
+(Uref ) is taken at the building height (H) and the
+velocity stresses are estimated as the covariance of
+the velocity time series for each direction respectively and at each location. Overall, Fig. 7b shows a
+good agreement between LES-DT and AIJ at all
+locations even close to the building roof and downstream of the building. Here strong separations and
+recirculation of the flow usually occur and different
+CFD approaches may provide significant deviations
+against experimental data (e.g. [20, 36–39]). Similar observations can be made in Fig. 8b, regarding
+the separation occurring on the lateral side of the
+building and in the flow wake region. Although
+some minor deviations are observed in these zones,
+the LES and AIJ provide very similar results.
+
+2
+(u ∕Uref
+), and (third row) normalized vertical veloc-
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+Fig. 7  a Schematic of the probe locations made on a xz-plane
+at y = 0, from the AIJ database [22]. b Comparison of vertical
+profiles between LES (red line) and AIJ (black line) in terms
+
+terms of (first row) normalized mean velocity (U∕Uref� 2), (sec2
+ond row), normalized longitudinal velocity stress� 2(u ∕Uref
+),
+2
+and (third row) normalized vertical velocity stress (w ∕Uref
+)
+
+3.2.5 Statistical performance of the LES‑DT model
+
+z = 0.0625H). The numerical results seem to agree
+well with the experiments for all monitored locations.
+In order to better quantify the above-mentioned
+deviations between LES-DT and AIJ the validation
+metrics of hit rate (q) and factor of two of the observations (FAC2) of Eqs. (3) and (4) were used, in line
+with Okaze et al. [13] and Schatzmann et al. [40],
+where Oi are the observed values from LES-DT and
+Pi are the predicted results from experiment for the
+
+In this subsection, the statistical performance of the
+LES-DT results is presented compared to AIJ, in
+terms of validation metrics (Table 1) and correlation of values (Fig. 9). Mean and turbulence properties are regarded, for the vertical plane (y = 0) the
+three horizontal planes (z = 0 0.5H, z = 0.25H, and
+
+Vol:. (1234567890)
+
+13
+
+Meccanica
+
+Fig. 8  a Schematic of the probe locations made on a xy-plane
+at z = 0.25H, from the AIJ database [22]. b Comparison of vertical profiles between LES (red line) and AIJ (black line) in
+
+terms of (first row) normalized mean velocity (U∕Uref� 2), (sec2
+ond row), normalized longitudinal velocity stress� 2(u ∕Uref
+),
+2
+and (third row) normalized vertical velocity stress (w ∕Uref
+)
+
+i-th data sample, N is total number of data samples.
+For the Case H (from the AIJ database [22]), there are
+207 points in the vertical plane and 180 points in each
+of the horizontal planes. According to Potsis and Stathopoulos [21], values D and W need to be 0.25 and
+0.05, respectively. The ideal values corresponding to
+a complete agreement between LES-DT and AIJ are
+q = 1 and FAC2 = 1, but as suggested Okaze et al. [13],
+
+q > 0.66 and FAC2 > 0.5 may be considered successful
+for this kind of comparison.
+N
+
+q=
+
+1 �
+n
+N i=1 i
+
+⎧
+� P −O �
+⎪ 1for�� iO i �� ≤ D or��Pi − Oi �� ≤ W
+with ni = ⎨
+� i �
+⎪ 0 else
+⎩
+
+(3)
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+Table 1  Validation metric
+of q and FAC2 between
+LES-DT and AIJ for y = 0 in
+the xz-plane, and z = 0. 5H,
+z = 0.25H and z = 0.0625H
+in the xy-plane
+
+y=0
+
+FAC2
+
+q
+
+FAC2
+
+q
+
+FAC2
+
+q
+
+FAC2
+
+U∕Uref
+
+0.72
+
+0.88
+
+0.86
+
+0.97
+
+0.91
+
+0.96
+
+0.79
+
+0.95
+
+0.82
+
+0.94
+
+V∕Uref
+
+0.93
+
+0.99
+
+0.96
+
+0.93
+
+0.85
+
+0.87
+
+0.75
+
+0.82
+
+0.87
+
+0.9
+
+W∕Uref
+
+0.89
+
+0.88
+
+0.8
+
+0.8
+
+0.92
+
+0.9
+
+0.7
+
+0.74
+
+0.82
+
+0.82
+
+�2
+
+0.92
+
+1
+
+0.84
+
+0.97
+
+0.89
+
+0.97
+
+0.97
+
+0.99
+
+0.91
+
+0.98
+
+�2
+
+0.98
+
+0.99
+
+0.98
+
+0.97
+
+0.99
+
+0.98
+
+0.98
+
+0.87
+
+0.98
+
+0.86
+
+�2
+
+0.98
+
+0.99
+
+0.99
+
+0.98
+
+0.98
+
+0.99
+
+0.99
+
+0.98
+
+0.98
+
+0.98
+
+k∕Uref 2
+
+0.97
+
+0.98
+
+0.98
+
+1
+
+0.98
+
+0.95
+
+0.98
+
+0.99
+
+0.97
+
+0.98
+
+{
+
+N
+
+with ni =
+
+(
+)
+P
+1 for 0.5 ≤ Oi ≤ 2or ||Pi || ≤ W and ||Oi || ≤ W
+i
+
+0 else
+
+Table 1 shows the q and FAC2 values calculated
+with Eqs. (3) and (4) for the LES-DT and AIJ, in
+terms of normalized longitudinal ( U∕Uref ), lateral
+( V∕Uref ) and vertical ( W∕Uref ) mean velocities and
+�2
+
+2
+2
+normalized longitudinal (u ∕Uref
+), lateral (v ∕Uref
+)
+2
+) stresses. Normalized turbuand vertical (w ∕Uref
+lence kinetic energy (k∕Uref 2) is also included. Figure 9 shows the AIJ data in the x-axis and LES-DT
+data in the y-axis. More specifically, the results for
+the three planes analyzed above (i.e. xz-plane at y = 0,
+xy-plane at z = 0.5H, z = 0.25 H, and z = 0.0625H)
+(see Table 1) are displayed using different markers.
+The ± 50% of deviations with respect to AIJ results
+are also indicated in the graphs through a gray area.
+In general, it can be observed that LES-DT shows
+a good performance at the monitored locations, for all
+the monitored parameters. For the longitudinal mean
+velocity ( U∕Uref ), the majority of the points falls
+within the 50% error, as seen in Fig. 9a. The validation metrics of q and FAC2, are above the threshold
+of 0.66 and 0.5, respectively. At pedestrian-level
+winds (z = 0.0625H) the model exhibits reliable validation metrics for q, while FAC2 has better accuracy
+as also seen in the other two horizontal planes. Interestingly, the LES-DT can predict the large values on
+the longitudinal mean velocity as seen in Fig. 9a with
+green color dots. In total, the validation metric of q
+
+Vol:. (1234567890)
+
+13
+
+Total
+
+q
+
+2
+w ∕Uref
+
+�2
+
+z = 0.0625H
+
+FAC2
+
+2
+v ∕Uref
+
+�2
+
+z = 0.25H
+
+q
+
+2
+u ∕Uref
+
+1∑
+FAC2 =
+n
+N i=1 i
+
+z = 0.5H
+
+(4)
+
+is 0.82 and FAC2 is 0.94, as seen in the last two columns of Table 1.
+Regarding the lateral mean velocity ( V∕Uref ), the
+model exhibits great accuracy as seen in the second
+row of Table 1 and from the correlation of the data
+in Fig. 9b. Both negative and positive latera mean
+velocities are found, that the LES-DT seems to be
+able to capture with very good accuracy, especially at
+pedestrian-level winds (green color dots). Compared
+to the longitudinal direction, the validation metric q is
+improved, while the FAC2 is slightly decreased in all
+planes, except for the vertical (y = 0).
+The biggest difficulty is exhibited in capturing the
+vertical mean velocity ( W∕Uref ), compared to the
+longitudinal and lateral velocities. As seen from the
+validation metrics of q and FAC2 are 0.7 and 0.74
+for pedestrian-level winds. In the rest of the planes,
+the data seem to agree a lot with the AIJ experiments
+with values of q and FAC2 above 0.8.
+Fluctuating properties are also of great importance
+to validate. In general, they agree more with the
+experimental data of AIJ than the mean properties,
+based on the definitions of q and FAC2 in Eqs. (3)
+and (4). This might be due to the fact that the normal
+stresses have small values (usually below the values
+of W), thus q is increased. Regarding FAC2, no significant improvement is noticed—the data are in good
+agreement. More specifically, the longitudinal stress
+
+Meccanica
+
+Fig. 9  Comparison between LES-DT and Case H (by AIJ
+database [22]) in terms of a normalized mean longitudinal
+velocity U∕Uref , b mean lateral velocity V∕Uref , c mean vertical velocity W∕Uref , d longitudinal component of normal
+
+�2
+
+2
+of velocity (u ∕Uref
+) is presented in the fourth row of
+Table 1. Interestingly, the values of the pedestrian
+level are above 0.97 for q and FAC2, while the biggest disagreement is found at z = 0.5H plane. This can
+also be seen in Fig. 9d.
+
+�2
+
+�2
+
+2
+2
+stress u ∕Uref
+, e lateral component of normal
+stress v ∕Uref
+,
+�2
+2
+f vertical component of normal stress w ∕Uref
+, g turbulent
+kinetic energy k∕Uref 2. The grey area represents ± 50% deviation from experimental values
+
+�2
+
+2
+)
+Regarding the lateral stress of velocity (v ∕Uref
+�2
+
+2
+and vertical stress of velocity (w ∕Uref
+) the data
+exhibit very good agreement with experiment—all
+values of q and FAC2 are above 0.97, except for the
+FAC2 at pedestrian level winds with a value of 0.87.
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+As seen in Fig. 9e, f although some disagreements are
+noticed, the data generally agree well. Finally, regarding the turbulence kinetic energy (k∕Uref 2) great
+accuracy is achieved, as seen from the last row of
+Table 1 and in Fig. 9g.
+Overall, the statistical performance of LESDT is satisfactory based on the comparisons presented in this subsection. Most of the differences
+are found in locations either close to the leeward
+side of the roof or near the ground in the wake
+region. They could be related to the deviations of
+the incoming flow (as presented in Fig. 4) or the
+experimental uncertainty of the results at locations
+with high turbulence, like those near the building
+or at the pedestrian level. The current assumptions
+make the LES-DT accurate for use in modeling the
+wind flow around this isolated building, especially
+when considering the combination of computational efficiency and accuracy.
+4 Case study II: wind flow around a cluster
+of buildings
+4.1 Case study, computational domain, grid and
+other settings
+The second Case study analyzed is here named Case
+study II and refers to Case D of the AIJ database
+Fig. 10  Computational
+domain (dimension in
+meters) used to reproduce
+Case study II by AIJ database [22]
+
+Vol:. (1234567890)
+
+13
+
+[22]. In this Case study, WT tests were carried out
+in order to assess pedestrian-level wind comfort in
+a representative urban environment, where a highrise building (H = 125 m at full scale) is surrounded
+by a cluster of 82 low-rise buildings with height
+h = H/10. Figure 10 illustrates the computational
+geometry, domain, and boundary conditions that
+will be later discussed. The WT data were extracted
+at z = H/50 (i.e. 2.5 m at full scale) mainly near
+the high-rise building, at the locations displayed in
+Fig. 11. Mean and turbulence properties are available from a Fiber Probe, while some mean values
+are also available from a Thermistor Probe [22]. Of
+these 74 points, only half of the values are presented
+in the database due to symmetry, while the probes
+near the building (grey area) are not presented. For
+this reason, two canyons were selected for validation
+and are also presented in Fig. 11. The first is parallel
+to the flow the second is located behind the high-rise
+building and perpendicular to the flow.
+About the computational grid, the best performing
+computational grid of Case study I, namely Grid #3
+(see Sect. 3.2.1), was used also in this case, and modified to host the cluster of buildings. In particular, the
+grid size is kept identical in the range 0 ≤ z ≤ 1.20 m
+to obtain a similar turbulence flow characteristic in
+near-surface regions where the pedestrian comfort is
+more relevant.
+
+Meccanica
+Fig. 11  Location of the
+probes at z = 0.02H, image
+taken from AIJ database
+[22]. The probes selected
+for comparison of LES-DT
+and AIJ are within the
+dashed area, along canyon 1
+(i.e. probes 1–77) and canyon 2 (i.e. probes 64–55)
+
+The computational grid was constructed with
+the snappyHexMesh utility of OpenFOAM/V2012
+(Fig. 12). To keep under control the number of cells,
+the computational grid was inflated near the buildings, therefore, 4.2 × ­106 more cells were built on
+top of the initial 1.2 × ­106 cells for a total number of
+5.4 × ­106 cells.
+About inflow conditions, the incident flow conditions were reproduced with the DT method by
+following the same approach of Case study I (see
+Sect. 3). Since the grid size of this computational
+domain was based on Grid #3, the authors relied
+on the LES-DT quality assessment described in
+Sect. 3.2.1 also for the present grid. Boundary conditions as well as other numerical settings related to
+the sub-grid scale turbulence model, temporal and
+spatial discretization, time-step size, and Co number, were set as in Case study I. Also, mean, and
+fluctuating properties (e.g. velocity stresses) were
+calculated in the same way as in Case study I. The
+analysis was run for the same duration (14 s), making sure that the flow represents more than 1 h in
+equivalent full-scale conditions.
+
+4.2 Results
+4.2.1 Contours of LES‑DT for case study II
+In this subsection, the contours of the flow field
+are presented, as extracted from the computational
+domain. They refer to instantaneous streamlines,
+mean velocity, and vorticity distribution. In this way,
+the complicated flow field is explained in more detail.
+Figure 13 shows the contour of the velocity magnitude with superimposed streamlines for a time
+instance. The top figure shows the contour made
+at y = 0 for the xz-plane for the entire length of the
+domain, while the bottom figure shows a close
+view near the high-rise building. The time instant
+is presented in a normalized form with for t* = (t x
+U∞)/L = 26, where t is the time in seconds, U∞ is the
+mean velocity at the top of the ABL and L (equal to
+3 m) is the streamwise dimension (x-direction) of the
+computational domain presented in Fig. 10. In general, the wake developing on the leeward facade of
+the high-rise building is presented and the obstruction
+of the flow due to the low-rise surroundings is evident. In more detail when zooming closer inside the
+Vol.: (0123456789)
+
+13
+
+Meccanica
+Fig. 12  Computational
+grid of Case study II with
+a zoom on the high-rise
+building surrounded by a
+cluster of low-rise buildings
+
+canyons, the recirculation of the flow is presented, as
+also reported in similar studies [41].
+Figure 14 shows the vorticity contour in the y = 0
+plane and in the z = 0.02H, for the same time instance
+as in Fig. 13. This color bar is chosen in order to distinguish negative from positive vorticity values. In Fig. 14,
+it can be observed that the eddies have a large range
+of lengths and they are mixed and convected downstream from the inlet face, similar to what was found
+by Potsis and Stathopoulos [21]. This is mainly due to
+the fact that these eddies are generated at the inlet and
+convected and stretched downstream as the flow propagates inside the computational domain. In Fig. 14a, the
+variety of sizes of vortices upwind can be seen for this
+snapshot at the xz-plane. As they progress through the
+cluster of buildings, more eddies with larger vorticity
+are generated and convected inside the street canyons,
+with this characteristic shape. In Fig. 14b, the same
+eddies are presented from the xy-plane at pedestrian
+level height (z = 0.02 H). Clearly, they are approximately constant in the y-direction, especially in the
+Vol:. (1234567890)
+
+13
+
+middle region, where they are not influenced by the
+sides of the computational domain. This is due to the
+inlet assumptions that the flow field is uniform in the
+y-direction. Similar to Fig. 14a, as the eddies reach the
+building cluster they form smaller ones with higher
+vorticity, due to the interaction. The behavior of these
+vortices highlights the differences between the LES-DT
+methodology and other similar techniques found in the
+state-of-the-art (e.g., [44–46]).
+4.2.2 Comparison of LES‑DT and AIJ results
+for case study II
+In this subsection, similar to Case study I, the results
+from AIJ with the Fiber Probe are compared with the
+data from LES-DT. The two canyons presented in
+Fig. 11 are selected for this purpose. The comparison
+focuses on normalized mean magnitude, longitudinal
+and vertical velocities. Experimental and numerical results seem to be in good agreement, especially considering the complexity of the flow field
+
+Meccanica
+Fig. 13  Instantaneous
+velocity magnitude contour
+with superimposed streamlines made at y = 0 on the
+xz-plane for the normalized
+time instance t* = 26
+
+Fig. 14  Vorticity contours
+made a at y = 0 on the
+xz-plane and b z = 0.02H
+on the xy-plane, for the
+normalized time instance
+t* = 26
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+Fig. 15  Comparison between LES-DT (red line) and AIJ
+(black lines) in terms of mean velocity profiles plotted for a
+probe locations distributed along the monitored street canyon
+
+Vol:. (1234567890)
+
+13
+
+parallel to the along-wind direction (x-direction) and b probe
+locations distributed along the monitored street canyon perpendicular to the along-wind direction
+
+Meccanica
+
+at pedestrian-level winds in this highly dense urban
+environment.
+Figure 15 shows the comparison of LES-DT (red
+line) and AIJ (black line) results in terms of mean
+velocity magnitude (||U||) profiles, longitudinal
+( U∕Uref ) and vertical ( W∕Uref ) mean velocity profiles plotted along the monitored street canyon parallel to the along-wind direction (x-direction) (Fig. 15a)
+and the monitored street canyon perpendicular to the
+along-wind direction (Fig. 15b). These values were
+normalized by the reference mean wind velocity (Uref)
+measured at the roof height of the high-rise building,
+in the middle of the cluster.
+Similar accuracy is achieved for both canyons
+regarding the normalized mean longitudinal component of velocity. Experimental results for taps
+60–64 are not available from the experiments, which
+explains why they are missing from the comparison.
+The maximum deviation is found on probe location 47, which is close to the surrounding building,
+with an absolute error of 40%. The numerical results
+slightly underestimate the experimental values, but
+the trend of the data is captured accurately.
+
+Fig. 16  Correlation graphs of normalized a mean velocity
+magnitude ‖U‖∕Uref , mean longitudinal velocity U∕Uref , mean
+lateral velocity V∕Uref , vertical� 2mean velocity W∕U
+, b nor� 2 ref
+2
+2
+mal stresses of longitudinal (u ∕Uref
+), lateral (v ∕Uref
+) and
+
+Table 2  Validation metric of q and FAC2 between LES-DT
+and AIJ Case study II for z = 0.02H
+z = 0.02H
+q
+
+FAC2
+
+U∕Uref
+
+0.75
+0.78
+
+0.84
+0.75
+
+V∕Uref
+
+0.84
+
+0.84
+
+W∕Uref
+
+0.93
+
+0.93
+
+�2
+
+0.93
+
+0.81
+
+�2
+
+0.90
+
+0.90
+
+�2
+
+1.00
+
+1.00
+
+k∕Uref 2
+
+0.97
+
+0.9
+
+‖U‖∕Uref
+
+2
+u ∕Uref
+2
+v ∕Uref
+2
+w ∕Uref
+
+In Fig. 15, the normalized mean value of vertical
+velocity W (z-direction) is also presented. The numerical results agree well with the experimental findings
+for both canyons. It is interesting to notice that in
+most locations the error is less than 10%. These values are of great interest since in this direction wind
+
+�2
+
+2
+vertical (w ∕Uref
+) component and turbulence kinetic energy
+(k∕Uref 2) between LES-DT (y-axis) and AIJ experiments
+(x-axis). The grey area represents ± 50% from experimental
+values
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+flow can influence the comfort of pedestrians close to
+high-rise structures in the urban environment.
+4.2.3 Statistical performance of the LES‑DT model
+In this subsection, besides comparisons in the two
+canyons, all the available experimental data were also
+compared in terms of correlation graphs (Fig. 16),
+while similar validation metrics as Case study I were
+used (Table 2). Numerical results seem to be in good
+agreement with experiments, both in terms of mean
+and turbulence properties, while some details of the
+statistical performance are discussed.
+In contrast with Case study I, the experimentalists
+of Case D of AIJ, do not provide information regarding the uncertainty of their results, thus the values of
+D and W in Eqs. (1) and (2) need to be estimated. It
+is only reasonable to consider that the uncertainty of
+experimental results is higher for the pedestrian-level
+wind in this highly dense environment, compared to
+the isolated case presented in Sect. 3. One way to estimate this uncertainty is to use the Thermistor Probe
+data found in the AIJ database [22] and compare
+them with the Fiber Probe data. Via this comparison,
+the validation metrics of q and FAC2 were 0.51 and
+0.81 respectively, when using D = 0.25 and W = 0.05.
+On the other side, when using D = 0.25 and W = 0.15,
+the q and FAC2 values become 0.75 and 0.81 respectively. These values are more consistent with the
+uncertainty of pedestrian-level wind measurements;
+thus, they were selected to calculate the results of
+mean values in Table 2.
+As seen in Table 2, the mean velocity magnitude
+(‖U‖∕Uref ) provides good accuracy with values of q
+and FAC2 of 0.75 and 0.84 respectively. These results
+are also presented in Fig. 16a, with black dots. As
+seen, the majority of the data are found within the
+50% threshold, which is a great achievement, considering the efficiency of the numerical modeling of
+LES-DT. Regarding the longitudinal mean velocity
+magnitude ( U∕Uref ), results are in similar accuracy,
+with a slight decrease of FAC2 to 075, compared to
+the magnitude of the mean velocity. These values
+are displayed in Fig. 16a with red dots. The statistical performance of the lateral ( V∕Uref ), and vertical ( W∕Uref ) mean velocities is improved compared
+to the longitudinal mean velocity, as also seen in
+Fig. 16a, with green and blue dots.
+Vol:. (1234567890)
+
+13
+
+Regarding turbulence properties, validation metrics q, and FAC2 have values of 1, based on the
+assumptions presented (D = 0.25 and W = 0.15). This
+is due to the fact that the values are seemingly less
+than 0.15. Thus, values of D = 0.25 and W = 0.05 were
+considered more appropriate and used for the results
+in Table 1. The longitudinal normal stresses (x-direction) are presented in Fig. 16b, with black dots. The
+majority of the data are within the 50% threshold
+while the validation metrics for q and FAC2 are 0.93
+and 0.81, respectively. The lateral normal stresses
+(y-direction) are presented in Fig. 16b with red dots,
+and their validation metrics are presented in the sixth
+row of Table 2. Results seem to be in good agreement, except for a few points near the high-rise building. Still, they provide the smallest validation metrics
+compared to the rest turbulence properties with values of q and FAC2 0.9. In Fig. 16b the vertical normal stresses (z-direction) are also presented with
+green dots. The majority of the data are within the
+50% threshold, which is a great accomplishment for
+the LES-DT method, while the validation metric q
+and FAC2, give an absolute agreement. This is due to
+�2
+
+2
+values are seemingly less than
+the fact the w ∕Uref
+0.05. On the other side, deciding on different values
+of D and W to apply Eqs. (1) and (2) for this case, is
+difficult due to the few available data. Finally, the turbulence kinetic energy is presented in Fig. 16b with
+blue dots. In combination with the validation metrics,
+the accuracy of the numerical results is evident, with
+values of q and FAC2 of 0.97 and 0.9 respectively.
+Overall, the performance of the LES-DT is satisfactory, with small disagreements only near the highrise building. Based on the assumptions presented in
+this subsection, the LES-DT method seems to be able
+to consistently provide accurate results at pedestrianlevel winds in complex urban environments, both for
+mean and fluctuating properties.
+
+5 Summary and conclusions
+The present paper focused on the wind flow modeling
+in the urban environment, by validating two sets of
+experimental results found in the AIJ database for an
+isolated high-rise building (Case study I) and a cluster of buildings (Case study II). An open code was
+implemented in OpenFOAM/v2012, that will soon
+
+Meccanica
+
+be publicly available for use. The code utilizes the
+so-called Dynamic Terrain computational methodology, based on LES modeling, to generate turbulence
+at the inlet plane. Therefore, inlet data are constructed
+based on wind-tunnel velocity time series, that are
+available in the open database. Turbulence propagation techniques were discussed that are very important to model the target exposure conditions that were
+measured in the AIJ experiments. In this way, the
+incident flow was accurately depicted in the computational domain for both case studies. The main conclusions of the paper are the following:
+(a) Verification metrics are discussed based on
+LES_IQ in the empty computational domain, and
+results are presented regarding the reproducibility of
+the total theoretical kinetic energy, depending on the
+mesh size.
+(b) Mean and turbulence intensity profiles of
+the incident flow were modeled accurately via the
+LES—DT according to the target exposure of AIJ
+experiments. The spectral content at building height
+was demonstrated, and its accuracy in the high-frequency range was discussed.
+(c) Profiles on the mean velocity of Case study
+I were shown, which indicate the accuracy of the
+LES-DT results when compared with the experimental findings of AIJ. Regions in the incoming
+wind, around, above, and in the wake of the isolated building were considered. Similar results were
+reported for the longitudinal, lateral, and vertical
+normal stresses of velocity, which provide confidence in the accuracy of the methodology for environmental applications such as pollutant dispersion
+and urban wind energy in the urban environment.
+(d) Validation metrics were presented for more
+than 800 probe locations which regard pedestrianlevel wind as well. They depict the high level of
+accuracy that is achieved in modeling the flow
+around the isolated high-rise building with the LESDT method.
+(e) Regarding the cluster of buildings of Case
+study II, mean and turbulence properties were validated at pedestrian-level heights. It is difficult to
+evaluate the accuracy of experimental results at
+these very low heights due to the high turbulence
+intensities and the randomness of the flow structure. This is shown by the evaluation metrics comparison between experimental measurements both
+in the isolated building and the cluster of low-rise
+
+buildings. Besides that, the numerical results seem
+to follow the experimental trends and achieve good
+accuracy. This was demonstrated by validation metrics as well as correlation figures, both for mean and
+turbulence flow properties.
+(f) Advantages of utilizing the LES-DT method
+were presented due to the simplicity of the open
+code with the combination of the good accuracy of
+results. The novel technique was able to capture the
+mean and turbulence flow properties for Case stud‑
+ies I and II with good accuracy, as evidenced by validation metrics falling well within very satisfactory
+ranges. The findings presented in this paper consist
+of the LES-DT reliability for wind flow modeling
+for various environmental applications.
+Acknowledgements The authors would like to acknowledge
+the support of the Guest Editors, Dr. Jan Oscar Pralits and Dr.
+Joel Guerrero for their invitation to participate in this Special
+Issue and the organizing committee of the 18th OpenFOAM
+Workshop that was held in Genoa, 11-14 July 2023. All results
+were run via the Beluga Cluster from the Digital Research Alliance of Canada, and their support is acknowledged.
+Author contributions Conceptualization: TP, AR, TS ;
+Methodology: TP; Visualization: TP ; Formal analysis and
+investigation: TP ; Writing - original draft preparation: TP;
+Writing - review and editing: AR,TS; Funding acquisition: TS;
+Resources: TS; Supervision: AR, TS
+Funding The authors have no relevant financial or non-financial interests to disclose.
+Data availability
+
+Data will be available upon request.
+
+Declarations
+Conflict of interest
+est.
+Ethical approval
+
+The authors declare no conflict of inter-
+
+Not applicable.
+
+Appendix A: Calculation of cut‑off frequency
+for LES‑DT
+Let Δ be the mesh size, kc the cut-off
+( wavenumber,
+)
+vc the velocity associated with kc, E kc the energy
+spectrum, Sii the velocity spectrum, Φii the trace of
+the velocity spectrum tensor in wavenumber space
+k , U the mean velocity, fc the cut-off frequency and
+Vol.: (0123456789)
+
+13
+
+Meccanica
+
+nc the normalized cut-off (frequency.
+According to
+)
+Sagaut [42], vc, kc, and E kc are related based on
+Eq. (5). The velocity scale is related to the frequency
+scale based on Eq. (6). According to Taylor’s frozen
+hypothesis [43], turbulent eddies are advected by the
+mean streamwise velocity without changes in their
+properties by providing Eq. (7). Based on Pope [35],
+if S(k) is defined as the sphere in wavenumber space,
+centered at the origin with radius k , and ∮ ()dS(k)
+denotes an integration over the surface of this sphere,
+the energy spectrum E(k) is related to the velocity
+spectrum tensor according to Eq. (8). Considering
+that the primary contribution of the velocity spectrum
+tensor comes from the orthogonal directions, the surface integral can be transformed into a simple summation. Finally, invoking Taylor’s hypothesis again,
+we can evaluate the velocity-spectrum tensor in wavenumber space in as the multiplication of the mean
+velocity with the velocity spectrum in the frequency
+domain. By combining all the above equations, it is
+concluded that Eq. (9) can be solved by means of an
+iteration algorithm, and in this study, MATLAB was
+used for this purpose. Finally, the cut-off frequency
+can be normalized based on Eq. (10).
+√
+vc = kc ∙ E(kc )
+(5)
+vc = fc ∙ Δ
+
+(6)
+
+2𝜋 ∙ fc
+U
+
+(7)
+
+kc =
+
+E(k) =
+
+3
+3
+∑
+1
+1 ∑
+1
+Φii (k) ≅ ∙ U ∙
+Sii (f )
+∙ Φii (k)dS(k) ≅ ∙
+∮ 2
+2 1
+2
+1
+
+(8)
+
+fc =
+
+3
+𝜋 ∑
+S (f )
+∙
+Δ2 1 ii c
+
+f ∙U
+nc = c
+H
+
+(9)
+
+(10)
+
+References
+1. Solari G (2019) Wind science and engineering: origins developments, fundamentals, and advancements.
+Springer, Berlin
+Vol:. (1234567890)
+
+13
+
+2. Baker CJ (2007) Wind engineering—past, present and
+future. JWEIA 95(9–11):843–870
+3. Blocken B (2014) 50 years of computational wind engineering: past, present and future. J Wind Eng Ind Aerodyn
+129:69–102
+4. Blocken B (2018) LES over RANS in building simulation
+for outdoor and indoor applications: a foregone conclusion? Build Simul 11(5):821–870. https://​doi.​org/​10.​1007/​
+s12273-​018-​0459-3
+5. Potsis T, Tominaga Y, Stathopoulos T (2023) Computational wind engineering: 30 years of research progress in
+building structures and environment. J Wind Eng Ind Aerodyn 234:105346. https://​doi.​org/​10.​1016/j.​jweia.​2023.​
+105346
+6. Tominaga Y, Mochida A, Murakami S, Sawaki S (2008)
+Comparison of various revised k–ε models and LES
+applied to flow around a high-rise building model with
+1:1:2 shape placed within the surface boundary layer. J
+Wind Eng Ind Aerodyn 96(4):389–411. https://​doi.​org/​10.​
+1016/J.​JWEIA.​2008.​01.​004
+7. Gousseau P, Blocken B, van Heijst GJF (2013) Quality
+assessment of Large-eddy simulation of wind flow around
+a high-rise building: validation and solution verification.
+Comput Fluids 79:120–133. https://​doi.​org/​10.​1016/j.​
+compf​l uid.​2013.​03.​006
+8. Celik IB, Cehreli ZN, Yavuz I (2005) Index of resolution quality for large eddy simulations. J Fluids Eng
+127(5):949–958. https://​doi.​org/​10.​1115/1.​19902​01
+9. Ai ZT, Mak CM (2015) Large-eddy Simulation of flow
+and dispersion around an isolated building: analysis of
+influencing factors. Comput Fluids 118:89–100. https://​
+doi.​org/​10.​1016/J.​COMPF​LUID.​2015.​06.​006
+10. Liu J, Niu J (2016) CFD simulation of the wind environment around an isolated high-rise building: an evaluation
+of SRANS, LES and DES models. Build Environ 96:91–
+106. https://​doi.​org/​10.​1016/J.​BUILD​ENV.​2015.​11.​007
+11. Tominaga Y, Stathopoulos T (2013) CFD simulation of
+near-field pollutant dispersion in the urban environment:
+a review of current modeling techniques. Atmos Environ
+79:716–730. https://​doi.​org/​10.​1016/J.​ATMOS​ENV.​2013.​
+07.​028
+12. Ikegaya N, Okaze T, Kikumoto H, Imano M, Ono H,
+Tominaga Y (2019) Effect of the numerical viscosity on
+reproduction of mean and turbulent flow fields in the case
+of a 1:1:2 single block model. J Wind Eng Ind Aerodyn
+191:279–296. https://​doi.​org/​10.​1016/J.​JWEIA.​2019.​06.​013
+13. Okaze T, Kikumoto H, Ono H, Imano M, Ikegaya N,
+Hasama T, Nakao K, Kishida T, Tabata Y, Nakajima K,
+Yoshie R, Tominaga Y (2021) Large-eddy simulation of
+flow around an isolated building: a step-by-step analysis
+of influencing factors on turbulent statistics. Build Environ 202:108021. https://​doi.​org/​10.​1016/J.​BUILD​ENV.​
+2021.​108021
+14. Vasaturo R, Kalkman I, Blocken B, van Wesemael PJV
+(2018) Large eddy simulation of the neutral atmospheric
+boundary layer: performance evaluation of three inflow
+methods for terrains with different roughness. J Wind Eng
+Ind Aerodyn 173:241–261
+15. Patruno L, Ricci M (2018) A systematic approach to the
+generation of synthetic turbulence using spectral methods.
+Comput Methods Appl Mech Eng 340:881–904
+
+Meccanica
+16. Dhamankar NS, Blaisdell GA (2018) Overview of turbulent inflow boundary conditions for large-eddy simulations. AIAA J 56(4):1317–1334. https://​doi.​org/​10.​
+2514/1.​J0555​28
+17. Wang Y, Vita G, Fraga B, Lyu C, Wang J, Hemida H
+(2022) Influence of turbulent inlet boundary condition on
+large eddy simulation over a flat plate boundary layer. Int
+J Comput Fluid Dyn 36(3):232–259. https://​doi.​org/​10.​
+1080/​10618​562.​2022.​20852​55
+18. Potsis T, Stathopoulos T (2022) A novel computational
+approach for an improved expression of the spectral content in the lower atmospheric boundary layer. Buildings
+12(6):788. https://​doi.​org/​10.​3390/​build​ings1​20607​88
+19. Ricci M, Patruno L, de Miranda S (2017) Wind loads and
+structural response: Benchmarking LES on a low-rise
+building. Eng Struct 144:26–42. https://​doi.​org/​10.​1016/J.​
+ENGST​RUCT.​2017.​04.​027
+20. Vraneševič KK, Vita G, Bordas SPA, Glumac AS (2022)
+Furthering knowledge on the flow pattern around high-rise
+buildings: LES investigation of the wind energy potential.
+J Wind Eng Ind Aerodyn 226:105029
+21. Potsis T, Stathopoulos T (2024) Wind induced peak
+pressures on low-rise building roofs via dynamic terrain computational methodology. J Wind Eng Ind Aerodyn 245:105630. https://​doi.​org/​10.​1016/J.​JWEIA.​2023.​
+105630
+22. AIJ database (2024) https://​www.​aij.​or.​jp/​jpn/​publi​sh/​
+cfdgu​ide/​index_e.​htm. Accessed 07 Feb 2024
+23. Meng Y, Hibi K (1998) Turbulent measurements of the
+flow field around a high-rise building. J Wind Eng Japan
+Assoc Wind Eng 76:55–64. https://​doi.​org/​10.​5359/​jawe.​
+1998.​76_​55
+24. Franke J, Hellsten A, Schlunzen H, Carissimo B, (2007)
+Best practice guideline for the CFD simulation of flows in
+the urban environment—COST Action 732, COST office,
+p 52
+25. Tominaga Y, Mochida A, Yoshie R, Kataoka H, Nozu
+T, Yoshikawa M, Shirasawa T (2008) AIJ guidelines for
+practical applications of CFD to pedestrian wind environment around buildings. J Wind Eng Ind Aerodyn 96(10–
+11):1749–1761. https://​doi.​org/​10.​1016/J.​JWEIA.​2008.​
+02.​058
+26. Tamura T (2008) Towards practical use of LES in wind
+engineering. J Wind Eng Ind Aerodyn 96(10–11):1451–
+1471. https://​doi.​org/​10.​1016/J.​JWEIA.​2008.​02.​034
+27. Tamura T, Nozawa K, Kondo K (2008) AIJ guide for
+numerical prediction of wind loads on buildings. J Wind
+Eng Ind Aerodyn 96(10–11):1974–1984. https://​doi.​org/​
+10.​1016/J.​JWEIA.​2008.​02.​020
+28. ASCE, SEI 49–21 (2022) Wind tunnel testing for buildings and other structures. Am Soc Civil Eng. https://​doi.​
+org/​10.​1061/​97807​84415​740
+29. Stathopoulos T (1997) Computational wind engineering:
+Past achievements and future challenges. J Wind Eng Ind
+Aerodyn 67–68:509–532. https://​doi.​org/​10.​1016/​S0167-​
+6105(97)​00097-4
+30. Blocken B, Stathopoulos T, Carmeliet J (2007) CFD simulation of the atmospheric boundary layer: wall function
+problems. Atmos Environ 41(2):238–252. https://​doi.​org/​
+10.​1016/j.​atmos​env.​2006.​08.​019
+
+31. Lamberti G, García-Sánchez C, Sousa J, Gorlé C (2018)
+Optimizing turbulent inflow conditions for large-eddy
+simulations of the atmospheric boundary layer. J Wind
+Eng Ind Aerodyn 177:32–44. https://​doi.​org/​10.​1016/J.​
+JWEIA.​2018.​04.​004
+32. Issa RI (1986) Solution of the implicitly discretised fluid
+flow equations by operator-splitting. J Comput Phys
+62(1):40–65.
+https://​doi.​org/​10.​1016/​0021-​9991(86)​
+90099-9
+33. Nicoud F, Ducros F (1999) Subgrid-scale stress modelling
+based on the square of the velocity gradient tensor. Flow
+Turbul Combust 62(3):183–200
+34. Weller HG, Tabor G, Jasak H, Fureby C (1998) A tensorial approach to computational continuum mechanics using object-oriented techniques. Comput Phys
+12(6):620–631. https://​doi.​org/​10.​1063/1.​168744
+35. Pope SB (2000) Turbulent flows. Cambridge University
+Press, Cambridge. https://​doi.​org/​10.​1017/​CBO97​80511​
+840531
+36. van Druenen T, van Hooff T, Montazeri H, Blocken B
+(2019) CFD evaluation of building geometry modifications to reduce pedestrian-level wind speed. Build Environ
+2019:1066293
+37. Ricci A, Kalkman I, Blocken B, Burlando M, Repetto MP
+(2020) Impact of turbulence models and roughness height
+in 3D steady RANS simulations of wind flow in an urban
+environment. Build Environ 171:106617
+38. Ben Ali MY, Tissot G, Aguinaga S, Heitz D, Mémin E
+(2022) Mean wind flow reconstruction of a high-rise
+building based on variational data assimilation using
+sparse pressure measurements. J Wind Eng Ind Aerodyn
+231:105204
+39. Lin Q, Ishida Y, Tanaka H, Mochida A, Yang Q, Tamura
+Y (2023) Large eddy simulations of strong wind mechanisms at pedestrian level around square-section buildings
+with same aspect ratios and different sizes. Build Environ
+243:110680
+40. Schatzmann M, Olesen HR, Franke J (2010) COST 732
+model evaluation case studies: approach and results,
+COST Action No.732
+41. Liu J, Niu J, Du Y, Mak CM, Zhang Y (2019) LES for
+pedestrian level wind around an idealized building
+array—assessment of sensitivity to influencing parameters. Sustain Cities Soc 44:406–415. https://​doi.​org/​10.​
+1016/J.​SCS.​2018.​10.​034
+42. Sagaut P (2006) Large eddy simulation for incompressible
+flows. Springer, Berlin
+43. Simiu E, Yeo D (2019) Wind effects on structures, 4th
+edn. Wiley, London
+44. Wang J, Li C, Huang S, Zheng Q, Xiao Y, Ou J (2023)
+Large eddy simulation of turbulent atmospheric boundary
+layer flow based on a synthetic volume forcing method.
+J Wind Eng Ind Aerodyn 233:105326. https://​doi.​org/​10.​
+1016/j.​jweia.​2023.​105326
+45. Melaku AF, Bitsuamlak GT (2021) A divergence-free
+inflow turbulence generator using spectral representation
+method for large-eddy simulation of ABL flows. J Wind
+Eng Ind Aerodyn 212:104580. https://​doi.​org/​10.​1016/J.​
+JWEIA.​2021.​104580
+
+Vol.: (0123456789)
+
+13
+
+Meccanica
+46. Yu Y, Yang Y, Xie Z (2018) A new inflow turbulence generator for large eddy simulation evaluation of wind effects
+on a standard high-rise building. Build Environ 138:300–
+313. https://​doi.​org/​10.​1016/J.​BUILD​ENV.​2018.​03.​059
+Publisher’s Note Springer Nature remains neutral with regard
+to jurisdictional claims in published maps and institutional
+affiliations.
+
+Vol:. (1234567890)
+
+13
+
+Springer Nature or its licensor (e.g. a society or other partner)
+holds exclusive rights to this article under a publishing
+agreement with the author(s) or other rightsholder(s); author
+self-archiving of the accepted manuscript version of this article
+is solely governed by the terms of such publishing agreement
+and applicable law.
+
+

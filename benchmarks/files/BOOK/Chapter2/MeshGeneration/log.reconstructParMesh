@@ -1,0 +1,191 @@
+  Running: reconstructParMesh -constant
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1d8f0d55f7-20231221 OPENFOAM=2312 version=v2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : reconstructParMesh -constant
+Date   : May 02 2026
+Time   : 11:10:31
+Host   : rc13612
+PID    : 3300588
+I/O    : uncollated
+Case   : /home/potsis/links/projects/def-statho/potsis/MeshBirthNewMontrealE
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Merge individual processor meshes back into one master mesh.
+Use if the original master mesh has been deleted or the processor meshes
+have been modified (topology change).
+This tool will write the resulting mesh to a new time step and construct
+xxxxProcAddressing files in the processor meshes so reconstructPar can be
+used to regenerate the fields on the master mesh.
+
+Not well tested & use at your own risk!
+
+Merge assuming correct, fully matched procBoundaries.
+
+Found 16 processor directories
+    Reading database "MeshBirthNewMontrealE/processor0"
+    Reading database "MeshBirthNewMontrealE/processor1"
+    Reading database "MeshBirthNewMontrealE/processor2"
+    Reading database "MeshBirthNewMontrealE/processor3"
+    Reading database "MeshBirthNewMontrealE/processor4"
+    Reading database "MeshBirthNewMontrealE/processor5"
+    Reading database "MeshBirthNewMontrealE/processor6"
+    Reading database "MeshBirthNewMontrealE/processor7"
+    Reading database "MeshBirthNewMontrealE/processor8"
+    Reading database "MeshBirthNewMontrealE/processor9"
+    Reading database "MeshBirthNewMontrealE/processor10"
+    Reading database "MeshBirthNewMontrealE/processor11"
+    Reading database "MeshBirthNewMontrealE/processor12"
+    Reading database "MeshBirthNewMontrealE/processor13"
+    Reading database "MeshBirthNewMontrealE/processor14"
+    Reading database "MeshBirthNewMontrealE/processor15"
+
+Time = constant
+
+
+Writing merged mesh to "constant/polyMesh"
+
+Reconstructing addressing from processor meshes to the newly reconstructed mesh
+
+Processor 0
+Read processor mesh: "MeshBirthNewMontrealE/processor0"
+Writing addressing : "MeshBirthNewMontrealE/processor0/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 1
+Read processor mesh: "MeshBirthNewMontrealE/processor1"
+Writing addressing : "MeshBirthNewMontrealE/processor1/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 2
+Read processor mesh: "MeshBirthNewMontrealE/processor2"
+Writing addressing : "MeshBirthNewMontrealE/processor2/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 3
+Read processor mesh: "MeshBirthNewMontrealE/processor3"
+Writing addressing : "MeshBirthNewMontrealE/processor3/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 4
+Read processor mesh: "MeshBirthNewMontrealE/processor4"
+Writing addressing : "MeshBirthNewMontrealE/processor4/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 5
+Read processor mesh: "MeshBirthNewMontrealE/processor5"
+Writing addressing : "MeshBirthNewMontrealE/processor5/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 6
+Read processor mesh: "MeshBirthNewMontrealE/processor6"
+Writing addressing : "MeshBirthNewMontrealE/processor6/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 7
+Read processor mesh: "MeshBirthNewMontrealE/processor7"
+Writing addressing : "MeshBirthNewMontrealE/processor7/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 8
+Read processor mesh: "MeshBirthNewMontrealE/processor8"
+Writing addressing : "MeshBirthNewMontrealE/processor8/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 9
+Read processor mesh: "MeshBirthNewMontrealE/processor9"
+Writing addressing : "MeshBirthNewMontrealE/processor9/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 10
+Read processor mesh: "MeshBirthNewMontrealE/processor10"
+Writing addressing : "MeshBirthNewMontrealE/processor10/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 11
+Read processor mesh: "MeshBirthNewMontrealE/processor11"
+Writing addressing : "MeshBirthNewMontrealE/processor11/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 12
+Read processor mesh: "MeshBirthNewMontrealE/processor12"
+Writing addressing : "MeshBirthNewMontrealE/processor12/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 13
+Read processor mesh: "MeshBirthNewMontrealE/processor13"
+Writing addressing : "MeshBirthNewMontrealE/processor13/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 14
+Read processor mesh: "MeshBirthNewMontrealE/processor14"
+Writing addressing : "MeshBirthNewMontrealE/processor14/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+Processor 15
+Read processor mesh: "MeshBirthNewMontrealE/processor15"
+Writing addressing : "MeshBirthNewMontrealE/processor15/constant/polyMesh"
+    pointProcAddressing
+    faceProcAddressing
+    cellProcAddressing
+    boundaryProcAddressing
+
+End
+

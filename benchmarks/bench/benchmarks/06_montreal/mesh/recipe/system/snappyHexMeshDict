@@ -1,0 +1,378 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// Montreal 0 deg on the D23 empty-domain background (MeshBirthNewEmpty_Uniform/D23mm/system/blockMeshDict, 217x130x60,
+// 23 mm uniform core, ground inflation 0.46 mm x 1.1946, 22 cells to 115.82 mm). Made 2026-12-08 from
+// MeshBirthNewMontreal/system/snappyHexMeshDict0degrees (castellated only, same STL, same boxes) with:
+//  - all levels -1 (background is already 23 mm): zone2 1 (11.5 mm), zone3 2 (5.75 mm), surface/features 2, building boxes 3 (2.875 mm)
+//  - refinementZone1 removed (its 23 mm = background); zone2 starts at x = 1.035 so the mesh for x <= 1.035 m equals D23 (it7)
+//  - building boxes only above z = 0.116 m (top of the inflation layer); below it buildings get level 2 from zone3/surface
+//    (14 boxes kept, 46 boxes lower than 0.116 m dropped); keeps the total near 30 M cells
+//  - maxGlobalCells 35 M (the old run stopped at its 30 M limit); locationInMesh moved off the y = 0 cell face
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// Montreal Downtown — no snap, per-building volume refinement
+//
+// Coordinate system: x=streamwise, y=lateral (-0.9..0.9), z=vertical (0..0.41)
+//
+// Refinement hierarchy:
+//   Level 1 (outer zone)      : generous region around urban area
+//   Level 2 (urban zone)      : inside the urban configuration
+//   Level 3 (building zone)   : snug around all buildings combined
+//   Level 4 (per-building)    : individual box per building, +0.05 m buffer
+//
+// Snap and layers are disabled — pure castellated mesh.
+//
+
+castellatedMesh  true;
+snap             false;
+addLayers        false;
+
+mergeTolerance   1e-6;
+
+geometry
+{
+    Montreal_OSM_FIXED_500_Circle_MESH.stl
+    {
+        type  triSurfaceMesh;
+        name  montreal;
+    }
+
+    // Level 1 zone: generous padding around the urban area + wake
+
+    // Level 2 zone: tightly wrapping the urban configuration
+    refinementZone2
+    {
+        type  searchableBox;
+        min   ( 1.035  -1.05  0.0 );
+        max   ( 3.20   1.05  0.55 );
+    }
+
+    // Level 3 zone: around all buildings combined
+    refinementZone3
+    {
+        type  searchableBox;
+        min   ( 1.10  -0.95  0.0 );
+        max   ( 3.10   0.95  0.45 );
+    }
+
+    // Per-building zones: 60 buildings, +0.05 m buffer on all sides
+    bldgZone01
+    {
+        type  searchableBox;
+        min   ( 1.425013  -0.301500  0.116000 );
+        max   ( 2.305984  0.671510  0.385998 );
+    }
+    bldgZone02
+    {
+        type  searchableBox;
+        min   ( 2.220003  0.583486  0.116000 );
+        max   ( 2.647435  0.922039  0.459978 );
+    }
+    bldgZone03
+    {
+        type  searchableBox;
+        min   ( 1.304461  0.303488  0.116000 );
+        max   ( 1.740015  0.636977  0.448002 );
+    }
+    bldgZone04
+    {
+        type  searchableBox;
+        min   ( 1.331011  0.059497  0.116000 );
+        max   ( 1.620997  0.400478  0.420009 );
+    }
+    bldgZone05
+    {
+        type  searchableBox;
+        min   ( 2.066023  0.499478  0.116000 );
+        max   ( 2.309976  0.716500  0.327987 );
+    }
+    bldgZone09
+    {
+        type  searchableBox;
+        min   ( 1.151696  0.002459  0.116000 );
+        max   ( 1.296009  0.226609  0.200003 );
+    }
+    bldgZone12
+    {
+        type  searchableBox;
+        min   ( 1.182711  0.090498  0.116000 );
+        max   ( 1.481989  0.505602  0.343971 );
+    }
+    bldgZone16
+    {
+        type  searchableBox;
+        min   ( 1.482646  0.641498  0.116000 );
+        max   ( 1.720973  0.840798  0.261976 );
+    }
+    bldgZone17
+    {
+        type  searchableBox;
+        min   ( 2.228019  -0.547502  0.116000 );
+        max   ( 2.487005  -0.223488  0.151973 );
+    }
+    bldgZone18
+    {
+        type  searchableBox;
+        min   ( 2.232011  0.445490  0.116000 );
+        max   ( 2.495005  0.709482  0.275995 );
+    }
+    bldgZone31
+    {
+        type  searchableBox;
+        min   ( 2.368011  -0.340516  0.116000 );
+        max   ( 2.585983  -0.101523  0.181976 );
+    }
+    bldgZone32
+    {
+        type  searchableBox;
+        min   ( 2.522989  -0.402490  0.116000 );
+        max   ( 2.771011  -0.176502  0.181976 );
+    }
+    bldgZone33
+    {
+        type  searchableBox;
+        min   ( 2.121977  -0.448508  0.116000 );
+        max   ( 2.347995  -0.222490  0.133992 );
+    }
+    bldgZone48
+    {
+        type  searchableBox;
+        min   ( 2.700015  -0.502512  0.116000 );
+        max   ( 2.933005  -0.289514  0.121969 );
+    }
+}
+
+
+// --------------------------------------------------------------------------
+//  Castellated-mesh controls
+// --------------------------------------------------------------------------
+
+castellatedMeshControls
+{
+    maxLocalCells        2000000;
+    maxGlobalCells      35000000;
+    minRefinementCells          10;
+    maxLoadUnbalance            0.10;
+    nCellsBetweenLevels         3;
+
+    features
+    (
+        {
+            file    "Montreal_OSM_FIXED_500_Circle_MESH.eMesh";
+            level   2;
+        }
+    );
+
+    refinementSurfaces
+    {
+        montreal
+        {
+            level  (2 2);
+            patchInfo
+            {
+                type  wall;
+            }
+        }
+    }
+
+    resolveFeatureAngle     30;
+
+    refinementRegions
+    {
+        refinementZone2
+        {
+            mode    inside;
+            levels  ((1E15 1));
+        }
+        refinementZone3
+        {
+            mode    inside;
+            levels  ((1E15 2));
+        }
+        bldgZone01
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone02
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone03
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone04
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone05
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone09
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone12
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone16
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone17
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone18
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone31
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone32
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone33
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+        bldgZone48
+        {
+            mode    inside;
+            levels  ((1E15 3));
+        }
+    }
+
+    // Point inside the mesh but OUTSIDE all buildings
+    locationInMesh  (0.311  0.0117  0.811);
+
+    allowFreeStandingZoneFaces  true;
+}
+
+
+// --------------------------------------------------------------------------
+//  Snap controls  (snap is disabled — kept for reference)
+// --------------------------------------------------------------------------
+
+snapControls
+{
+    nSmoothPatch             3;
+    tolerance                2.0;
+    nSolveIter              100;
+    nRelaxIter                5;
+    nFeatureSnapIter         10;
+    implicitFeatureSnap   false;
+    explicitFeatureSnap    true;
+    multiRegionFeatureSnap false;
+}
+
+
+// --------------------------------------------------------------------------
+//  Layer controls  (addLayers is disabled — kept for reference)
+// --------------------------------------------------------------------------
+
+addLayersControls
+{
+    relativeSizes           true;
+
+    layers
+    {
+        montreal
+        {
+            nSurfaceLayers  5;
+        }
+        bottomWall
+        {
+            nSurfaceLayers  10;
+        }
+    }
+
+    expansionRatio          1.2;
+    firstLayerThickness     0.02;
+
+    minThickness            0.001;
+    nGrow                   0;
+    featureAngle            100;
+    slipFeatureAngle        30;
+    nRelaxIter              5;
+    nSmoothSurfaceNormals   1;
+    nSmoothNormals          3;
+    nSmoothThickness       10;
+    maxFaceThicknessRatio   0.5;
+    maxThicknessToMedialRatio  0.3;
+    minMedialAxisAngle     90;
+    nBufferCellsNoExtrude   0;
+    nLayerIter             50;
+    nRelaxedIter           20;
+
+    mergePatchFacesAngle    5;
+    layerTerminationAngle  -180;
+    additionalReporting    true;
+}
+
+
+// --------------------------------------------------------------------------
+//  Mesh quality controls
+// --------------------------------------------------------------------------
+
+meshQualityControls
+{
+    #include "meshQualityDict"
+
+    relaxed
+    {
+        maxNonOrtho   75;
+        maxBoundarySkewness  20;
+        maxInternalSkewness  4;
+        maxConcave    80;
+        minVol        1e-30;
+        minTetQuality -1e30;
+        minArea       -1;
+        minTwist      0.01;
+        minDeterminant 0.001;
+        minFaceWeight 0.01;
+        minVolRatio   0.01;
+        minTriangleTwist -1;
+    }
+}
+
+writeFlags
+(
+    scalarLevels
+    layerSets
+    layerFields
+);
+
+debug 0;
+
+// ************************************************************************* //

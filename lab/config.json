@@ -1,0 +1,138 @@
+{
+  "lab_name": "Potsis Lab",
+  "supervisor": "Prof. Potsis",
+  "github_owner": "tpotsis",
+  "data_repo": "potsis-lab-data",
+  "git_remote": "git@github-potsislab-data:tpotsis/potsis-lab-data.git",
+  "branch": "main",
+  "slurm_account": "def-statho",
+  "core_cap": 192,
+  "claude_bin": "~/.local/bin/claude",
+  "claude_model": "opus",
+  "max_cycles_per_day": 0,
+  "max_turns_per_cycle": 60,
+  "poll_seconds": 30,
+  "idle_wake_hours": 0.25,
+  "heartbeat_minutes": 30,
+  "notify_email": "",
+  "students": {
+    "inflow": {
+      "name": "John",
+      "role": "LES-DT v2 inflow for the ASCE 49-21 target exposures",
+      "cluster": "nibi"
+    },
+    "loads": {
+      "name": "Ringo",
+      "role": "LES-DT v2 structural cases and Cp datasets for the cVAE",
+      "run_slots": [
+        "/scratch/potsis/LES-DT1",
+        "/scratch/potsis/LES-DT2"
+      ],
+      "cluster": "nibi"
+    },
+    "benchmarks": {
+      "name": "Paul",
+      "role": "LES-DT benchmark and case-study library for the book",
+      "cluster": "nibi"
+    },
+    "rom": {
+      "name": "George",
+      "role": "Reduced-order models and equation discovery (PySR, ICWE17 abstract)",
+      "cluster": "nibi"
+    },
+    "cfi": {
+      "name": "Bonam",
+      "role": "CFI Innovation Fund 2027 proposal (project 48097, ABL wind tunnel and 3D wind twin)",
+      "cluster": "nibi"
+    }
+  },
+  "quality_models": {
+    "low": {
+      "model": "claude-haiku-5-5",
+      "label": "Low: Haiku 5.5"
+    },
+    "high": {
+      "model": "claude-opus-5-5",
+      "label": "High: Opus 5.5"
+    },
+    "very_high": {
+      "model": "claude-fable-5-2",
+      "label": "Very high: Fable 5.2",
+      "fallback": {
+        "model": "claude-opus-5-5",
+        "effort": "max"
+      }
+    }
+  },
+  "default_quality": "high",
+  "monitor_model": "claude-haiku-5-5",
+  "sacct_seconds": 120,
+  "assistant_poll_seconds": 15,
+  "assistant_max_turns": 80,
+  "codex_bin": "~/.local/bin/codex",
+  "openai_quality_models": {
+    "low": {
+      "model": "gpt-6-luna",
+      "label": "Low: GPT-6 Luna"
+    },
+    "high": {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "label": "High: GPT-6.3 Astra"
+    },
+    "very_high": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "label": "Very high: GPT-6.3 Astra, high effort",
+      "fallback": {
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
+      }
+    }
+  },
+  "openai_plan_refresh_seconds": 600,
+  "clusters": {
+    "narval": {
+      "slurm_account": "def-statho",
+      "core_cap": 192,
+      "node_cores": 64,
+      "node_mem": "249 GB",
+      "real_paths": [
+        "/lustre06/project/6076309/potsis",
+        "/lustre07/scratch/potsis"
+      ]
+    },
+    "rorqual": {
+      "slurm_account": "def-statho",
+      "core_cap": 192,
+      "node_cores": 192,
+      "node_mem": "750 GB",
+      "real_paths": [
+        "/lustre09/project/6076309/potsis",
+        "/lustre10/scratch/potsis"
+      ]
+    },
+    "nibi": {
+      "slurm_account": "def-statho",
+      "core_cap": 192,
+      "node_cores": 192,
+      "node_mem": "750 GB",
+      "real_paths": []
+    }
+  },
+  "home_cluster": "nibi",
+  "work_backup": {
+    "remote": "git@github-potsislab-work:tpotsis/potsis-lab-work.git",
+    "minutes": 60,
+    "max_file_mb": 50,
+    "students": {
+      "benchmarks": [
+        "/project/6076309/potsis/BOOK",
+        "/project/6076309/potsis/Serious/LES-DTv2"
+      ],
+      "cfi": [
+        "/project/6076309/potsis/CFI/Proposal"
+      ]
+    }
+  }
+}

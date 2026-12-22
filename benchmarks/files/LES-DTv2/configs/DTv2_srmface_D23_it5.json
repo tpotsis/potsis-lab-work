@@ -1,0 +1,21 @@
+{
+ "name": "DTv2_srmface_D23_it5",
+ "generator": "dfsr",
+ "layout": "plane",
+ "target_series": "/home/potsis/links/scratch/TS/zenodo_montreal_les_wt/IncidentFlow/Model_A_emptyWT_900mm_from_centre_txt",
+ "mesh_case": "/home/potsis/links/projects/def-statho/potsis/MeshBirthNewEmpty_Uniform/D23mm",
+ "case": "/home/potsis/links/scratch/LES-DT2",
+ "patch": "inlet",
+ "f_in": 5000,
+ "t_end": 12.0,
+ "K": 5,
+ "step2": "max",
+ "U_coh_z": 0.2,
+ "C": [[3, 10, 10], [3, 5, 5.5], [3, 5.5, 5]],
+ "seed": 42,
+ "y_lines": [-1.9, 1.9],
+ "modification": {
+  "mode": "inflow_target",
+  "path": "/home/potsis/links/projects/def-statho/potsis/Serious/LES-DTv2/configs/step3_DTv2_hyb_zm_D23.csv"
+ }
+}

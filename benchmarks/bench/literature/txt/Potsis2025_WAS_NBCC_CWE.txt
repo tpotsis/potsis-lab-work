@@ -1,0 +1,1404 @@
+Wind and Structures, Vol. 41, No. 4 (2025) 305-319
+https://doi.org/10.12989/was.2025.41.4.305
+
+305
+
+Design wind loads on buildings in Canada:
+Emphasis on computational wind engineering progress
+Theodore Potsis and Ted Stathopoulos
+Building, Civil and Environmental Engineering, Centre of Zero Building Energy Studies, Concordia University,
+Montreal, QC, H3J 2W1, Canada
+
+(Received November 25, 2024, Revised February 6, 2025, Accepted August 5, 2025)
+
+The paper provides the trajectory of research and practical applications established in structural wind engineering
+during the last decades in Canada, for low- mid- rise buildings. Various perspectives are discussed such as code provisions, wind
+tunnel experiments, full-scale measurements, while emphasis is given to Computational Wind Engineering (CWE). Latest
+versions of the National Building Code of Canada (NBCC) are considered, and some important new additions are discussed.
+Wind tunnel experimental results are presented from various studies to indicate the level of agreement among various facilities.
+The complexity of the interaction between wind flow and structures in the atmospheric boundary layer is significant, considering
+the differences found among similar experimental campaigns. Full-scale measurements are also compared with wind tunnel
+results and code provisions. Thresholds of accuracy based on various building configurations for area averaged and local loads
+are drawn that are useful for validation of computational approaches. CWE has rapidly evolved during the last decades and some
+representative studies from the literature and their methodologies are discussed. National and international codes/standards
+committees have initiated efforts to establish guidelines for practical use of CWE for estimation of wind-induced loads, on their
+upcoming versions. The endeavors from Eurocode and the Architectural Institute of Japan are analyzed. A novel state-of-the-art
+application is presented that has recently been developed by the authors, with good prospects to combine accuracy and
+efficiency for CWE. Results are within the threshold of accuracy established by comparisons between various wind tunnels, fullscale data and code provisions.
+Abstract.
+
+Keywords:
+
+ABL; CFD; dynamic terrain; NBCC; wind induced loads; wind tunnel
+
+1. Introduction
+Wind loading is an essential part of safe and economical
+structural design all around the world. Acting as a force to
+the main structural system of buildings, wind can play a
+leading role in the final design decisions. This postulated
+the need to predict the wind flow and its interaction with
+structures, as accurately as possible, as not over (or under)
+design cladding or primarily structural elements. This paper
+reviews this aspect from various perspectives: wind loading
+code provisions, wind tunnel experiments, full-scale
+measurements and computational wind engineering (CWE)
+based on practice in Canada.
+Structural code provisions in Canada contain valuable
+information regarding the design process against horizontal
+wind loads. NBCC (2020) is an open guidebook for
+practitioners and in part 4.1.7 an extensive discussion on
+how to estimate the wind loads for structural design is
+defined. Wind tunnel (WT) experiments are the backbone of
+wind code provisions in Canada for the evaluation of wind
+loads on buildings. They are used in practice and scientific
+research in wind engineering, and they are conducted based
+on provisions published by the American Society of Civil
+
+Corresponding author, Ph.D.
+E-mail: theodore.potsis@concordia.ca
+Copyright © 2025 Techno-Press, Ltd.
+http://www.techno-press.com/journals/was&subpage=5
+
+Engineers (ASCE 49-21). The sensitive nature of the
+physical flow that is modeled in wind tunnels leads to
+differences between results from different facilities, even
+when they are conducted based on the same provisions. For
+example, in Asmerom et al. (2014) comparisons between
+NIST (2003) and TPU (2013) databases is found for roof
+loads on low-rise buildings. The study concluded that 71%
+of the pressure taps are within a 15% difference regarding
+the peaks, and 95% of them are within a 25% difference.
+More recently, a similar comparison was made in Shelley et
+al. (2023), where the author found local peak load
+discrepancies up to 40% between the experiments of TPU
+and results from the University of Western Ontario. Also, in
+Chavez et al. (2022), roof loads on low-rise buildings based
+on Concordia and Western wind tunnels are found. The
+scope of the paper was to estimate the accuracy of NBCC
+(2020) based on experimental findings and full-scale
+measurements. In the study, area-averaged loads have
+presented discrepancies even close to 50% at some cases.
+These results were further extended to gable and stepped
+roofs at Chavez et al. (2023) and Aldoum et al. (2023)
+accordingly. Comparisons among wind tunnel data for roof
+loads have been also reported in Potsis and Stathopoulos
+(2024), in various exposures, based on experiments from
+Concordia, TPU and NIST. While further research is needed
+in order to properly understand these issues, recently,
+national, and international wind codes attempt to
+incorporate a new tool in the toolbox of modern structural
+ISSN: 1226-6116 (Print), 1598-6225 (Online)
+
+306
+
+Theodore Potsis and Ted Stathopoulos
+
+engineers – CWE.
+Since the origin of CWE in 1992, research and
+applications have mainly focused on environmental issues,
+due to the simplicity of the modelling techniques that are
+involved and the target values which refer to statistical
+average properties. Actually, the field has progressed
+enough (Potsis et al. 2023), so CWE is in a mature state for
+structural applications that target peak values for design.
+Eurocode (EN) is the first code that intends to include an
+Annex for CWE in its latest version and guidelines on how
+this should be used for industrial purposes. The
+Architectural Institute of Japan (AIJ) has followed a similar
+path, with some fundamental differences that are outlined in
+AIJ (2019), that was recently revised. ASCE and the
+National Institute of Standards and Technologies (NIST)
+have also participated in this process, by providing some
+research need to further advance CWE (Scott et al. 2023).
+One of them regards a well-established and documented
+Validation and Verification (V&V) process for CWE.
+Recently, a novel methodology has been created and its
+reliability for modeling wind flow and wind induced loads
+has been demonstrated (Potsis and Stathopoulos, 2024 and
+Potsis et al. 2023). The so-called Dynamic Terrain method
+based on LES (LES-DT) utilizes wind tunnel velocity time
+series as the source of inflow data. By modifying the inflow
+spectrum of the wind flow, the mean values and the
+standard deviation (std), LES-DT has been successful in
+modeling Atmospheric Boundary Layer (ABL) flows and
+loads efficiently. This work expands its validation through
+additional studies, assessing its reliability against accuracy
+thresholds established based on comparisons of various
+experimental facilities, both for low- and high-rise
+buildings.
+This paper discusses the main perspectives of wind
+loading
+estimation,
+highlighting
+their
+close
+interconnections. Physical modeling of wind flow and loads
+via wind tunnels have been tuned and validated with fullscale measurements during the last decades of wind
+engineering. This has made them the most trusted tool of
+wind engineering, both for research and practical
+applications. On the other side, wind tunnel tests are
+inherently found in code provisions for various building
+geometries. They are also used for the purposes of creating
+methods via CWE, capable to replicate the same results
+accurately. For example, by estimating thresholds of
+accuracy for various wind loading scenarios from wind
+tunnel results, to support a documented validation of CWE,
+as to further extend code provisions with modern structural
+tools for wind load estimation.
+In the next section the code provisions in Canada for the
+determination of wind loads is discussed. In Section 3, wind
+tunnel experiments are discussed with focus on
+discrepancies between results from various facilities
+regarding area-averaged and local loads on low-rise and
+high-rise buildings. Next, in Section 4, CWE is discussed
+based on the current state, documentation and provisions by
+international committees and reliability of the novel LESDT methodology recently established by the authors.
+Furthermore, in section 5 some future aspects and discussed
+am d the paper concludes in section 6.
+
+2. Wind loading code provisions
+Part 4.1.7 is the Section that refers to wind load in
+NBCC (2020). There are three procedures allowed for wind
+loading estimation: static, dynamic and wind tunnel.
+Depending on how dynamically sensitive the considered
+structure is, the static and the dynamic procedures can be
+used. Eq. (1) is widely used to estimate the external wind
+load, where IW is the importance factor, q the dynamic wind
+velocity pressure, Ce the exposure coefficient, Ct the
+topographic coefficient, Cg the gust coefficient and Cp the
+pressure coefficient.
+𝑝 = 𝐼𝑤 𝑞𝐶𝑒 𝐶𝑡 𝐶𝑔 𝐶𝑝
+
+(1)
+
+It is important to mention that during the last few
+decades, NBCC Part 4.1.7 has included additional sections
+to address various building configurations such as: hipped,
+stepped, folded and sawtooth roofs, wind loads on attached
+canopies, full and partial loading conditions, and roof
+mounted solar panels for buildings with any height. Some
+recommendation for future modification of the loading
+zones on roofs have been recently reported in Chavez et al.
+(2023) and Aldoum et al. (2023). International code
+provisions follow different approaches than the NBCC to
+estimate wind induced loads. Inter-code comparisons for
+low- medium- buildings can be found in Holmes et al.,
+(2009).
+An aspect that is still missing from the latest version of
+NBCC is gust pressure coefficients on irregular buildings
+(e.g., U- or L-shaped). State-of-the-art lacks experimental
+results that regard the most representative irregular
+configurations in order to address this issue and propose
+further modification in NBCC. Potential strategies on how
+to introduce provisions for these types of structures can be
+found in Aldoum and Stathopoulos, (2024).
+Regarding buildings that are dynamically sensitive, the
+wind tunnel procedure shall be followed. Certified
+experimental facilities are used that follow ASCE 49-21
+(2022) provisions to conduct wind tunnel experiments and
+finally provide the designers with peak external pressures.
+Standardized reports are formed that include all the
+necessary information to conduct properly structural
+dynamic analysis to design economic and safe structural
+systems. Wind tunnel testing is further discussed in Section
+3.
+3. Wind tunnel experimentation
+Wind tunnel experimentation consists of the most
+trusted tool for wind load estimation on various scenarios. It
+is the basis of the CpCg figures found in NBCC (2020) and
+it is used as procedure widely by the construction and
+structural engineering industry of Canada. Although there is
+high confidence in the results that are extracted from wind
+tunnels regarding peak pressures, due to the nature of the
+wind flow, there are also discrepancies of data from various
+wind tunnel facilities. This highlights the physical
+complexity of the wind flow, especially near the ground,
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+
+307
+
+Fig. 1 Pressure tap configuration in (a) Concordia and (b) Western models and comparison of peak area averaged pressures
+at (c) corner, (d) edge and (e) interior of the roof (after Chavez et al. 2022, slightly modified).
+Table 1 Peak normalized forces on three building walls based on TPU and Concordia
+TPU
+
+Concordia
+
+Difference (%)
+
+Wind
+Direction
+
+W1
+
+W2
+
+W3
+
+W1
+
+W2
+
+W3
+
+W1
+
+W2
+
+W3
+
+0°
+
+1.11
+
+-1.01
+
+-1.78
+
+0.96
+
+-0.90
+
+-1.36
+
+13%
+
+11%
+
+23%
+
+5°
+
+1.23
+
+-1.16
+
+-1.97
+
+1.10
+
+-1.05
+
+-1.50
+
+10%
+
+9%
+
+24%
+
+10°
+
+1.15
+
+-0.99
+
+-1.84
+
+1.02
+
+-1.02
+
+-1.61
+
+12%
+
+3%
+
+13%
+
+15°
+
+1.14
+
+-1.13
+
+-1.61
+
+0.98
+
+-1.05
+
+-1.40
+
+14%
+
+7%
+
+13%
+
+20°
+
+1.14
+
+-0.95
+
+-1.31
+
+1.01
+
+-0.93
+
+-1.28
+
+11%
+
+1%
+
+2%
+
+30°
+
+1.06
+
+-1.00
+
+-0.78
+
+0.95
+
+-0.92
+
+-0.78
+
+10%
+
+8%
+
+1%
+
+35°
+
+0.91
+
+-1.12
+
+-0.50
+
+0.93
+
+-1.00
+
+-0.58
+
+3%
+
+11%
+
+15%
+
+40°
+
+0.84
+
+-1.20
+
+0.62
+
+0.82
+
+-0.94
+
+0.35
+
+2%
+
+21%
+
+43%
+
+45°
+
+0.82
+
+-1.18
+
+0.73
+
+0.77
+
+-1.25
+
+0.47
+
+5%
+
+6%
+
+35%
+
+where turbulence intensity is higher.
+In this Section various discrepancies are explored based
+on area-averaged and local loads from experimental results
+from the databased on TPU and NIST, and Concordia wind
+tunnel. Comparisons with full-scale data and NBCC (2020)
+are also included. Two low-rise and one high rise building
+are compared and the threshold of accuracy of wind tunnel
+results is displayed for each classification of load.
+3.1 Area-averaged wind loads discrepancies
+A recent study was carried out to establish the level of
+
+reliability of NBCC (2020) code provisions for low-rise
+buildings (Chavez et al. 2022). In this study, a low-rise
+building with full-scale dimensions of 73 m × 73 m × 7 m
+was selected and field measurements were recorded. Two
+WT experimental studies were carried out, one in Western
+and one in Concordia University and results are shown in
+Fig. 1. Area-averaged wind load on three zones of the roof,
+as defined in NBCC (2020) (corner, edge, and interior) were
+calculated and presented in Figs. 1(c), 1(d) and 1(e)
+respectively. Field data are also displayed for this
+comparison. The pressure tap configuration of the model in
+Concordia and Western wind tunnels are presented in Fig.
+
+308
+
+Theodore Potsis and Ted Stathopoulos
+
+Fig. 2 Normalized spectrum of the wind force on three walls of the high rise building with full-scale dimensions 40 m × 40
+m × 80 m from TPU and Concordia Wind Tunnel
+1(a) and Fig. 1(b) respectively. Clearly, there are significant
+deviations between the two experimental campaigns, for all
+three zones. Field data seem to be within this discrepancy,
+by underestimating the experimental values of Concordia
+University and overestimating the experimental values from
+Western University. It is important to mention that these
+values are calculated as the envelope peaks, based on wind
+flow directions from 0° to 360°.
+According to the data of Figs. 1(c), 1(d), 1(e), the fullscale measurements provided higher peak loads than the
+provisions of NBCC (2020) in all areas of the roof. These
+discrepancies range from 5% to 40%, as also reported by
+further comparisons in Chavez et al. (2023) on gabled
+building roofs. Regarding the comparison of field data with
+wind tunnel results, the differences range from 10% to 40%,
+as similarly demonstrated in Aldoum et al. (2023) on
+stepped building roofs.
+Higher buildings might face similar discrepancies for
+area-averaged loads. In the present study, a building with
+full-scale dimensions of 40 m × 40 m × 80 m is selected.
+Experimental results can be found in the database of TPU
+for open and suburban exposures, while open exposure
+
+experimenters were conducted in Concordia WT. To display
+the discrepancies for this case the building is divided in
+three walls, and the area-averaged loads were calculated.
+Table 1 presents the peak normalized forces on three
+walls (simultaneous area-averaged), based on the
+experimental results of TPU (2013) and Concordia. They
+are calculated based on Extreme Value Analysis (Gumbel)
+with percentage of non-exceedance of 78%. W1 is the wind
+ward wall for the perpendicular wind direction, W2 is the
+lee ward and W3 is the side. A simplified sketch of W1, W2
+and W3 can also be found in Table 1. The results range
+from wind directions of 0 to 45, since the building is
+symmetrical. The fourth side of the building will provide
+similar results as W3, due to the symmetry, thus it was
+omitted from the results. Roof loads on the building were
+not established in either experimental campaign.
+As demonstrated by Table 1, the highest differences of
+the peak normalized forces can be found in the side wall
+(W3) for the oblique wind direction of 40°. Peak forces at
+W1 are in good agreement for most of the wind directions,
+while W2 seems to disagree more for the wind direction of
+40°. All in all, the normalized force absolute differences
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+
+309
+
+Fig. 3 Peak pressure coefficient (a) on the edge of the roof between TPU and Western WT for 45° wind direction (from
+Shelley et al. (2023), slightly modified) and on the entire roof between Concordia and NIST for (b) perpendicular and (c)
+45° wind direction
+range from 1% to 15%, in most cases. It is also important to
+mention the mean and std results show similar trends, with
+the mean values having a smaller differences.
+As to further elaborate on these differences it is
+important to evaluate the time series of the forces for each
+wall in the frequency domain via the spectral density
+function. In order to achieve this, the proposed Fast Fourier
+method in Welch (1967) was used, and the spectral density
+function was normalized with the variance of the wind
+force. Results are presented in Fig. 2, where the x-axis
+presents the normalized frequency, based on the mean
+values of the forces in each wall.
+According to Fig. 2, for W1 the two normalized spectra
+agree well for both wind directions, which also falls in line
+with the relatively small differences of the total peak wind
+induced forces, presented in Table 1 (13% and 5% for
+perpendicular and oblique wind direction). The sudden
+spikes of the spectra can be attributed to acoustic pressure
+due to the setup of the experimental instrumentation from
+both facilities (e.g., fan blades). The lack of low-pass
+filtering can further explain the increased number of spikes
+from TPU data. Regarding W2, the differences between the
+spectra increase, while the range of the values still have a
+similar variation than in W1. Finally, in W3 the spectra for
+the perpendicular wind direction agree very well, especially
+as to estimate the peak value close to a normalized
+frequency of 1. The spectra between TPU and Concordia
+for the oblique wind direction disagree more, which fall in
+
+line with the increased differences in the total force in Table
+1 (35%).
+Clearly, the discrepancies of simultaneous area-averaged
+wind loads between the two experimental facilities are both
+in terms of spectral content of total forces and their
+corresponding peak values. Similar comparisons for the
+local wind loads could potentially provide deeper insight in
+the physical mechanisms that trigger these deviations and
+are presented in the next Section.
+3.2 Local wind loads discrepancies
+Local peak pressures are also of high significance for
+design of cladding elements and in this subsection loads
+from various facilities are compared. Also, understanding in
+more detail the differences between experimental results
+can help identify the discrepancies in area-averaged loads,
+since they are calculated by them indirectly. In Fig. 3(a)
+peak pressures are displayed along the lines in the edge
+zone of the building with full-scale dimensions of 16 m ×
+24 m × 4 m, from TPU (2013) and Western, as presented in
+Shelley et al. (2023). The data from Western are available
+for public access within the NIST (2003) database. As can
+be seen, significant differences are noticed at this location.
+The study mentions that these differences cannot be
+explained by the measurement uncertainty but may be
+related to the inflow conditions of mean speed and
+turbulence intensity profiles and Jensen number effects.
+
+310
+
+Theodore Potsis and Ted Stathopoulos
+
+Fig. 4 Correlation of mean (a, d), std (b, e) and peak (c, f) of 72 pressure taps in three walls (W1, W2, W3) between
+Concordia and TPU for perpendicular (a, b, c) and oblique wind (d, e, f)
+Furthermore, Reynolds’ number effects could be a
+potential source of uncertainty and be responsible for these
+differences, as also highlighted in Tieleman, (1996) and
+Ham and Bienkiewicz (1998).
+Similar results are presented in Fig. 3(b) and Fig. 3(c)
+for perpendicular and 45° wind direction for a low-rise
+building of 16 m × 24 m × 8 m. The figure correlates the
+peak values in 192 locations on the roof (also included in
+the figure). The light grey area represents difference of 40%
+and the darker grey difference of 20%. Data seem to
+generally agree more for the perpendicular wind direction,
+with the majority found inside the 20% threshold, but still
+significant differences can be found. The Percentage of
+Root Mean Square Error (PRMSE) is also displayed for
+these data, that is slightly increased for the oblique wind.
+Moving into the high rise building also discussed in
+Section 3.1, Fig. 4 displays the correlation of mean (Fig.
+4(a), 4(d)), std (Figs. 4(b), 4(e)) and peak (Figs. 4(c), 4(f))
+pressures on 72 pressure taps among Concordia and TPU.
+They are distributed uniformly in W1 (red data), W2 (blue
+data) and W3 (green data) for perpendicular (Figs. 4(a),
+4(b), 4(c)) and oblique wind (Figs. 4(d), 4(e), 4(f)). As can
+be seen, the majority of the data are found within the 20%
+differences for all cases. The mean data have better linear
+regression metrics, with PRMSE values of 3.1 % and 6.45%
+for perpendicular and oblique wind. The corresponding
+values for the std pressures are much larger, but still less
+than 10%. Peak pressures, which are more relevant for
+structural design are close to 5% and 11% for perpendicular
+and oblique wind.
+Comparing a large number of pressure taps (e.g., Fig. 4)
+on the building envelope seems to provide more reasonable
+variations between experimental results, than focusing on
+
+local pressure on specific lines of action (e.g., Fig. 3(a)).
+This might be due to the fact that by increasing the number
+of locations the experimental inaccuracies are minimized
+and the deviations that are calculated are related more to the
+physical aspects of wind flow interaction with the
+structures. For example, the small variations of the incident
+flow in the turntable of the Concordia, NIST and TPU wind
+tunnels and the difference in the instrumental experiments
+set up are the most probable source of error between these
+results, as also discussed in Shelley et al. (2023). Although
+both profiles represent an open exposure, the turbulence
+length scales of the incoming wind might be different due to
+scaling effects. Unfortunately, data from NIST and TPU are
+not available regarding these quantities, in order to better
+understand and estimate these differences, which creates
+another drawback into establishing more profound
+conclusions. Possible improvements of the experimental
+information to facilitate this process has been discussed in
+Scott et al. (2023).
+3.3 Threshold of accuracy
+By comparing all the above results from various wind
+tunnel experimental facilities, becomes clear that wind
+tunnel procedures, although they consist of the most reliable
+tool for wind loading estimation, they also have some
+drawbacks. Due to physical complexity of fluid dynamics,
+wind is characterized by high turbulence and even the
+inherent small differences in the incoming flow can create
+large deviations on peak local pressures. This proves that
+even by following the provisions of ASCE 49-21 (2022)
+wind tunnel results may lead to significant deviations from
+one facility to the other. Furthermore, comparisons of full-
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+
+311
+
+Fig. 5 Correlation between LES and experiments for the rms pressure coefficients on (a) low-rise buildings, (b) high-rise
+buildings (results taken from, (c) oblique wind directions (from Potsis et al., 2023 slightly modified)
+scale data with Code provisions and experimental results
+give large discrepancies as well.
+The threshold of accuracy of area-averaged loads
+estimated is from 8% to 15% for the high-rise building case,
+and from 25% to 45% for the low-rise building case. Local
+dispensaries of wind induced loads have differences in the
+range of 10% to 45%, but they can be used to estimate
+linear regression validation metrics such PRMSE. These
+data provide more reasonable patterns, with accuracy in the
+range of 10% for both the low- and high- rise building
+cases. This insinuates that the threshold of accuracy can be
+better indicated with linear regression metrics than absolute
+differences. Also, it is observed that the threshold of
+accuracy is a function of specific areas of the building
+surface for both area-averaged and local loads in both lowrise and high-rise buildings. Finally, full-scale
+measurements have discrepancies with code provisions and
+wind tunnel results in the range of 10% to 40% for low rise
+building roof loads. The quantification of these comparisons
+is important for the further development of CWE that is
+discussed in the next Section.
+4. Computational Wind Engineering (CWE)
+CWE has developed rapidly during the last three
+decades. Although, the most usage that it has seen from
+
+civil engineering regards environmental applications due to
+the simplicity that they are accompanied by. For these types
+of application, mean properties of the flow may be
+adequate. This leads to relatively coarse domains, where
+practice guidelines have proven to be successful and are
+used worldwide Potsis et al. (2023). Non-scale-resolving
+techniques can be used such as Reynolds Averaged NavierStokes (RANS).
+This is not the case for structural applications. The
+interaction of wind flow and structural systems in the ABL
+regards high-Reynolds number flows, that are characterized
+by generation of random vortices and high turbulence.
+Especially for low-rise buildings this interaction is even
+more complicated due to the further increase of turbulence
+near the ground. Therefore, estimating the peak (gust) flow
+properties and design wind-induced pressures for low- and
+high- ri se buil dings nece ssitate s sca le -resolvi ng
+computational methodologies such as Large Eddy
+Simulation (LES) or Direct Numerical Simulations (DNS).
+4.1 Current state and issues
+The first well-documented endeavor of CWE was done
+by Prof. Murakami and colleagues in the first CWE
+conference in Tokyo in 1992 Akabayashi et al. (1993).
+Quickly, this new area of research blossomed, and focus
+was given to create guidelines on how to utilize CFD for
+
+312
+
+Theodore Potsis and Ted Stathopoulos
+
+Fig. 6 Workflow chart of CWE provision (from Bruno et al. 2023)
+structural applications. More than three decades after, these
+guidelines are still missing, but significant steps have been
+taken towards this goal.
+The first obstacle to creating scale-resolving techniques
+tailored to ABL wind flow, is to model the incident flow
+(the flow that interacts with building in the computational
+domain), for the interaction of wind flow and structure to be
+meaningful and representative of the natural wind and WT
+experiments (Stathopoulos 1997). Rapidly, the research
+field started to generate procedures to define the inlet
+conditions in such a way that the incident flow and the
+propagation of the turbulence in the computational domain
+were appropriate. Various assumptions and techniques have
+been developed for these purposes during the last years, and
+a collection of some representative studies are presented in
+Fig. 5.
+Focusing on the evolution of CWE in low-rise buildings
+– see Fig. 5(a), Nozawa et al. (2002) was the first study to
+model the rms and peak pressure coefficients in a building
+with aspect ratio B:D:H = 1:1:0.5. Similar results can be
+found for a cubic building from (Richards et al. 2015,
+Guichard 2019, Ong et al. 2020) and for a building with
+aspect ratio 1:1.5:0.5 in Ricci et al. (2017). Each work
+referred in Fig. 5 used a different technique to model the
+wind induced pressures and different validation metrics to
+present the accuracy of the modeling. This consist of a big
+drawback in the CWE at the moment, since there is no clear
+way to estimate the abilities of each methodology.
+Regarding high-rise buildings the CAARC has caught
+the attention of the research field for the last decades.
+Although some improvements have been made the
+uncertainty of the results based on various synthetic inlet
+techniques can be found in Daniels et al. (2013), Yan et al.
+(2015) and Elshaer et al. (2016). In Fig. 5(b) results from
+three different inlet turbulence generation technique are
+presented for buildings with full-scale dimensions of 115 m
+× 115 m × 1050 m (Feng et al. 2019) and 30 m × 30 m ×
+
+150 m (Wang and Chen 2020, Buffa et al. 2021). Despite
+their differences in modeling the turbulence inflow, the
+techniques seem to be able to capture the rms pressures on
+the building surface.
+In Fig. 5(c), results are presented from various studies
+for oblique wind direction both for low- and high-rise
+buildings (Ricci et al. 2017, 2018, Cao et al. 2019, Papp et
+al. 2021). The difficulty in capturing the rms pressures for
+the oblique wind directions are evident, while finer
+computational domains are needed to extract accurate
+results in all studies. In addition, higher numerical
+discrepancies might be expected near the ground. The
+differences in each of the aforementioned studies in this
+subsection are detailed in Potsis et al. (2023).
+Presently, the important issues of CWE for structural
+applications refer to establishing guidelines that are based
+on simple procedures that regard efficient computational
+domains. To expand on that, in the authors opinion,
+synthetic turbulence generation techniques have proven to
+be complicated (e.g., case specific applications that can be
+utilized only from few specialist) and non-practical for
+engineering projects (e.g. expensive computational
+domains). Simulating the entire wind tunnel, although it has
+given the most confidence in terms of results, is not
+practical either – especially considering the need for
+simulating many wind directions. Also, the mesh size is the
+most influential parameter for LES studies, since it dictates
+the range of vortices that will be directly resolved by the
+filtered system of equations. The subgrid range is modeled,
+thus a drop of the energy spectrum in this frequency range
+has been accepted by the CWE community, which means in
+physical terms that the peak values will be represented if the
+filter limit is below a normalized frequency of 2 (Morrison
+and Kopp 2018). On the other hand, if the filter is at this
+frequency range, the mesh size needs to be tremendously
+small, thus not applicable for practical applications. Beside
+these issues, Code committees worldwide have taken action
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+
+313
+
+Fig. 7 Workflow chart of Dynamic Terrain method (LES-DT)
+on presenting some initial guidelines on how to use various
+method for CWE in structural applications.
+A rigorous validation and verification framework is
+necessary in order to move forward to an era where the
+usage of CWE for structural applications can be allowed by
+code provisions. Furthermore, uncertainty quantification of
+numerical and experimental results needs to be standardized
+in order to define the proper criteria for validation of LES
+techniques, as discussed in Section 3. Recent, efforts from
+Kareem (2020), Scott et al. (2023), Geleta and Bitsuamlak
+(2022), Melaku and Bitsuamlak (2024), highlight the most
+important points of these issues.
+4.2 CWE in Eurocode and Architectural Institute of
+Japan
+Eurocode is the first constructed endeavor by a code
+committee to present guidelines for CWE (Bruno et al.
+2023). Although the final version of Annex K is not
+published yet, the aforementioned paper summarizes the
+main provisions that it will include. The process is
+presented in Fig. 6 and starts with defining the type of wind
+conditions based on meteorological data and the type of
+structure (building or bridge). Then the class of the problem
+should be defined (e.g., final design or preliminary, local
+loads or total forces, flutter of bridge decks etc.). Once the
+first step is done, the proper computational models should
+be created (e.g., turbulence model, mesh, computational
+domain, solution schemes, discretization schemes) based on
+the provisions and be validated by an expert. Next, the
+analysis needs to be conducted (High Performance
+Computing might be needed) and, finally, the results should
+be verified and critically interpreted. Regarding the
+verification process, the authors still do not provide enough
+details about how it should be done, but a report from a
+
+CFD specialist should be conducted that will be reviewed
+by an appointed committee.
+One more important aspect is the reliability of CFD
+results depending on scale-resolving and non-scale
+resolving analysis. The authors further divided these
+categories based on preliminary or detailed design stages
+and for Service State Limit and Ultimate Limit States. The
+main conclusion from their provision is that no scaleresolving techniques can be medium reliable only for
+preliminary stage for SLS, while scale-resolving techniques
+can be highly reliable for Preliminary Stage and Medium
+reliable for detailed ULS. As an initial step, the Eurocode
+has provided some information of how to document the
+CFD results and prepare an appropriate report.
+AIJ (2019) is following a different route in documenting
+their guidelines for CWE in structural applications. Their
+provisions are based on modeling the entire wind tunnel and
+the target for their next provision is to include a two-step
+validation and verification process. One for an isolated
+building and one for a realistic urban environment. The
+results should be validated and verified based on available
+experimental data. An accuracy of 20% should be achieved
+both for mean and peak values for the set up to be
+considered acceptable. Then the same set up can be used for
+ULS detailed design.
+In USA a similar endeavor has been initiated by the
+National Institute of Standards and Technologies (NIST)
+and a report of advancements on computational wind
+engineering has been recently released (Scott et al. 2023). It
+is expected that in the near future similar provisions will be
+made in updated versions of ASCE 7.
+4.3 Dynamic Terrain method (LES-DT)
+Viewing the current state of CWE from a critical point
+
+314
+
+Theodore Potsis and Ted Stathopoulos
+
+Fig. 8 (a) mean and turbulence intensity profiles of the incident flow between NIST, TPU and LES-DT, (b) spectrum of
+longitudinal velocity at the incident flow at z = 8 m in full-scale from LES-DT, Concordia and theoretical von Karman
+of view, it becomes apparent that there is not a
+computational procedure available that combines simplicity
+and computational efficiency for practical applications (as
+discussed in Section 4.2). For this purpose, a novel
+procedure has been developed and recently applied for wind
+induced peak load estimation. The so-called Dynamic
+Terrain (DT) methodology is successful in improving the
+current state-of-the-art and its workflow is presented in Fig.
+7.
+The procedure is divided in four main steps. First, wind
+tunnel velocity time series are extracted from Concordia
+wind tunnel database and imposed in a quasi-steady manner
+at the inlet. Second, the inlet frequency of the inflow is
+adjusted to achieve accurate energy fluctuations in the high
+frequency range (after the LES cut-of frequency). This step
+consists of the biggest novelty of the methodology, since all
+previous method in the literature have not been able to
+achieve it.
+Third, the mean and turbulence intensity profile at the
+incident flow are adjusted, by scaling the inlet data linearly
+or non-linearly (depending on the target exposure). Finally,
+the inlet data from step 3 are imposed at the computational
+domain with the building and the pressure time series are
+extracted by a corresponding filtering technique, to account
+for the discontinuity of the inlet data, due to the quasisteady approach.
+This methodology has proven accurate in modelling
+peak wind pressures on low-rise building roofs for
+perpendicular and oblique wind direction (Potsis and
+Stathopoulos, 2024). In the present work, LES-DT is
+applied for wall and roof loads of a low-rise building (Case
+I) and on wall loads for a high-rise building (Case II). More
+details regarding the methodology can also be found in
+Potsis and Stathopoulos (2024) and Potsis et al. (2024).
+4.3.1 Reliability of wind induced loads with LES-DT:
+Case I
+In this subsection, the reliability of LES-DT is extended
+to wall and roof loads on a low-rise building with full-scale
+dimensions of B × D × H =16 m × 24 m × 8 m.
+Experimental results are available in TPU and NIST
+databases, and the validation of LES-DT for the roof loads
+has already been presented in Potsis and Stathopoulos
+
+(2024). Numerical conditions regarding the mesh
+configuration and computational domain can also be found
+in Potsis and Stathopoulos (2024).
+The first important validation metric is the incident flow,
+as to represent properly the wind tunnel conditions. This
+can be seen in Fig. 8a, where the TPU and NIST
+experimental results are presented with the Dynamic
+Terrain. After concluding the four steps discussed in 4.3, a
+suburban exposure is modeled at the incident flow that
+agrees with the experimental conditions. Furthermore, the
+spectral content of the longitudinal velocity at the incident
+flow is validated at Fig. 8(b), for full-scale height of 8 m
+(roof height), based on the theoretical von Karman (von
+Karman 1967) and experimental results from Concordia.
+Keeping in mind the need to establish the proper
+threshold of accuracy when conducting validation studies of
+LES and experiments in the ABL, some aspects are
+presented in Fig. 9 for the four sides of the building and the
+roof. First, in Fig. 9(a) the correlation of 192 pressure taps
+for peak wind induced local pressures between NIST and
+TPU are presented. The linear regression metrics can also
+be found in the subfigure, with R2 of 0.907 and PRMSE of
+7.9% for the perpendicular wind direction. Similar
+comparisons between LES-DT and TPU are found in Fig.
+9b where R2 is 0.92 and PRMSE is 6.25%. Thus, the
+threshold of accuracy regarding linear regression metrics is
+achieved. Another important metric is the Percentage of
+Accuracy and the tolerance of error which is displayed in
+Fig. 9c, as also discussed in Asmerom et al. (2014) and
+Potsis and Stathopoulos (2024). In Asmerom et al. (2014)
+the authors compared 37 pressure taps on the roof of a lowrise building, from data from TPU and NIST and concluded
+that for a tolerance of 15% the PoA was 71% and for a
+tolerance of 25% the PoA was 95%. The corresponding
+values when comparing 192 pressure taps for the
+perpendicular wind direction are 40% and 70% respectively
+for tolerance of 15% and 25%. This decrease can be
+attributed to the fact that more pressure taps are compared
+that are situated at the entire roof. The results of Fig. 9(c)
+prove that this threshold of accuracy of LES-DT is also
+achieved.
+Turning the attention to the oblique wind direction
+similar results are presented in Figs. 9(d), 9(e) and 9(f). The
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+
+315
+
+Fig. 9 Comparison of peak pressures on 192 pressure taps on the entire envelope of a low-rise building. Correlation of NIST
+and TPU for (a) perpendicular and (d) oblique wind, LES-DT and TPU for (b) perpendicular and (e) oblique wind,
+Percentage of Accuracy and tolerance for (c) perpendicular and (f) oblique wind
+linear regression validation metrics are clearly decreased
+between the two experiments of NIST and TPU, but also
+between LES-DT and TPU. For example, the R2 values
+decrease from 0.907 to 0.73 between NIST and TPU and
+the PRMSE increased from 7.9% to 9.16%. Also, the PoA
+metric decreases more significantly for tolerance larger than
+30% and stays relatively similar for tolerances less than
+30%. The threshold of accuracy based on NIST and TPU is
+achieved both for R2 and PRMSE and for the PoA via the
+LES-DT method for the oblique wind as well.
+4.3.2 Reliability of wind induced loads with LES-DT:
+Case II
+In this subsection the reliability of LES-DT for wind
+induced loads on an isolated high-rise building is discussed.
+It refers to the same building presented in Section 3, but for
+a suburban exposure, based on the experimental results of
+TPU. The incident flow was validated based on the process
+presented in Section 4.3. The mesh configuration is similar
+to the low-rise building case, with total amount of 2.5
+million elements. More information regarding numerical
+conditions and flow visualization around the isolated highrise building in LES-DT can be found in Potsis et al.
+(2024), where focus is given in validating mean and
+turbulence properties of the flow field around the building.
+In the present study, focus is given to the wind induced
+loads and Fig. 10 presents the comparisons of mean (a), std
+(b) and peak (c) pressures coefficient on the entire building
+envelope in 200 pressure taps for perpendicular wind
+direction. The linear regression metric PRMSE is found in
+
+the subfigures. Similar to Section 3, W1 represent the
+windward face (red markers), W2 the leeward (blue
+markers) and W3 the sides (green markers). The linear
+regression metrics are within the threshold of accuracy
+presented in Section 3, with values 2.83% (compared to
+3.1%) for the mean and 8.39% (compared to 10.28%) for
+the std, as displayed in Figs. 4(a), 4(b). Regarding the peak,
+the LES-DT provides a metric of 6.18% which is higher
+than the threshold of 4.52 % (Fig. 4(c)). This small
+inaccuracy could be accounted for two reasons. First, due to
+the fact that the threshold of Fig. 4 is calculated based on 72
+taps among TPU and Concordia while Fig. 10 is based on
+200 taps, thus the linear regression metric is expected to be
+slightly increased for more taps. Second, due small
+differences in the incident profiles of the wind flow field, as
+also described in Section 3. All in all, the difference of 2%
+between the LES-DT correlation with TPU and the TPU
+correlation with Concordia, can be considered acceptable.
+To further validate that the numerical local pressures
+from the LES-DT method are reliable, Probability Density
+Function (PDF) data are presented in Fig. 11 for the four
+sides of the building at z/H = 0.75. The PDF is presented in
+the logarithmic scale and at the x-axis the pressure
+coefficients are normalized by removing the mean value
+and dividing with the std. In this way the comparisons can
+be more meaningful. Tap 45 is located at the windward side,
+at the corner of the building and the LES-DT results
+reproduce the experimental data with good accuracy. Tap 49
+and 57 are located at the sides of the building and in both
+cases LES-DT is able to capture the PDF distribution,
+
+316
+
+Theodore Potsis and Ted Stathopoulos
+
+Fig. 10 Correlation of (a) mean, (b) std, (c) peak pressure coefficients of LES-DT and TPU in 200 taps on the high-rise
+building envelope
+
+Fig. 11 Probability Density Function at four pressure taps located on each of the four sides at z/H = 0.75
+especially at the edges where the peak values are
+distributed. Tap 51 is located at the leeward side of the
+building and the comparison is satisfactory for the biggest
+part of the range at the x-axis. LES-DT seems to
+overpredict the skewness of the values to the positive side
+compared to TPU, but besides that, the values are in general
+agreement as indicated by the blue dots at Fig. 11(c). This is
+mainly due to the fact that the negative side of the PDF is
+accurately depicted.
+The non-Gaussian nature of the data presented in Fig. 11
+has been previously discussed in Suresh and Stathopoulos
+
+(2000) and Ciarlatani et al. (2023). LES-DT is able to
+provide results that capture this complicated behavior with
+good accuracy. Similar comparisons in various pressure
+taps, located in different heights, provide the same level of
+accuracy with TPU. This is an encouraging outcome
+regarding the reliability of LES-DT for practical
+applications in high-rise buildings. Area-averaged loads on
+the three walls are expected to behave with the same
+accuracy, since they are calculated indirectly from the local
+loads, as discussed in Section 3.
+Computational time of the LES-DT vary depending on
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+
+the HPC resources available. For example, the proper
+modification of the incident spectrum, mean and turbulence
+intensity profiles (Steps 2 and 3) are conducted in an empty
+computational domain with a range of 1.2 million elements.
+From the authors’ experience, these analyses would need
+less than 4 - 6 hours to conclude by optimizing the total
+number of processors. After iterating with the empty
+computational domain until the target metrics are achieved
+at the incident flow, the building (or buildings) are placed in
+the computational domain and an inflation of the mesh is
+needed close to them. Usually, the inflation should not
+exceed 4 million elements in total, as to have results within
+a timeframe of 3 – 4 days. In this way, results of local peak
+wind induced pressures from multiple wind directions can
+be achieved within a timeframe of a week. More discussion
+about these aspects can be found in Potsis and Stathopoulos
+(2024). The good accuracy of LES-DT, in combination with
+the efficiency and simplicity of its steps, makes it an ideal
+candidate for usage in real-life projects by practitioners.
+Open documentation of LES-DT to facilitate its usage is
+further discussed in Potsis and Stathopoulos (2025).
+5. Future prospects
+Rapid development of CWE during the last decade has
+been observed, and the first endeavors to document
+structural design applications are already initiated
+internationally. Although, various works have been
+successful into evaluating peak pressures accurately, there
+are still some important aspects to be addressed before
+guidelines can be created in NBCC. Some of the aspects
+that need more attention before this happens are mesh
+generation techniques, in-house code verification, inflow
+turbulence generation documentation for practical
+applications, post processing tools and methodologies
+applicable for realistic urban environments.
+The future evolution of wind engineering in terms of
+code provisions in Canada can be expected to include
+irregular building wind load recommendations, similar to
+ASCE-7-16. Regarding WT experiments, it is expected that
+they will still be the most reliable tool for wind load
+estimation for dynamically sensitive structure in the
+foreseeable future. It is important though, to train
+practitioners into understanding the essential aspects of
+wind loading and cultivate critical thinking in the results
+that they receive from experienced experimentalist. This
+way the design process can be more efficient. To help this,
+the wind tunnel reports in the future could include more
+information such as wind velocity time series and pressure
+time series on the building envelope. This can improve the
+current state of wind engineering and help the inclusion of
+CFD in the toolbox of practitioners as well.
+Finally, data driven approaches are expected to receive a
+lot of focus from the research community in the following
+years. The potential of utilizing Artificial Neural Networks
+(ANN) for wind flow properties has been demonstrated in
+Higgins and Stathopoulos (2021) and Yang et al. (2023).
+Furthermore, various machine-learning techniques have
+been utilized in order to model transient winds on the
+
+317
+
+CAARC building, with good accuracy based on LES and
+wind tunnel experiments in Meddage et al. (2024).
+Although, more research efforts and expertise are needed as
+to create Artificial Intelligence-based techniques that can
+capture fluctuating wind flow properties and peak wind
+induced pressures in the ABL. More information about this
+can also be found in Kareem (2020).
+6. Conclusions
+This paper presents a review of design criteria for wind
+loading estimation based on Code provisions in Canada,
+wind tunnel results, full-scale measurements and CWE. The
+progress of those intertwined perspectives has been
+addressed, while some future prospects have been stated.
+Regarding code provisions a summary of NBCC Part
+4.1.7 was given, with the trajectory of its evolution recently.
+Wind tunnel experiments, which are a vital part of Code
+provisions for wind loading estimation on NBCC, have
+been discussed with emphasis given of the uncertainty of
+results from various well-established facilities. Some results
+were presented for area-averaged and local peak wind
+induced pressure from field full-scale data, NBCC and wind
+tunnel experiments of TPU, NIST, Western and Concordia
+Universities. The significant differences monitored among
+the wind tunnel procedures, but also among full-scale and
+code recommendations, depict the range of uncertainty in
+wind loading estimation and the threshold of accuracy that
+is to be expected for design purposes.
+Wind tunnel experiments are a vital aspect of CWE,
+since they are included in the validation process. Results
+regarding the reliability of LES-DT method were presented
+in this paper, that are within the thresholds of accuracy
+established between experimental facilitates, full-scale
+measurements and Code provisions. Besides the fact that
+CWE has evolved significantly and rapidly during the last
+three decades, a thorough validation and verification
+process is necessary before any procedure is included in
+code provisions for wind induced loads. Some first
+endeavors of EN, AIJ and ASCE-NIST have already
+initiated this process. Rigorous and detailed validation and
+verification techniques are needed before CWE can be
+applied for realistic structural engineering projects. Some
+information based on usage of the LES-DT in this respect
+have been discussed.
+Looking at wind loads from those perspectives it
+becomes obvious that knowledge and methods can be
+transferred and mutually influenced. This approach has
+enhanced each perspective individually and the field of
+wind engineering as a whole. Integration and interpretation
+of findings between code provisions, wind tunnels, fullscale data and CWE will be the basis of future
+advancements.
+Acknowledgments
+This work is an enhanced version of the paper presented
+in the Canadian Society of Civil Engineers (CSCE)
+
+318
+
+Theodore Potsis and Ted Stathopoulos
+
+conference at Niagara Falls in May 2024. The authors
+would like to thank the and guest editor, Prof. Ahmed
+Elshaer, for his invitation in this special issue and the
+organizers of the CSCE 2024. Numerical results presented
+in this paper were conducted via High Performance
+Computing clusters from the Digital Research Alliance of
+Canada and their support is appreciated.
+References
+AIJ-2019. AIJ Recommendations for Loads on Buildings (2015),
+Architectural Institute of Japan, March 25, 2019, ISBN978-48189-5003-0.
+Akabayashi, S., Akao, H., Cermak, J., Daiguuji, H., Davenport, A.,
+Deguchi, K., Endo, M., Ferziger, J., Fujii, K., Fujino, Y., Hama,
+K., Hibi, K., Hino, M., Hunt, J., Imai, I., Inamuro, T., Ishida, Y.,
+Ishizaki, H., Ito, M., Kanda, J., Kato, S., Kawaguchi, A., Kawai,
+H., Kitamura, H., Kiya, M., Kobayashi, N., Kobayashi, T.,
+Launder, B., Matagi, Y., Matsumoto, M., Miyata, T., Mizutani,
+T., Mochida, A., Morikawa, Y., Murakami, S., Nomura, T.,
+Ogawa, K., Okajima, A., Ohba, M., Ohkuma, T., Ohsaki, Y.,
+Rodi, W., Saito, T., Sakata, H., Sato, K., Shimura, M., Shiraishi,
+N., Shirato, H., Stathopoulos, T., Suyama, Y., Takeda, T.,
+Tamura, T., Tamura, Y., Tanaka, T. and Yoshizawa, A. (1993),
+Computational
+Wind
+Engineering,
+1,
+vii,
+https://doi.org/10.1016/B978-0-444-81688-7.50004-8.
+Aldoum M. and Stathopoulos T. (2024), “Assessment of wind
+pressures on roofs of irregularly-shaped buildings”, Proceedings
+of the Canadian Society for Civil Engineering, Niagara, Canada,
+June.
+Aldoum, M., Stathopoulos, T., Chavez, M. and Baskaran, A.
+(2023), “Wind loading on a stepped roof building: Comparison
+of field measurements, wind tunnel data, and standard
+provisions”, J. Wind Eng. Ind. Aerod., 238, 105441.
+https://doi.org/10.1016/J.JWEIA.2023.105441.
+ASCE 7-16. Minimum Design Loads for Buildings and Other
+Structures. American Society of Civil Engineers, Standards.
+ASCE/SEI 49-21 (2022), Wind Tunnel Testing for Buildings and
+Other Structures, American Society of Civil Engineers.
+https://doi.org/10.1061/9780784415740.
+Asmerom, H., Filmon, H., Gan, C.A. and DongHun, Y. (2014),
+“Comparisons of two wind tunnel pressure databases and partial
+validation against full-scale measurements”, J. Struct. Eng.,
+140(10), 04014065. https://doi.org/10.1061/(ASCE)ST.1943541X.0001001.
+Bruno, L., Coste, N., Mannini, C., Mariotti, A., Patruno, L., Schito,
+P. and Vairo, G. (2023), “Codes and standards on computational
+wind engineering for structural design: State of art and recent
+trends”,
+Wind
+Struct.,
+37(2),
+133-151.
+https://doi.org/10.12989/WAS.2023.37.2.133.
+Buffa, E., Jacob, J. and Sagaut, P. (2021), “Lattice-Boltzmannbased large-eddy simulation of high-rise building aerodynamics
+with inlet turbulence reconstruction”, J. Wind Eng. Ind. Aerod.,
+212, 104560. https://doi.org/10.1016/J.JWEIA.2021.104560.
+Cao, Y., Tamura, T. and Kawai, H. (2019), “Investigation of wall
+pressures and surface flow patterns on a wall-mounted square
+cylinder using very high-resolution Cartesian mesh”, J. Wind
+Eng.
+Ind.
+Aerod.,
+188,
+1-18.
+https://doi.org/10.1016/J.JWEIA.2019.02.013.
+Chavez, M., Baskaran, A., Aldoum, M., Stathopoulos, T., Geleta, T.
+N. and Bitsuamlak, G.T. (2022), “Wind loading on a low-slope
+gabled roof: Comparison of field measurements, wind tunnel
+data, and code provisions”, Eng. Struct., 267, 114646.
+https://doi.org/10.1016/j.engstruct.2022.114646.
+Chavez, M., Baskaran, A., Aldoum, M., Stathopoulos, T., Geleta, T.
+
+N. and Bitsuamlak, G.T. (2023), “Wind pressure on a 45°
+gabled roof: verifying code provisions with field measurements
+and wind tunnel data”, Canadian J. Civil Eng., 50(12), 10171035. https://doi.org/10.1139/cjce-2022-0351.
+Ciarlatani, M.F., Huang, Z., Philips, D. and Gorlé, C. (2023),
+“Investigation of peak wind loading on a high-rise building in
+the atmospheric boundary layer using large-eddy simulations”, J.
+Wind
+Eng.
+Ind.
+Aerod.,
+236,
+105408.
+https://doi.org/10.1016/J.JWEIA.2023.105408.
+Daniels, S.J., Castro, I.P. and Xie, Z.T. (2013), “Peak loading and
+surface pressure fluctuations of a tall model building”, J. Wind
+Eng.
+Ind.
+Aerod.,
+120,
+19-28.
+https://doi.org/10.1016/J.JWEIA.2013.06.014.
+Elshaer, A., Aboshosha, H., Bitsuamlak, G., El Damatty, A. and
+Dagnew, A. (2016), “LES evaluation of wind-induced responses
+for an isolated and a surrounded tall building”, Eng. Struct., 115,
+179-195. https://doi.org/10.1016/J.ENGSTRUCT.2016.02.026.
+Feng, C., Gu, M. and Zheng, D. (2019), “Numerical simulation of
+wind effects on super high-rise buildings considering wind
+veering with height based on CFD”, J. Fluids Struct., 91,
+102715.
+https://doi.org/10.1016/J.JFLUIDSTRUCTS.2019.102715
+Guichard, R. (2019), “Assessment of an improved Random Flow
+Generation method to predict unsteady wind pressures on an
+isolated building using Large-Eddy Simulation”, J. Wind Eng.
+Ind.
+Aerod.,
+189,
+304-313.
+https://doi.org/10.1016/J.JWEIA.2019.04.006.
+Ham, H.J. and Bienkiewicz, B. (1998), “Wind tunnel simulation of
+TTU flow and building roof pressure”, J. Wind Eng. Ind. Aerod.,
+77-78, 119-133. https://doi.org/10.1016/S0167-6105(98)001378.
+Higgins, S. and Stathopoulos, T. (2021), “Application of artificial
+intelligence to urban wind energy”, Build. Environ., 197,
+107848. https://doi.org/10.1016/J.BUILDENV.2021.107848.
+Holmes, J.D., Tamura, Y. and Krishna, P. (2009), “Comparison
+of wind loads calculated by fifteen different codes and standards,
+for low, medium, and high-rise buildings.”, 11th Americas
+Conference on Wind Engineering, San Juan, Puerto Rico, June
+22-26, 2009.
+Kareem, A. (2020), “Emerging frontiers in wind engineering:
+Computing, stochastics, machine learning and beyond”, J. Wind
+Eng.
+Ind.
+Aerod.,
+206,
+104320.
+https://doi.org/10.1016/J.JWEIA.2020.104320.
+Meddage, D.P.P., Mohotti, D. and Wijesooriya, K. (2024),
+“Predicting transient wind loads on tall buildings in threedimensional spatial coordinates using machine learning”, J.
+Build.
+Eng.,
+85,
+108725.
+https://doi.org/https://doi.org/10.1016/j.jobe.2024.108725.
+NBCC, National Building Code of Canada (2020), Canadian
+Commission on Building and Fire Codes. National Research
+Council Canada, Ottawa, Ont.
+NIST (2003), https://www.nist.gov/el/materials-and-structuralsystems-division-73100/nist-aerodynamic-database (retrieved
+2024.03.18).
+Nozawa, K. and Tamura, T., (2002), “Large eddy simulation of the
+flow around a low-rise building immersed in a rough-wall
+turbulent boundary layer”, J. Wind Eng. Ind. Aerod., 90(10),
+1151-1162. https://doi.org/10.1016/S0167-6105(02)00228-3.
+Ong, R.H., Patruno, L., Yeo, D., He, Y. and Kwok, K.C.S. (2020),
+“Numerical simulation of wind-induced mean and peak
+pressures around a low-rise structure”, Eng. Struct., 214,
+110583. https://doi.org/10.1016/J.ENGSTRUCT.2020.110583
+Papp, B., Kristóf, G. and Gromke, C., (2021), “Application and
+assessment of a GPU-based LES method for predicting dynamic
+wind loads on buildings”, J. Wind Eng. Ind. Aerod., 217,
+104739. https://doi.org/10.1016/J.JWEIA.2021.104739.
+Potsis, T. and Stathopoulos, T. (2024), “Wind induced peak
+
+Design wind loads on buildings in Canada: Emphasis on computational wind engineering progress
+pressures on low-rise building roofs via dynamic terrain
+computational methodology”, J. Wind Eng. Ind. Aerod., 245,
+105630. https://doi.org/10.1016/J.JWEIA.2023.105630.
+Potsis, T. and Stathopoulos, T. (2025), “Wind flow and wind
+loading by using the Dynamic Terrain approach”, J. Wind Eng.
+Ind. Aerod., (under review)
+Potsis, T., Tominaga, Y. and Stathopoulos, T. (2023),
+“Computational wind engineering: 30 years of research progress
+in building structures and environment”, J. Wind Eng. Ind.
+Aerod.,
+234,
+105346.
+https://doi.org/10.1016/j.jweia.2023.105346.
+Ricci, M., Patruno, L. and de Miranda, S. (2017), “Wind loads and
+structural response: Benchmarking LES on a low-rise building”,
+Eng.
+Struct.,
+144,
+26-42.
+https://doi.org/10.1016/J.ENGSTRUCT.2017.04.027.
+Ricci, M., Patruno, L., Kalkman, I., de Miranda, S. and Blocken, B.
+(2018), “Towards LES as a design tool: Wind loads assessment
+on a high-rise building”, J. Wind Eng. Ind. Aerod., 180, 1-18.
+https://doi.org/10.1016/J.JWEIA.2018.07.009.
+Richards, P. and Norris, S. (2015), “LES modelling of unsteady
+flow around the Silsoe cube”, J. Wind Eng. Ind. Aerod., 144, 7078. https://doi.org/10.1016/J.JWEIA.2015.03.018.
+Scott, D., Goupil, J., Burton, M., Gorle, C., Kareem, A.,
+Stathopoulos, T. and Young, B. (2023), Advancements in
+Computational Wind Engineering: Workshop Report. (National
+Institute of Standards and Technology, Gaithersburg, MD),
+NIST Grant Contractor Report (GCR) NIST GCR 23-047.
+https://doi.org/10.6028/NIST.GCR.23-047
+Shelley, E., Hubbard, E. and Zhang, W. (2023), “Comparison and
+uncertainty quantification of roof pressure measurements using
+the NIST and TPU aerodynamic databases”, J. Wind Eng. Ind.
+Aerod.,
+232,
+105246.
+https://doi.org/10.1016/j.jweia.2022.105246.
+Stathopoulos, T. (1997), “Computational wind engineering: Past
+achievements and future challenges”, J. Wind Eng. Ind. Aerod.,
+67-68, 509-532. https://doi.org/10.1016/S0167-6105(97)000974.
+Suresh, K.K. and Stathopoulos, T. (2000), “Wind loads on low
+building roofs: A stochastic perspective”, J. Struct. Eng., 126(8),
+944-956.
+https://doi.org/10.1061/(ASCE)07339445(2000)126:8(944).
+Tieleman, H.W. (1996), “Model/full scale comparison of pressures
+on the roof of the TTU experimental building”, J. Wind Eng. Ind.
+Aerod., 65(1-3), 133-142. https://doi.org/10.1016/S01676105(97)00030-5.
+Tokyo Polytechnic University, TPU Aerodynamic Database,
+(2013).
+http://wind.arch.tkougei.ac.jp/system/eng/contents/code/tpu
+(retrieved
+2024.03.18)
+Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T.,
+Yoshikawa, M. and Shirasawa, T. (2008), “AIJ guidelines for
+practical applications of CFD to pedestrian wind environment
+around buildings”, J. Wind Eng. Ind. Aerod., 96(10-11), 17491761. https://doi.org/10.1016/J.JWEIA.2008.02.058.
+von Kármán, T. (1948), “Progress in the statistical theory of
+turbulence”, Proceedings of the National Academy of Sciences,
+34(11), 530-539. https://doi.org/10.1073/pnas.34.11.530.
+Wang, Y. and Chen, X. (2020), “Simulation of approaching
+boundary layer flow and wind loads on high-rise buildings by
+wall-modeled LES”, J. Wind Eng. Ind. Aerod., 207, 104410.
+https://doi.org/10.1016/J.JWEIA.2020.104410.
+Welch, P. (1967), “The use of fast Fourier transform for the
+estimation of power spectra: A method based on time averaging
+over short, modified periodograms”, IEEE Transact. Audio
+Electroacoustic,
+15(2),
+70-73.
+https://doi.org/10.1109/TAU.1967.1161901.
+
+319
+
+Yan, B.W. and Li, Q.S. (2015), “Inflow turbulence generation
+methods with large eddy simulation for wind effects on tall
+buildings”,
+Comput.
+Fluids,
+116,
+158-175.
+https://doi.org/10.1016/J.COMPFLUID.2015.04.020.
+Yang, S., Zhan, D., Stathopoulos, T., Zou, J., Shu, C. and Wang, L.
+L. (2024), “Urban microclimate prediction based on weather
+station data and artificial neural network”, Energy Build., 314,
+114283. https://doi.org/10.1016/J.ENBUILD.2024.114283.
+
+

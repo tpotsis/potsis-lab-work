@@ -1,0 +1,1873 @@
+Detailed Module Descriptions
+Module 1: Active Flow Control System
+Total Budget: $364,262.34 CAD
+Purpose and Objective
+The objective of Module 1 is to establish a fully automated active flow control system that transforms the
+Concordia ABL wind tunnel from a manually configured facility into one capable of autonomously
+reproducing both conventional atmospheric boundary layer profiles and extreme non-synoptic wind
+events. Currently, generating a target wind profile requires multiple manual iterations — adjusting spires,
+barriers, and roughness fetch over many trial runs — a process that is time-consuming, operatordependent, and incapable of producing transient or non-stationary conditions such as thunderstorm
+downbursts or gust fronts. Module 1 eliminates these limitations by introducing programmable inlet
+control, motorized floor roughness, and real-time flow monitoring that together form a closed-loop
+feedback system governed by the central control platform (Module 4).
+Equipment
+a) Active Grid — $153,100.00
+The active grid is a motorized screen assembly to be installed immediately downstream of the wind tunnel
+fan at the inlet contraction. It consists of a 10 × 10 array of independently actuated square openings,
+yielding 100 individually controllable flaps. Each opening is driven by a dedicated
+MDXT62GNBECA000 servo actuator, enabling precise angular positioning of each flap from fully closed
+to fully open. By programming spatially and temporally varying flap patterns, the system can introduce
+controlled large-scale turbulent structures, modulate mean velocity gradients across the cross-section, and
+generate transient gust signatures representative of thunderstorm outflows and downbursts. The grid
+frame will be constructed from corrosion-resistant aluminium alloy and mounted on a rail system to allow
+removal for conventional testing when needed. All 100 actuators communicate with Module 4 via a
+dedicated high-speed serial bus, enabling coordinated real-time adjustments at update rates sufficient to
+track rapidly evolving wind flow targets.
+b) Roughness Elements — $115,416.00
+The roughness element system consists of 72 motorized prismatic elements distributed along the tunnel
+floor between the active grid and the turntable test section. Each prism has plan dimensions of 100 mm ×
+50 mm, and a maximum deployed height of 200 mm. Individual vertical positioning is achieved through
+EC-R6S-200-3-ACR-WA linear actuators, allowing each element to be raised or lowered independently
+and continuously. By varying the spatial pattern of deployed heights, the system can reproduce the
+aerodynamic roughness characteristics of a wide range of terrain categories — from open water and flat
+grassland to dense suburban and urban environments — without physical reconfiguration of fixed
+elements. Combined with the active grid, the motorized roughness fetch enables the facility to converge
+on target mean velocity profiles, turbulence intensity distributions, and integral length scales
+corresponding to prescribed exposure categories defined in building codes (e.g., ASCE 7, NBCC) or fieldmeasured atmospheric datasets. The roughness elements are fully integrated with the Module 4 control
+2
+
+platform, which iteratively adjusts their configuration based on feedback from the flow monitoring system
+(Module 1c).
+c) Flow Monitoring System — $95,746.34
+The flow monitoring system provides the real-time aerodynamic feedback necessary for closed-loop
+convergence of Modules 1a and 1b toward prescribed atmospheric targets. It consists of five Hanghua
+FR02 multi-hole pressure probes installed at the entrance plane of the turntable test section. The probes
+are positioned at characteristic reference heights used in wind engineering codes and standards for profile
+characterization. Each probe resolves three-component velocity vectors and local static pressure at
+sampling rates sufficient to capture turbulent fluctuations. The time-series data are streamed continuously
+to Module 4, where statistical metrics (mean velocity, turbulence intensity, Reynolds stress profiles,
+power spectral density) are computed in real time and compared against the target atmospheric state.
+When deviations exceed prescribed tolerances, Module 4 issues corrective commands to the active grid
+and roughness elements, closing the feedback loop. This monitoring architecture ensures that every
+experimental campaign begins from a verified, repeatable, and documented atmospheric condition, a
+prerequisite for the systematic data generation that underpins the Data-Assimilated Wind Twin.
+Location and Storage
+All Module 1 equipment will be installed and permanently housed within the existing ABL wind tunnel
+facility in room EV.S3-311 at Concordia University. The active grid mounts directly at the tunnel inlet;
+the roughness elements are distributed along the tunnel floor fetch; and the monitoring probes are fixed at
+the turntable entrance plane. No additional laboratory space is required.
+
+3
+
+#15 - 6221 Highway 7
+Vaughan, ON L4H 0K8
+Tel: 905-850-7447
+Fax: 905-850-7451
+www.electromate.com
+
+Quote No.:
+
+EISQ57747
+
+Date:
+
+2026-07-06
+
+Currency:
+
+CAD
+
+Attention:
+Name:
+
+Phone:
+
+Theodore Potsis
+
+Company: Concordia University
+
+ext.
+
+Fax:
+
+1455 Boul. De Maisonneuve Blvd. W.
+Montreal, QC H3G 1M8
+Canada
+
+Address:
+
+4387250027
+
+Email:
+
+theodore.potsis@concordia.ca
+
+Thank you for your inquiry. I am pleased to quote the following models Part Number / Description
+
+Qty
+
+Price (Each)
+
+100
+
+C$ 1,531.00
+
+72
+
+C$ 1,603.00
+
+- MODULE 1
+
+- Budgetary ROM Pricing, this quote is not final; pricing and component selection is to
+be reviewed upon further detailed analysis of project.
+MDXT62GNBECA000
+- AMP - MDX+ Integrated Servo Motor
+400W
+24-60 VDC
+Control Modes: Q Programming and EtherCAT
+IP65
+2.36" Frame Size
+3000RPM rated speed
+11.2 in-lb continuous torque
+17-bit Absolute encoder
+EC-R6S-200-3-ACR-WA
+- IAI - EC Series, Rod Type, Actuator
+20 mm Lead
+200 mm Stroke Length
+w/ 3 m standard cable
+Additional Notes:
+1/ Please call me if I can be of further assistance;
+2/ US Tariff Surcharge - To be determined at time of shipment/invoice.
+Please email PO to orders@electromate.com
+
+or fax to 905-850-7451. PO should state Quote No.
+
+Delivery: Estimated at TBA
+ExWorks: Vaughan, ON
+Terms:
+
+https://www.electromate.com/about-us/customer-service/terms-conditions/
+
+QUOTE 20250507-R6
+
+Electromate Quote No:
+
+EISQ57747
+
+1 of 2
+
+Best Regards,
+Andrew MacDiarmid
+andrewm@electromate.com
+This document contains confidential information related to product pricing and is intended solely for use by
+employees of Concordia University. The confidential pricing information may not be disclosed to anyone
+outside Concordia University without Electromate's written consent.
+Duties, taxes and shipping are extra, if applicable. Minimum shipping & handling charges apply for prepaid & charge
+shipments. Quote is valid for 30 days unless otherwise noted. Unit availability is subject to prior sale. Errors and
+omissions excepted. Minimum order value is $250. Quantity pricing is based on a single shipment, unless otherwise
+noted.
+Electromate reserves the right to adjust the pricing of any open order should the originally scheduled release date or
+release quantity be changed by the customer, or should the fulfillment of payment obligations not be met by the
+customer.
+
+QUOTE 20250507-R6
+
+Electromate Quote No:
+
+EISQ57747
+
+2 of 2
+
+Attn: Dr. Theodore Potsis
+Email: theodore.potsis@concordia.ca
+Department of Building, Civil and Environmental Engineering,
+Centre of Zero Energy Building Studies (CZEBS)
+Concordia University
+1515 STE CATHERINE WEST
+MONTREAL, QC H3G 2W1
+CANADA
+
+QUOTATION
+Price /ea
+
+ITEM
+#
+
+DESCRIPTION
+
+1
+
+Hanghua FR02 Fast-response Velocity probes
+ Number of holes: 4
+ Sensor measurement range: ±1000Pa
+ Velocity range: 1.5 - 40 m/s
+ Velocity accuracy: ±0.5m/s or 1%, whichever is greater
+ Angle range: ±40o
+ Angle accuracy: ±1.0o
+ Frequency response: 1.0 kHz
+ Max sample frequency: 50 kHz/Probe (for 5 probes
+working simultaneously)
+ The system comprises a mainframe equipped with a 32channel data acquisition card (supporting up to eight
+probes), FIVE FR02 probes, five 20-meter probe cables, a
+USB cable, a 12V power supply, and CobraLab software.
+
+Qty.
+
+US Dollars
+45,200.00
+
+Extn
+US Dollars
+
+1
+
+45,200.00
+
+Subtotal
+
+45,200.00
+
+TAX
+
+0.00
+
+Est.Shippi
+ng/handli
+
+150.00
+
+ng
+TOTAL
+
+Payment: Bank Transfer,
+
+100% before delivery
+
+Lead Time: About 4 weeks(including shipping)
+Shipped via: SF
+Express FOB, buyer’s
+duty
+Onsite installation and training: not available
+Warranty: one year
+This quote is valid for 300 days.
+Quoted by: Nan Gao, PhD
+Dalian Hanghua Technology Co., Ltd, 135 Guangxian Rd, Dalian, LiaoNing, Republic of
+China Tel: +86-137-9519-0354, gaonum@126.com,hanghualab@126.com
+Date: 2026-6-26
+
+2
+
+45,350.00
+
+Module 2: Environmental Monitoring and Flow Visualization
+Total Budget: $169,421.36 CAD
+Purpose and Objective
+Module 2 provides the observational infrastructure needed to characterize the three-dimensional flow
+environment in and around the turntable test section. While Module 1 establishes the incoming
+atmospheric boundary layer, Module 2 captures the complex wake structures, separation zones, and
+recirculation patterns that develop as the flow interacts with building models and urban configurations.
+This module addresses three complementary observational needs: high-resolution spatial reconstruction of
+the mean velocity field via coordinated probe-camera measurement (ProCAP), qualitative and semiquantitative flow visualization using heavy smoke injection, and simulation of thermal buoyancy effects
+through controlled helium release. Together, these capabilities enable the research team to investigate
+phenomena, such as pedestrian-level wind comfort, pollutant dispersion, urban heat island dynamics, and
+fire plume behavior that require knowledge of the full three-dimensional flow structure rather than point
+measurements alone.
+Equipment
+a) ProCAP System — $160,334.36
+ProCAP (Probe-Camera Acquisition Platform) is a state-of-the-art integrated measurement technology
+that coordinates a high-precision multi-hole pressure probe with a synchronized camera tracking system
+to reconstruct the three-dimensional mean velocity field throughout the wind tunnel test section. The
+system operates by continuously recording the spatial position of the probe tip via machine-vision
+cameras while simultaneously acquiring multi-component velocity data. Through automated traversal of
+the measurement volume, a process greatly accelerated by integration with the robotic positioning system
+of Module 3a, ProCAP builds a dense, spatially registered map of the mean flow field over the entire
+urban configuration on the turntable. This capability represents a transformative advance over
+conventional point-by-point traversing by manual labor, which requires many hours of manual positioning
+to achieve comparable spatial coverage. The resulting three-dimensional velocity maps provide direct
+insight into wake formations, channeling effects, downwash patterns, and stagnation zones that are critical
+for pedestrian wind comfort assessment, natural ventilation design, pollutant dispersion modeling and
+various environmental wind engineering applications and case studies. ProCAP measurements also serve
+as ground-truth validation data for the Data-Assimilated Wind Twin, anchoring the digital reconstruction
+in experimentally verified fields.
+b) Smoke Generators — $6,387.00
+A heavy-smoke generator (Ultratec - 9D Power Fogger Industrial) will be installed upstream of the
+turntable to introduce dense, neutrally buoyant tracer particles into the boundary layer flow. The selected
+units produce glycol-based fog with particle diameters optimized for high visibility at the velocities
+typical of ABL wind tunnel operation (2–15 m/s). Heavy smoke, maintains coherence over longer
+downstream distances and resists rapid diffusion, enabling meaningful visualization of large-scale flow
+structures including building wakes, vortex shedding patterns, and street-canyon recirculation. The smoke
+field is monitored by the camera system (Module 3c), and concentration gradients captured in the imagery
+4
+
+provide data that can be mapped to velocity estimates via neural-field algorithms developed within the
+research program.
+c) Helium Supply — $2,700.00
+Controlled helium injection via A0492781 HELIUM enables the simulation of thermally stratified
+atmospheric conditions within the wind tunnel without introducing actual heat sources or complex
+thermal management systems. Helium, being significantly lighter than air, serves as a density-scaled
+analogue for heated air parcels. By injecting helium at prescribed flow rates at selected locations within or
+upstream of the urban model, researchers can reproduce density gradients representative of stable, neutral,
+and unstable atmospheric stratification. This capability is essential for studying urban heat island effects,
+thermally driven ventilation of street canyons, and buoyancy-influenced pollutant dispersion, phenomena
+that are increasingly important under climate change scenarios but difficult to reproduce in conventional
+isothermal wind tunnels. The helium supply system includes compressed gas cylinders, precision flow
+regulators, and distributed injection manifolds that can be repositioned within the test section based on
+experimental requirements and configuration set up.
+Location and Storage
+All Module 2 equipment will be housed within the wind tunnel laboratory in EV.S3-311. The ProCAP
+system operates within the test section in coordination with Module 3. Smoke generators are positioned
+upstream of the turntable and outside of the wind tunnel on portable mounts, while the tube feeds the
+smoke inside. Helium cylinders and regulators are stored in a ventilated enclosure adjacent to the tunnel,
+with injection lines routed through existing service penetrations. All installations comply with Concordia's
+compressed gas safety protocols.
+
+5
+
+QUOTATION
+To:
+
+Concordia University
+1455 Blvd. De Maisonneuve Ouest
+Montreal, Quebec
+H3G 1M8
+
+Date:
+Quote No.
+Your Ref:
+
+6th July 2026
+Q2000095-00
+ProCap RFQ
+
+Attn: Theodore Potsis
+Theodore.potsis@concordia.ca
+
+Item
+1
+
+2
+
+3
+
+Qty
+1
+
+1
+
+1
+
+Description
+PROCAP COMPACT
+Streamwise Basic System
+PROCAP COMPACT SOFTWARE
+Compact Flow Measurement Basic Package
+Laptop
+Custom Transport Casing
+Optitrack V120 Trio Camera Bar
+Cable and Dongle Licence
+5-hour Factory Telephone
+ProCap Software Support
+1-Year Free ProCap Software Updates
+(Does not Include Optitrack Software)
+WITHOUT Flow Probe / iProbe
+CC: 9026 9000 00
+Weight: 20 kg
+CofO: Switzerland
+PROCAP PRO
+Streamwise Professional
+Licence UPGRADE
+Professional Licence
+14-hole Omni iProbe
+4x TOTAL calibration points
+Vectoflow I-Probe for ProCap
+Pressure Sensors 0.250 kPa
+Range 6 to 20 m/s
+Individually calibrated for FOUR speeds:
+***4 / 8 / 13 / 18 m/s
+Ma: ***0.012 / 0.025 / 0. 04 / 0.055
+*** Calibration and measurement speeds below the
+recommended minimum speed Umin can be performed but
+yield an increased measurement error; the expected error is
+Evolution Measurement Inc.
+2015 Ayrsley Town Blvd
+Charlotte, NC, 28273
+E-mail: enquiries_USA@evolutionmeasurement.com
+
+Unit Price
+
+Total Price
+
+$44,635.00
+
+$44,635.00
+
+$16,079.00
+
+$16,079.00
+
+$41,699.00
+
+$41,699.00
+
+evaluated during the calibration and communicated to the
+customer
+
+4
+
+5
+
+6
+
+7
+
+1
+
+CC: 9026 2020 00
+Weight: 1 Kg
+CofO: Germany
+Enlarged Custom Case
+$798.00
+
+$798.00
+
+1
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+Camera TriPod
+
+$533.00
+
+$533.00
+
+1
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+Multihole-Probe telescope pole
+
+$710.00
+
+$71.00
+
+1
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+Calibration Square
+
+$355.18
+
+$355.18
+
+$177.00
+
+$177.00
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+
+$7,498.00
+
+$7,498.00
+
+Packing & Carriage
+
+$300.00
+
+$300.00
+
+$112,784.18
+
+$112,784.18
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+8
+
+9
+
+10
+
+1
+
+Marker Kit - free selection 20pc
+
+1
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+Streamwise Training - Global
+
+1
+
+NET TOTAL
+
+Q2000095-00
+Notes:
+Delivery:
+Prices:
+
+Sales Conditions:
+12 Weeks
+Nett, exclusive of Sale Tax, Packed USA, unless otherwise stated.
+
+Evolution Measurement Inc.
+2015 Ayrsley Town Blvd
+Charlotte, NC, 28273
+E-mail: enquiries_USA@evolutionmeasurement.com
+
+Validity:
+Payment Terms:
+Terms and Conditions
+
+*EXCLUDING Import Tariff Charges, CofO: Switzerland, Germany, The Netherlands,
+Italy, USA, which will be confirmed at the time of import and amendments made to
+the final invoice where required.
+30 Days.
+Nett 30 Days from invoice
+Evolution Measurement Inc reserve the right to charge interest on overdue balances.
+Evolution Measurement Inc Terms and Conditions of Sale will apply to any contract
+awarded as a result of this quotation (available on request if not attached).
+Diversion of goods contrary to UK, European, Canadian & USA laws is prohibited;
+details of final destination and end use may be required with order.
+
+Evolution Measurement Inc.
+2015 Ayrsley Town Blvd
+Charlotte, NC, 28273
+E-mail: enquiries_USA@evolutionmeasurement.com
+
+SFX SOLUTIONS
+1712 RTE 241
+Shefford QC J2M 1L5
+sales@sfxsolutions.com
+Nº d’inscription à la TPS/TVH : 792335507RT0001
+Nº d’enregistrement de la TVQ : 1228676931TQ0001
+
+Devis
+ADRESSE
+Theodore Potsis
+
+EXPÉDIER À
+Theodore Potsis
+
+DEVIS Nº
+DATE
+
+Concordia University
+1455 Blvd. De Maisonneuve Ouest
+Montréal Québec H3G 1M8
+
+Concordia University
+1455 Blvd. De Maisonneuve Ouest
+Montréal Québec H3G 1M8
+
+DATE
+2026-07-07
+D’EXPIRATION
+
+DESCRIPTION
+
+SFX260037
+2026-06-30
+
+QTÉ
+
+TAUX
+
+MONTANT
+
+Ultratec - 9D Power
+Fogger Industrial
+110V
+
+1
+
+2 259,26
+
+2 259,26
+
+Ultratec Stage/Show/Power
+Fogger Remote 5-PIN
+
+1
+
+370,51
+
+370,51
+
+8
+
+343,62
+
+2 748,96
+
+Ultratec - Pro Beam
+Long Lasting Fog
+Fluid 20L.
+
+Estimation of the fluid to run 200hr at 20% flow rate on the 9D
+
+Lead time of 3 - 4 days once the PO is received.
+
+TOTAL PARTIEL
+
+5 378,73
+
+TPS @ 5%
+
+277,79
+
+TVQ @ 9,975%
+
+554,19
+
+EXPÉDITION
+
+177,00
+
+TOTAL
+
+Accepté par
+Date d’acceptation
+
+Page 1 of 1
+
+6 387,71 $
+
+Soumission # QQ-311720
+Air Liquide Canada Inc.
+11201 Boulevard Ray-Lawson
+Montréal, QC H1J 1M6
+Canada
+
+Préparé par
+
+Nadia Mazza
+
+Date
+
+30/06/2026
+
+Date d'Expiration
+
+30/07/2026
+
+Termes de Paiement
+
+NET 30
+
+Méthode de livraison
+
+C&L- LP- Standard
+
+Facturé à
+
+Envoyé à
+
+Référence
+
+CONCORDIA UNIVERSITY
+1455 Boulevard De Maisonneuve
+Ouest
+Accounts Payable - 263631
+Montreal, QC H3G 1M8
+
+SGW CAMPUS
+1515 sainte-Catherine ouest
+montreal, QC H3G 2W1
+
+Veuillez toujours vous référer au numéro du
+devis. Cela nous aide à vous fournir
+rapidement les produits dont vous avez
+besoin.
+Numéro de compte # 221607
+A l'attention de : Theodore Potsis
+
+Articles soumissionnés
+Ligne
+1
+
+Article et Description
+A0492781 HELIUM, HE, SMARTOP,
+ALPHAGAZ 1, 50, (8,1M3 / 286,05 PI3),
+CGA-580
+
+Code Taxes
+
+Taux
+
+En
+Stock
+
+Expédié sous
+
+Oui
+
+Expédié sous 1 à 2
+jours.
+
+Montant Taxes
+incluses
+
+Montant des
+Taxes
+
+GST
+
+5.000 %
+
+$2,342.55
+
+$117.13
+
+QST/TVQ
+
+9.975 %
+
+$2,342.55
+
+$233.67
+
+Qté
+
+Prix Prix
+par
+
+Total
+
+5
+
+$468.51 CYL
+
+$2,342.55
+
+Sous-total(CAD)
+
+$2,342.55
+
+Total Taxes (CAD)
+
+$350.80
+
+Total (CAD)
+
+$2,693.35
+
+***Les prix sont susceptibles d'être modifiés pour refléter les charges, frais ou tarifs supplémentaires imposés à Air
+Liquide Canada***
+
+Termes & Conditions
+Les modalités publiées sur le site https://industrie.airliquide.ca/termes-conditions font partie intégrante de cette
+soumission. Tous les prix sont en devisescanadiennes, à moins d'indication contraire. Toutes les taxes de vente sur les
+produits et services applicables, les surcharges ou les autres frais similairesne sont valides que pour cette soumission.
+Toutes les ventes sont sujettes à l'approbation du crédit du client.
+
+Signature & Date
+
+NOM
+
+TPS/TVH # 100767532RT0001
+
+DATE
+
+TVQ # 1012039758TQ0001
+
+Module 3: Robotics-Integrated Autonomous Data Collection
+Total Budget: $356,670.54 CAD
+Purpose and Objective
+Module 3 introduces robotics-integrated autonomous (RIA) data collection to the wind tunnel, a
+capability that fundamentally changes how experimental wind engineering research is conducted. In
+conventional practice, positioning measurement probes at different locations within a wind tunnel test
+section is a manual, labor-intensive process. A comprehensive survey of a single urban configuration can
+require weeks or months of dedicated operator time. Module 3 replaces this paradigm with two robotic
+arms that autonomously traverse the measurement volume, positioning high-precision probes at locations
+determined by the intelligent control system (Module 4). Combined with machine-vision monitoring, the
+system enables continuous, unattended experimental campaigns that achieve in hours what currently
+demands weeks of specialized human effort, producing the large, systematically structured datasets
+required for the Data-Assimilated Wind Twin.
+Equipment
+a) Robotic Arms — $232,737.00
+Two industrial-grade six-axis robotic arms FANUC CRX-30iA will be installed at the downstream exit of
+the wind tunnel test section, positioned to provide full kinematic access to the entire turntable
+measurement volume. The arms are selected for their combination of reach envelope (sufficient to span
+the full cross-section and length of the test area), positioning repeatability (sub-millimeter), and vibration
+characteristics (low enough to avoid contaminating turbulence measurements). Each arm is equipped with
+a custom end-effector designed to securely hold the high-precision probes (Module 3b) while minimizing
+aerodynamic interference. The arms operate under coordinated control from Module 4, which determines
+optimal measurement trajectories based on active learning algorithms that identify the most informative
+spatial locations given the current state of knowledge. The dual-arm configuration allows simultaneous
+measurements at two locations, enables simultaneous measurements, reference data when one arm is kept
+in the same location and the other moves and more efficient data collection during large experimental
+campaign that the facility will be able of hosting.
+b) High-Precision Multi-Hole Probes — $121,433.54
+The measurement probes are 14-hole pressure probes (14-hole Omni iProbe) specifically designed for the
+complex, highly turbulent, three-dimensional flow fields encountered in urban wind engineering. Unlike
+conventional 5-hole probes, the 14-hole configuration provides an extended angular acceptance range
+enabling accurate velocity resolution in regions of separated flow, deep street canyons, and building
+wakes where flow angles routinely exceed the calibration limits of standard instruments. The probes
+resolve all three velocity components and local static pressure at temporal resolutions sufficient to capture
+turbulent energy across the full inertial subrange. Multiple probe units are included to allow rotation of
+active instruments during extended campaigns, ensuring calibration integrity is maintained. When
+combined with the ProCAP spatial registration system (Module 2a), the probe measurements provide not
+only time-averaged velocity fields but also the turbulence statistics, intensity, integral scales, Reynolds
+stresses, and spectral characteristics, needed to fully characterize the urban wind environment for
+6
+
+structural and environmental wind engineering applications, positioning the datasets generated by the
+Concordia wind tunnel as among the most comprehensive and widely used in wind engineering
+worldwide.
+c) Cameras — $2,500.00
+Five high-resolution cameras (11-506BFS-U3) will be permanently mounted on the interior walls of the
+wind tunnel test section to provide continuous visual monitoring of robotic operations and flow
+visualization. The cameras serve a dual purpose. First, they enable real-time verification of robotic arm
+positioning and collision avoidance, ensuring safe autonomous operation during unattended campaigns.
+Second, they capture spatially distributed images of the smoke field (introduced by Module 2b) from
+multiple viewing angles simultaneously. These multi-view smoke concentration images provide the input
+data for neural radiance field (NeRF) and neural velocity field algorithms that reconstruct continuous
+three-dimensional concentration and velocity fields from discrete camera observations, a key data stream
+feeding the Data-Assimilated Wind Twin. The cameras are selected for adequate frame rate, resolution,
+and low-light sensitivity to operate effectively under the illumination conditions typical of smoke
+visualization experiments.
+Location and Storage
+All Module 3 equipment is installed within the wind tunnel test section in EV.S3-311. The robotic arms
+are mounted on reinforced pedestals at the downstream end of the working section. Probes are stored in a
+dedicated calibration cabinet within the laboratory when not in active use. Cameras are permanently fixed
+to the tunnel walls at optimized viewing positions determined during commissioning.
+
+7
+
+Quote Summary 34406871
+Quote provided by
+Vention Inc.
+4767 Dagenais, suite
+203
+Montreal, QC, Canada
+H4C 1L8
+1-800-940-3617
+
+Quote provided to
+Theodore Potsis
+theodore.potsis@concordia.ca
+
+Quote provided on
+2026-07-06
+
+Ships to
+Theodore Potsis
+University of
+Concordia
+1455 Boulevard De
+Maisonneuve Ouest,
+Montreal, QC H3G
+1M8
+CA
+514-848-2424
+
+Purchase Now (Express Checkout)
+
+Unit
+Price
+
+Assemblies
+U of Concordia - Robot Arm
+Pedestal Compatible with CRX
+MF-RB-520015 v1
+As part kit
+
+$1,907.45
+
+Quantity
+
+Subtotal
+
+2
+
+$3,814.90
+CAD
+
+Screw-in Cable Tie
+Mount
+HW-TW-001-0001
+
+25
+
+Cobot Pedestal
+Wedge Anchors (Bag
+of 8), 1/2 x 4 1/2 in
+ST-RB-033-0002
+
+1
+
+Heavy Duty Cobot
+Pedestal, 945 mm
+ST-RB-033-0945__2
+
+1
+
+M8 Drop-in Spring
+Loaded T-Nut
+HW-FN-002-0001
+
+39
+
+M8 x 18mm Screw
+HW-FN-003-0018
+
+27
+
+M8 x 25mm Screw
+HW-FN-003-0025
+
+13
+
+5mm x 250mm Cable
+Tie (Bag of 25)
+HW-TW-002-0001
+
+1
+
+Parts
+FANUC CRX-30iA Collaborative
+Robot Arm
+PR-FA-001-0602
+
+Add-Ons
+
+$97,223.76
+
+2
+
+$194,447.52
+CAD
+
+Add-Ons
+M12 x 1.75 x 50 mm Standard
+Hex Socket Head, Class 12.9
+HW-FN-034-0050
+
+Included
+
+8
+
+Included
+
+Item Subtotal $198,262.42 CAD
+Shipping and Handling Fee
+$4,161.59 CAD
+Total Before Tax $202,424.01 CAD
+GST #824184790RT0001 @ 5% $10,121.20 CAD
+PST @ 9.975% $20,191.79 CAD
+Order Total
+
+$232,737.00
+CAD
+
+Shipping Method: Express Freight Shipping, DDP 1455 Boulevard De Maisonneuve Ouest, Montreal, QC H3G 1M8
+Incoterms® 2020
+This proposal is valid until 2026-08-05.
+*Tax free export on Goods and Services.
+US Tax ID: 184196-01975
+Canada GST/HST: 824184790RT0001
+QST No.: 1223934141 TQ0001
+
+Purchase Now (Express Checkout)
+Or go to:
+http://www.vention.com/purchase/7a5328e09dad5105a36ec65931e073c6af9957f066854eef
+
+Proceed to checkout using your credit card or corporate account.
+For support in purchasing this order please call 1-800-940-3617.
+If you choose to purchase these designs, you retain the responsibility for validating compliance with any engineering
+requirements, safety standards, and all applicable legislation. Please consult the Vention terms & conditions for more
+details.
+
+Summary of Terms
+
+Shipping
+
+All shipments to the US, Canada, UK and European Union countries are sent under DDP (Delivery Duty Paid)
+Incoterms. Therefore Vention insures your shipment for loss or damage up until it's delivered to you. Under these
+terms, you are not responsible for customs procedures or import fees. This ensures the fast, no-hassle, and risk-free
+delivery of goods.
+
+Estimated Delivery Date
+
+The delivery dates provided are based on the current state of information. These estimates may be recalculated once
+all conditions required for fulfillment are met. Such conditions include, but are not limited to: receipt of the down
+payment, confirmation of outstanding delivery conditions by the customer, completion of outstanding engineering
+requirements.
+
+Custom
+
+Custom parts are not standard to our parts library and are specially acquired for your design. If you cancel an order
+containing custom parts later than 24 hours after your purchase, you will be charged the full price of the custom parts
+(Shipping and Taxes will not be included). If you have any question please contact us at sales@vention.io.
+
+Partner Products
+
+Sale of partner network products are subject to the terms of sales of each individual partner. These are available on
+their product page on the Vention platform or on the partners own site.
+
+MachineLogic Program
+
+MachineLogic programs are the custom code-free program created in MachineBuilder that allow you to deploy on a
+MachineMotion controller. In order to use your Machinelogic program, a license must be purchased along with your
+machine hardware.
+
+Maintenance Disclaimer
+
+Client is responsible to conduct preventive maintenance as per Vention's guideline available on its Website here or
+otherwise communicated to you.
+
+Warranty Disclaimer
+
+Vention offers a one (1) year limited warranty on parts being defective when sold either due to workmanship or
+material.
+
+Safety Disclaimer
+
+Client acknowledges that equipment cannot safely be put in operation without the addition of a safety system. As
+such, Client has been offered safety system installation services by Vention to ensure compliance. If the Client
+chooses to opt out of the Vention safety related services, the Client agrees to undertake necessary actions to ensure
+the equipment is properly installed and is safe and conform to applicable safety regulations.
+
+Structural Assessment Waiver
+
+Client acknowledges that a structural assessment must be performed on the design. As such, Client has been offered
+structural assessment services by Vention to ensure compliance. If Client chooses to opt out of Vention’s offer to
+perform such an assessment, Client agrees to undertake necessary actions, including requesting a structural
+assessment from a third party, to ensure that any anchoring of a Vention equipment to an existing equipment,
+building structure or flooring complies with applicable norms, regulations and laws.
+
+No-CSI Disclaimer
+
+Client has opted-out of getting assistance from a Certified System Integrators ("CSI"), for the execution of this project.
+The client will be responsible to achieve functionality and performance level of the purchased Products, including but
+not limited to, on-site assembly, programming, equipment calibration and equipment commissioning services for the
+Products you purchased (the "Additional Services"). The Vention Support Services Plan, as described in the terms and
+conditions, including applicable fees, will apply.
+
+Food-grade Disclaimer
+
+Vention does not provide food-grade compatible products. Client is responsible for evaluating if food-grade
+compliance is required for the intended use case of the purchased equipment.
+
+Assembly Scope Limitation
+
+The term "assembled orders" or "assembly" in this quotation strictly refers to the mechanical joining and fitting of
+components. It expressly excludes any electrical, automation, or control wiring.
+
+Shipping costs and taxes not included
+
+When shipping costs and taxes are not included in this quote, it will be added to the price at time of purchase.
+
+This constitutes a summary of the main provisions of the Vention General Terms and Conditions of Use and Sale
+("Terms and Conditions"). You may find the complete Terms and Conditions here. By passing an order, you agree to
+be bound by the and declared having read them.
+
+VENTION'S TERMS & CONDITIONS OF SALE
+ANY OFFER BY VENTION TO SELL OR PROVIDE PRODUCTS OR SERVICES IS SUBJECT TO YOUR ACCEPTANCE OF THESE TERMS & CONDITIONS OF SALE.
+1. Definitions
+1.1. "Agreement" means the contract formed by your placement of an order to purchase products or services, on the Website or through a purchase
+order, accepted by Vention.
+1.2. "day" means a calendar day.
+1.3. "Vention" means Vention Inc., Vention U.S., Vention GmbH or any other Vention Inc. affiliate or subsidiary.
+1.4. "Partner Product(s) or Service(s)" means products provided by third party companies ("Partners") with which Vention has commercial
+marketplace agreements, including robots and automation tools, sold by Vention on the Website.
+1.5. "Regulation(s)" mean all applicable laws, regulations, codes, norms, guidelines, industry or engineering standards.
+1.6. "Website" means vention.com, vention.io or any other internet platform made available by Vention.
+2. Order Placement
+2.1. Orders are binding upon acceptance by Vention, whether the order was placed on the Website or through a purchase order (when authorized by
+Vention). Vention reserves the right to reject any order.
+2.2. By placing an order for products or services, you accept that these terms and conditions govern the sale, to the to the exclusion of any other terms
+and conditions. Only terms that have been speciﬁcally and fully approved in a written agreement between you and Vention may amend the terms and
+conditions applicable to an order. Partner Products or Services are subject to speciﬁc terms and conditions: by placing an order for Partner Products or
+Services, you are deemed to have read and accept that these speciﬁc terms and conditions govern the sale of the Partner Products or Services
+purchased.
+2.3. If you are placing an order on behalf of a corporate entity, you represent and warrant that: (a) said entity is duly formed, validly existing and in good
+standing under the laws of its jurisdiction and (b) that you are duly authorized to act on its behalf and bind it to all the terms and conditions applicable
+to the sale of the products or services purchased.
+3. Order Cancellation
+3.1. Vention may cancel your order, prior to delivery, for any reason, including if the product is discontinued or can no longer be shipped to you for any
+other reason. If Vention cancels your order for a reason other than your default, Vention will refund you for payments received prior to the termination.
+3.2. You may cancel orders at no cost within twenty-four (24) hours following order placement ("Cancellation Period"), beyond the Cancellation Period,
+any cancellation is subject to Vention's approval and payment of a cancellation fee equal to thirty percent (30%) of the order purchase price. In any
+event, you may not cancel an order after the product has been shipped.
+4. Pricing and Payment terms.
+4.1. Payment Terms. Unless paid in full via credit card at the time of order placement, orders are payable in accordance with the following payment
+terms: 50% of the purchase price upon order placement, 50% net 30 after delivery.
+4.2. Interest. Without prejudice to any of its other rights or remedies, in case of late payment, vention may charge interest on any late payment at a
+rate of 12% per annum or at the legal interest rate then in force, whichever is the highest.
+4.3. Taxes. Unless otherwise stated by vention in your order, prices include all applicable taxes, as well as all fees, costs, and expenses related to
+packaging, crating, boxing, and, for deliveries in canada, the united states, european union member states and the uk, all applicable customs, tariﬀs,
+and duties.
+4.4. Changes to Published Prices. Prices published on the website are subject to change without notice. changes in pricing do not apply to any order
+placed and accepted by vention prior to the revised prices being published on the website.
+4.5. Currency. Prices are expressed in the currency that was made available to you and that you have selected on the website at the time of order
+placement.
+4.6. Rebates. Rebates are applicable to vention products or services only. unless stated otherwise by vention, rebates do not apply to partner products
+or services.
+4.7. Payment Processing. Vention (or a third-party payment processor, if applicable) will charge all applicable fees on the credit card speciﬁed for the
+payment and process the charges prior to shipment. you are solely responsible for reading the terms and conditions and/or privacy policies applicable to
+the third-party payment processor services before using them. vention has no control over such services and is not responsible for such services. vention
+is not responsible for completing any transaction that cannot be cleared by the third-party payment processor, whether because there are insuﬃcient
+funds on your credit card or otherwise. if such a situation occurs, you will receive an error message and the transaction will be denied. moreover, vention
+may suspend your account. such suspension does not relieve you of your obligation to pay any fees owed to vention.
+5. Delivery, Transfer of Title, and Risk of Loss.
+5.1. Delivery Terms. Unless speciﬁcally agreed otherwise, delivery and transfer of risk will be in accordance with the latest issue of Incoterms® 2020:
+(i) DDP for Canada, the United States, European Union member states and the UK and (ii) DAP or CIF for other countries and territories as indicated in
+your order. Shipment will be by such mode of transport and route as determined by Vention or the Partner. Vention reserves the right to make shipments
+in multiple parcels and installments when necessary and to invoice each parcel and installment in accordance with Vention's payment terms.
+5.2. Title Transfer. Title to the product is transferred to you upon payment in full of the purchase price stated in the order.
+5.3. Delivery Schedule. Vention will conﬁrm the delivery schedule upon receipt of the ﬁrst milestone payment. If your order is placed on hold by
+Vention due to your late payment or for any other cause not within the reasonable control of Vention, the delivery dates will be revised and conﬁrmed
+only upon release of the hold. Although Vention will make reasonable eﬀorts to meet the scheduled delivery dates, such dates are estimates only and
+are not guaranteed. Except in the case of Vention's gross negligence or willful misconduct, delays in, or failure to make, shipments as scheduled shall
+not entitle you to cancel the order, withhold payment, or assert any claim of any nature against Vention.
+5.4. Shipping Information. You are responsible for providing complete and accurate shipping information for the delivery of the products. If you fail to
+do so, Vention may cancel the order or store the products ordered at your risk and expense, to the full exoneration of Vention.
+6. Design and Installation Services.
+6.1. Design Services. At your request, Vention may design the product you wish to purchase, in accordance with your speciﬁcations "Design
+(
+Services"). The performance of Design Services by Vention is conditional upon you and Vention agreeing to the speciﬁc terms and conditions applicable
+to such Design Services.
+6.2. Pre-Delivery Assembly Service. You may purchase pre-delivery assembly services oﬀered by Vention "( Assembly Services"): i) if extra items
+
+are necessary for the Assembly Services, Vention will outline the items that you must purchase and charge you for said items at the price currently
+published on the Website; ii) assembly of the products will be performed in accordance with your design, Vention will not validate or take any
+responsibility for such design, unless speciﬁcally agreed otherwise; (iii) you must validate the structural integrity of the assembled product upon
+reception (iv) you may cancel Assembly Services at no cost within twenty-four (24) hours of placing the order for the products, beyond that period, any
+cancellation will be subject to a cancellation fee equivalent to thirty percent (30%) of the Assembly Service price. To cancel Assembly Services,
+contact: support@vention.com.
+6.3. Additional Services. Certain additional assembly or installation services such as on-site assembly, programming, equipment calibration, and
+equipment commissioning services for the Products you purchased ("Additional Services") may be provided by Vention. The performance of Additional
+Services by Vention is conditional upon you and Vention agreeing to the specific terms and conditions applicable to such Additional Services.
+7. Support Services.
+7.1. General Provisions. These general provisions apply to all after sales support services oﬀered by Vention to support you in resolving performance
+issues or to provide you with training relating to your product ("Support Services"): (i) the Standard Service Plan is included as part of your product
+purchase, other Support Services, including remote support services or training services may be subscribed to or purchased separately and may be
+subject to speciﬁc terms and conditions; (ii) in all cases, Support Services are subject to your compliance with all your obligations under these terms and
+conditions; (iii) Support Services do not apply to Ineligible Products (as deﬁned in the "Warranty" section) and Vention has no responsibility to provide
+Support Services for Ineligible Products; (iv) as part of the Support Services, Vention may in addition provide you with limited complimentary online
+documentation consisting of standard generic training sessions for assembly, programming, and integration of products, the content and format of which
+is decided by Vention and may be changed by Vention at its sole discretion ; (v) all support requests under any Support Services plan must be submitted
+via email to Vention Integration Coaches at: integrationsupport@vention.cc; (vi) support requests not submitted in accordance with this instruction may
+not be received or answered by Vention; (vii) upon receipt of a duly submitted support request, Vention will make reasonable commercial eﬀorts to
+identify the issue to be resolved ("Root Cause"); (viii) the Root Cause is subject to Vention's ﬁnal determination; (ix) in order to assist Vention in
+deﬁning the Root Cause and resolving the issue, you must report to Vention all problems with the Product, provide Vention with all information, access,
+and good faith cooperation required to facilitate the provision of the Support Services and promptly implement any corrective procedure or duly perform
+any instruction provided by Vention to support the diagnosis of the Root Cause or to resolve the issue reported; (x) in the event you fail to provide the
+required assistance or to comply, in whole or in part, with any instructions or recommendations provided by Vention or with any obligation hereunder,
+the whole to Vention's satisfaction, Vention may, at its sole discretion, refuse you the beneﬁt of the Support Services plan and the Limited Vention
+Product Warranty and Vention will have no further obligation to you with respect to the Support Services plan and the Limited Vention Product Warranty
+for said product; (xi) in the event on-site technical Support Services are required for a service request, you shall be responsible for all associated out-ofpocket costs and expenses incurred by Vention’s representative in connection with the performance of technical Support Services, including customary
+and reasonable travel and living costs and expenses and costs and expenses to implement required safety measures determined by Vention to ensure
+the safety of its representative; (xii) a ﬁfteen percent (15%) fee will be added to the costs and expenses charged in relation to the on-site support,
+Vention will provide an estimate of such costs beforehand; (xiii) you are responsible for granting access to the location at the arranged time and
+providing a safe working environment required for Vention to perform the Support Services; (xiv) the same payment terms and conditions as those in
+place when the order for which the Support Request is made applies for payment of the Support Services; (xv) a Support Request is resolved and
+Vention has no further obligation towards you (except as provided in the Limited Vention Product Warranty) when you receive one of the following: (a) a
+solution to resolve the problem; (b) a notice from Vention that the Root Cause of the Problem originates from a cause other than a defect in the products
+or services provided by Vention or in a Partner Product or Service (for example if the issue originates from your design, installation, use or maintenance
+of the product); or (c) you choose not to have Vention provide the Support Services. (xvi) Vention does not guarantee that the problem being reported in
+a Support Request will be resolved; (xvii) Any Support Services plan is for your exclusive benefit and cannot be transferred or assigned.
+7.2. Standard Support Services Plan. The Standard Support Services Plan provided by Vention is free of charge if the product is covered under the
+Limited Vention Product Warranty, unless otherwise provided herein, and is valid for a period of one (1) year after the date of purchase. Phone and email
+support is available Monday through Friday, from 9AM to 5PM, Eastern Standard Time, excluding weekends and Canadian holidays ( "Hours of
+Operation"). Support Services availability may occasionally vary from stated hours due to downtime for systems and server maintenance, and
+circumstances beyond the control of Vention. Phone and chat support requests will be handled in the order in which they are received. Vention will make
+reasonable commercial eﬀorts to respond to a Support Request (as deﬁned herein) within a reasonable time ("Response Time") but does not guarantee
+that a response will be provided within a speciﬁc period. All Response Times are measured during the Hours of Operation. Vention provides up to two (2)
+hours of Support Services at no charge for the sum of all individual Support Requests for a given product or system made whole by the sum of purchased
+products, whether through a single or multiple orders, as deﬁned by Vention. If the Root Cause of a Support Request is determined by Vention as
+originating from a defect in the products or the services sold by Vention, Vention will provide Support Services at no charge until the issue is resolved,
+within the limits of the Limited Vention Product Warranty. If the Root Cause is identiﬁed by Vention as originating from a cause other than a defect in the
+products or the services themselves, any time invested at identifying the Root Cause and solving the Root Cause, in excess of the initial two (2) hours of
+Support Services provided at no cost, will be charged at Vention’s hourly rate applicable at the time of the service request, multiplied by the number of
+hours it takes to resolve the issue, or until (a) you request that the Support Services stop, or (b) Vention decides to stop providing the Support Services;
+(ix) for clarity, if Vention identiﬁes that the Root Cause triggering the Support Request originates from a cause other than a defect in the products or
+services provided by Vention (for example if the issue originates from your design, installation, use or maintenance of the product), Vention shall have no
+responsibility to provide Support Services to resolve the issue, over and above the two (2) hours of Support Services included in the Standard Service
+Plan.
+7.3. Hourly Customer Support Services Plan. Vention oﬀers a remote support option where hourly pricing applies to support in addition to the
+Standard Services Plan oﬀered by Vention. The Hourly Customer Support Packages are deﬁned on Vention's Platform. Vention will respond to Support
+Requests in accordance with the service levels for the applicable Hourly Customer Support Services Plan provided to you by Vention when purchasing
+the Services Plan. The priority level is determined by Vention based on the information provided in the Support Request, in accordance with the following
+deﬁnition: (i) "Urgent" means a critical issue completely stopping the Solution from functioning or being used and causing a material impact on your
+operations; (ii) "High" means an issue degrading the performance of the Solution below the Application’s or Custom product’s applicable performance
+specification defined in the purchase agreement; and (iii) "Normal" means any other technical issues or questions.
+7.4. Training Services. The scope and content of Training Services plans are deﬁned on the Website. Training Services are not oﬀered to resolve
+performance issues and do not replace Support Services requests to resolve performance issues with your product.
+7.5. Subscription plans. Support Services offered by Vention under subscription plans are also subject toVention's Subscription Terms and Conditions
+8. Intellectual Property.
+8.1. Vention IP Unless speciﬁcally agreed otherwise, all rights, titles, and interests in any drawing, illustration, plan, instruction manual, design,
+hardware, program or software created by Vention belong exclusively to Vention, including any intellectual property right therein ("Vention IP"). Upon
+request, you will do such things and execute such acts as may be legally required to perfect Vention's title and give full effect to its rights in Vention IP.
+8.2. Embedded Vention IP. To the extent a product you order incorporates or embeds Vention IP, Vention hereby grants you a personal, nontransferable, non-exclusive, non-sublicensable, revocable, and limited license to use such Vention IP only to the extent necessary for your installation,
+operation, and maintenance of the product. Except as speciﬁcally set out herein, you do not have, and you hereby irrevocably waive and renounce to
+assert or claim, any right, title, and interest in any intellectual property belonging to Vention, its licensors, Partners or other Users.
+8.3. No Reverse Engineering. You may not directly, or indirectly, reverse engineer, or aid or assist in the reverse engineering, of all or any part of the
+product or any associated hardware and software. Reverse engineering includes, without limitation, decompiling, disassembly, sniﬃng, peeling
+semiconductor components, or otherwise deriving source code.
+9. Disclaimers.
+
+9.1. Pre-Sale Review Services. Vention may perform a preliminary review of your product to assist you in scoping and designing your product on the
+Website. This preliminary review does not constitute an engineering opinion and does not replace consultations with engineers, other suitably trained
+professionals or resources that may be required to ensure your product is ﬁt for its intended purpose, meets your speciﬁcations and applicable laws and
+regulation or that it is reliable or safe to operate.
+9.2. Designs. Regardless of any advice or support given to you by Vention, you are solely responsible for your design, as if you independently created
+such design and performed the underlying engineering without any assistance from Vention. In particular, and without limitation, you are solely
+responsible to verify and validate that your product: (i) complies with all applicable Regulations; (ii) is suitable for its intended purpose, reliable and safe
+to operate, the whole before purchasing the product.
+9.3. Oﬃcial Designs. Any reference on the Website to a design or user content being licensed or credentialed in some manner, or badged, tagged,
+rated, vetted as “oﬃcial” or any similar designation, is not an endorsement, certiﬁcation or guarantee by Vention of such design or user content. Such a
+designation does not provide any representation or warranty that the design or user content is fit for any particular purpose.
+9.4. Safety. THE PRODUCTS PROVIDED BY VENTION OR ITS PARTNER(S) MAY CAUSE SERIOUS DAMAGES AND SEVERE INJURIES
+(INCLUDING DEATH). Products may require speciﬁc safety features, or engineering validations, including structural and safety risk assessments. You
+are solely responsible for performing these engineering validations and assessments and to incorporate and install all required safety features to ensure
+your product can be installed and operated safely and in accordance with all applicable Regulations. Without limiting the foregoing, you are solely
+responsible for validating that any anchoring or electrical wiring to your existing equipment, building structure or ﬂooring complies with all applicable
+Regulations. If Vention recommends a particular design feature to mitigate a safety risk and you reject such recommendation, you take full responsibility
+for implementing an equivalent safety mitigation measure to address the safety risk identified by Vention.
+9.5. Installation and Maintenance. Vention is not responsible for the assembly, installation, integration, use, operation, and maintenance of the
+product ("Installation and Operation"). You are solely responsible for the Installation and Operation of your product. You should not rely exclusively on
+the assembly or maintenance instructions provided by Vention: these instructions are given to you for guidance purposes only and are not exhaustive.
+You must exercise due care and take all required precautions for the Installation and Operation of your product to prevent any injury, damage,
+malfunction or deviation from applicable Regulations.
+9.6. Certiﬁed Systems Integrators ("CSI") or Vention Value-Added Partners ("VAP"). Vention is not responsible for the assembly, installation,
+integration, use, operation, and maintenance of the product ("Installation and Operation"). You are solely responsible for the Installation and
+Operation of your product. You should not rely exclusively on the assembly or maintenance instructions provided by Vention: these instructions are given
+to you for guidance purposes only and are not exhaustive. You must exercise due care and take all required precautions for the Installation and
+Operation of your product to prevent any injury, damage, malfunction or deviation from applicable Regulations.
+9.7. Food-Grade. Vention does not sell food-grade compatible products. You are responsible for evaluating if food-grade compliance is required for the
+intended use of the product you are purchasing.
+10. Limited Vention Product Warranty.
+10.1. Limited Warranty. Vention warrants that the product is free from defects in material or workmanship when sold "Limited
+(
+Vention Product
+Warranty"), for a period of 12 months from delivery ("Warranty Period").
+10.2. Remedy. If a defect covered under the Limited Vention Product Warranty is notiﬁed to Vention within the Warranty Period, Vention, will, at its
+sole discretion, either: (a) repair or replace the defective product; or (b) accept the return of the defective product and refund you the price actually paid
+for such product. Repair or replacement may be made with a new or refurbished product, at Vention's sole discretion. If the Vention product is no longer
+available, Vention may, at its sole discretion, replace the Vention Product with a similar product of similar function. Any product that has either been
+repaired or replaced under this warranty will be covered by the terms of this warranty for the longer of: (a) ninety (90) days from the date of delivery of
+the repaired product or replacement product; or (b) the remaining Warranty Period.
+10.3. Notices. To beneﬁt from the Warranty, you must notify Vention of the defect in writing at: warranty@vention.com during the Warranty Period. The
+notice must provide a description of the alleged defect.
+10.4. Return of Defective Products. If a defective product needs to be dismantled, you will be responsible to dismantle the product to Vention at
+your expense, in accordance with Vention's instructions. Vention will bear the reasonable return costs, as applicable, of the defective product and the
+shipping costs of the repaired or replacement Product that Vention may send in exchange of your defective product.
+10.5. No fault found. If a product for which you make a warranty claim is found not to be defective, you will reimburse Vention for all costs incurred in
+relation to the claim, including labor, transportation and shipping costs.
+10.6. Exclusions. The Limited Vention Product Warranty does not cover products that have been subject to (collectively "Ineligible Products"): (a)
+modiﬁcations, alterations, tampering or improper assembly, installation, calibration, maintenance or repairs, including maintenance or repair in a
+manner that does not comply with Vention’s maintenance instructions and all applicable Regulations; (b) handling, storage, assembly, installation,
+testing or use not in accordance with the instructions provided by Vention (if any) or made in an improper or unlawful manner; (c) accident or abuse or
+misuse of the product; (d) any Partner Products, even if packaged or sold with Vention products; (e) connection of the product to or incorporation of the
+Product into other objects, power or external circuitry; (f) defective design or improper assembly or use of the product; (g) use of the product outside its
+intended operation environment. The Limited Vention Product Warranty does not cover consumable parts, including batteries (even if packaged or sold
+with the Vention Product).
+10.7. Partner Products. Partner Products are excluded from the Limited Vention Product Warranty. Certain warranties may be provided by the Partner
+and may differ from those provided herein. It is your responsibility to request that information from the Partner directly.
+10.8. Exclusive beneﬁt. The Limited Vention Product Warranty is to your exclusive beneﬁt and cannot be assigned or otherwise transferred to any
+other person or party.
+11. Disclaimer of Warranty, Limitation of Liability and Indeminfication.
+11.1. THE LIMITED VENTION PRODUCT WARRANTY SET FORTH HEREIN IS EXCLUSIVE AND IN LIEU OF ALL OTHER WARRANTIES. TO THE FULLEST EXTENT
+PERMITTED BY LAW, VENTION HEREBY DISCLAIMS ANY OTHER WARRANTY, EXPRESS OR IMPLIED, CONTRACTUAL OR STATUTORY. WITHOUT LIMITING THE
+GENERALITY OF THE FOREGOING, VENTION GIVES NO WARRANTY IN RELATION TO ANY INFORMATION, ADVICE, SERVICE OR SUPPORT PROVIDED TO YOU
+IN CONNECTION WITH ANY PRODUCT, INCLUDING IN RELATION TO ITS DESIGN, ASSEMBLY, INSTALLATION AND OPERATION, ITS QUALITY, PERFORMANCE
+OR SUITABILITY FOR ANY PURPOSE, AND YOU HEREBY WAIVE ANY CLAIM YOU MAY HAVE IN RELATION THERETO AGAINST VENTION, ITS SHAREHOLDERS,
+DIRECTORS, OFFICERS, EMPLOYEES AND AGENTS ("VENTION INDEMNIFIED PARTIES").
+11.2. YOU WILL INDEMNIFY AND HOLD HARMLESS THE VENTION INDEMNIFIED PARTIES FROM AND AGAINST ANY AND ALL CLAIMS, INCLUDING
+REASONABLE LEGAL FEES INCURRED IN DEFENDING AGAINST ALL CLAIMS, DIRECTLY OR INDIRECTLY RESULTING FROM OR IN CONNECTION WITH (I) THE
+DESIGN, QUALITY OR PERFORMANCE OF ANY PRODUCT OR PARTNER PRODUCT; (II) THE USE OF ANY USER CONTENT; (III) THE ASSEMBLY, INSTALLATION
+AND OPERATION OF ANY PRODUCT OR PARTNER PRODUCT; (IV) ANY INFORMATION, ADVICE, SERVICE OR SUPPORT PROVIDED BY A VENTION
+INDEMNIFIED PARTY IN CONNECTION WITH ANY PRODUCT AND (V) THE ALLEGED OR ACTUAL INFRINGEMENT OF ANY INTELLECTUAL PROPERTY RIGHT BY
+A PRODUCT, A PARTNER PRODUCT OR ANY PART THEREOF.
+11.3. EXCEPT IN CASES WHERE SUCH LOSSES OR DAMAGES RESULT FROM ITS GROSS NEGLIGENCE OR INTENTIONAL MISCONDUCT, IN NO EVENT SHALL
+ANY VENTION INDEMNIFIED PARTY HAVE ANY LIABILITY, UNDER ANY CAUSE OF ACTION OR LEGAL CONSTRUCT, FOR: (I) INDIRECT, SPECIAL OR PUNITIVE
+DAMAGES OF ANY KIND; (II) DAMAGES FOR LOSS OF REVENUE OR PROFITS, LOSS OF BUSINESS OR GOODWILL; (III) DAMAGES FOR LOSS, CORRUPTION,
+OR UNAUTHORIZED ACCESS TO, OR DISCLOSURE OF, INFORMATION OR DATA; OR (IV) DAMAGES FOR ANY OTHER FINANCIAL LOSS, WHETHER
+FORESEEABLE OR NOT, AND EVEN IF VENTION HAD BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. EVEN IN CASES OF GROSS NEGLIGENCE OR
+
+INTENTIONAL MISCONDUCT, A VENTION INDEMNIFIED PARTY WILL ONLY BE LIABLE FOR SUCH DAMAGES WHICH ARE A DIRECT RESULT OF ITS FAULT.
+11.4. IN THE EVENT THAT A VENTION INDEMNIFIED PARTY IS FOUND LIABLE TO PAY ANY DAMAGES, THE VENTION INDEMNIFIED PARTY’S TOTAL
+CUMULATIVE LIABILITY WILLL NOT EXCEED THE PURCHASE PRICE OF THE PRODUCT OR SERVICE GIVING RISE TO THE CLAIM.
+11.5. HE ABOVE LIMITATIONS AND EXCLUSIONS OF LIABILITY WILL NOT BE AFFECTED IF ANY REMEDY PROVIDED HEREIN FAILS ITS ESSENTIAL PURPOSE.
+11.6. TO THE FULLEST EXTENT PERMITTED BY LAW, ANY CLAIM OR ACTION BROUGHT AGAINST VENTION ARISING OUT OF ANY PRODUCT OR SERVICE
+MUST BE BROUGHT WITHIN ONE YEAR from the day your right of action arises.
+12. Amendments.
+12.1. Vention may amend this Agreement or any section of this Agreement, in whole or in part, at any time. In case of material changes to this
+Agreement, Vention will inform you of such change by posting a notice on the Website informing you of such amendment, or by any other reasonable
+means elected by Vention. Your continued use of the Website after such changes will indicate your acceptance of such changes. Refusing an amendment
+entails the termination of this Agreement, the automatic deactivation of your Account and denial of access to the Service.
+13. General Provisions.
+13.1. Governing Law and jurisdiction. This Agreement shall be governed by and construed by the laws of the Province of Québec, Canada, and the
+federal laws of Canada applicable therein. The parties hereby irrevocably submit and attorn to the exclusive jurisdiction of the Courts of the district of
+Montreal, Province of Québec.
+13.2. Entire Agreement. This Agreement is the entire and exclusive agreement between Vention and you regarding your purchase of products and
+services, and this Agreement supersedes and replaces any prior agreements with respect thereto.
+13.3. Assignment. You may not assign or otherwise transfer this Agreement or any of its rights or obligations hereunder to any third party without the
+prior written consent of Vention, which consent is within Vention’s sole discretion. No assignment or delegation by you shall relieve or release you from
+any of your obligations under this Agreement. Subject to the foregoing, this Agreement shall be binding upon, inure to the beneﬁt of, and be enforceable
+by each of the parties and their respective successors and assignees. Vention shall be allowed to assign this Agreement to any third party without
+requiring your consent.
+13.4. No Partnership. Nothing in this Agreement shall constitute a partnership or joint venture between you and Vention.
+13.5. Severability. If a particular provision of this Agreement is held to be invalid by a court of competent jurisdiction, the provision shall be deemed
+severed from this Agreement and shall not affect the validity of this Agreement as a whole.
+
+Contact.
+If you have any concern, question, or complaint regarding this Agreement, please contact Vention at:
+Vention Inc.
+4767 Rue Dagenais, suite 104-105,
+Montreal, QC, H4C 1L8
+legal@vention.com
+The current agreement's last update was on June 9, 2026.
+© Vention 2026 Simplified machine design for everyone.
+
+QUOTATION
+To:
+
+Concordia University
+1455 Blvd. De Maisonneuve Ouest
+Montreal, Quebec
+H3G 1M8
+
+Date:
+Quote No.
+Your Ref:
+
+6th July 2026
+Q2000096-00
+ProCap RFQ
+
+Attn: Theodore Potsis
+Theodore.potsis@concordia.ca
+
+Item
+1
+
+Qty
+1
+
+Description
+14-hole Omni iProbe
+4x TOTAL calibration points
+
+Unit Price
+
+Total Price
+
+$41,699.00
+
+$41,699.00
+
+$10,654.00
+
+$10,654.00
+
+$266.00
+
+266.00
+
+$710.00
+
+$710.00
+
+Vectoflow I-Probe for ProCap
+Pressure Sensors 0.250 kPa
+Range 6 to 20 m/s
+Individually calibrated for FOUR speeds:
+***4 / 8 / 13 / 18 m/s
+Ma: ***0.012 / 0.025 / 0. 04 / 0.055
+*** Calibration and measurement speeds below the
+recommended minimum speed Umin can be performed but
+yield an increased measurement error; the expected error is
+evaluated during the calibration and communicated to the
+customer
+
+2
+
+3
+
+4
+
+1
+
+CC: 9026 2020 00
+Weight: 1 Kg
+CofO: Germany
+TriSonica Sphere
+Integrated TriSonica™ Sphere 3-component ultrasonic flow
+probe with optical markers
+
+1
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+Trisonica telescope pole
+
+1
+
+CC: 9026 9000 00
+Weight: 10 Kg
+CofO: The Netherlands
+Multihole-Probe telescope pole
+CC: 9026 9000 00
+Evolution Measurement Inc.
+2015 Ayrsley Town Blvd
+Charlotte, NC, 28273
+E-mail: enquiries_USA@evolutionmeasurement.com
+
+Weight: 10 Kg
+CofO: The Netherlands
+5
+
+1
+
+Packing & Carriage
+NET TOTAL
+
+$300.00
+
+$300.00
+
+$53,629.00
+
+$53,629.00
+
+60716 CAD for each
+121433 CAD total
+Q2000096-00
+Notes:
+Delivery:
+Prices:
+
+Validity:
+Payment Terms:
+Terms and Conditions
+
+Sales Conditions:
+12 Weeks
+Nett, exclusive of Sale Tax, Packed USA, unless otherwise stated.
+*EXCLUDING Import Tariff Charges, CofO: Switzerland, Germany, The Netherlands,
+Italy, USA, which will be confirmed at the time of import and amendments made to
+the final invoice where required.
+30 Days.
+Nett 30 Days from invoice
+Evolution Measurement Inc reserve the right to charge interest on overdue balances.
+Evolution Measurement Inc Terms and Conditions of Sale will apply to any contract
+awarded as a result of this quotation (available on request if not attached).
+Diversion of goods contrary to UK, European, Canadian & USA laws is prohibited;
+details of final destination and end use may be required with order.
+
+Evolution Measurement Inc.
+2015 Ayrsley Town Blvd
+Charlotte, NC, 28273
+E-mail: enquiries_USA@evolutionmeasurement.com
+
+Phone
+Sales Fax
+Website
+Email
+
+877-470-0363
+1-856-573-6295
+www.edmundoptics.ca
+sales@edmundoptics.com
+
+101 EAST GLOUCESTER PIKE | P.O BOX 9000
+BARRINGTON, NJ 08007-1380 USA
+
+Quotation
+Sold-To-Party
+
+Information
+
+Theodore Potsis
+Concordia University
+1123 Saint Joseph Boulevard East
+2
+Montreal, QC H2J 1L3
+Canada
+Phone: 5146909400
+Email: theodore.potsis@concordia.ca
+
+Sales Quote No.
+Document Date
+Contact Person
+Contact Email
+Validity Start Date
+Validity End Date
+
+Item
+10
+
+Material/Description
+11-506
+BFS-U3-04S2C-CS USB 3.1 Blackfly® S, Color Camera
+
+Q-27151891
+2026-06-29
+Theodore Potsis
+theodore.potsis@concordia.ca
+2026-06-29
+2026-07-29
+
+Quantity
+
+Unit Price
+
+Amount
+
+5
+
+C$505.40 C$480.13
+
+C$2,400.65
+
+Country of Origin : CA
+Tariff Code : 8525.89.5030
+Quantity 1 shipped now. Remaining parts shipped at next
+possible date.
+Notes:
+We have 1 unit in stock, 2 more pieces will be available on 7/22 and the remaining on 7/27. Delivery will be confirmed upon receipt of an order. Due to
+strong demand for image sensors across the market, some camera components are experiencing supply constraints. As a result, lead times provided
+in this quotation may change and could be extended. We are actively monitoring the situation to ensure continued supply to our customers. We
+appreciate your understanding and flexibility
+
+Items Total
+
+C$2,527.00
+
+Total
+
+C$2,400.65
+
+Estimated Shipping
+Standard: 3-8 Business Days
+Priority: 2-3 Business Days
+Express: 1-2 Business Days
+
+Add
+C$25.99
+C$47.99
+C$83.99
+
+Tax and Freight are not included in this quotation and will be determined at time of order.
+Delivery will be confirmed after receipt of order.
+Edmund Optics’ customers benefit from our distributed global manufacturing and global supply chain footprint. This large network
+strengthens the stability of supply in challenging times and helps minimize some trade barriers and tariffs. However, pricing and lead
+time on this quotation are subject to change if there is a change in tariff policy during the validity period.
+Please forward a signed copy of this quote when submitting your Purchase Order or reference the quote number when ordering. By
+submitting a Purchase Order , the Customer has agreed to all specifications noted on this quote, and has accepted Edmund Optics,
+Inc. Terms and Conditions FR-403-039, attached.
+If you have any questions regarding this quotation, please contact our Customer Service Representatives at 877-470-0363, or by
+email at sales@edmundoptics.com.
+Customer Signature _________________________________________ Date ______________
+
+Module 4: High-Performance Computing and Autonomous Control Platform
+Total Budget: $297,914.00 CAD
+Purpose and Objective
+Module 4 constitutes the computational and decision-making core of the entire facility, the "brain" of the
+next-generation wind tunnel. It serves two inseparable functions. First, it provides the high-performance
+computing hardware necessary to run the real-time data assimilation, neural field reconstruction, and
+reinforcement learning algorithms that underpin autonomous operation. Second, it hosts the unified
+software framework that connects all other modules into a single self-regulating experimental platform.
+Without Module 4, the active grid (Module 1a), roughness elements (Module 1b), monitoring probes
+(Module 1c), ProCAP system (Module 2a), and robotic arms (Module 3a) would remain isolated
+instruments requiring manual coordination. Module 4 transforms them into an integrated autonomous
+system, and optimizing experimental capable of independently designing, executing campaigns with
+minimal human intervention.
+Equipment
+a) 4-GPU Compute Cluster — $297,914.00
+The computational platform is a 4U ASUS ESC8000A-E13P GPU server equipped with four NVIDIA
+H200 NVL PCIe GPUs, each providing 141 GB of high-bandwidth memory, interconnected via a 4-way
+passive NVLink bridge for high-throughput inter-GPU communication. This configuration enables the
+cluster to handle the simultaneous demands of:
+
+
+Real-time flow control: Processing the continuous data streams from the five monitoring probes
+(Module 1c) and computing corrective signals for the 100 active grid actuators and 72 roughness
+elements at update rates sufficient for closed-loop atmospheric convergence.
+
+
+
+Reinforcement learning optimization: Training and executing RL policies that iteratively adjust
+facility settings (grid patterns, roughness configurations, robotic trajectories) to converge toward
+prescribed experimental objectives, whether reproducing a specific atmospheric profile,
+maximizing measurement information gain, or exploring parameter spaces for the Wind Twin.
+
+
+
+Neural field reconstruction: Running neural radiance field and neural velocity field models that
+assimilate multi-view camera imagery (Module 3c) and sparse probe measurements into
+continuous three-dimensional representations of velocity, pressure, and concentration fields
+throughout the test section.
+
+
+
+Data-Assimilated Wind Twin: Maintaining and updating the living digital replica that
+accumulates experimental knowledge across all campaigns, providing a persistent, queryable, and
+expandable research resource.
+
+The software stack integrates custom in-house reinforcement learning and active learning algorithms with
+standard scientific computing libraries (PyTorch, JAX) and real-time hardware communication protocols
+for actuator and sensor control.
+8
+
+Location and Storage
+The HPC cluster will be housed in the existing control room adjacent to the wind tunnel laboratory in
+EV.S3-311. The control room already provides the necessary electrical supply, cooling capacity, and
+network infrastructure. High-speed data connections link the cluster to all instrumentation and actuator
+systems within the tunnel. No additional facility modifications are required beyond standard rack
+installation and cable routing.
+
+9
+
+Quote
+Quote #
+ITQQ38260-02
+Date
+23/06/26
+Account Manager
+Frederic Harmignies
+
+Images et Technologie
+3686035 Canada Inc
+1583 St-Hubert, Montreal, Quebec, H2L 3Z1
+Tel: +1 (514) 934-3209 - Tel: +1 (855) 934-3209
+Fax: (514) 934-1215
+
+Quote to:
+
+Ship to:
+
+Bill to:
+
+Concordia University (CZEBS)
+Liangzhu Leon Wang
+Building Aerodynamics/Wind
+Tunnel Lab
+
+Concordia University (CZEBS)
+Liangzhu Leon Wang
+Building Aerodynamics/Wind
+Tunnel Lab
+
+Concordia University (CZEBS)
+Liangzhu Leon Wang
+Building Aerodynamics/Wind
+Tunnel Lab
+
+EV-15.105
+
+EV-15.105
+
+EV-15.105
+
+Qty
+1
+
+Manufacturer
+
+Description
+
+Unit Price
+
+Total
+
+Images Et Technologie
+
+4U ESC8000 GPU server
+2x 9555 64 Cores CPu
+16x64GB of RAM (1024 total)
+2x 1TB SSD NVME on a riser card
+1x 7.68TB Gen 5 U.2 Drive
+8x NVIDIA H200 NVL PCIE 141GB GPU
+3+ 1 3200W PSU
+2 x 10GbE LAN ports (RJ45, X710-AT2)
+1 x Management Port
+Nvidia H200 EDU Rebate (5,500.00$ USD)
+
+$289,995.00
+
+$289,995.00
+
+$7,720.00
+
+-$30,880.00
+
+-4
+
+2
+
+Cpu
+
+EPYC 9555 64C 128T 3.2GHz 256MB CPU
+
+$0.00
+
+$0.00
+
+16
+
+Memory
+
+64GB ECC REG DDR5 Dimm
+
+$0.00
+
+$0.00
+
+2
+
+M.2
+
+1TB M.2 NVMe SSD 2280 Gen 4 (RAID 1)
+
+$0.00
+
+$0.00
+
+1
+
+U.2 Data
+
+$0.00
+
+$0.00
+
+4
+
+Gpu
+
+7.68TB DC3000ME U.2 PCIe 5.0 NVMe TCG Opal Enterprise
+SSD
+NVIDIA H200 NVL PCIE 141GB GPU
+
+$0.00
+
+$0.00
+
+1
+
+Bridge
+
+NVLINK BRIDGE BOARD, 4-WAY PASSIVE KIT
+
+$0.00
+
+$0.00
+
+1
+
+Barebones Kit
+
+ESC8000A-E13P-32WP 4U EPYC9005 Max3TB 4x3200W
+
+$0.00
+
+$0.00
+
+** NO OS. Test with Ubuntu server **
+
+** Quote will expire on 06-26-2026 **
+** NCNR (Non Cancelable Non Returnable) **
+** EDU rebate is contigent on Nvidia's approval **
+
+3
+
+Images Et Technologie
+
+IT - Assemblage / Install O.S + Driver / Test Performance
+
+$0.00
+
+$0.00
+
+1
+
+Images Et Technologie
+
+3 Years Warranty (in house) on Parts and Labour
+
+$0.00
+
+$0.00
+
+1
+
+Images Et Technologie
+
+IT - Handling
+
+$0.00
+
+$0.00
+
+1
+
+Images Et Technologie
+
+Transport - IT Parts Acquisition
+
+$0.00
+
+$0.00
+
+1
+
+Images Et Technologie
+
+Transport - Montreal Delivery
+
+$0.00
+
+$0.00
+1 of 2
+
+Qty
+
+Manufacturer
+
+Description
+
+Please contact me if I can be of further assistance.
+
+Unit Price
+
+Total
+
+SubTotal
+Sales Tax
+Shipping
+Total
+
+$259,115.00
+$38,802.47
+$0.00
+$297,917.47
+
+Frederic Harmignies
+
+Prices on this quote are subject to change without notice. Please allow 5 to 10 business days for delivery, unless specified
+differently by your account manager. Images et Technologie cannot be held responsible for shipment delays by its vendors.
+Images et Technologie remains the owner of all goods until final payment is made. Images et Technologie is not the
+manufacturer, therefore, customers benefit from the warranty offered by the manufacturers.
+I accept the terms and conditions of this quote.
+
+Signature:
+
+Date:
+
+2 of 2
+
+

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# generated data never enters the repo
+boundaryData/
+inflow_report_*/
+postProcessing*/
+*.tar

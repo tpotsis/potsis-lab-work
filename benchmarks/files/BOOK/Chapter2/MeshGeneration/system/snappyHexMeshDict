@@ -1,0 +1,191 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// Montreal Downtown Urban Configuration
+//
+// STL bounding box:
+//   x: [1.200, 2.997]   y: [-0.900, 0.900]   z: [0, 0.410]
+//   Hmax ~ 0.41 m
+//
+// Refinement hierarchy:
+//   Level 0 (background) : ~0.046 m
+//   Level 1 (outer zone) : ~0.023 m  — generous region around urban area
+//   Level 2 (urban zone) : ~0.0115 m — inside the urban configuration
+//
+// Inflation layers: 10 layers on buildings + bottomWall
+//
+
+castellatedMesh  true;
+snap             true;
+addLayers        true;
+
+mergeTolerance   1e-6;
+
+geometry
+{
+    // Level 1 zone: generous padding around the urban area + wake
+    refinementZone1
+    {
+        type  searchableBox;
+        min   ( 0.50  -1.50  0.0 );
+        max   ( 5.50   1.50  1.0 );
+    }
+
+    // Level 2 zone: tightly wrapping the urban configuration
+    refinementZone2
+    {
+        type  searchableBox;
+        min   ( 1.00  -1.05  0.0 );
+        max   ( 3.20   1.05  0.55 );
+    }
+}
+
+
+// --------------------------------------------------------------------------
+//  Castellated-mesh controls
+// --------------------------------------------------------------------------
+
+castellatedMeshControls
+{
+    maxLocalCells        2000000;
+    maxGlobalCells      30000000;
+    minRefinementCells          10;
+    maxLoadUnbalance            0.10;
+    nCellsBetweenLevels         3;
+
+    features
+    (
+    );
+
+    refinementSurfaces
+    {
+    }
+
+    resolveFeatureAngle     30;
+
+    refinementRegions
+    {
+        refinementZone1
+        {
+            mode    inside;
+            levels  ((1E15 1));
+        }
+        refinementZone2
+        {
+            mode    inside;
+            levels  ((1E15 2));
+        }
+    }
+
+    // Point inside the mesh but OUTSIDE all buildings
+    locationInMesh  (0.3  0.0  0.8);
+
+    allowFreeStandingZoneFaces  true;
+}
+
+
+// --------------------------------------------------------------------------
+//  Snap controls
+// --------------------------------------------------------------------------
+
+snapControls
+{
+    nSmoothPatch             3;
+    tolerance                2.0;
+    nSolveIter              100;
+    nRelaxIter                5;
+    nFeatureSnapIter         10;
+    implicitFeatureSnap   false;
+    explicitFeatureSnap    true;
+    multiRegionFeatureSnap false;
+}
+
+
+// --------------------------------------------------------------------------
+//  Layer controls
+// --------------------------------------------------------------------------
+
+addLayersControls
+{
+    relativeSizes           true;
+
+    layers
+    {
+        bottomWall
+        {
+            nSurfaceLayers  10;
+        }
+    }
+
+    expansionRatio          1.2;
+    firstLayerThickness     0.02;
+
+    minThickness            0.001;
+    nGrow                   0;
+    featureAngle            180;
+    slipFeatureAngle        30;
+    nRelaxIter              5;
+    nSmoothSurfaceNormals   1;
+    nSmoothNormals          3;
+    nSmoothThickness       10;
+    maxFaceThicknessRatio   0.5;
+    maxThicknessToMedialRatio  0.3;
+    minMedialAxisAngle     90;
+    nBufferCellsNoExtrude   0;
+    nLayerIter             50;
+    nRelaxedIter           20;
+
+    mergePatchFacesAngle    5;
+    layerTerminationAngle  -180;
+    additionalReporting    true;
+}
+
+
+// --------------------------------------------------------------------------
+//  Mesh quality controls
+// --------------------------------------------------------------------------
+
+meshQualityControls
+{
+    #include "meshQualityDict"
+
+    relaxed
+    {
+        maxNonOrtho   75;
+        maxBoundarySkewness  20;
+        maxInternalSkewness  4;
+        maxConcave    80;
+        minVol        1e-30;
+        minTetQuality -1e30;
+        minArea       -1;
+        minTwist      0.01;
+        minDeterminant 0.001;
+        minFaceWeight 0.01;
+        minVolRatio   0.01;
+        minTriangleTwist -1;
+    }
+}
+
+writeFlags
+(
+    scalarLevels
+    layerSets
+    layerFields
+);
+
+debug 0;
+
+// ************************************************************************* //

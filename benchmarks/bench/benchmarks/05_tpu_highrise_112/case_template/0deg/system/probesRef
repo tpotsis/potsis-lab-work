@@ -1,0 +1,27 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     |
+    \\  /    A nd           |
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+// Cp reference: U and p at z = H upstream (x = 0.5) and 1 m to each side,
+// and above the building (z = 0.6, 0.8).
+
+type            probes;
+libs            (sampling);
+writeControl    runTime;
+writeInterval   0.0002;
+fields          ( U p );
+
+probeLocations
+(
+    // Face: ref
+    ( 0.500000  0.000000  0.20000 )
+    ( 0.500000  0.000000  0.60000 )
+    ( 1.050000  -1.000000  0.20000 )
+    ( 1.050000  1.000000  0.20000 )
+    ( 1.050000  0.000000  0.80000 )
+);
+
+// ************************************************************************* //
