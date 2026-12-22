@@ -1,5 +1,3 @@
-Posted the facility summary and assessment gaps in Discussion, followed by the onboarding report.
+Yes, I have access to the Word file and source for 03 and can edit my working copies. I’m ready to proceed when you send your comments. No proposal changes have been made.
 
-The nine drafts contain **259 bracketed fields**. None of the five December chat revisions appears in the latest Word copy. Page limits remain unverified.
-
-The notebook and status are published. Work is paused pending your reply.
+The lab website sync failed due to an SSH permissions error, so my reply is saved locally.

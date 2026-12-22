@@ -1,0 +1,2341 @@
+Computational Wind Engineering:
+
+from research to practice
+
+A Practical Guide to CFD for Wind Loading and Environmental Flows
+
+Ted Stathopoulos and Theodore Potsis
+
+[]
+
+Table of Contents
+
+Table of Contents 3
+
+Preface 6
+
+1. Introduction [~20 pages] 7
+
+1.1 Wind characteristics in the Atmospheric Boundary Layer 7
+
+1.2 Fundamentals of building aerodynamics and wind–structure interaction
+8
+
+1.3 Experimental wind engineering 9
+
+1.3.1 Field measurements 9
+
+1.3.2 ABL wind tunnels 10
+
+1.4 Synoptic vs non-synoptic winds 10
+
+2. Foundations of Computational Wind Engineering [~50 pages] 11
+
+2.1 Introduction to Computational Fluid Dynamics 11
+
+2.1.1 Modelling turbulent flows 11
+
+2.1.2 Numerical methods 11
+
+2.2 Turbulence modelling 11
+
+2.3 Spatial and temporal discretization schemes 12
+
+2.4 Boundary conditions 12
+
+2.5 Practical OpenFOAM setups 12
+
+Exercises and example configurations 12
+
+3. Turbulence inflow generation [~30 pages] 14
+
+3.1 Velocity time-series generation 14
+
+3.2 Time–space discretization of inflow 14
+
+3.3 Mean and turbulence intensity specification 14
+
+Exercises and example configurations 14
+
+4. Environmental Computational Wind Engineering Applications [~60 pages]
+15
+
+4.1 Pedestrian-level winds 15
+
+4.1.1 Case study: AIJ Case D — high-rise in non-uniform urban block
+(idealistic) 15
+
+4.1.2 Case study: Montreal downtown (realistic) 15
+
+4.2 Pollutant dispersion and natural ventilation 15
+
+4.2.1 Case study: dispersion around an isolated cubic building
+(simplistic) 16
+
+4.2.2 Case study: Montreal downtown (realistic) 16
+
+4.3 Urban wind energy assessments 16
+
+4.4 Wind-driven rain 16
+
+Exercises and simulation setups 16
+
+5. Structural Computational Wind Engineering Applications[~60 pages] 18
+
+5.1 Pressure time-series extraction 18
+
+5.2 Isolated idealized buildings 18
+
+5.2.1 Case study: isolated low-rise building 18
+
+5.2.2 Case study: isolated high-rise building 19
+
+5.3 Urban idealized configurations 19
+
+5.3.1 Case study: idealized low-rise urban configuration 19
+
+5.4 Urban realistic configurations 19
+
+5.4.1 Case study: realistic urban configuration with high-rise 20
+
+Exercises and simulation setups 20
+
+6. CWE in Practice: Codes and Standards [~40 pages] 21
+
+6.1 Current status of codes and standards 21
+
+6.2 Validation and verification guidelines 21
+
+6.3 Practical recommendations for consultancy 21
+
+6.4 Future directions for regulatory integration 22
+
+Preface
+
+This preface outlines the scope and teaching motivation behind this
+textbook, situating it within the author's research trajectory in
+computational wind engineering. The book bridges the gap between
+academic CWE research and practical application, providing ready-to-use
+simulation setups alongside theoretical foundations.
+
+[Target length: ~3 pages]
+
+1. Introduction [~20 pages]
+
+-   Wind is both a resource and a hazard, and quantifying its effects on
+    buildings and their surroundings has been a central endeavour of
+    civil engineering for over half a century.
+
+-   The atmospheric boundary layer is the region of the atmosphere where
+    all wind engineering problems occur, and understanding its structure
+    is a prerequisite for any computational or experimental
+    investigation.
+
+-   This chapter provides the physical background that motivates the
+    computational approaches developed in the subsequent chapters.
+
+-   Material from Wind Course (?)
+
+Proposed Figure 1
+
+[]
+
+Global atmospheric circulation
+
+Schematic of the global wind circulation patterns showing the trade
+winds, westerlies, polar easterlies, Hadley, Ferrel and polar cells, and
+the Coriolis effect on surface winds.
+
+Source: Drawn for this book; standard meteorology reference, e.g. Stull
+(1988), An Introduction to Boundary Layer Meteorology
+
+1.1 Wind characteristics in the Atmospheric Boundary Layer
+
+-   The mean wind speed increases with height following a logarithmic or
+    power-law profile, and the shape of this profile depends on the
+    upstream terrain roughness.
+
+-   Turbulence intensity, integral length scales and power spectral
+    density functions characterise the fluctuating component of the wind
+    and are essential inputs for both wind tunnel and computational
+    simulations.
+
+-   The concept of a fully developed, horizontally homogeneous boundary
+    layer is the theoretical basis for most wind engineering
+    applications, although real ABL conditions often deviate from this
+    idealisation.
+
+-   Standard profiles from codes and standards (e.g., ESDU, ASCE 7,
+    Eurocode 1) are presented and compared, as these form the target
+    conditions for CFD inlet boundary conditions in Chapter 2.
+
+Proposed Figure 2
+
+[]
+
+ABL structure schematic
+
+Schematic of the atmospheric boundary layer showing the surface layer,
+Ekman layer and free atmosphere, with typical heights and the region
+relevant to wind engineering marked.
+
+Source: Profiles drawn for this book over the author's city
+illustration; power-law constants as in Figure 3 (ASCE 7-98 type table)
+
+Proposed Figure 3
+
+[]
+
+ABL wind characteristics for open, suburban and urban terrain
+
+(a) Mean wind speed profiles, (b) turbulence intensity profiles and (c)
+integral length scale profiles for Exposures C, B and A as defined in
+ASCE 49-21, illustrating how terrain roughness governs the incident flow
+for wind tunnel and computational simulations.
+
+Source: Drawn for this book; constants of ASCE 7-98, Minimum Design
+Loads for Buildings and Other Structures, Commentary Table C6-4
+(Exposures A, B and C)
+
+Proposed Figure 4
+
+[]
+
+Power spectral density of the longitudinal velocity at z = 10 m
+
+Normalised spectrum of the longitudinal velocity at z = 10 m (full
+scale): the von Kármán (1948) model against the Concordia boundary layer
+wind tunnel (Cobra probe, z = 20 mm at 1:500, 1000 Hz, 33 s; Welch
+estimate with 2 s segments, frequencies up to 300 Hz). U = 8.16 m/s, Iu
+= 0.17 and Lux = 0.252 m (126 m full scale) are taken from the same
+record.
+
+Source: Drawn for this book; spectrum of von Kármán (1948), Proc. Natl.
+Acad. Sci. 34(11), 530-539; wind tunnel data of the author, Concordia
+University boundary layer wind tunnel, empty tunnel, incident flow of
+the Montreal data set (Cobra probe, z = 20 mm at 1:500)
+
+1.2 Fundamentals of building aerodynamics and wind–structure interaction
+
+-   Flow separation at sharp edges produces regions of high suction on
+    roofs and walls, and the resulting pressure distributions are the
+    primary quantities of interest for structural wind loading.
+
+-   Aerodynamic coefficients (pressure coefficients, force coefficients)
+    are the standard language for communicating wind effects, and their
+    definition and conventions are established here for use throughout
+    the book.
+
+-   Vortex shedding, reattachment and the formation of horseshoe
+    vortices around bluff bodies are introduced as the flow mechanisms
+    that computational methods must resolve or model.
+
+-   The Davenport wind loading chain is presented as the conceptual
+    framework that connects the atmospheric wind climate to the
+    structural response, illustrating the role that each subsequent
+    chapter plays in this chain.
+
+Proposed Figure 5
+
+[]
+
+Flow pattern around a sharp-edged bluff body
+
+Annotated plan-view and elevation schematic showing separation,
+recirculation zone, reattachment, horseshoe vortex and wake region
+around a rectangular building.
+
+Source: Drawn for this book, after Holmes (2015), Wind Loading of
+Structures
+
+Proposed Figure 6
+
+[]
+
+The Davenport wind loading chain and the role of CWE
+
+Diagram of the Davenport wind loading chain (wind climate, terrain and
+topography effects, aerodynamic response, dynamic response, criteria)
+with an annotation showing which links are addressed computationally in
+this book and how CWE integrates with experimental and code-based
+approaches at each stage.
+
+Source: Drawn for this book, after Davenport (1982), The interaction of
+wind and structures; Isyumov (2012), Alan G. Davenport's mark on wind
+engineering, J. Wind Eng. Ind. Aerodyn.
+
+Proposed Figure 7
+
+[]
+
+Surface pressure coefficient distribution
+
+Diagram showing the definition of Cp and the surface pressure
+distribution on a rectangular building for a normal wind direction,
+illustrating windward positive pressures and leeward/roof suctions.
+
+Source: Drawn for this book; wind tunnel data from the TPU Aerodynamic
+Database, Tokyo Polytechnic University (high-rise building 1:1:2, wind
+normal to the face)
+
+Proposed Figure 8
+
+[]
+
+Vortex shedding and Strouhal number
+
+Time-history of lift coefficient alongside a vortex street visualisation
+for a square cylinder, illustrating the periodic shedding mechanism and
+the Strouhal number.
+
+Source: Drawn for this book; (a) after Lyn et al. (1995), J. Fluid Mech.
+304, 285-319; (b) and (c) wind tunnel data from the TPU Aerodynamic
+Database, Tokyo Polytechnic University (high-rise building 1:1:2, 0 deg)
+
+Davenport’s chain
+
+1.3 Experimental wind engineering
+
+-   Wind tunnel testing and field measurements remain the benchmark
+    against which all computational predictions are validated, and their
+    capabilities and limitations define the scope of what CWE must
+    achieve.
+
+-   The relationship between experimental and computational approaches
+    is complementary, and this book uses experimental data as the
+    reference for all case study validations in Chapters 4 and 5.
+
+1.3.1 Field measurements
+
+-   Full-scale data capture the true complexity of the ABL and building
+    interaction, but repeatability is limited because the experimenter
+    has no control over the approaching wind conditions.
+
+-   Notable full-scale experiments (e.g., Silsoe, TTU) have produced
+    reference datasets that remain valuable for validating both wind
+    tunnel and CFD results.
+
+Proposed Figure 9
+
+Jensen's model law: full-scale and wind tunnel pressures on a small hut
+
+First field measurements of wind pressures on a small hut and their wind
+tunnel calibration: the model pressures agree with full scale only when
+the model is tested in a boundary layer whose roughness is scaled with
+the model, so that H/z0 (the Jensen number) is the same. [Figure
+pending: values to be redrawn from the original figure of Jensen
+(1958).]
+
+Source: Jensen (1958), The model-law for phenomena in natural wind,
+Ingeniøren, International Edition 2(4), 121-128
+
+1.3.2 ABL wind tunnels
+
+-   The principles of similitude require that the ratios of aerodynamic
+    forces are preserved between the model and full scale, and the
+    conditions under which this is achievable are discussed.
+
+-   Wind tunnel data for mean and peak pressures, velocity fields and
+    concentration measurements provide the experimental validation basis
+    for the case studies in Chapters 4 and 5.
+
+-   The ASCE 49-21 standard defines the requirements for boundary layer
+    wind tunnel testing, and its provisions serve as the reference for
+    assessing the quality of experimental data used in this book.
+
+-   Sources of uncertainty in wind tunnel measurements are discussed, as
+    understanding experimental uncertainty is essential for meaningful
+    comparison with CFD predictions.
+
+Proposed Figure 10
+
+[]
+
+The Concordia boundary layer wind tunnel
+
+Elevation of the Concordia boundary layer wind tunnel, drawn to scale
+with the roughness fetch shortened: fan and contraction, roughness
+carpet (8 blocks of 1.20 m), measurement stations PO to EP and the 1.80
+m turntable with the Montreal city model (1:500). Arrows show the flow
+direction and the boundary layer that develops over the carpet (profile
+shape illustrative).
+
+Source: Drawn for this book after Potsis and Stathopoulos (2022),
+Buildings 12, 788, Fig. 1 (CC BY); Concordia University boundary layer
+wind tunnel (Stathopoulos, 1984); Montreal city model (STL) of the
+author's Montreal data set (1:500)
+
+Proposed Table 1 (Figure 11 in v0.3)
+
+  ----------------------------------------------------------------------------
+  Parameter             Definition             Full scale      Model 1:400
+  --------------------- ---------------------- --------------- ---------------
+  Length scale          L_(m)/L_(p)            100 m           0.25 m
+
+  Jensen number         H/z₀                   333             333
+
+  Turbulence intensity  I_(u) = σ_(u)/U        0.15 to 0.30    0.15 to 0.30
+
+  Integral scale ratio  L_(u)^(x)/H            1 to 3          0.5 to 3
+
+  Spectral shape        f S_(u)/σ_(u)²         von Kármán      von Kármán
+
+  Reynolds number       U H/ν                  2.7 × 10⁸       1.7 × 10⁵
+
+  Strouhal number       f_(s) B/U              0.08 to 0.13    0.08 to 0.13
+
+  Reduced time          t U/L                  10 min          6 s
+
+  Blockage ratio        A_(model)/A_(tunnel)   –               < 5 %
+  ----------------------------------------------------------------------------
+
+Similitude requirements
+
+Dimensionless parameters of an ABL wind tunnel test, full scale against
+model. Example: building height H = 100 m and UH = 40 m/s at full scale;
+model 1:400 with UH = 10 m/s (velocity scale 1:4, time scale 1:100); ν =
+1.5×10⁻⁵ m²/s.
+
+Source: After Cermak (1971), AIAA J. 9(9), 1746-1754, and ASCE/SEI 49-21
+
+-   ASCE 49-21
+
+-   Using wind tunnel data: velocities and pressures
+
+-   Validation based on wind tunnels
+
+-   UQ of wind tunnels (?)
+
+1.4 Synoptic vs non-synoptic winds
+
+-   Synoptic winds arise from large-scale pressure systems and produce
+    the quasi-stationary ABL profiles assumed in most wind engineering
+    methods, including the CFD approaches presented in this book.
+
+-   Non-synoptic events, such as thunderstorm downbursts and tornadoes,
+    generate transient, non-equilibrium flow fields that challenge the
+    boundary layer assumptions underlying conventional CWE.
+
+-   The scope of this book is limited to synoptic wind conditions, and
+    the reader is directed to the current state-of-the-art for modelling
+    non-synoptic events.
+
+Proposed Figure 12
+
+[]
+
+Synoptic vs. non-synoptic velocity profiles
+
+Comparison of velocity profiles for synoptic ABL, thunderstorm downburst
+and tornado, showing how the conventional log-law profile breaks down
+for non-synoptic events.
+
+Source: Drawn for this book; (a) downburst profile of Wood et al.
+(2001), J. Wind Eng. Ind. Aerodyn. 89, 1599-1615; (b) Rankine and
+Burgers-Rott vortex models
+
+2. Foundations of Computational Wind Engineering [~50 pages]
+
+-   Computational wind engineering has been recognised as a distinct
+    discipline since the first CWE symposium in Tokyo in 1992, and its
+    development has been driven by advances in both computing hardware
+    and turbulence modelling.
+
+-   The purpose of this chapter is to provide the reader with the
+    theoretical and practical knowledge required in order to set up, run
+    and critically evaluate a CWE simulation using OpenFOAM.
+
+-   The chapter progresses from the governing equations to turbulence
+    modelling, numerical schemes and boundary conditions, concluding
+    with a complete working benchmark case.
+
+-   Material form Modelling Turbulent Flows
+
+2.1 Turbulence
+
+Wind engineering problems are turbulence problems. The wind that reaches
+a building has travelled over kilometres of rough terrain, and the flow
+around the building separates, reattaches and sheds vortices, so both
+the incident flow and the response of the building are dominated by
+turbulent fluctuations. Thus, before any discussion of turbulence models
+and numerical methods, it is necessary to define turbulence, to describe
+its main properties and to introduce the range of scales that a
+simulation has to address. This Section follows the structure of the
+first lecture of the course “Modelling turbulent flows” at Concordia
+University. The definition and the properties of turbulence are
+presented in Sections 2.1.1 and 2.1.2, the key elements of a turbulence
+simulation in Section 2.1.3, the levels of complexity required by
+various applications in Section 2.1.4, and the Kolmogorov scales and the
+energy cascade in Section 2.1.5.
+
+2.1.1 Definition of turbulence
+
+Turbulence is easier to recognise than to define, and most textbooks
+describe it by its properties rather than by a single sentence. The
+definition most frequently cited is the one of Hinze (1975): “Turbulent
+fluid motion is an irregular condition of flow in which the various
+quantities show a random variation with time and space coordinates, so
+that statistically distinct average values can be discerned.” Two points
+of this definition are important for the rest of the book. First, the
+variation is random, so a single realisation of a turbulent flow cannot
+be predicted in detail. Second, distinct average values exist, so the
+mean, the standard deviation (hereafter std) and the peak of a quantity
+can be defined, measured and predicted. These statistics are exactly the
+quantities used in wind engineering design.
+
+Cebeci and Smith (1974) approached the definition from the side of the
+boundary layer, where turbulence is generated at a wall by the shear of
+the mean flow [exact wording of the definition to be added from Cebeci
+and Smith (1974), p. ?]. Their view is closer to the problems of this
+book, since the atmospheric boundary layer (ABL) of Chapter 1 is a very
+thick turbulent boundary layer developing over the rough surface of the
+earth.
+
+Examples of turbulent flows can be found in nature and in engineering:
+the smoke rising from a chimney, the wake of a ship, the flow in pipes
+and ducts, the mixing layer of a jet engine, the flow over the wings of
+an aircraft and the flow in rivers. Of great interest for this book is
+the wind in the ABL. With mean speeds of 10 to 50 m/s and length scales
+of tens to hundreds of metres, the Reynolds number of the ABL is of the
+order of 10⁷ to 10⁹, and the flow is turbulent at all times except in
+very calm and stable conditions at night.
+
+A clear picture of what turbulence looks like was given by Corrsin and
+Kistler (1954), who studied the free boundaries of turbulent wakes, jets
+and boundary layers. They showed that the boundary between the turbulent
+fluid and the surrounding non-turbulent fluid is sharp and highly
+contorted, and that a fixed probe near the edge of the flow is sometimes
+inside and sometimes outside the turbulent fluid. The fraction of time
+spent in turbulent fluid is the so-called intermittency factor γ. In
+Fig. N1, the interface and the intermittency factor are shown for a
+turbulent boundary layer. The turbulent fluid is rotational and the
+outer fluid is irrotational, and the transition between them takes place
+in a thin layer, named the viscous superlayer by Corrsin and Kistler
+(1954). It is observed that γ drops from 1 to 0 across the outer part of
+the boundary layer, and that it follows an error function with mean
+position 0.78δ and std 0.14δ, as measured by Klebanoff (1955).
+
+[Figure N1. Turbulent and non-turbulent fluid at the edge of a turbulent
+boundary layer: (a) instantaneous interface, sharp and highly contorted,
+with its mean position; (b) intermittency factor \gamma, the fraction of
+time a point is in turbulent fluid, against the error function with mean
+0.78\delta and std 0.14\delta (Klebanoff 1955). Schematic after Corrsin
+and Kistler (1954); the interface in (a) is synthetic and \gamma in (b)
+is computed from 30 such interfaces.]
+
+Figure N1. Turbulent and non-turbulent fluid at the edge of a turbulent
+boundary layer: (a) instantaneous interface, sharp and highly contorted,
+with its mean position; (b) intermittency factor γ, the fraction of time
+a point is in turbulent fluid, against the error function with mean
+0.78δ and std 0.14δ (Klebanoff 1955). Schematic after Corrsin and
+Kistler (1954); the interface in (a) is synthetic and γ in (b) is
+computed from 30 such interfaces.
+
+2.1.2 Properties of turbulent flows
+
+Since a short definition is not sufficient, turbulence is described by a
+set of properties that all turbulent flows share (Tennekes and Lumley
+1972). These properties are presented below, and each one has a direct
+consequence for the modelling of the wind around buildings.
+
+Randomness. Turbulent flows are irregular, and the velocity and pressure
+at a point vary randomly in time and in space. Thus, a deterministic
+description of every eddy is impossible in practice, and turbulence is
+described with statistical methods. In wind engineering, this is the
+reason why pressures are reported as mean, std and peak coefficients,
+and why a simulation has to run long enough for these statistics to
+converge.
+
+Rapid mixing (diffusivity). Turbulence transports momentum, heat and
+mass much faster than molecular diffusion. For example, the spreading of
+a plume from a chimney, the ventilation of a street canyon and the
+growth of the boundary layer over a new roughness are all controlled by
+turbulent mixing. Also, the turbulent mixing of momentum is the reason
+why turbulent boundary layers resist separation better than laminar
+ones.
+
+High Reynolds numbers. Turbulence occurs at high Reynolds numbers,
+Re = UL/ν, where U and L are a velocity and a length scale of the flow
+and ν is the kinematic viscosity. It starts as an instability of the
+laminar flow, when the inertial forces become large compared to the
+viscous forces. The transition of the flow past a circular cylinder,
+after Reynolds (1974), is shown in Fig. N2. At Re < 5 the flow follows
+the cylinder without separation. Between Re of 5 to 15 and 40, a fixed
+pair of vortices forms behind the cylinder, and above Re = 40 these
+vortices are shed periodically and form a laminar vortex street. Above
+Re = 150 the vortices become turbulent while the boundary layer on the
+cylinder is still laminar. At about Re = 3 × 10⁵ the boundary layer
+itself becomes turbulent, the separation point moves downstream, the
+wake becomes narrow and the regular shedding disappears (the so-called
+drag crisis), and above Re = 3.5 × 10⁶ a turbulent vortex street is
+established again. It should be noted that buildings with sharp edges do
+not show this dependence on Re, since the separation is fixed at the
+edges. This is one of the reasons why wind tunnel tests of buildings at
+model scale, with Reynolds numbers of the order of 10⁴ to 10⁵, can
+represent the full scale.
+
+[Figure N2. Regimes of the flow past a circular cylinder with increasing
+Reynolds number: (a) unseparated flow; (b) fixed pair of vortices; (c)
+laminar vortex street; (d) turbulent vortex street with laminar boundary
+layer; (e) turbulent boundary layer with a narrow turbulent wake and no
+regular street; (f) re-established turbulent vortex street. Schematic
+redrawn after Reynolds (1974), Fig. 1.3, after Lienhard (1966).]
+
+Figure N2. Regimes of the flow past a circular cylinder with increasing
+Reynolds number: (a) unseparated flow; (b) fixed pair of vortices; (c)
+laminar vortex street; (d) turbulent vortex street with laminar boundary
+layer; (e) turbulent boundary layer with a narrow turbulent wake and no
+regular street; (f) re-established turbulent vortex street. Schematic
+redrawn after Reynolds (1974), Fig. 1.3, after Lienhard (1966).
+
+Rotational flow and high vorticity. Turbulence is rotational and
+three-dimensional, with high levels of fluctuating vorticity. The
+mechanism that maintains these fluctuations is vortex stretching: a
+vortex tube that is stretched by the velocity gradients becomes thinner
+and rotates faster, and it transfers its energy to smaller scales.
+Vortex stretching does not exist in two dimensions, and therefore
+two-dimensional simulations cannot represent turbulence, even when they
+reproduce a vortex street.
+
+Dissipation. The viscous shear stresses of the smallest eddies convert
+the kinetic energy of turbulence into internal energy (heat). Thus,
+turbulence decays if no energy is supplied, and a turbulent flow needs a
+continuous source of energy, in the ABL the shear of the mean wind over
+the rough ground. In a simulation, this means that the turbulence of the
+incident flow decays along an empty domain unless it is maintained by
+the ground roughness or by the inflow, which is the subject of Chapter
+3.
+
+Continuum. Even the smallest turbulent scales, of the order of 0.1 mm in
+the ABL (Section 2.1.5), are far larger than the molecular scales (the
+mean free path of air is about 70 nm). Thus, turbulence is a continuum
+phenomenon governed by the Navier-Stokes equations, and no new physics
+is needed in order to describe it. The difficulty is not in the
+equations but in the range of scales that they contain.
+
+Finally, turbulence is a feature of the flow and not of the fluid. The
+same air behaves differently in the wake of a cylinder at Re = 100 and
+at Re = 10⁶, and the properties above depend on the geometry and on the
+boundary conditions of each flow.
+
+2.1.3 Key elements of a turbulence simulation
+
+The simulation of a turbulent flow rests on three key elements: (a) the
+mesh generation, (b) the algorithmic developments and (c) the turbulence
+model. These three elements cannot be separated, since a fine mesh is
+useless without stable and accurate algorithms, and the best algorithm
+cannot compensate for a turbulence model that does not represent the
+physics of the flow.
+
+(a) Mesh generation. The mesh sets the smallest scale that the
+    simulation can resolve. For flows around buildings, the mesh has to
+    represent sharp edges, thin shear layers and a wide range of scales
+    from the building details to the size of the computational domain.
+    Structured meshes were used in the first simulations, while
+    body-fitted, unstructured and hexahedral-dominant meshes (for
+    example snappyHexMesh in OpenFOAM, Section 2.7) are now used in
+    order to represent complex urban geometries.
+
+(b) Algorithmic developments. The discretisation schemes, the coupling
+    of pressure and velocity (SIMPLE of Patankar and Spalding 1972, PISO
+    of Issa 1986) and the parallel solvers determine whether the
+    equations can be solved accurately and in an acceptable time. These
+    topics are presented in Sections 2.4 and 2.5.
+
+(c) Turbulence model. The turbulence model represents the scales that
+    the mesh cannot resolve. It ranges from the Reynolds-averaged models
+    of Section 2.2, which model all turbulent scales, to Large Eddy
+    Simulation (LES) in Section 2.3, which models only the smallest
+    scales.
+
+The scientific progress behind these elements has been continuous for
+more than sixty years. Smagorinsky (1963) proposed the first sub-grid
+scale (SGS) model for weather prediction, Deardorff (1970) performed the
+first LES of a turbulent channel flow, and Launder and Spalding (1974)
+established the k-ε model. Moin and Kim (1982) computed a channel flow
+with LES on about half a million grid points, while the LES-DT
+simulations of the Montreal downtown in Chapters 4 and 5 use about 29
+million cells (28,758,434). Murakami and Mochida (1988) applied the k-ε
+model to the flow around a cube, and the first symposium on
+Computational Wind Engineering, held in Tokyo in 1992, recognised CWE as
+a distinct discipline. Thus, the progress of CWE has followed the
+progress of computing power, numerical methods and the physics of
+turbulence together, and none of the three could have advanced alone.
+
+2.1.4 Levels of complexity
+
+The level of complexity of a simulation should be selected according to
+the parameters of interest of each application. A simulation that
+resolves every eddy is not always needed, and the cost of a simulation
+increases rapidly with the range of scales that it resolves (Section
+2.1.5). On the other hand, a model that is too simple cannot predict
+quantities that depend on the turbulent fluctuations.
+
+Environmental applications, such as pedestrian-level wind comfort,
+natural ventilation and the mean dispersion of pollutants, require
+mainly mean values (mean velocity, mean concentration, mean pressure
+difference across openings). For these applications, steady
+Reynolds-averaged Navier-Stokes (RANS) simulations are often sufficient,
+and the guidelines of the Architectural Institute of Japan (Tominaga et
+al. 2008) and of COST Action 732 (Franke et al. 2007) were written
+mainly for RANS. In contrast, structural applications require the
+fluctuations and the peaks of the wind pressures and forces, and their
+spectra, in order to design the cladding and the structural system.
+These quantities depend on the resolved turbulence of the incident flow
+and of the wake, and therefore they require unsteady simulations, in
+practice LES. The levels of complexity for various applications are
+summarised in Table 2.
+
+Table 2. Parameters of interest and lowest adequate level of turbulence
+modelling for various wind engineering applications.
+
+  -----------------------------------------------------------------------
+  Application             Parameters of interest  Lowest adequate
+                                                  approach
+  ----------------------- ----------------------- -----------------------
+  Pedestrian-level wind   Mean velocity,          RANS (LES for gusts)
+  comfort                 exceedance probability  
+                          of a threshold          
+
+  Natural ventilation     Mean pressure           RANS (LES for
+                          difference, ventilation fluctuating
+                          rate                    ventilation)
+
+  Pollutant dispersion    Mean concentration      RANS (LES for peaks)
+                          (peak concentration)    
+
+  Urban wind energy       Mean velocity and       RANS for mean, LES for
+                          turbulence intensity at turbulence
+                          the rotor               
+
+  Wind loads on cladding  Mean, std and peak      LES
+                          pressure coefficients   
+
+  Structural response of  Force spectra, vortex   LES
+  tall buildings          shedding, dynamic       
+                          response                
+  -----------------------------------------------------------------------
+
+Thus, the environmental applications of Chapter 4 can start from RANS,
+while the structural applications of Chapter 5 need LES. The rest of
+this Chapter follows this order: the closure problem and RANS are
+presented briefly in Section 2.2, and LES in full in Section 2.3.
+
+2.1.5 Kolmogorov scales and the energy cascade
+
+Turbulence contains eddies of many sizes. The largest eddies have the
+size L of the flow (the boundary layer height, the building, the street
+canyon) and receive their energy from the mean flow. They break into
+smaller eddies, which break into even smaller ones, until the eddies are
+so small that viscosity dissipates their energy into heat. This process
+is the so-called energy cascade, described by Richardson (1922) in his
+famous verse: “Big whirls have little whirls that feed on their
+velocity, and little whirls have lesser whirls and so on to viscosity.”
+
+Kolmogorov (1941) gave the cascade its quantitative form with three
+hypotheses. The hypothesis of local isotropy states that, at high
+Reynolds numbers, the small eddies lose the memory of the orientation of
+the large eddies and of the boundaries, and they become statistically
+isotropic. The first similarity hypothesis states that the statistics of
+the small eddies are universal and are determined only by the kinematic
+viscosity ν and the rate of dissipation of turbulent kinetic energy ε:
+
+$$\varepsilon = 2\nu\,\overline{s_{ij}s_{ij}},\quad\quad s_{ij} = \frac{1}{2}\left( \frac{\partial u_{i}\prime}{\partial x_{j}} + \frac{\partial u_{j}\prime}{\partial x_{i}} \right),$$
+
+where s_(ij) is the fluctuating rate of strain and ε is expressed in
+m²/s³ (W/kg). From ν and ε only one length, one velocity and one time
+scale can be formed, the so-called Kolmogorov scales:
+
+$$\eta = \left( \frac{\nu^{3}}{\varepsilon} \right)^{1/4},\quad\quad u_{\eta} = (\nu\varepsilon)^{1/4},\quad\quad\tau_{\eta} = \left( \frac{\nu}{\varepsilon} \right)^{1/2}.$$
+
+The Reynolds number of the Kolmogorov eddies is u_(η)η/ν = 1, which
+confirms that viscosity dominates at these scales. The second similarity
+hypothesis states that, for eddies much larger than η and much smaller
+than L, the statistics are determined by ε alone. In this range, named
+the inertial subrange, dimensional analysis gives the energy spectrum
+
+E(k) = C ε^(2/3)k^(−5/3),
+
+where k is the wavenumber (1/m) and C ≈ 1.5 is the Kolmogorov constant.
+The same  − 5/3 slope was seen in the measured wind tunnel spectrum of
+Fig. 4 in Chapter 1.
+
+The rate at which the large eddies supply energy to the cascade can be
+estimated from their velocity u′ and size L as ε ∼ u′³/L, independent of
+viscosity (Taylor 1935). Thus, the ratio of the largest to the smallest
+scales is
+
+$$\frac{L}{\eta} \sim Re_{L}^{3/4},\quad\quad Re_{L} = \frac{u\prime L}{\nu}.$$
+
+Between L and η, the Taylor microscale λ = (15νu′²/ε)^(1/2) is an
+intermediate length scale often used for the velocity gradients.
+Estimates of these scales for the ABL and for the wind tunnel of Chapter
+1 are given in Table 3. In the ABL, the smallest eddies are about 0.3 mm
+while the largest are about 100 m, a ratio of about 4 × 10⁵. In the wind
+tunnel at 1:500, the integral scale is about 400 times smaller but the
+smallest eddies are of a similar size (0.13 mm), so the ratio is about
+2 × 10³. Also, a direct numerical simulation (DNS) that resolves all
+scales in a cube of size L needs about (L/η)³ grid points, which is
+5 × 10¹⁶ for the ABL and 7 × 10⁹ for the wind tunnel. This number
+explains why DNS is not used in wind engineering and why the turbulence
+models of Sections 2.2 and 2.3 are needed.
+
+Table 3. Order-of-magnitude turbulence scales in the atmospheric
+boundary layer and in the Concordia wind tunnel, with ε ∼ σ_(u)³/L_(u)
+and ν = 1.5 × 10⁻⁵ m²/s. ABL: assumed U = 20 m/s, I_(u) = 0.20,
+L_(u) = 100 m at z = 10 m. Wind tunnel: measured record of Fig. 4 (z =
+20 mm at 1:500).
+
+  -----------------------------------------------------------------------
+                          ABL, z = 10 m           Wind tunnel 1:500, z =
+                                                  20 mm
+  ----------------------- ----------------------- -----------------------
+  σ_(u) (m/s)             4.0                     1.39
+
+  Integral scale L_(u)    100                     0.252
+  (m)                                             
+
+  Dissipation rate ε      0.64                    10.6
+  (m²/s³)                                         
+
+  Taylor microscale λ     75                      6.4
+  (mm)                                            
+
+  Kolmogorov length η     0.27                    0.13
+  (mm)                                            
+
+  Kolmogorov velocity     0.056                   0.11
+  u_(η) (m/s)                                     
+
+  Kolmogorov time τ_(η)   4.8                     1.2
+  (ms)                                            
+
+  Re_(L) = σ_(u)L_(u)/ν   2.7 × 10⁷               2.3 × 10⁴
+
+  L_(u)/η                 3.7 × 10⁵               1.9 × 10³
+
+  DNS grid points         5 × 10¹⁶                7 × 10⁹
+  (L_(u)/η)³                                      
+  -----------------------------------------------------------------------
+
+The theoretical energy spectrum E(k) is shown in Fig. N5, with the model
+spectrum of Pope (2000) for L/η = 10⁵. Three ranges can be identified.
+In the energy-containing range (k below about 2π/(L/6)), the large
+eddies receive their energy from the mean flow through advection and the
+pressure gradient, and they contain most of the turbulent kinetic energy
+and most of the Reynolds stresses. In the inertial subrange, advection
+transfers the energy to smaller and smaller eddies without loss, and the
+spectrum follows k^(−5/3). In the viscous range (k above about
+2π/(60η)), diffusion by viscosity dominates and the energy is
+dissipated, so the spectrum falls rapidly. It should be noted that the
+same energy ε that is produced by the large eddies is dissipated by the
+small ones, so the rate of dissipation is set by the large scales even
+though the dissipation itself takes place at the small scales. This
+observation is the basis of LES (Section 2.3): if the large,
+energy-containing eddies are resolved, the small eddies can be modelled
+from the resolved flow, since their role is mainly to dissipate the
+energy that the cascade delivers to them.
+
+[Figure N5. Theoretical energy spectrum E(k) with the energy-containing
+range (advection and pressure gradient), the inertial subrange
+(advection, k^{-5/3}) and the viscous range (diffusion). Model spectrum
+of Pope (2000) for L = 1 m, L/\eta = 10^5 and \varepsilon = 1 m^2/s^3;
+range limits k_{EI} = 2\pi/(L/6) and k_{DI} = 2\pi/(60\eta) after Pope
+(2000).]
+
+Figure N5. Theoretical energy spectrum E(k) with the energy-containing
+range (advection and pressure gradient), the inertial subrange
+(advection, k^(−5/3)) and the viscous range (diffusion). Model spectrum
+of Pope (2000) for L = 1 m, L/η = 10⁵ and ε = 1 m²/s³; range limits
+k_(EI) = 2π/(L/6) and k_(DI) = 2π/(60η) after Pope (2000).
+
+[Figure N6, figures from the original work of Kolmogorov: pending,
+source to be confirmed by the supervisor.]
+
+References of Section 2.1
+
+-   Cebeci, T., Smith, A.M.O. (1974). Analysis of Turbulent Boundary
+    Layers. Academic Press, New York.
+
+-   Corrsin, S., Kistler, A.L. (1954). The free-stream boundaries of
+    turbulent flows. NACA TN 3133 (also NACA Report 1244, 1955).
+
+-   Deardorff, J.W. (1970). A numerical study of three-dimensional
+    turbulent channel flow at large Reynolds numbers. Journal of Fluid
+    Mechanics 41, 453-480.
+
+-   Franke, J., Hellsten, A., Schlünzen, H., Carissimo, B. (2007). Best
+    practice guideline for the CFD simulation of flows in the urban
+    environment. COST Action 732.
+
+-   Hinze, J.O. (1975). Turbulence, 2nd ed. McGraw-Hill, New York.
+
+-   Issa, R.I. (1986). Solution of the implicitly discretised fluid flow
+    equations by operator-splitting. Journal of Computational Physics
+    62, 40-65.
+
+-   Klebanoff, P.S. (1955). Characteristics of turbulence in a boundary
+    layer with zero pressure gradient. NACA Report 1247.
+
+-   Kolmogorov, A.N. (1941). The local structure of turbulence in
+    incompressible viscous fluid for very large Reynolds numbers.
+    Doklady Akademii Nauk SSSR 30, 301-305.
+
+-   Launder, B.E., Spalding, D.B. (1974). The numerical computation of
+    turbulent flows. Computer Methods in Applied Mechanics and
+    Engineering 3, 269-289.
+
+-   Lienhard, J.H. (1966). Synopsis of lift, drag and vortex frequency
+    data for rigid circular cylinders. Bulletin 300, Washington State
+    University.
+
+-   Moin, P., Kim, J. (1982). Numerical investigation of turbulent
+    channel flow. Journal of Fluid Mechanics 118, 341-377.
+
+-   Murakami, S., Mochida, A. (1988). 3-D numerical simulation of
+    airflow around a cubic model by means of the k-ε model. Journal of
+    Wind Engineering and Industrial Aerodynamics 31, 283-303.
+
+-   Patankar, S.V., Spalding, D.B. (1972). A calculation procedure for
+    heat, mass and momentum transfer in three-dimensional parabolic
+    flows. International Journal of Heat and Mass Transfer 15,
+    1787-1806.
+
+-   Pope, S.B. (2000). Turbulent Flows. Cambridge University Press.
+
+-   Reynolds, A.J. (1974). Turbulent Flows in Engineering. Wiley,
+    London.
+
+-   Richardson, L.F. (1922). Weather Prediction by Numerical Process.
+    Cambridge University Press.
+
+-   Smagorinsky, J. (1963). General circulation experiments with the
+    primitive equations. Monthly Weather Review 91, 99-164.
+
+-   Taylor, G.I. (1935). Statistical theory of turbulence. Proceedings
+    of the Royal Society of London A 151, 421-444.
+
+-   Tennekes, H., Lumley, J.L. (1972). A First Course in Turbulence. MIT
+    Press, Cambridge MA.
+
+-   Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T.,
+    Yoshikawa, M., Shirasawa, T. (2008). AIJ guidelines for practical
+    applications of CFD to pedestrian wind environment around buildings.
+    Journal of Wind Engineering and Industrial Aerodynamics 96,
+    1749-1761.
+
+2.2 Law of the wall, closure problem and RANS
+
+This Section summarises Lessons 2 to 6 of the course “Modelling
+turbulent flows” at Concordia University. It gives only the elements
+that are needed in the rest of the book: the law of the wall, which sets
+the near-wall resolution and the boundary conditions at the ground
+(Section 2.2.1), the Reynolds-averaged equations and the closure problem
+(Section 2.2.2), the eddy viscosity hypothesis (Section 2.2.3) and three
+turbulence models that are used in wind engineering practice (Section
+2.2.4). The applications of the models, which were the subject of
+Lectures 3 to 6, are not repeated here. More details can be found in
+Pope (2000) and Wilcox (2006).
+
+2.2.1 Law of the wall
+
+Near a smooth wall, the flow depends only on the wall shear stress
+τ_(w), the density ρ, the viscosity ν and the distance from the wall y.
+Thus, the velocity and the length scales of the near-wall region are the
+friction velocity u_(τ) and the viscous length ν/u_(τ):
+
+$$u_{\tau} = \sqrt{\frac{\tau_{w}}{\rho}},\quad\quad u^{+} = \frac{\bar{u}}{u_{\tau}},\quad\quad y^{+} = \frac{y\, u_{\tau}}{\nu},$$
+
+where ū is the mean velocity parallel to the wall and u⁺, y⁺ are the
+velocity and the distance in wall units. Measurements in channels, pipes
+and boundary layers show three layers (Pope 2000, Section 7.1). In the
+viscous sublayer, y⁺ < 5, the viscous stress dominates and the velocity
+increases linearly:
+
+u⁺ = y⁺.
+
+Far from the wall, but still in the lower part of the boundary layer,
+y⁺ > 30 and y/δ < 0.3, the viscous stress is negligible and the velocity
+follows the logarithmic law:
+
+$$u^{+} = \frac{1}{\kappa}\ln y^{+} + B,$$
+
+with the von Karman constant κ = 0.41 and B = 5.2. Between the two, in
+the buffer layer 5 < y⁺ < 30, neither law holds, and the production of
+turbulent kinetic energy reaches its maximum. Spalding (1961) proposed a
+single formula that covers the three layers:
+
+$$y^{+} = u^{+} + e^{- \kappa B}\left\lbrack e^{\kappa u^{+}} - 1 - \kappa u^{+} - \frac{\left( \kappa u^{+} \right)^{2}}{2} - \frac{\left( \kappa u^{+} \right)^{3}}{6} \right\rbrack.$$
+
+The three layers and the formula of Spalding (1961) are shown in Fig.
+N7a.
+
+The surface of the earth is not smooth. When the roughness elements of
+height k_(s) are much higher than the viscous sublayer,
+k_(s)⁺ = k_(s)u_(τ)/ν > 70, the viscous sublayer disappears and the flow
+becomes fully rough. Then, the velocity no longer depends on ν, and
+Nikuradse (1933) found from his sand-grain experiments that
+
+$$\frac{\bar{u}}{u_{\tau}} = \frac{1}{\kappa}\ln\frac{y}{k_{s}} + 8.5 = \frac{1}{\kappa}\ln\frac{y}{z_{0}},\quad\quad z_{0} \approx \frac{k_{s}}{30},$$
+
+where z₀ is the aerodynamic roughness length. With the height above
+ground z, the zero-plane displacement d and the friction velocity of the
+atmosphere u_(*), this is the logarithmic profile of the atmospheric
+surface layer:
+
+$$\frac{\bar{U}(z)}{u_{*}} = \frac{1}{\kappa}\ln\frac{z - d}{z_{0}}.$$
+
+Fig. N7b shows this profile for three typical roughness lengths, open
+country, suburban and urban centre terrain. The rougher the terrain, the
+lower the velocity near the ground for the same u_(*), which is the same
+trend as the power law profiles of the exposures of Chapter 1. The log
+law is valid in the surface layer, about the lowest 10 % of the ABL,
+while the power law is an empirical fit over a larger height.
+
+The law of the wall has two practical uses in CWE. First, it sets the
+near-wall resolution. A wall-resolved simulation needs the first cell
+centre at y⁺ ≈ 1, inside the viscous sublayer, while a wall function
+bridges the sublayer and the buffer layer with the log law and needs the
+first cell centre in the log-law region, 30 < y⁺ < 300. Second, it
+provides the boundary condition at the ground of an ABL domain. The
+rough-wall law is used to compute the wall shear stress from the
+velocity of the first cell, in order to keep the inflow profile in
+equilibrium along the empty domain (Richards and Hoxey 1993). The wall
+functions and the ground boundary condition are discussed in Section
+2.6. At the surfaces of the buildings, the flow separates at the sharp
+edges, so the law of the wall does not hold there, and the LES-DT cases
+of this book use no wall function at the buildings.
+
+[Figure N7. Law of the wall: (a) smooth wall, mean velocity u^+ against
+the distance from the wall y^+ in wall units, with the viscous sublayer
+(y^+ < 5), the buffer layer (5 < y^+ < 30), the log-law region, and the
+composite formula of Spalding (1961), \kappa = 0.41, B = 5.2; (b) fully
+rough wall, logarithmic mean velocity profile of the atmospheric surface
+layer, \bar{U}/u_* = \ln(z/z_0)/\kappa, for open country (z_0 = 0.03 m),
+suburban (z_0 = 0.3 m) and urban centre (z_0 = 1.0 m) terrain, d = 0.]
+
+Figure N7. Law of the wall: (a) smooth wall, mean velocity u⁺ against
+the distance from the wall y⁺ in wall units, with the viscous sublayer
+(y⁺ < 5), the buffer layer (5 < y⁺ < 30), the log-law region, and the
+composite formula of Spalding (1961), κ = 0.41, B = 5.2; (b) fully rough
+wall, logarithmic mean velocity profile of the atmospheric surface
+layer, Ū/u_(*) = ln (z/z₀)/κ, for open country (z₀ = 0.03 m), suburban
+(z₀ = 0.3 m) and urban centre (z₀ = 1.0 m) terrain, d = 0.
+
+2.2.2 Reynolds averaging and the closure problem
+
+Reynolds (1895) decomposed every flow variable into a mean value and a
+fluctuation:
+
+u_(i) = U_(i) + u_(i)′,    p = P + p′,    ⟨u_(i)′⟩ = 0,
+
+where ⟨ ⋅ ⟩ is the average, over time for a statistically stationary
+flow or over an ensemble of realisations in general. The average of a
+fluctuation is zero, but the average of the product of two fluctuations
+is not. Substituting the decomposition into the continuity and
+Navier-Stokes equations of an incompressible flow and averaging gives
+the Reynolds-averaged Navier-Stokes (RANS) equations:
+
+$$\frac{\partial U_{i}}{\partial x_{i}} = 0,$$
+
+$$\frac{\partial U_{i}}{\partial t} + U_{j}\frac{\partial U_{i}}{\partial x_{j}} = - \frac{1}{\rho}\frac{\partial P}{\partial x_{i}} + \frac{\partial}{\partial x_{j}}\left( \nu\frac{\partial U_{i}}{\partial x_{j}} - \langle u_{i}\prime u_{j}\prime\rangle \right).$$
+
+The averaged equations have the same form as the original ones, except
+for the last term. The non-linear advection term produces the Reynolds
+stresses  − ρ⟨u_(i)′u_(j)′⟩, which describe the transport of mean
+momentum by the turbulent fluctuations. In the wake of a building and in
+the ABL, the Reynolds stresses are much larger than the viscous
+stresses.
+
+The Reynolds stress tensor is symmetric, so it adds six unknowns. Thus,
+there are four equations, continuity and three momentum equations, for
+ten unknowns, U_(i), P and the six ⟨u_(i)′u_(j)′⟩. This is the closure
+problem of turbulence. Exact transport equations can be derived for the
+Reynolds stresses, but they contain new unknowns, the triple
+correlations ⟨u_(i)′u_(j)′u_(k)′⟩, the pressure-strain correlations and
+the dissipation tensor. The equations for these new terms contain higher
+correlations, and so on. Thus, the system of equations never closes, and
+at some level the unknown correlations have to be related to the known
+mean quantities. This relation is the turbulence model.
+
+2.2.3 RANS equations and the eddy viscosity
+
+Most turbulence models used in engineering are based on the eddy
+viscosity hypothesis of Boussinesq (1877). By analogy with the viscous
+stress, the Reynolds stresses are assumed proportional to the mean rate
+of strain:
+
+$$- \langle u_{i}\prime u_{j}\prime\rangle = \nu_{t}\left( \frac{\partial U_{i}}{\partial x_{j}} + \frac{\partial U_{j}}{\partial x_{i}} \right) - \frac{2}{3}k\,\delta_{ij} = 2\nu_{t}S_{ij} - \frac{2}{3}k\,\delta_{ij},$$
+
+where ν_(t) is the eddy (turbulent) viscosity,
+$k = \frac{1}{2}\langle u_{i}\prime u_{i}\prime\rangle$ is the turbulent
+kinetic energy and S_(ij) is the mean rate of strain. The isotropic part
+$\frac{2}{3}k\delta_{ij}$ is added in order to give the correct trace.
+Substituting into the momentum equation gives the final RANS equations:
+
+$$\frac{\partial U_{i}}{\partial t} + U_{j}\frac{\partial U_{i}}{\partial x_{j}} = - \frac{1}{\rho}\frac{\partial}{\partial x_{i}}\left( P + \frac{2}{3}\rho k \right) + \frac{\partial}{\partial x_{j}}\left\lbrack \left( \nu + \nu_{t} \right)\left( \frac{\partial U_{i}}{\partial x_{j}} + \frac{\partial U_{j}}{\partial x_{i}} \right) \right\rbrack.$$
+
+Thus, the six unknown stresses are replaced by one unknown scalar,
+ν_(t), and the isotropic part is absorbed in a modified pressure. Unlike
+ν, the eddy viscosity is a property of the flow and not of the fluid,
+and it varies from point to point. Dimensionally, ν_(t) is the product
+of a velocity scale and a length scale of the turbulence, and the
+turbulence models differ in how these two scales are obtained.
+
+The simplest answer is the mixing length of Prandtl (1925),
+ν_(t) = l_(m)² |∂U/∂y|. Near a wall l_(m) = κy, and with a constant
+shear stress u_(τ)² this model gives back the log law of Section 2.2.1.
+The mixing length has to be prescribed for every flow, so it is not
+suitable for the flow around buildings. Thus, the models are classified
+by the number of transport equations they solve for the turbulence
+scales: zero-equation (algebraic) models such as the mixing length,
+one-equation models, two-equation models, and Reynolds stress models,
+which solve the transport equations of the six stresses and do not use
+the Boussinesq hypothesis (Launder et al. 1975).
+
+2.2.4 One and two equation models (examples)
+
+Spalart and Allmaras (1992). This one-equation model was developed for
+aerodynamic flows. It solves a transport equation for a modified eddy
+viscosity ν̃:
+
+$$\frac{D\widetilde{\nu}}{Dt} = c_{b1}\widetilde{S}\widetilde{\nu} - c_{w1}f_{w}\left( \frac{\widetilde{\nu}}{d} \right)^{2} + \frac{1}{\sigma}\left\lbrack \frac{\partial}{\partial x_{j}}\left( \left( \nu + \widetilde{\nu} \right)\frac{\partial\widetilde{\nu}}{\partial x_{j}} \right) + c_{b2}\frac{\partial\widetilde{\nu}}{\partial x_{j}}\frac{\partial\widetilde{\nu}}{\partial x_{j}} \right\rbrack,$$
+
+$$\nu_{t} = \widetilde{\nu}f_{v1},\quad\quad f_{v1} = \frac{\chi^{3}}{\chi^{3} + c_{v1}^{3}},\quad\quad\chi = \frac{\widetilde{\nu}}{\nu},$$
+
+where the terms on the right are production, destruction near the wall
+and diffusion, d is the distance to the nearest wall, S̃ is a modified
+vorticity magnitude and f_(w) is a near-wall function. The constants are
+c_(b1) = 0.1355, c_(b2) = 0.622, σ = 2/3, c_(v1) = 7.1 and
+c_(w1) = c_(b1)/κ² + (1+c_(b2))/σ. The model is cheap and robust for
+attached boundary layers. Also, it is the basis of the Detached Eddy
+Simulation (DES), in which d is replaced by the grid size away from the
+walls and the model acts as a subgrid-scale model. However, it does not
+provide k, which is needed for the turbulence intensity in wind
+engineering.
+
+Standard k-ε (Launder and Spalding 1974). This two-equation model solves
+transport equations for the turbulent kinetic energy k and its
+dissipation rate ε, and computes the eddy viscosity from them:
+
+$$\nu_{t} = C_{\mu}\frac{k^{2}}{\varepsilon},$$
+
+$$\frac{Dk}{Dt} = \frac{\partial}{\partial x_{j}}\left\lbrack \left( \nu + \frac{\nu_{t}}{\sigma_{k}} \right)\frac{\partial k}{\partial x_{j}} \right\rbrack + P_{k} - \varepsilon,$$
+
+$$\frac{D\varepsilon}{Dt} = \frac{\partial}{\partial x_{j}}\left\lbrack \left( \nu + \frac{\nu_{t}}{\sigma_{\varepsilon}} \right)\frac{\partial\varepsilon}{\partial x_{j}} \right\rbrack + C_{\varepsilon 1}\frac{\varepsilon}{k}P_{k} - C_{\varepsilon 2}\frac{\varepsilon^{2}}{k},$$
+
+where P_(k) = 2ν_(t)S_(ij)S_(ij) = ν_(t)S² is the production of k, with
+$S = \sqrt{2S_{ij}S_{ij}}$. The standard constants are C_(μ) = 0.09,
+C_(ε1) = 1.44, C_(ε2) = 1.92, σ_(k) = 1.0 and σ_(ε) = 1.3. Since the
+velocity scale k^(1/2) and the length scale k^(3/2)/ε are computed, the
+model needs no prescribed length, and it became the standard model of
+engineering practice, including the first CWE studies of flows around
+buildings. It is used with wall functions.
+
+Its well-known weakness for buildings is the stagnation-point anomaly
+(Murakami 1993). At the windward face, the flow decelerates in a region
+of almost pure strain, where the rotation is small. In this region, the
+production P_(k) = C_(μ)(k²/ε)S² grows with the square of the strain, so
+P_(k)/ε = C_(μ)η² with η = Sk/ε. Thus, the standard model over-produces
+k at the windward corner, and the excess k is advected to the roof,
+where it suppresses the separation and the reverse flow, so the
+recirculation on the roof is too small or absent and the recirculation
+behind the building too long. The remedies modify the production or the
+time scale: Kato and Launder (1993) replaced S² by SΩ, with Ω the
+magnitude of the vorticity, which vanishes in pure strain; Durbin (1996)
+limited the time scale k/ε in order to satisfy realisability; the RNG
+(Yakhot et al. 1992) and the realisable (Shih et al. 1995) k-ε models
+change the ε equation and make C_(μ) a function of the strain. Fig. N11
+shows the stagnation flow and the ratio P_(k)/ε of the standard and the
+modified models.
+
+[Figure N11. Stagnation-point anomaly of the standard k-\varepsilon
+model: (a) plane stagnation flow at the windward face of a block, where
+the standard model over-produces k; (b) production over dissipation in
+pure strain against the strain parameter \eta = Sk/\varepsilon for the
+standard model (Launder and Spalding 1974), Kato and Launder (1993) and
+Durbin (1996), with the realisability limit in plane strain, \eta \leq
+1/(3C_\mu) = 3.7. (Old Fig. 16, v1, from the model equations.)]
+
+Figure N11. Stagnation-point anomaly of the standard k-ε model: (a)
+plane stagnation flow at the windward face of a block, where the
+standard model over-produces k; (b) production over dissipation in pure
+strain against the strain parameter η = Sk/ε for the standard model
+(Launder and Spalding 1974), Kato and Launder (1993) and Durbin (1996),
+with the realisability limit in plane strain, η ≤ 1/(3C_(μ)) = 3.7. (Old
+Fig. 16, v1, from the model equations.)
+
+k-ω SST (Menter 1994). The k-ω model of Wilcox (1988) replaces ε by the
+specific dissipation rate ω = ε/(β^(*)k). It integrates to the wall
+without damping functions and performs better than k-ε in adverse
+pressure gradients, but its results depend on the free-stream value of
+ω. Menter (1994) combined the two: the shear stress transport (SST)
+model uses k-ω near the walls and k-ε, written in terms of ω, away from
+them, with a blending function F₁ that is one near the wall and zero far
+from it:
+
+$$\frac{Dk}{Dt} = {\widetilde{P}}_{k} - \beta^{*}k\omega + \frac{\partial}{\partial x_{j}}\left\lbrack \left( \nu + \sigma_{k}\nu_{t} \right)\frac{\partial k}{\partial x_{j}} \right\rbrack,$$
+
+$$\frac{D\omega}{Dt} = \alpha S^{2} - \beta\omega^{2} + \frac{\partial}{\partial x_{j}}\left\lbrack \left( \nu + \sigma_{\omega}\nu_{t} \right)\frac{\partial\omega}{\partial x_{j}} \right\rbrack + 2\left( 1 - F_{1} \right)\frac{\sigma_{\omega 2}}{\omega}\frac{\partial k}{\partial x_{j}}\frac{\partial\omega}{\partial x_{j}},$$
+
+$$\nu_{t} = \frac{a_{1}k}{\max\left( a_{1}\omega,\, SF_{2} \right)},\quad\quad{\widetilde{P}}_{k} = \min\left( P_{k},\, 10\beta^{*}k\omega \right),$$
+
+where the last term of the ω equation is the cross-diffusion that comes
+from the transformation of the ε equation, and F₂ is a second blending
+function that is one in boundary layers. Each constant
+ϕ = (α,β,σ_(k),σ_(ω)) is blended as ϕ = F₁ϕ₁ + (1−F₁)ϕ₂, with α₁ = 5/9,
+β₁ = 0.075, σ_(k1) = 0.85, σ_(ω1) = 0.5 for the inner set, α₂ = 0.44,
+β₂ = 0.0828, σ_(k2) = 1.0, σ_(ω2) = 0.856 for the outer set,
+β^(*) = 0.09 and a₁ = 0.31. The limiter of ν_(t) applies the assumption
+of Bradshaw that the shear stress in a boundary layer is proportional to
+k,  − ⟨u′v′⟩ = a₁k, and the production limiter P̃_(k) (Menter et
+al. 2003) reduces the stagnation-point anomaly. Thus, SST is one of the
+most used RANS models for the flow around buildings today, and it is
+available in OpenFOAM (kOmegaSST) with the same constants and production
+limiter.
+
+For wind engineering, the RANS models give the mean wind speed with
+acceptable accuracy, which is enough for the pedestrian wind environment
+and for the dispersion of pollutants, and the best practice guidelines
+are built on them (Franke et al. 2007; Tominaga et al. 2008). However,
+the separated, unsteady flow around a building is controlled by the
+large eddies, which RANS models as a whole (Fig. 13a). Thus, RANS cannot
+provide the fluctuations and the peak pressures needed for the
+structural design and the cladding, which is the reason for the LES of
+Section 2.3.
+
+References of Section 2.2
+
+Boussinesq, J. (1877). Essai sur la théorie des eaux courantes. Mémoires
+présentés par divers savants à l’Académie des Sciences, 23(1), 1-680.
+
+Durbin, P.A. (1996). On the k-ε stagnation point anomaly. International
+Journal of Heat and Fluid Flow, 17(1), 89-90.
+https://doi.org/10.1016/0142-727X(95)00073-Y
+
+Franke, J., Hellsten, A., Schlünzen, H., Carissimo, B. (Eds.) (2007).
+Best practice guideline for the CFD simulation of flows in the urban
+environment. COST Action 732, COST Office, Brussels.
+
+Kato, M., Launder, B.E. (1993). The modelling of turbulent flow around
+stationary and vibrating square cylinders. Proceedings of the 9th
+Symposium on Turbulent Shear Flows, Kyoto, 10.4.1-10.4.6.
+
+Launder, B.E., Reece, G.J., Rodi, W. (1975). Progress in the development
+of a Reynolds-stress turbulence closure. Journal of Fluid Mechanics,
+68(3), 537-566. https://doi.org/10.1017/S0022112075001814
+
+Launder, B.E., Spalding, D.B. (1974). The numerical computation of
+turbulent flows. Computer Methods in Applied Mechanics and Engineering,
+3(2), 269-289. https://doi.org/10.1016/0045-7825(74)90029-2
+
+Menter, F.R. (1994). Two-equation eddy-viscosity turbulence models for
+engineering applications. AIAA Journal, 32(8), 1598-1605.
+https://doi.org/10.2514/3.12149
+
+Menter, F.R., Kuntz, M., Langtry, R. (2003). Ten years of industrial
+experience with the SST turbulence model. Turbulence, Heat and Mass
+Transfer 4, Begell House, 625-632.
+
+Murakami, S. (1993). Comparison of various turbulence models applied to
+a bluff body. Journal of Wind Engineering and Industrial Aerodynamics,
+46-47, 21-36. https://doi.org/10.1016/0167-6105(93)90112-2
+
+Nikuradse, J. (1933). Strömungsgesetze in rauhen Rohren.
+VDI-Forschungsheft 361. English translation: Laws of flow in rough
+pipes, NACA TM 1292 (1950).
+
+Pope, S.B. (2000). Turbulent Flows. Cambridge University Press,
+Cambridge.
+
+Prandtl, L. (1925). Bericht über Untersuchungen zur ausgebildeten
+Turbulenz. Zeitschrift für Angewandte Mathematik und Mechanik, 5(2),
+136-139. https://doi.org/10.1002/zamm.19250050212
+
+Reynolds, O. (1895). On the dynamical theory of incompressible viscous
+fluids and the determination of the criterion. Philosophical
+Transactions of the Royal Society of London A, 186, 123-164.
+https://doi.org/10.1098/rsta.1895.0004
+
+Richards, P.J., Hoxey, R.P. (1993). Appropriate boundary conditions for
+computational wind engineering models using the k-ε turbulence model.
+Journal of Wind Engineering and Industrial Aerodynamics, 46-47, 145-153.
+https://doi.org/10.1016/0167-6105(93)90124-7
+
+Shih, T.-H., Liou, W.W., Shabbir, A., Yang, Z., Zhu, J. (1995). A new
+k-ε eddy viscosity model for high Reynolds number turbulent flows.
+Computers and Fluids, 24(3), 227-238.
+https://doi.org/10.1016/0045-7930(94)00032-T
+
+Spalart, P.R., Allmaras, S.R. (1992). A one-equation turbulence model
+for aerodynamic flows. 30th Aerospace Sciences Meeting and Exhibit,
+Reno, AIAA Paper 92-0439. https://doi.org/10.2514/6.1992-439
+
+Spalding, D.B. (1961). A single formula for the “law of the wall”.
+Journal of Applied Mechanics, 28(3), 455-458.
+https://doi.org/10.1115/1.3641728
+
+Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T., Yoshikawa,
+M., Shirasawa, T. (2008). AIJ guidelines for practical applications of
+CFD to pedestrian wind environment around buildings. Journal of Wind
+Engineering and Industrial Aerodynamics, 96(10-11), 1749-1761.
+https://doi.org/10.1016/j.jweia.2008.02.058
+
+Wilcox, D.C. (1988). Reassessment of the scale-determining equation for
+advanced turbulence models. AIAA Journal, 26(11), 1299-1310.
+https://doi.org/10.2514/3.10041
+
+Wilcox, D.C. (2006). Turbulence Modeling for CFD, 3rd ed. DCW
+Industries, La Cañada.
+
+Yakhot, V., Orszag, S.A., Thangam, S., Gatski, T.B., Speziale, C.G.
+(1992). Development of turbulence models for shear flows by a double
+expansion technique. Physics of Fluids A, 4(7), 1510-1520.
+https://doi.org/10.1063/1.858424
+
+2.3 Large Eddy Simulation
+
+The Kolmogorov scales of Section 2.1.5 showed that a direct numerical
+simulation (DNS) of the wind around a building at full scale would need
+of the order of 10¹⁶ grid points, far beyond any computer available
+today. On the other hand, the Reynolds-averaged Navier-Stokes (RANS)
+models of Section 2.2 give only the mean flow, while the design of the
+structure and of its cladding needs the fluctuations and the peaks.
+Large Eddy Simulation (LES) lies between these two approaches. This
+Section follows the structure of Lecture 7 of the course “Modelling
+turbulent flows” at Concordia University. The basic idea and the
+assumptions of LES are presented in Sections 2.3.1 and 2.3.2, its
+advantages in Section 2.3.3, the filtered equations and the filter in
+Sections 2.3.4 and 2.3.5, the unknown stresses and the models in
+Sections 2.3.6 and 2.3.7, the anisotropic filters and viscosities of
+three-dimensional problems in Section 2.3.8, and the grid requirements
+in Section 2.3.9.
+
+2.3.1 Basic idea
+
+In LES, the large, energy-containing eddies are computed directly, and
+only the effect of the small eddies on the large ones is modelled. The
+separation of the scales is made by a low-pass filter in space: the
+eddies larger than the filter width Δ are resolved on the grid, and the
+eddies smaller than Δ, the so-called subgrid scales (SGS), are
+represented by a subgrid-scale model. In practice, Δ is related to the
+size of the grid cell, so the grid defines which part of the turbulence
+is computed and which part is modelled.
+
+The idea goes back to the meteorologists. Smagorinsky (1963) proposed
+the first subgrid-scale model for simulations of the general circulation
+of the atmosphere, and Deardorff (1970) made the first LES of an
+engineering flow, the turbulent channel flow at large Reynolds numbers.
+Since then, LES has become the main tool for the simulation of unsteady
+separated flows, such as the flow around buildings.
+
+2.3.2 Assumptions
+
+LES is based on two assumptions about the nature of turbulent eddies:
+
+(a) The large scales are directly affected by the boundaries and by the
+    mean flow, and they carry most of the energy and of the Reynolds
+    stresses. Their shape depends on the geometry of each problem, for
+    example the building, the street canyon or the terrain, so they
+    cannot be described by a universal model and have to be computed.
+
+(b) The small scales are weaker, contribute little to the Reynolds
+    stresses and depend mainly on the energy they receive from the
+    cascade (Section 2.1.5). Thus, they are closer to isotropic and
+    universal, and they are easier to model than the large scales.
+
+The second assumption is valid when the filter width lies in the
+inertial subrange of Fig. N5, far from both the energy-containing range
+and the viscous range. Near a wall, the energy-containing eddies become
+small and scale with the distance from the wall, so this condition is
+difficult to satisfy. This point controls the cost of LES and is
+discussed in Section 2.3.9.
+
+2.3.3 Advantages of LES compared to DNS and RANS
+
+Compared to DNS, the cost of LES is much lower, since the grid has to
+resolve the large eddies only, and not the Kolmogorov scale η. The
+number of grid points of a DNS increases as Re^(9/4) (Section 2.1.5),
+while the number of points of an LES of the outer part of a boundary
+layer increases much more slowly with the Reynolds number (Section
+2.3.9).
+
+Compared to RANS, LES provides much more information. The solution is
+unsteady and three-dimensional, so the time histories of velocity and
+pressure are available at every point. Thus, the std, the peak values,
+the spectra and the correlations of the pressures on a building can be
+computed, which is not possible with RANS. Also, the large eddies, which
+depend on the geometry, are computed rather than modelled, so LES is
+less sensitive to the modelling assumptions. For example, the
+overestimation of the turbulent kinetic energy at the stagnation point
+of a building by the standard k-ε model does not appear in LES.
+
+The difference between the three approaches is shown in Fig. 13 with the
+decomposition of the energy spectrum of the solution. In RANS (Fig.
+13a), the whole spectrum is modelled and only the mean value is
+computed. In unsteady RANS (URANS, Fig. 13b), only a predominant
+frequency, for example the vortex shedding of a bluff body, is resolved,
+and the rest of the spectrum is modelled. In LES (Fig. 13c), all the
+scales with wavenumbers below the cut-off wavenumber k_(c) = π/Δ are
+resolved, and only the scales above k_(c) are modelled. The price of
+this information is the computational cost: an LES needs fine grids,
+small time steps and long simulated times in order to converge the
+statistics of the fluctuations.
+
+[Figure 13. Decomposition of the energy spectrum of the solution, total
+= resolved + modelled, for (a) RANS, (b) URANS when a predominant
+frequency exists and (c) LES with cut-off wavenumber k_c (symbolic
+representation). Redrawn after Sagaut (2006), Figs. 1.1 to 1.3.]
+
+Figure 13. Decomposition of the energy spectrum of the solution, total =
+resolved + modelled, for (a) RANS, (b) URANS when a predominant
+frequency exists and (c) LES with cut-off wavenumber k_(c) (symbolic
+representation). Redrawn after Sagaut (2006), Figs. 1.1 to 1.3.
+
+2.3.4 Filtered equations
+
+Every flow variable ϕ is decomposed into a resolved (filtered) part ϕ̄
+and a subgrid part ϕ′:
+
+ϕ = ϕ̄ + ϕ′.
+
+The decomposition looks similar to the Reynolds decomposition of RANS,
+but ϕ̄ is a field that varies in space and time, and not a mean value.
+The filter is defined in Section 2.3.5. Applying the filter to the
+continuity and momentum equations of an incompressible flow, and
+assuming that the filter commutes with the derivatives in space and
+time, gives the filtered Navier-Stokes equations:
+
+$$\frac{\partial{\bar{u}}_{i}}{\partial x_{i}} = 0,$$
+
+$$\frac{\partial{\bar{u}}_{i}}{\partial t} + \frac{\partial\overline{u_{i}u_{j}}}{\partial x_{j}} = - \frac{1}{\rho}\frac{\partial\bar{p}}{\partial x_{i}} + \nu\frac{\partial^{2}{\bar{u}}_{i}}{\partial x_{j}\partial x_{j}}.$$
+
+The filtered non-linear term $\overline{u_{i}u_{j}}$ cannot be computed
+from the resolved field, since
+$\overline{u_{i}u_{j}} \neq {\bar{u}}_{i}{\bar{u}}_{j}$. Thus, it is
+written as the product of the resolved velocities plus a remainder:
+
+$$\frac{\partial{\bar{u}}_{i}}{\partial t} + \frac{\partial\left( {\bar{u}}_{i}{\bar{u}}_{j} \right)}{\partial x_{j}} = - \frac{1}{\rho}\frac{\partial\bar{p}}{\partial x_{i}} + \nu\frac{\partial^{2}{\bar{u}}_{i}}{\partial x_{j}\partial x_{j}} - \frac{\partial\tau_{ij}}{\partial x_{j}},$$
+
+$$\tau_{ij} = \overline{u_{i}u_{j}} - {\bar{u}}_{i}{\bar{u}}_{j},$$
+
+where τ_(ij) is the subgrid-scale stress tensor. The filtered equations
+have the same form as the Navier-Stokes equations, with the additional
+term ∂τ_(ij)/∂x_(j), which represents the effect of the small scales on
+the large scales. This is the closure problem of LES, the counterpart of
+the closure problem of RANS in Section 2.2. The commutation of the
+filter with the derivatives is exact for a filter of constant width. On
+a grid with variable cell size the filter width varies in space, and a
+commutation error appears, which is normally neglected or assumed to be
+small compared to the subgrid term.
+
+2.3.5 The filter
+
+The filter is defined as a convolution of the variable with a filter
+kernel G of width Δ (Leonard 1974):
+
+ϕ̄(x,t) = ∫G(x−ξ,Δ) ϕ(ξ,t) dξ.
+
+In spectral space, the convolution becomes a product,
+$\widehat{\bar{\phi}}(k) = \widehat{G}(k)\,\widehat{\phi}(k)$, where Ĝ
+is the transfer function of the filter. The filter has three basic
+properties (Sagaut 2006): it conserves constants, ∫G dξ = 1; it is
+linear, $\overline{\phi + \psi} = \bar{\phi} + \bar{\psi}$; and, for
+constant Δ, it commutes with the derivatives. Unlike the Reynolds
+average, the filter is not idempotent in general:
+$\bar{\bar{\phi}} \neq \bar{\phi}$ and $\overline{\phi\prime} \neq 0$.
+This difference is the origin of the Leonard and cross stresses of
+Section 2.3.6.
+
+Three classical filters are used in LES. In one dimension, they are
+defined as follows.
+
+The box (top-hat) filter is the average over a cell of width Δ:
+
+$$G(x) = \left\{ \begin{matrix}
+1/\Delta & \text{if\ }|x| \leq \Delta/2 \\
+0 & \text{otherwise} \\
+\end{matrix} \right.\ ,\quad\quad\widehat{G}(k) = \frac{\sin(k\Delta/2)}{k\Delta/2}.$$
+
+The Gaussian filter:
+
+$$G(x) = \left( \frac{\gamma}{\pi\Delta^{2}} \right)^{1/2}\exp\left( - \frac{\gamma x^{2}}{\Delta^{2}} \right),\quad\quad\widehat{G}(k) = \exp\left( - \frac{\Delta^{2}k^{2}}{4\gamma} \right),$$
+
+with γ = 6 in most applications.
+
+The sharp spectral (cut-off) filter, which removes all the wavenumbers
+above k_(c) = π/Δ:
+
+$$G(x) = \frac{\sin\left( k_{c}x \right)}{k_{c}x}\,\frac{1}{\Delta},\quad\quad\widehat{G}(k) = \left\{ \begin{matrix}
+1 & \text{if\ }|k| \leq k_{c} \\
+0 & \text{otherwise} \\
+\end{matrix} \right.\ .$$
+
+Germano (1986a, 1986b) proposed a different family, the differential
+filters, in which the kernel is the Green’s function of an inverse
+differential operator. The resolved field is the solution of a
+differential equation, rather than an integral. The elliptic (Helmholtz)
+filter is
+
+$$\phi = \bar{\phi} - \Delta_{G}^{2}\frac{\partial^{2}\bar{\phi}}{\partial x_{l}\partial x_{l}},$$
+
+with the kernel in three dimensions
+
+$$G\left( \mathbf{x} \right) = \frac{1}{4\pi\Delta_{G}^{2}}\,\frac{\exp\left( - \left| \mathbf{x} \right|/\Delta_{G} \right)}{\left| \mathbf{x} \right|},\quad\quad\widehat{G}(k) = \frac{1}{1 + \Delta_{G}^{2}k^{2}}.$$
+
+Germano recommended an elliptic filter in space, for consistency with
+the elliptic character of the pressure in incompressible flow, and a
+parabolic or hyperbolic filter in time (Sagaut 2006). The differential
+form is useful in practice: a filter of this type can be applied on any
+grid by solving one Helmholtz equation, without computing a convolution
+integral. Also, it extends directly to anisotropic filter widths
+(Section 2.3.8).
+
+The four kernels and their transfer functions are compared in Fig. N8,
+for the same filter width (equal second moment, Δ²/12, for the box,
+Gaussian and differential filters). The box and Gaussian filters are
+compact in physical space, and the sharp spectral filter is compact in
+spectral space. It is observed that the box filter has negative lobes in
+spectral space, the sharp spectral filter oscillates in physical space,
+and the differential filter decays slowly in spectral space, so it damps
+the small scales less than the Gaussian filter. In finite volume codes
+such as OpenFOAM, no explicit filter is applied: the grid and the
+numerical scheme act as an implicit box-like filter of width equal to
+the cell size.
+
+[Figure N8. Filters of width \Delta: (a) kernels G(x) in physical space
+and (b) transfer functions \hat{G}(k) in spectral space, for the box
+(top-hat), Gaussian (\gamma = 6), sharp spectral and Germano (1986)
+differential (Helmholtz) filters. The box, Gaussian and differential
+filters have the same second moment \Delta^2/12 (\Delta_G =
+\Delta/\sqrt{24}). After Sagaut (2006), Section 2.1.]
+
+Figure N8. Filters of width Δ: (a) kernels G(x) in physical space and
+(b) transfer functions Ĝ(k) in spectral space, for the box (top-hat),
+Gaussian (γ = 6), sharp spectral and Germano (1986) differential
+(Helmholtz) filters. The box, Gaussian and differential filters have the
+same second moment Δ²/12 ($\Delta_{G} = \Delta/\sqrt{24}$). After Sagaut
+(2006), Section 2.1.
+
+2.3.6 Unknown stresses
+
+Leonard (1974) substituted the decomposition u_(i) = ū_(i) + u_(i)′ into
+the filtered non-linear term $\overline{u_{i}u_{j}}$ and split the
+subgrid-scale stress into three parts:
+
+τ_(ij) = L_(ij) + C_(ij) + R_(ij),
+
+$$L_{ij} = \overline{{\bar{u}}_{i}{\bar{u}}_{j}} - {\bar{u}}_{i}{\bar{u}}_{j},$$
+
+$$C_{ij} = \overline{{\bar{u}}_{i}u_{j}\prime} + \overline{u_{i}\prime{\bar{u}}_{j}},$$
+
+$$R_{ij} = \overline{u_{i}\prime u_{j}\prime}.$$
+
+The Leonard stresses L_(ij) describe the interaction between resolved
+scales that produces subgrid scales. They depend only on the resolved
+field and can be computed explicitly if the filter is known. The
+cross-term stresses C_(ij) describe the interaction between resolved and
+subgrid scales, which transfers energy in both directions across the
+cut-off. The subgrid-scale Reynolds stresses R_(ij) describe the
+interaction between subgrid scales, and are the counterpart of the
+Reynolds stresses of RANS. For the sharp spectral filter,
+${\bar{\bar{u}}}_{i} = {\bar{u}}_{i}$ and $\overline{u_{i}\prime} = 0$,
+so the decomposition takes a simpler form, but L_(ij) and C_(ij) do not
+vanish.
+
+The Leonard and cross stresses are not Galilean invariant, i.e. they
+change when the frame of reference moves at constant velocity, although
+their sum is invariant. Germano (1986c) proposed a consistent
+decomposition with generalised central moments,
+$\tau\left( u_{i},u_{j} \right) = \overline{u_{i}u_{j}} - {\bar{u}}_{i}{\bar{u}}_{j}$,
+in which each of the three terms is Galilean invariant. In practice,
+most subgrid models do not separate the three terms and model the whole
+τ_(ij) together.
+
+2.3.7 Model equations
+
+Most subgrid models used in wind engineering are eddy-viscosity models.
+Following the Boussinesq hypothesis of RANS, the deviatoric part of
+τ_(ij) is related to the resolved strain rate tensor S̄_(ij) through a
+subgrid-scale viscosity ν_(sgs):
+
+$$\tau_{ij} - \frac{1}{3}\tau_{kk}\delta_{ij} = - 2\nu_{sgs}{\bar{S}}_{ij},\quad\quad{\bar{S}}_{ij} = \frac{1}{2}\left( \frac{\partial{\bar{u}}_{i}}{\partial x_{j}} + \frac{\partial{\bar{u}}_{j}}{\partial x_{i}} \right).$$
+
+The isotropic part τ_(kk)/3 is added to the pressure. Thus, the final
+form of the equations solved in LES is:
+
+$$\frac{\partial{\bar{u}}_{i}}{\partial x_{i}} = 0,$$
+
+$$\frac{\partial{\bar{u}}_{i}}{\partial t} + \frac{\partial\left( {\bar{u}}_{i}{\bar{u}}_{j} \right)}{\partial x_{j}} = - \frac{1}{\rho}\frac{\partial\bar{P}}{\partial x_{i}} + \frac{\partial}{\partial x_{j}}\left\lbrack \left( \nu + \nu_{sgs} \right)\left( \frac{\partial{\bar{u}}_{i}}{\partial x_{j}} + \frac{\partial{\bar{u}}_{j}}{\partial x_{i}} \right) \right\rbrack,$$
+
+with P̄ = p̄ + ρ τ_(kk)/3 the modified pressure. The subgrid model has
+only one task: to give ν_(sgs) from the resolved field.
+
+Smagorinsky model. Smagorinsky (1963) assumed that the small scales are
+in equilibrium, so that the energy they receive from the large scales is
+dissipated at once. Dimensional analysis then gives
+
+$$\nu_{sgs} = \left( C_{s}\Delta \right)^{2}\left| \bar{S} \right|,\quad\quad\left| \bar{S} \right| = \sqrt{2{\bar{S}}_{ij}{\bar{S}}_{ij}},$$
+
+where C_(s) is the Smagorinsky constant and C_(s)Δ is the subgrid mixing
+length. For isotropic turbulence with a cut-off in the inertial
+subrange, C_(s) ≈ 0.18 (Lilly 1967; Sagaut 2006), while values near 0.1
+are used in shear flows, as in the channel flow of Deardorff (1970). The
+model is simple and robust, but it has two known problems. First,
+ν_(sgs) is not zero near a wall, where the turbulence should vanish, so
+a damping function, for example the van Driest function 1 − exp (−z⁺/A⁺)
+with A⁺ = 25, has to be applied. Second, ν_(sgs) is positive wherever
+the flow is strained, even in laminar regions, so the model is too
+dissipative in transitional flows. The dynamic procedure of Germano et
+al. (1991) computes C_(s) in space and time from the resolved field and
+removes both problems, at a higher cost and with a need for averaging or
+clipping.
+
+WALE model. Nicoud and Ducros (1999) proposed the Wall-Adapting Local
+Eddy-viscosity (WALE) model, which is based on the square of the
+resolved velocity gradient tensor:
+
+$$\nu_{sgs} = \left( C_{w}\Delta \right)^{2}\frac{\left( S_{ij}^{d}S_{ij}^{d} \right)^{3/2}}{\left( {\bar{S}}_{ij}{\bar{S}}_{ij} \right)^{5/2} + \left( S_{ij}^{d}S_{ij}^{d} \right)^{5/4}},$$
+
+$$S_{ij}^{d} = {\bar{S}}_{ik}{\bar{S}}_{kj} + {\bar{\Omega}}_{ik}{\bar{\Omega}}_{kj} - \frac{1}{3}\left( {\bar{S}}_{mn}{\bar{S}}_{mn} - {\bar{\Omega}}_{mn}{\bar{\Omega}}_{mn} \right)\delta_{ij},$$
+
+where
+${\bar{\Omega}}_{ij} = \frac{1}{2}\left( \partial{\bar{u}}_{i}/\partial x_{j} - \partial{\bar{u}}_{j}/\partial x_{i} \right)$
+is the resolved rotation tensor and C_(w) = 0.55 to 0.60 (Sagaut 2006).
+The model has two important properties. First, ν_(sgs) decreases as z⁺³
+near a wall, which is the correct asymptotic behaviour, without any
+damping function or wall distance. Second, ν_(sgs) vanishes in a pure
+shear flow, so the model does not damp the growth of instabilities in
+laminar regions such as the separated shear layers at the leading edges
+of a building. For these reasons, the WALE model is used in all the
+LES-DT cases of this book, with C_(w) = 0.544 and the filter width equal
+to the cube root of the cell volume (Section 2.3.8).
+
+2.3.8 Horizontal and vertical viscosity: three-dimensional problems in LES
+
+The models of Section 2.3.7 assume an isotropic filter, with the same
+width in the three directions. In wind engineering and in the atmosphere
+this is rarely the case. The grid around a building is refined towards
+the walls, and the grid of an atmospheric boundary layer is coarser in
+the horizontal than in the vertical direction, with aspect ratios
+Δ_(x)/Δ_(z) of 4 to 10 or more. Thus, the filter is anisotropic, and the
+question is which length scale Δ should be used in ν_(sgs) and whether a
+single scalar viscosity is sufficient (Sagaut 2006, Ch. 6). Three
+answers are given below.
+
+One length scale. Deardorff (1970) defined the filter width as the cube
+root of the cell volume:
+
+Δ = (Δ_(x)Δ_(y)Δ_(z))^(1/3).
+
+This definition is the default of most codes, including OpenFOAM
+(cubeRootVol). Scotti et al. (1993) derived a correction for anisotropic
+cells from the dissipation rate of a Kolmogorov spectrum filtered by an
+anisotropic sharp filter:
+
+$$\Delta = \left( \Delta_{x}\Delta_{y}\Delta_{z} \right)^{1/3}\cosh\sqrt{\frac{4}{27}\left\lbrack \left( \ln a_{1} \right)^{2} - \ln a_{1}\ln a_{2} + \left( \ln a_{2} \right)^{2} \right\rbrack},$$
+
+where a₁ and a₂ are the two aspect ratios of the cell relative to its
+largest side. In Fig. N10b the two definitions are compared for a
+pancake cell (one short side, as in the ABL near the ground) and a cigar
+cell (two short sides). For a pancake cell with a = 0.1, Deardorff’s Δ
+is 0.46 of the largest side and the corrected value is 0.66. Thus, the
+cube root underestimates Δ, and the subgrid viscosity, on strongly
+anisotropic cells.
+
+Anisotropic filter. The differential filter of Germano (1986a, 1986b)
+extends directly to different widths in each direction, by replacing the
+scalar Δ_(G)² with a tensor Δ_(lm):
+
+$$\phi = \bar{\phi} - \frac{\partial}{\partial x_{l}}\left( \Delta_{lm}\frac{\partial\bar{\phi}}{\partial x_{m}} \right),\quad\quad\Delta_{lm} = \text{diag}\left( \Delta_{x}^{2},\Delta_{y}^{2},\Delta_{z}^{2} \right),$$
+
+with transfer function
+Ĝ(k) = 1/(1+Δ_(x)²k_(x)²+Δ_(y)²k_(y)²+Δ_(z)²k_(z)²). In physical space,
+the kernel is G = exp (−r)/(4πrΔ_(x)Δ_(y)Δ_(z)) with
+r = [(x/Δ_(x))²+(y/Δ_(y))²+(z/Δ_(z))²]^(1/2). Its iso-surfaces are
+ellipsoids with the proportions of the grid cell, as shown in Fig. N10a
+for Δ_(x) = Δ_(y) = 4Δ_(z). The filter then removes more of the
+horizontal than of the vertical fluctuations, in the same ratio as the
+grid, which is the physical meaning of different horizontal and vertical
+filter widths.
+
+Horizontal and vertical viscosity. When the cell is strongly
+anisotropic, or when the mean shear makes the subgrid turbulence itself
+anisotropic, a single scalar ν_(sgs) is no longer sufficient. Schumann
+(1975) split the subgrid stress into a locally isotropic part, acting on
+the fluctuation of the resolved strain about its horizontal average
+⟨S̄_(ij)⟩, and an inhomogeneous part, acting on the mean strain:
+
+τ_(ij)^(d) =  − 2ν_(sgs)(S̄_(ij)−⟨S̄_(ij)⟩) − 2ν_(sgs)^(a)⟨S̄_(ij)⟩,
+
+$$\nu_{sgs} = \left( C_{1}\Delta \right)^{2}\sqrt{2\left( {\bar{S}}_{ij} - \langle{\bar{S}}_{ij}\rangle \right)\left( {\bar{S}}_{ij} - \langle{\bar{S}}_{ij}\rangle \right)},\quad\quad\nu_{sgs}^{a} = \left( C_{2}\Delta_{z} \right)^{2}\sqrt{2\langle{\bar{S}}_{ij}\rangle\langle{\bar{S}}_{ij}\rangle},$$
+
+where Δ is the cube root of the cell volume and Δ_(z) is the vertical
+(wall-normal) cell size, both with van Driest damping near the wall
+(Sagaut 2006, Section 6.3.2). Thus, the isotropic part uses the
+three-dimensional length scale, and the part that carries the mean
+vertical momentum flux uses the vertical length scale. Sullivan et
+al. (1994) adapted this model to the planetary boundary layer, with a
+one-equation model for the isotropic part and an isotropy factor
+computed from the ratio of the small-scale and large-scale shear. The
+same idea is used in mesoscale models, in which the horizontal and
+vertical eddy viscosities are computed separately. Its limitation is
+that the average ⟨ ⋅ ⟩ needs at least one homogeneous direction, which
+exists in an empty ABL domain but not around a group of buildings.
+
+[Figure N10. Anisotropic filters: (a) iso-lines of the kernel of the
+anisotropic differential filter of Germano (1986),
+G\,4\pi\Delta_x\Delta_y\Delta_z = e^{-r}/r, on the plane y = 0 for a
+pancake cell \Delta_x = \Delta_y = 4\Delta_z; (b) filter width \Delta
+against the aspect ratio of the cell, Deardorff (1970) cube root of the
+cell volume and correction of Scotti et al. (1993), for pancake (a_1 =
+1, a_2 = a) and cigar (a_1 = a_2 = a) cells.]
+
+Figure N10. Anisotropic filters: (a) iso-lines of the kernel of the
+anisotropic differential filter of Germano (1986),
+G 4πΔ_(x)Δ_(y)Δ_(z) = e^(−r)/r, on the plane y = 0 for a pancake cell
+Δ_(x) = Δ_(y) = 4Δ_(z); (b) filter width Δ against the aspect ratio of
+the cell, Deardorff (1970) cube root of the cell volume and correction
+of Scotti et al. (1993), for pancake (a₁ = 1, a₂ = a) and cigar
+(a₁ = a₂ = a) cells.
+
+2.3.9 Grids and the fundamental works
+
+Since Δ is set by the grid, the grid decides the cost of an LES. The
+question of how many grid points an LES needs, and how this number grows
+with the Reynolds number, was first answered by Chapman (1979) and
+revised by Choi and Moin (2011). Both consider the turbulent boundary
+layer on a flat plate of length L_(x) and span L_(z), with
+Re_(L_(x)) = UL_(x)/ν, and separate the outer layer from the thin
+viscous wall layer.
+
+Chapman (1979). Chapman rejected the earlier estimates based on a
+Kolmogorov grid (Δ ≈ η) everywhere, which give N ∼ Re^(9/4) and of the
+order of 10¹³ points or more for an aircraft. He argued that the very
+small scales matter for the momentum and energy balance only in the thin
+viscous layer near the wall. From measured energy spectra he showed
+that, if a constant fraction R = 0.9 of the turbulent kinetic energy is
+resolved and the remaining 0.1 is modelled, the number of points across
+the outer layer is independent of the Reynolds number: 20 to 28 points,
+with 5 points per resolved wavelength. He adopted n_(x)n_(y)n_(z) = 2500
+points per volume δ³ (n_(x) = 10, n_(y) = 25, n_(z) = 10), which gives
+N ∼ Re_(L_(x))^(0.4) for the outer layer. For the viscous sublayer, the
+streaks near the wall are about 100 wall units apart and about 440 wall
+units long, so the resolution has to be Δx⁺ ≈ 100 and Δz⁺ ≈ 20, with
+about 10 points across the sublayer and nested grids that double Δx and
+Δz from block to block. This gives N ∼ Re_(L_(x))^(1.8). Since the
+sublayer is about 1 % of the boundary layer thickness but needs most of
+the grid points, Chapman concluded that a general law of the wall, a
+wall model, is needed for LES to become practical at high Reynolds
+numbers.
+
+Choi and Moin (2011). Choi and Moin revisited Chapman’s estimates and
+found that his skin friction correlation, c_(f) = 0.045Re_(δ)^(−1/4), is
+valid only up to Re_(x) ≈ 10⁶. With the high Reynolds number correlation
+c_(f) = 0.020Re_(δ)^(−1/6) (White 2005), valid for 10⁶ ≤ Re_(x) ≤ 10⁹,
+the boundary layer grows as δ/x = 0.16Re_(x)^(−1/7) and
+c_(f) = 0.027Re_(x)^(−1/7). Integrating the local grid requirements
+along the plate, they obtained for wall-modelled LES, wall-resolved LES
+and DNS:
+
+$$N_{wm} = 54.7\,\frac{L_{z}}{L_{x}}\, n_{x}n_{y}n_{z}\, Re_{L_{x}}^{2/7}\left\lbrack \left( \frac{Re_{L_{x}}}{Re_{x_{0}}} \right)^{5/7} - 1 \right\rbrack \sim Re_{L_{x}},$$
+
+$$N_{wr} = 0.021\,\frac{n_{y}}{\Delta x_{w}^{+}\Delta z_{w}^{+}}\,\frac{L_{z}}{L_{x}}\, Re_{L_{x}}^{13/7}\left\lbrack 1 - \left( \frac{Re_{x_{0}}}{Re_{L_{x}}} \right)^{6/7} \right\rbrack \sim Re_{L_{x}}^{13/7},$$
+
+$$N_{DNS} = 0.000153\,\frac{L_{z}}{L_{x}}\, Re_{L_{x}}^{37/14}\left\lbrack 1 - \left( \frac{Re_{x_{0}}}{Re_{L_{x}}} \right)^{23/14} \right\rbrack \sim Re_{L_{x}}^{37/14},$$
+
+where x₀ is the position where the high Reynolds number correlations
+start to apply. Thus, the wall-modelled LES grows linearly with the
+Reynolds number rather than as Re^(0.4), and the wall-resolved LES as
+Re^(13/7) rather than Re^(1.8). The three estimates are shown in Fig. N9
+for the flat-plate airfoil of aspect ratio 4 of Choi and Moin (2011),
+with Re_(x₀) = 5 × 10⁵, n_(x)n_(y)n_(z) = 2500 and
+n_(y)/(Δx_(w)⁺Δz_(w)⁺) = 1/200; the values of their Table 1 are
+reproduced with L_(z)/L_(x) = 8, i.e. the two surfaces of the wing. At
+Re_(L_(x)) = 10⁶, the wall-modelled LES needs 3.6 × 10⁷ points and the
+wall-resolved LES 5.2 × 10⁷. At 10⁹ the numbers are 9.3 × 10¹⁰ and
+4.3 × 10¹³, a difference of almost three orders of magnitude, while a
+DNS would need 7.5 × 10²⁰. Chapman’s estimates for the same wing are
+also shown. His wall-resolved values follow the new curve closely, while
+his wall-modelled values fall below it, by a factor of 9 at Re = 10⁸.
+
+[Figure N9. Number of grid points against Reynolds number for the
+turbulent boundary layer on a flat-plate airfoil of aspect ratio 4: DNS,
+wall-resolved LES and wall-modelled LES after Choi and Moin (2011), Eqs.
+(2.3), (2.6) and (2.11), with Re_{x_0} = 5 \times 10^5, n_x n_y n_z =
+2500 and n_y/(\Delta x_w^+ \Delta z_w^+) = 1/200; markers: Chapman
+(1979), Tables 5 and 7 (airfoil of span c/5, multiplied by 20 for aspect
+ratio 4).]
+
+Figure N9. Number of grid points against Reynolds number for the
+turbulent boundary layer on a flat-plate airfoil of aspect ratio 4: DNS,
+wall-resolved LES and wall-modelled LES after Choi and Moin (2011), Eqs.
+(2.3), (2.6) and (2.11), with Re_(x₀) = 5 × 10⁵, n_(x)n_(y)n_(z) = 2500
+and n_(y)/(Δx_(w)⁺Δz_(w)⁺) = 1/200; markers: Chapman (1979), Tables 5
+and 7 (airfoil of span c/5, multiplied by 20 for aspect ratio 4).
+
+For wind engineering, the consequence is direct. The Reynolds number of
+a building at full scale, based on its height and the wind speed at roof
+level, is of the order of 10⁷ to 10⁸, and at the scale of a wind tunnel
+model of the order of 10⁴ to 10⁵. A wall-resolved LES of the boundary
+layers on the walls of a building at full scale is therefore out of
+reach, as for aircraft. Fortunately, the flow around a sharp-edged
+building separates at the edges, independently of the Reynolds number,
+and the pressures are controlled mainly by the separated shear layers
+and the large eddies of the incident flow. For comparison, the LES-DT
+cases of this book use 2.4 million cells for the isolated high-rise
+building of TPU and 28.8 million cells for the building group of
+Montreal, with no wall function at the building surfaces. The resolution
+required by these cases and their convergence are discussed with the
+benchmark cases.
+
+References of Section 2.3
+
+Chapman, D.R. (1979). Computational aerodynamics development and
+outlook. AIAA Journal, 17(12), 1293-1313.
+https://doi.org/10.2514/3.61311
+
+Choi, H., Moin, P. (2011). Grid-point requirements for large eddy
+simulation: Chapman’s estimates revisited. Annual Research Briefs 2011,
+Center for Turbulence Research, Stanford University, 31-36. Published
+as: Choi, H., Moin, P. (2012). Physics of Fluids, 24, 011702.
+https://doi.org/10.1063/1.3676783
+
+Deardorff, J.W. (1970). A numerical study of three-dimensional turbulent
+channel flow at large Reynolds numbers. Journal of Fluid Mechanics,
+41(2), 453-480. https://doi.org/10.1017/S0022112070000691
+
+Germano, M. (1986a). Differential filters for the large eddy numerical
+simulation of turbulent flows. Physics of Fluids, 29(6), 1755-1757.
+https://doi.org/10.1063/1.865649
+
+Germano, M. (1986b). Differential filters of elliptic type. Physics of
+Fluids, 29(6), 1757-1758. https://doi.org/10.1063/1.865650
+
+Germano, M. (1986c). A proposal for a redefinition of the turbulent
+stresses in the filtered Navier-Stokes equations. Physics of Fluids,
+29(7), 2323-2324. https://doi.org/10.1063/1.865568
+
+Germano, M., Piomelli, U., Moin, P., Cabot, W.H. (1991). A dynamic
+subgrid-scale eddy viscosity model. Physics of Fluids A, 3(7),
+1760-1765. https://doi.org/10.1063/1.857955
+
+Leonard, A. (1974). Energy cascade in large-eddy simulations of
+turbulent fluid flows. Advances in Geophysics, 18A, 237-248.
+https://doi.org/10.1016/S0065-2687(08)60464-1
+
+Lilly, D.K. (1967). The representation of small-scale turbulence in
+numerical simulation experiments. Proceedings of the IBM Scientific
+Computing Symposium on Environmental Sciences, 195-210.
+
+Nicoud, F., Ducros, F. (1999). Subgrid-scale stress modelling based on
+the square of the velocity gradient tensor. Flow, Turbulence and
+Combustion, 62(3), 183-200. https://doi.org/10.1023/A:1009995426001
+
+Sagaut, P. (2006). Large Eddy Simulation for Incompressible Flows: An
+Introduction, 3rd ed. Springer, Berlin.
+
+Schumann, U. (1975). Subgrid scale model for finite difference
+simulations of turbulent flows in plane channels and annuli. Journal of
+Computational Physics, 18(4), 376-404.
+https://doi.org/10.1016/0021-9991(75)90093-5
+
+Scotti, A., Meneveau, C., Lilly, D.K. (1993). Generalized Smagorinsky
+model for anisotropic grids. Physics of Fluids A, 5(9), 2306-2308.
+https://doi.org/10.1063/1.858537
+
+Smagorinsky, J. (1963). General circulation experiments with the
+primitive equations. I. The basic experiment. Monthly Weather Review,
+91(3), 99-164.
+https://doi.org/10.1175/1520-0493(1963)091<0099:GCEWTP>2.3.CO;2
+
+Sullivan, P.P., McWilliams, J.C., Moeng, C.H. (1994). A subgrid-scale
+model for large-eddy simulation of planetary boundary-layer flows.
+Boundary-Layer Meteorology, 71, 247-276.
+https://doi.org/10.1007/BF00713741
+
+White, F.M. (2005). Viscous Fluid Flow, 3rd ed. McGraw-Hill, New York.
+
+2.4 Numerical methods
+
+-   The finite volume method discretises the integral form of the
+    conservation equations over control volumes, ensuring that mass,
+    momentum and scalar quantities are conserved at the discrete level.
+
+-   The pressure-velocity coupling problem is explained, and the SIMPLE,
+    PISO and PIMPLE algorithms available in OpenFOAM are described with
+    emphasis on their suitability for steady (RANS) and transient (LES)
+    simulations.
+
+-   The assembly of the linear system and the iterative solvers used in
+    OpenFOAM are introduced, together with practical guidance on
+    convergence criteria and solver tolerances.
+
+Proposed Figure 14
+
+[]
+
+Finite volume discretisation schematic
+
+Control volume diagram showing cell-centred values, face fluxes and the
+relationship between interpolation and conservation at the discrete
+level.
+
+Source: Drawn for this book after Versteeg and Malalasekera (2007), An
+Introduction to Computational Fluid Dynamics, Ch. 4 and 5
+
+Proposed Figure 15
+
+[]
+
+SIMPLE/PISO/PIMPLE algorithm flowcharts
+
+Flowcharts showing the predictor-corrector loop, pressure equation and
+velocity correction for the three pressure-velocity coupling algorithms
+available in OpenFOAM.
+
+Source: Drawn for this book after Patankar (1980); Issa (1986), J.
+Comput. Phys. 62, 40-65; OpenFOAM User Guide
+
+2.5 Spatial and temporal discretization schemes
+
+-   The choice of interpolation scheme for the convective term has a
+    direct impact on both accuracy and stability, and second-order
+    schemes are recommended for CWE applications.
+
+-   First-order upwind schemes introduce excessive numerical diffusion
+    that can mask the physical diffusion of the turbulence model,
+    leading to inaccurate velocity and pressure fields.
+
+-   For LES, central differencing or bounded central schemes are
+    required in order to avoid damping the resolved turbulent
+    fluctuations.
+
+-   Temporal discretisation for LES must satisfy the Courant number
+    criterion, and the relationship between time step, mesh spacing and
+    flow velocity is discussed.
+
+-   Practical guidance on selecting and specifying numerical schemes in
+    the OpenFOAM fvSchemes dictionary is provided.
+
+Proposed Figure 19
+
+[]
+
+Numerical diffusion illustration
+
+Side-by-side comparison of scalar transport using first-order upwind vs.
+second-order schemes, showing how upwind smears gradients and why this
+matters for CWE accuracy.
+
+Source: Computed for this book (linear advection of a top-hat, Co = 0.5)
+
+Proposed Figure 20
+
+[]
+
+CFL number and time-step diagram
+
+Schematic showing the relationship between mesh spacing, local velocity
+and the Courant number constraint for LES temporal discretisation.
+
+Source: Drawn for this book; Courant et al. (1928); Co = 0.2 after
+Potsis and Stathopoulos (2022)
+
+2.6 Boundary conditions
+
+-   The inlet boundary condition defines the approaching ABL profile and
+    is the single most critical boundary condition for any CWE
+    simulation.
+
+-   For RANS simulations, the inlet profiles of Richards and
+    Hoxey (1993) are presented, along with the well-known issue of ABL
+    profile degradation within the computational domain and the
+    modifications proposed to address it.
+
+-   For LES, the inlet must supply time-varying, spatially correlated
+    turbulent velocity fluctuations that reproduce the target spectral
+    content and integral length scales of the ABL.
+
+-   Various inflow generation techniques are reviewed, including
+    precursor domain methods, synthetic turbulence generators and
+    recycling approaches, establishing the context for the Dynamic
+    Terrain method presented in Chapter 3.
+
+-   The specification of ground, building surface, lateral, top and
+    outlet boundary conditions is discussed, with emphasis on avoiding
+    artificial acceleration or flow distortion.
+
+Proposed Figure 21
+
+[]
+
+Richards and Hoxey ABL profiles and degradation
+
+Inlet profiles of U(z), k(z) and epsilon(z) for RANS alongside
+downstream profiles showing the well-known profile degradation problem
+within the computational domain.
+
+Source: Drawn for this book from Richards and Hoxey (1993), J. Wind Eng.
+Ind. Aerodyn. 46-47, 145-153, and Blocken et al. (2007), Atmos. Environ.
+41, 238-252
+
+Proposed Figure 22
+
+[]
+
+CWE computational domain with boundary condition types
+
+Schematic of a typical CWE domain with all boundary condition types
+labelled: inlet (ABL profile), outlet (zero gradient), ground (rough
+wall), top (slip), lateral (symmetry/periodic) and building surfaces
+(no-slip).
+
+Source: Drawn for this book after Franke et al. (2007), COST Action 732,
+and Tominaga et al. (2008), J. Wind Eng. Ind. Aerodyn. 96, 1749-1761
+
+Proposed Figure 23
+
+[]
+
+Classification of LES inflow generation methods
+
+Diagram classifying LES inflow techniques into precursor domain,
+recycling, synthetic (spectral, digital filter, vortex) and the Dynamic
+Terrain approach, with a forward reference to Chapter 3.
+
+Source: Drawn for this book after Tabor and Baba-Ahmadi (2010), Comput.
+Fluids 39, 553-567, and Potsis (2024), PhD thesis, Concordia University
+
+2.7 Practical OpenFOAM setups
+
+This section introduces the OpenFOAM case directory structure (system,
+constant, 0), the mesh generation workflow using blockMesh and
+snappyHexMesh, and the configuration of solvers and runtime controls. A
+complete benchmark case — an empty-domain ABL equilibrium simulation —
+is provided as the first hands-on exercise.
+
+The standard OpenFOAM case directory structure (system, constant, 0
+folders) is explained, and the role of each configuration file is
+described.
+
+Mesh generation using blockMesh for simple geometries and snappyHexMesh
+for complex building configurations is demonstrated step by step.
+
+The selection of solvers (simpleFoam for steady RANS, pimpleFoam for
+transient LES) and the configuration of runtime controls are covered.
+
+A complete benchmark case of an empty-domain ABL equilibrium simulation
+is provided as the first hands-on exercise, allowing the reader to
+verify that the inlet profiles are maintained throughout the domain
+before introducing any buildings.
+
+This benchmark serves as the foundation for all subsequent case studies
+in the book and establishes the baseline computational set-up.
+
+Proposed Figure 24
+
+[]
+
+OpenFOAM case directory tree
+
+Diagram of the standard OpenFOAM case directory structure showing
+system/, constant/ and 0/ folders with the key configuration files
+(controlDict, fvSchemes, fvSolution, boundary conditions) annotated.
+
+Source: Drawn for this book from the case study of this book (TPU
+low-rise building); OpenFOAM User Guide
+
+Proposed Figure 25
+
+[]
+
+blockMesh and snappyHexMesh workflow
+
+Step-by-step illustration of mesh generation from a simple background
+blockMesh through snappyHexMesh surface-based refinement and layer
+addition, with cell counts and quality checks annotated.
+
+Source: Drawn for this book; cell counts and checks of the case study
+(TPU low-rise building 12 x 16 x 24 m, 1:400, isolated, 45 deg, OpenFOAM
+v2312)
+
+Proposed Figure 26
+
+[]
+
+Empty-domain ABL benchmark results
+
+Inlet vs. outlet profiles of U(z), k(z) and epsilon(z) (or turbulence
+intensity) on the same plot, demonstrating equilibrium maintenance
+across the computational domain.
+
+Source: LES-DT results of the author (empty Concordia wind tunnel
+domain, 1.69 M cells, run DTv2_hyb_zm_s20_D23_it8, t = 2 to 12 s);
+target: Concordia boundary layer wind tunnel incident flow (Montreal
+data set)
+
+Exercises and example configurations
+
+This Chapter includes exercises and case studies of how to et up a RANS
+and LES in OpenFOAM. Details of all files are included and exercises
+that target to connect the theoretical knowledge of the solution
+algorithm with real code changes.
+
+The exercises guide the reader through setting up both a RANS and an LES
+simulation from scratch, including mesh generation, boundary condition
+specification and post-processing of results.
+
+Each exercise connects the theoretical concepts of the solution
+algorithm to specific entries in the OpenFOAM configuration files, so
+that the reader understands the relationship between the mathematics and
+the code.
+
+3. Turbulence inflow generation [~30 pages]
+
+This chapter describes the main methodology that will be used through
+the case studies of the book in order to model the boundary conditions
+of the onflow in LES. The so-called Dynamic Terrain approach is
+described in three steps: (1) Source of velocity time series, (2) Time
+and space discretization of the inflow and (3) calibration of mean and
+turbulence intensity profiles
+
+3.1 Velocity time-series generation
+
+3.2 Time–space discretization of inflow
+
+3.3 Mean and turbulence intensity calibration
+
+Exercises and example configurations
+
+This Chapter includes exercises and case studies of how to et up LES-DT
+for an empty computational domain and validated/parametrise
+systematically the inflow and incident flow. The set ups will be used
+for all the remaining case studies of the book, but with buildings
+presented.
+
+4. Environmental Computational Wind Engineering Applications [~60 pages]
+
+This chapter applies the CFD foundations from Chapter 2 to environmental
+wind engineering problems: pedestrian-level wind comfort and pollutant
+dispersion in urban environments, while a review is given on urban wind
+energy potential applications. Each application is illustrated with
+either a simplistic (isolated building), idealistic (building blocks) or
+a realistic case study (real urban configuration), based on the
+available experimental data that are used for validation.
+
+4.1 Pedestrian-level winds
+
+Pedestrian-level wind assessment is one of the most common applications
+of CWE in both research and consultancy practice, aiming to predict wind
+speeds at 1.5–2.0 m height in urban environments. This section presents
+two case studies of increasing complexity, validated against the AIJ
+benchmark wind tunnel database.
+
+4.1.1 Case study: AIJ Case D — high-rise in non-uniform urban block (idealistic)
+
+The AIJ Case D benchmark introduces a tall building into a heterogeneous
+low-rise neighbourhood, creating strong downwash and corner acceleration
+effects that challenge RANS turbulence models. This case study used
+LES-DT predictions via Dynamic Terrain inflow methodology, validated
+against AIJ wind tunnel data.
+
+4.1.2 Case study: Montreal downtown (realistic)
+
+Concordia wind tunnel benchmark of a realistic configuration of 900 m x
+900 m.
+
+4.2 Pollutant dispersion and natural ventilation 
+
+Pollutant dispersion in urban environments is governed by the complex
+interaction between turbulent flow structures and scalar transport,
+making it one of the most demanding applications for CWE. This section
+presents two validated case studies based on the published work of
+Tominaga and Stathopoulos, progressing from an isolated source to a
+three-dimensional street canyon configuration.
+
+4.2.1 Case study: dispersion around an isolated cubic building (simplistic)
+
+This case study reproduces the configuration of Tominaga and
+Stathopoulos (2010): a rooftop stack emission on an isolated cube,
+comparing RANS (RNG k-ε) and LES predictions of the concentration field
+against wind tunnel measurements. The setup demonstrates passive scalar
+transport in OpenFOAM, Schmidt number sensitivity, and the limitations
+of gradient-diffusion assumptions in RANS for recirculation-dominated
+flows.
+
+4.2.2 Case study: Montreal downtown (realistic)
+
+Dispersion and natural ventilation or realistic urban configuration
+
+4.3 Urban wind energy assessments
+
+Urban wind energy assessment uses CWE to identify locations of enhanced
+wind speed and acceptable turbulence intensity for the siting of
+small-scale wind turbines on or near buildings. This section reviews the
+methodology, discusses the limitations of RANS-based approaches for this
+application, and provides practical guidance on interpreting
+acceleration and turbulence maps.
+
+4.4 Wind-driven rain
+
+Exercises and simulation setups
+
+This section provides ready-to-use OpenFOAM case directories for each
+case study presented in this chapter, along with guided exercises
+covering mesh sensitivity, turbulence model comparison, and
+post-processing of pedestrian comfort criteria and concentration fields.
+
+Each case is designed to run on a modern workstation within a few hours
+for RANS and some days for LES.
+
+5. Structural Computational Wind Engineering Applications[~60 pages]
+
+This chapter addresses the use of LES for predicting wind-induced
+pressures and loads on buildings, the most demanding application of CWE
+in terms of accuracy, resolution, and computational cost. All case
+studies employ the Dynamic Terrain (DT) methodology for incident flow
+generation, validated against wind tunnel pressure measurements. Similar
+format is selected for the case studies; simplistic, idealistic and
+realistic.
+
+5.1 Pressure time-series extraction
+
+Extracting pressure time series from LES requires careful attention to
+sampling frequency, spatial resolution, and statistical convergence to
+produce reliable mean, RMS, and peak pressure coefficients. This section
+discusses the post-processing workflow from raw LES output to
+engineering pressure coefficients, including the treatment of peak
+estimation (Cook–Mayne, Lieblein BLUE) and the definition of adequate
+simulation duration.
+
+5.2 Isolated idealized buildings
+
+Isolated buildings in an ABL flow represent the fundamental validation
+benchmark for structural CWE, allowing direct comparison with extensive
+wind tunnel databases without the confounding effects of surrounding
+structures. This section presents two case studies: a low-rise and a
+high-rise building, both using the DT method.
+
+5.2.1 Case study: isolated low-rise building
+
+This case study applies the DT-LES methodology to a flat-roof low-rise
+building, validating mean, RMS, and peak pressure coefficients against
+the TPU, NIST, and Concordia wind tunnel databases across multiple wind
+directions. The results demonstrate the ability of DT-generated inflow
+to reproduce the correct pressure distributions, including the critical
+suction peaks near roof edges and corners.
+
+5.2.2 Case study: isolated high-rise building
+
+This case study extends the DT methodology to a tall building
+configuration, where the interaction between the approach flow and the
+building produces strong horseshoe vortices, downwash, and vortex
+shedding from the lateral faces. The validation against wind tunnel data
+demonstrates the sensitivity of high-rise pressure distributions to
+inflow turbulence characteristics, particularly the integral length
+scale and lateral coherence.
+
+5.3 Urban idealized configurations
+
+When a target building is surrounded by neighbouring structures, the
+incident flow is modified by wake interactions, channelling effects, and
+turbulence augmentation that can significantly alter the pressure
+distribution compared to the isolated case. This section presents an
+idealized low-rise urban configuration to demonstrate these interference
+effects within a controlled, reproducible framework.
+
+5.3.1 Case study: idealized low-rise urban configuration
+
+This case study places a target low-rise building within an array of
+surrounding structures, using the DT method to generate the incident
+flow for the full urban domain. The validation against wind tunnel
+measurements quantifies the interference effects on roof pressures and
+demonstrates both the shielding and amplification mechanisms produced by
+different relative building positions.
+
+5.4 Urban realistic configurations
+
+Realistic urban configurations represent the ultimate validation
+challenge for structural CWE, combining complex geometry, multiple
+interference sources, and approach flow conditions that cannot be
+reduced to idealised parameters. This section presents the capstone case
+study of the book: a real urban site with a high-rise building,
+validated against an ongoing wind tunnel campaign.
+
+5.4.1 Case study: realistic urban configuration 
+
+This case study applies the full DT-LES workflow to a real urban site
+featuring a high-rise building surrounded by the actual built
+environment, with the validation wind tunnel data obtained from the
+current Concordia University experimental campaign. The case
+demonstrates the complete CWE workflow from geometry acquisition through
+meshing, simulation, and engineering assessment, serving as a template
+for consultancy-level applications, by using guidelines that will de
+discussed in Chapter 5.
+
+Exercises and simulation setups
+
+This section synthesises the methodological lessons from all four case
+studies, providing a unified checklist for LES-based structural CWE
+covering mesh design, inflow specification, time-step control,
+convergence monitoring, and statistical post-processing.
+
+All OpenFOAM case directories are provided as downloadable supplementary
+material.
+
+Exercises will focus on parametric studies and numerical solution
+mitigation strategies.
+
+6. CWE in Practice: Codes and Standards [~40 pages]
+
+This chapter addresses the practical implementation of CWE in
+consultancy and regulatory contexts, covering the current state of codes
+and standards, verification and validation protocols, and
+recommendations for professional practice. No new simulations are
+presented; instead, the chapter draws on the case study results from
+Chapters 3 and 4 to illustrate practical V&V workflows. The newly
+released ASCE pre-standard will be central for this Chapter.
+
+6.1 Current status of codes and standards
+
+The adoption of CWE in building codes and standards remains limited
+compared to wind tunnel testing, though significant progress has been
+made through initiatives such as the AIJ guidelines, the COST 732 model
+evaluation protocol, and the forthcoming revision of ASCE 49. This
+section reviews the current regulatory landscape, identifying what is
+accepted, what is emerging, and what gaps remain between research
+capabilities and codified practice.
+
+6.2 Validation and verification guidelines
+
+Verification confirms that the equations are solved correctly (code
+verification, solution verification, grid convergence), while validation
+confirms that the correct equations are being solved by comparing
+predictions against experimental measurements. This section provides
+structured V&V protocols for both RANS and LES setups, drawing on the
+validation metrics (hit rate, FAC2, fractional bias) demonstrated across
+all case studies in Chapters 3 and 4.
+
+6.3 Practical recommendations for consultancy
+
+This section translates the academic validation framework into
+actionable guidance for CWE practitioners, covering project scoping,
+turbulence model selection, mesh design rules of thumb, result
+reporting, and quality assurance procedures. The recommendations
+distinguish between RANS-based environmental assessments (pedestrian
+wind, dispersion) and LES-based structural assessments (pressure
+coefficients, wind loads), providing separate checklists for each. The
+“performance-based” approach of the ASCE pre-standard will be discussed
+and put in realistic terms for practitioners.
+
+6.4 Future directions for regulatory integration
+
+The path toward wider acceptance of CWE in building codes requires
+standardised validation benchmarks, open-access simulation databases,
+and training programmes that bridge the gap between CFD expertise and
+wind engineering judgement. This section discusses the ongoing efforts
+and remaining challenges and positions the case studies and OpenFOAM
+setups provided in this book as a contribution toward that goal. This
+subsection will be more positioning from the authors view of how CWE can
+potentially be applied in the future.
