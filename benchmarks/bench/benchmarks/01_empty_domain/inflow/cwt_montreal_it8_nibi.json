@@ -1,0 +1,25 @@
+{
+ "name": "DTv2_hyb_zm_s20_D23_it8",
+ "release": "inflow-v2.0 (Montreal CWT incident flow, LES-DT v2 iteration it8)",
+ "wt_dir": "/home/potsis/projects/def-statho/potsis/Urban_PO",
+ "mesh_case": "/home/potsis/projects/def-statho/potsis/MeshBirthNewEmpty_Uniform/D23mm",
+ "patch": "inlet",
+ "method": "hybrid",
+ "f_in": 5000,
+ "fs_wt": 1000,
+ "K": 5,
+ "t_end": 12.0,
+ "t_offset": 0.0,
+ "seed": 42,
+ "time_stretch": 2.0,
+ "zero_mean_vw": true,
+ "y_lines": [
+  -1.9,
+  1.9
+ ],
+ "modification": {
+  "mode": "inflow_target",
+  "path": "step3_DTv2_hyb_zm_s20_D23_it8.csv",
+  "from": "it7 construction with time_stretch 2.0 (was 1.6); U_in = U_in(it7); sigma_in = sigma_in(it7) * (TI_tgt/TI_inc(it7))^(1/0.4), multiplier clipped to [0.9, 1.4]; 0.4 = median TI gain dln(TI_inc)/dln(sigma_in) between it5 and it7 at 8-300 mm; incident t = 2-12 s; v, w scaled by the same factor"
+ }
+}

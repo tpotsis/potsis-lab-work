@@ -60,3 +60,4 @@ LES 9.68 s at 500 Hz, TPU 9.00 s at 500 Hz (downsampled), peaks by EVA-I (10 seg
 - Cost of a rerun: not measured yet. Ringo's estimate 0.75 to 3 days on 192 cores for 5 s
   (3,500 to 14,000 core-hours); the 24 h first job gives the real number.
 - 45 deg variant: Ringo's mesh is installed in LES-DT2, run not approved yet.
+- Nibi (cycle 39): CFG now points to ../01_empty_domain/inflow/cwt_montreal_it8_nibi.json (paths on /home/potsis/projects) and the job exports LESDT2_CWT_DIR. The run script still loads openfoam/v2012, which is not on Nibi (Ringo's Nibi job uses StdEnv/2023 openfoam/v2312). See 01 README, Open points.

@@ -89,3 +89,4 @@ proof run (for example 0.1 s, about 11 h, 4,100 core-hours) is enough for the bo
 - NE (90 deg) set-up for LES-DT v2: no v2 mesh. v1 recipe in MeshBirthNewMontreal/NewMontreal_90.
 - Post script that reads v2 probesEBSP0160 output into the Zenodo statistics format (make_zenodo_dataset.py
   does it for v1 and can be adapted).
+- Nibi (cycle 39): CFG now points to ../01_empty_domain/inflow/cwt_montreal_it8_nibi.json (paths on /home/potsis/projects) and the inflow block exports LESDT2_CWT_DIR. The deco and run scripts still load openfoam/v2012, which is not on Nibi (Ringo's Nibi job uses StdEnv/2023 openfoam/v2312). See 01 README, Open points.

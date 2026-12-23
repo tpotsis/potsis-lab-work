@@ -20,7 +20,8 @@ ENDT=${4:-12.0}
 NAME=Montreal_0_D23_DTv2_it8_$(basename "$RUN")
 T=$HERE/case_template/0deg
 REL=$(cd "$HERE/../01_empty_domain/inflow/LES-DTv2_inflow-v2.0" && pwd)   # git archive of tag inflow-v2.0, shared with case 01
-CFG=$REL/configs/cwt_montreal_it8/cwt_montreal_it8.json
+CFG=$(cd "$HERE/../01_empty_domain/inflow" && pwd)/cwt_montreal_it8_nibi.json   # it8 config, paths on /home/potsis/projects (Nibi; John 2026-12-23)
+CWT=/scratch/potsis/TS1/zenodo_montreal_les_wt/IncidentFlow   # LESDT2_CWT_DIR (default in lesdt2/paths.py uses links/)
 
 [ -e "$RUN/constant/polyMesh" ] && { echo "$RUN already has a mesh: choose a new run_dir"; exit 1; }
 mkdir -p "$RUN/constant"
@@ -34,6 +35,7 @@ echo "inflow-v2.0 $(cat "$REL/RELEASE_COMMIT")" > "$RUN/INFLOW_RELEASE"
 # own identical copy at the same $SLURM_TMPDIR path (the generator is deterministic).
 INFLOW=$(cat <<EOF
 module load StdEnv/2023 python/3.13 scipy-stack
+export LESDT2_CWT_DIR=$CWT
 BD=\$SLURM_TMPDIR/boundaryData
 srun --ntasks-per-node=1 --ntasks=\$SLURM_JOB_NUM_NODES --cpus-per-task=1 python $REL/scripts/dt2_inflow.py $CFG --case $RUN --write --bd-dir \$BD > log.dt2_inflow_${NAME}_\${SLURM_JOB_ID} 2>&1
 if [ -e constant/boundaryData ] && [ ! -L constant/boundaryData ]; then
