@@ -1,6 +1,6 @@
 # Potsis Lab work backup
 
-Written by `lab backup` on nibi at 2026-12-23T12:46:33Z UTC. Restore with lab/restore_local.sh.
+Written by `lab backup` on nibi at 2026-12-23T13:47:11Z UTC. Restore with lab/restore_local.sh.
 
 - benchmarks/bench <- /scratch/potsis/potsis-lab/benchmarks
 - benchmarks/files/BOOK <- /project/6076309/potsis/BOOK
