@@ -1,0 +1,16 @@
+{
+  "last_sacct": "2026-12-24T01:50:03Z",
+  "last_heartbeat_push": "2026-12-24T01:27:17Z",
+  "cycles_by_day": {
+    "2026-12-24": 2
+  },
+  "cycle_no": 2,
+  "seen": [
+    "20261222-155609-supervisor.md",
+    "20261222-193552-supervisor.md",
+    "20261224-005933-supervisor.md"
+  ],
+  "seen_peer": [],
+  "pending_ended": [],
+  "next_wake": "2026-12-26T01:27:12Z"
+}

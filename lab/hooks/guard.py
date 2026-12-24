@@ -14,7 +14,7 @@ import shlex
 import sys
 
 HOME = os.path.expanduser("~")
-LAB_HOME = os.path.join(HOME, "potsis-lab")
+LAB_HOME = os.environ.get("LAB_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRATCH = os.environ.get("SCRATCH") or "/scratch/" + os.environ.get("USER", "")
 SID = os.environ.get("LAB_STUDENT", "")
 
@@ -60,7 +60,7 @@ ASSISTANT_HOME = os.path.join(LAB_HOME, "assistant")
 
 def assistant_roots():
     """The Lab Assistant works for the supervisor: it may write in the supervisor's own data areas."""
-    roots = [HOME, SCRATCH, "/scratch/" + os.environ.get("USER", ""), "/media/leonwang/WD5/Theodore/potsis-project",
+    roots = [HOME, SCRATCH, ASSISTANT_HOME, "/scratch/" + os.environ.get("USER", ""), "/media/leonwang/WD5/Theodore/potsis-project",
              "/lustre09/media/leonwang/WD5/Theodore/potsis-project", "/lustre06/media/leonwang/WD5/Theodore/potsis-project", "/lustre07/media/leonwang/WD5/Theodore/potsis-scratch",
              "/lustre10/media/leonwang/WD5/Theodore/potsis-scratch", os.path.realpath("/media/leonwang/WD5/Theodore/potsis-project"), os.path.realpath(SCRATCH),
              "/tmp", "/dev/null", "/dev/stdout", "/dev/stderr"]
