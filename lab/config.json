@@ -44,6 +44,14 @@
       "name": "Bonam",
       "role": "CFI Innovation Fund 2027 proposal (project 48097, ABL wind tunnel and 3D wind twin)",
       "cluster": "local"
+    },
+    "jimi": {
+      "name": "Jimi",
+      "role": "CityScaLES GPU LES runs and post-processing on the DGX",
+      "run_slots": [
+        "/media/leonwang/WD5/Theodore/CityScaLES"
+      ],
+      "cluster": "local"
     }
   },
   "quality_models": {

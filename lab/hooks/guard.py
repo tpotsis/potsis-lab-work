@@ -60,7 +60,7 @@ ASSISTANT_HOME = os.path.join(LAB_HOME, "assistant")
 
 def assistant_roots():
     """The Lab Assistant works for the supervisor: it may write in the supervisor's own data areas."""
-    roots = [HOME, SCRATCH, ASSISTANT_HOME, os.path.join(LAB_HOME, "dashboard"), "/scratch/" + os.environ.get("USER", ""), "/media/leonwang/WD5/Theodore/potsis-project",
+    roots = [HOME, SCRATCH, ASSISTANT_HOME, os.path.join(LAB_HOME, "dashboard"), os.path.join(LAB_HOME, "students"), os.path.join(LAB_HOME, "config.json"), "/scratch/" + os.environ.get("USER", ""), "/media/leonwang/WD5/Theodore/potsis-project",
              "/lustre09/media/leonwang/WD5/Theodore/potsis-project", "/lustre06/media/leonwang/WD5/Theodore/potsis-project", "/lustre07/media/leonwang/WD5/Theodore/potsis-scratch",
              "/lustre10/media/leonwang/WD5/Theodore/potsis-scratch", os.path.realpath("/media/leonwang/WD5/Theodore/potsis-project"), os.path.realpath(SCRATCH),
              "/tmp", "/dev/null", "/dev/stdout", "/dev/stderr"]
