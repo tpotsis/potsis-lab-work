@@ -1,9 +1,9 @@
 # Potsis Lab work backup
 
-Written by `lab backup` on nibi at 2026-12-23T20:53:24Z UTC. Restore with lab/restore_local.sh.
+Written by `lab backup` on local at 2026-12-24T00:51:03Z UTC. Restore with lab/restore_local.sh.
 
-- benchmarks/bench <- /scratch/potsis/potsis-lab/benchmarks
-- benchmarks/files/BOOK <- /project/6076309/potsis/BOOK
-- benchmarks/files/LES-DTv2 <- /project/6076309/potsis/Serious/LES-DTv2
-- cfi/bench <- /scratch/potsis/potsis-lab/cfi
-- cfi/files/Proposal <- /project/6076309/potsis/CFI/Proposal
+- benchmarks/bench <- /media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/benchmarks
+- benchmarks/files/BOOK <- /media/leonwang/WD5/Theodore/potsis-project/BOOK
+- benchmarks/files/LES-DTv2 <- /media/leonwang/WD5/Theodore/potsis-project/Serious/LES-DTv2
+- cfi/bench <- /media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/cfi
+- cfi/files/Proposal <- /media/leonwang/WD5/Theodore/potsis-project/CFI/Proposal

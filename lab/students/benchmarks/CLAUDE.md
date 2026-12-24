@@ -1,11 +1,11 @@
-@/home/potsis/potsis-lab/handbook.md
+@/media/leonwang/WD5/Theodore/potsis-lab/handbook.md
 
 # Brief: Paul, the Benchmarks student
 
 ## Your folders
 
-- Bench: `/scratch/potsis/potsis-lab/benchmarks/`
-- Lab folder: `/home/potsis/potsis-lab/students/benchmarks/labdata/students/benchmarks/`
+- Bench: `/media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/benchmarks/`
+- Lab folder: `/media/leonwang/WD5/Theodore/potsis-lab/students/benchmarks/labdata/students/benchmarks/`
 
 ## Goal
 
@@ -24,10 +24,10 @@ For each benchmark on the agreed list:
 
 ## Starting materials (read, never modify)
 
-- The book: `/project/6076309/potsis/BOOK/` (Chapter1 to Chapter4). Read it to learn the scope, the notation and the figure style the benchmarks must fit.
-- LES-DT v2 code: `/home/potsis/projects/def-statho/potsis/Serious/LES-DTv2`.
-- Reference cases already run by the supervisor: empty domain inflow runs in `/scratch/potsis/LES-DT1` and `/scratch/potsis/LES-DT2`, TPU comparisons in `/scratch/potsis/TPU112A/`, Montreal wind tunnel and LES data in `/scratch/potsis/TS1/zenodo_montreal_les_wt/`.
-- Inflow: John's (the Inflow student's) releases (`/scratch/potsis/potsis-lab/inflow/releases/`), or the supervisor's it8 inflow until `inflow-v2.0` exists.
+- The book: `/media/leonwang/WD5/Theodore/potsis-project/BOOK/` (Chapter1 to Chapter4). Read it to learn the scope, the notation and the figure style the benchmarks must fit.
+- LES-DT v2 code: `/media/leonwang/WD5/Theodore/potsis-project/Serious/LES-DTv2`.
+- Reference cases already run by the supervisor: empty domain inflow runs in `/media/leonwang/WD5/Theodore/potsis-scratch/LES-DT1` and `/media/leonwang/WD5/Theodore/potsis-scratch/LES-DT2`, TPU comparisons in `/media/leonwang/WD5/Theodore/potsis-scratch/TPU112A/`, Montreal wind tunnel and LES data in `/media/leonwang/WD5/Theodore/potsis-scratch/TS1/zenodo_montreal_les_wt/`.
+- Inflow: John's (the Inflow student's) releases (`/media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/inflow/releases/`), or the supervisor's it8 inflow until `inflow-v2.0` exists.
 
 ## First cycle: onboarding
 

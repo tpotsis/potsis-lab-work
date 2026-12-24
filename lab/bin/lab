@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/media/leonwang/WD9/Theodore/conda/bin/python3
 """Potsis Lab command line. Used by the student agents and by the runner loop.
 
 Agent commands:   status, report, say, inbox, submit, jobs, cancel, sleep, publish, usage
@@ -19,7 +19,7 @@ import sys
 import time
 import traceback
 
-LAB_HOME = os.path.expanduser("~/potsis-lab")
+LAB_HOME = os.environ.get("LAB_HOME") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = json.load(open(os.path.join(LAB_HOME, "config.json")))
 CLUSTER = os.environ.get("LAB_CLUSTER") or os.environ.get("CC_CLUSTER") or socket.gethostname().rstrip("0123456789").split(".")[0]
 
@@ -757,7 +757,7 @@ def codex_setup(st, effort):
               "network_access = true", "",
               "[[hooks.PreToolUse]]", 'matcher = ".*"', "",
               "[[hooks.PreToolUse.hooks]]", 'type = "command"',
-              "command = %s" % toml_str("/usr/bin/python3 %s" % os.path.join(LAB_HOME, "hooks", "guard.py")), ""]
+              "command = %s" % toml_str("/media/leonwang/WD9/Theodore/conda/bin/python3 %s" % os.path.join(LAB_HOME, "hooks", "guard.py")), ""]
     with open(os.path.join(codex_home, prof + ".config.toml"), "w") as f:
         f.write("\n".join(lines))
     return cdir, prof
@@ -1424,7 +1424,7 @@ def cmd_monitor(args):
         if tmux_has("lab-monitor"):
             print("monitor already running (tmux session lab-monitor)")
             return
-        cmd = "/usr/bin/python3 %s monitor >> %s 2>&1" % (os.path.join(LAB_HOME, "bin", "lab"),
+        cmd = "/media/leonwang/WD9/Theodore/conda/bin/python3 %s monitor >> %s 2>&1" % (os.path.join(LAB_HOME, "bin", "lab"),
                                                        os.path.join(m.log_dir, "monitor.out"))
         subprocess.run(["tmux", "new-session", "-d", "-s", "lab-monitor", cmd], check=True)
         print("monitor started in tmux session lab-monitor")
@@ -1569,7 +1569,7 @@ def assistant_prompt(msgs):
         lines.append("")
     lines += ["(Sent from the Lab Assistant tab of the Potsis Lab website. Your final message is posted there as "
               "your reply: markdown, short and direct. To send a figure or file, save it in "
-              "/home/potsis/potsis-lab/assistant/outbox/ and name it in your reply.)"]
+              "/media/leonwang/WD5/Theodore/potsis-lab/assistant/outbox/ and name it in your reply.)"]
     return "\n".join(lines)
 
 
@@ -1579,7 +1579,7 @@ def cmd_assistant(args):
         if tmux_has("lab-assistant"):
             print("Lab Assistant already running (tmux session lab-assistant)")
             return
-        cmd = "/usr/bin/python3 %s assistant >> %s 2>&1" % (os.path.join(LAB_HOME, "bin", "lab"),
+        cmd = "/media/leonwang/WD9/Theodore/conda/bin/python3 %s assistant >> %s 2>&1" % (os.path.join(LAB_HOME, "bin", "lab"),
                                                          os.path.join(a.log_dir, "assistant.out"))
         subprocess.run(["tmux", "new-session", "-d", "-s", "lab-assistant", cmd], check=True)
         print("Lab Assistant started in tmux session lab-assistant")
@@ -1753,7 +1753,7 @@ def cmd_start(args):
             continue
         if not os.path.isdir(os.path.join(st.clone, ".git")):
             die("%s is not initialised: run `lab init` first" % st.name)
-        cmd = "/usr/bin/python3 %s run %s >> %s 2>&1" % (
+        cmd = "/media/leonwang/WD9/Theodore/conda/bin/python3 %s run %s >> %s 2>&1" % (
             os.path.join(LAB_HOME, "bin", "lab"), sid, os.path.join(st.log_dir, "runner.out"))
         subprocess.run(["tmux", "new-session", "-d", "-s", sess, cmd], check=True)
         print("%-11s started in tmux session %s" % (st.name, sess))

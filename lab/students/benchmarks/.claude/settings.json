@@ -24,12 +24,8 @@
       "Bash(srun:*)"
     ],
     "additionalDirectories": [
-      "/scratch/potsis",
-      "/home/potsis/links",
-      "/project/6076309/potsis",
-      "/lustre09/project/6076309/potsis",
-      "/lustre06/project/6076309/potsis",
-      "/lustre07/scratch/potsis"
+      "/media/leonwang/WD5/Theodore/potsis-scratch",
+      "/media/leonwang/WD5/Theodore/potsis-project"
     ]
   },
   "hooks": {
@@ -39,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/python3 /home/potsis/potsis-lab/hooks/guard.py"
+            "command": "/media/leonwang/WD9/Theodore/conda/bin/python3 /media/leonwang/WD5/Theodore/potsis-lab/hooks/guard.py"
           }
         ]
       }

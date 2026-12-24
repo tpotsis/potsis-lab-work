@@ -202,8 +202,8 @@ Which one you would pick and why, in two sentences, and what you will do while y
 
 ## Your folders
 
-- Bench: `/scratch/potsis/potsis-lab/cfi/`
-- Lab folder: `/home/potsis/potsis-lab/students/cfi/labdata/students/cfi/`
+- Bench: `/media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/cfi/`
+- Lab folder: `/media/leonwang/WD5/Theodore/potsis-lab/students/cfi/labdata/students/cfi/`
 
 ## Your project
 
@@ -225,7 +225,7 @@ The earlier work was done by the supervisor with a Claude agent (10 to 11 Decemb
 1. `<bench>/onboarding/previous_agent_handover.md`: that agent's last summary, then the full conversation of 11 December. It holds revised versions of sections 2.2 (engineering firms bullet), 2.3, 4.1, 4.2 and 5.3 of 03_Assessment_Criteria that were given to the supervisor in chat and never written to the files. The supervisor may have pasted some of them into the Word files by hand since.
 2. `<bench>/onboarding/previous_agent_earlier_summaries.md`: older context.
 
-The proposal folder is `/project/6076309/potsis/CFI/Proposal/` (also reachable as `/home/potsis/projects/def-statho/potsis/CFI/Proposal/`). It is read only for you.
+The proposal folder is `/media/leonwang/WD5/Theodore/potsis-project/CFI/Proposal/` (also reachable as `/media/leonwang/WD5/Theodore/potsis-project/CFI/Proposal/`). It is read only for you.
 
 - `Draft/00_README_Submission_Steps.md`: the submission process, dates and format rules.
 - `Draft/_build/*.md`: the sources (01_Project_Summary, 02_Plain_Language_Summary, 03_Assessment_Criteria, 04_OM_Financial_Resources, 05_Finance_Module, 06_Renovation_Plans, 07_Research_Security, 08_Team_Reviewers_CVs, and the checklist 00_Submission_Checklist).
@@ -237,7 +237,7 @@ The project file system can be slow. Wrap copies and listings of it in `timeout 
 
 ## First cycle: onboarding
 
-1. Copy the Draft folder to your bench: `timeout 600 rsync -a /project/6076309/potsis/CFI/Proposal/Draft/ <bench>/Draft/`. Work only on this copy.
+1. Copy the Draft folder to your bench: `timeout 600 rsync -a /media/leonwang/WD5/Theodore/potsis-project/CFI/Proposal/Draft/ <bench>/Draft/`. Work only on this copy.
 2. Read the handover, the README, the checklist and all 9 sources.
 3. For each document, compare the .docx with its .md (`pandoc -t plain`) and note where the supervisor's Word version is newer. The Word version wins.
 4. Check which of the chat revisions (2.2 bullet, 2.3, 4.1, 4.2, 5.3) are already in the Word files.

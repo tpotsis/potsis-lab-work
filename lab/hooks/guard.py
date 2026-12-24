@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/media/leonwang/WD9/Theodore/conda/bin/python3
 """PreToolUse guard for Potsis Lab students.
 
 Students may read anything of the supervisor's, but may only create, change or delete
@@ -60,9 +60,9 @@ ASSISTANT_HOME = os.path.join(LAB_HOME, "assistant")
 
 def assistant_roots():
     """The Lab Assistant works for the supervisor: it may write in the supervisor's own data areas."""
-    roots = [HOME, SCRATCH, "/scratch/" + os.environ.get("USER", ""), "/project/6076309/potsis",
-             "/lustre09/project/6076309/potsis", "/lustre06/project/6076309/potsis", "/lustre07/scratch/potsis",
-             "/lustre10/scratch/potsis", os.path.realpath("/project/6076309/potsis"), os.path.realpath(SCRATCH),
+    roots = [HOME, SCRATCH, "/scratch/" + os.environ.get("USER", ""), "/media/leonwang/WD5/Theodore/potsis-project",
+             "/lustre09/media/leonwang/WD5/Theodore/potsis-project", "/lustre06/media/leonwang/WD5/Theodore/potsis-project", "/lustre07/media/leonwang/WD5/Theodore/potsis-scratch",
+             "/lustre10/media/leonwang/WD5/Theodore/potsis-scratch", os.path.realpath("/media/leonwang/WD5/Theodore/potsis-project"), os.path.realpath(SCRATCH),
              "/tmp", "/dev/null", "/dev/stdout", "/dev/stderr"]
     tmp = os.environ.get("SLURM_TMPDIR")
     if tmp:

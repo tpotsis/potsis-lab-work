@@ -1,11 +1,10 @@
 {
-  "last_heartbeat_push": "2026-12-23T20:48:43Z",
+  "last_sacct": "2026-12-24T00:49:55Z",
+  "last_heartbeat_push": "2026-12-24T00:50:10Z",
   "cycles_by_day": {
-    "2026-12-21": 5,
-    "2026-12-22": 33,
-    "2026-12-23": 3
+    "2026-12-24": 1
   },
-  "cycle_no": 41,
+  "cycle_no": 1,
   "seen": [
     "20261221-233216-supervisor.md",
     "20261221-233552-supervisor.md",
@@ -37,8 +36,6 @@
     "20261222-192613-supervisor.md",
     "20261222-193127-supervisor.md"
   ],
-  "pending_ended": [],
-  "next_wake": "2026-12-25T02:08:52Z",
   "seen_peer": [
     "loads/20261222-011938-to-benchmarks.md",
     "inflow/20261222-135430-to-benchmarks.md",
@@ -48,5 +45,6 @@
     "inflow/20261223-020224-to-benchmarks.md",
     "inflow/20261223-020649-to-benchmarks.md"
   ],
-  "last_sacct": "2026-12-23T20:53:04Z"
+  "pending_ended": [],
+  "next_wake": "2026-12-26T00:50:48Z"
 }

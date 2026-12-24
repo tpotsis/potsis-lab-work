@@ -3,11 +3,11 @@
   "supervisor": "Prof. Potsis",
   "github_owner": "tpotsis",
   "data_repo": "potsis-lab-data",
-  "git_remote": "git@github-potsislab-data:tpotsis/potsis-lab-data.git",
+  "git_remote": "git@github.com:tpotsis/potsis-lab-data.git",
   "branch": "main",
   "slurm_account": "def-statho",
   "core_cap": 192,
-  "claude_bin": "~/.local/bin/claude",
+  "claude_bin": "/home/theodore/.cursor-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude",
   "claude_model": "opus",
   "max_cycles_per_day": 0,
   "max_turns_per_cycle": 60,
@@ -25,25 +25,25 @@
       "name": "Ringo",
       "role": "LES-DT v2 structural cases and Cp datasets for the cVAE",
       "run_slots": [
-        "/scratch/potsis/LES-DT1",
-        "/scratch/potsis/LES-DT2"
+        "/media/leonwang/WD5/Theodore/potsis-scratch/LES-DT1",
+        "/media/leonwang/WD5/Theodore/potsis-scratch/LES-DT2"
       ],
       "cluster": "nibi"
     },
     "benchmarks": {
       "name": "Paul",
       "role": "LES-DT benchmark and case-study library for the book",
-      "cluster": "nibi"
+      "cluster": "local"
     },
     "rom": {
       "name": "George",
       "role": "Reduced-order models and equation discovery (PySR, ICWE17 abstract)",
-      "cluster": "nibi"
+      "cluster": "local"
     },
     "cfi": {
       "name": "Bonam",
       "role": "CFI Innovation Fund 2027 proposal (project 48097, ABL wind tunnel and 3D wind twin)",
-      "cluster": "nibi"
+      "cluster": "local"
     }
   },
   "quality_models": {
@@ -98,8 +98,8 @@
       "node_cores": 64,
       "node_mem": "249 GB",
       "real_paths": [
-        "/lustre06/project/6076309/potsis",
-        "/lustre07/scratch/potsis"
+        "/lustre06/media/leonwang/WD5/Theodore/potsis-project",
+        "/lustre07/media/leonwang/WD5/Theodore/potsis-scratch"
       ]
     },
     "rorqual": {
@@ -108,8 +108,8 @@
       "node_cores": 192,
       "node_mem": "750 GB",
       "real_paths": [
-        "/lustre09/project/6076309/potsis",
-        "/lustre10/scratch/potsis"
+        "/lustre09/media/leonwang/WD5/Theodore/potsis-project",
+        "/lustre10/media/leonwang/WD5/Theodore/potsis-scratch"
       ]
     },
     "nibi": {
@@ -118,20 +118,27 @@
       "node_cores": 192,
       "node_mem": "750 GB",
       "real_paths": []
+    },
+    "local": {
+      "slurm_account": "none",
+      "core_cap": 0,
+      "node_cores": 0,
+      "node_mem": "",
+      "real_paths": []
     }
   },
-  "home_cluster": "nibi",
+  "home_cluster": "local",
   "work_backup": {
-    "remote": "git@github-potsislab-work:tpotsis/potsis-lab-work.git",
+    "remote": "git@github.com:tpotsis/potsis-lab-work.git",
     "minutes": 60,
     "max_file_mb": 50,
     "students": {
       "benchmarks": [
-        "/project/6076309/potsis/BOOK",
-        "/project/6076309/potsis/Serious/LES-DTv2"
+        "/media/leonwang/WD5/Theodore/potsis-project/BOOK",
+        "/media/leonwang/WD5/Theodore/potsis-project/Serious/LES-DTv2"
       ],
       "cfi": [
-        "/project/6076309/potsis/CFI/Proposal"
+        "/media/leonwang/WD5/Theodore/potsis-project/CFI/Proposal"
       ]
     }
   }
