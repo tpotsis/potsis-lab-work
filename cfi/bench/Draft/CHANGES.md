@@ -15,3 +15,8 @@
 - 03 whole: American spelling in body (references keep original titles); tables renumbered 1 to 4; six orphan references removed (CCA 2012, Fritz 2008, Holmes 2014, Moss-Racusin 2012, NASEM 2020, Nielsen 2017; their citing text was already gone in the supervisor's Word file).
 - build_docx.py: justified text in all paragraph styles (title stays centered); pPr placed before rPr in styles; "[Dataset]" no longer highlighted.
 - Output: out/03_Assessment_Criteria_v1.docx, 19 pages of 25.
+
+## 2026-12-25 (cycle 14): marked version and response to comments
+- No text change in 03. Supervisor asked for v1 with all changes highlighted in yellow and a response-to-comments document grouped by DR, RS and ThP&TS.
+- tools/mark_changes.py: word-level diff of review25/DR.docx (commented version) against out/03_Assessment_Criteria_v1.docx; inserted and replaced words highlighted in yellow, gaps of 2 words or less inside changed text filled. Output out/03_Assessment_Criteria_v1_changes.docx (19 pp, about 1,740 of 8,880 words highlighted).
+- review25/response_to_comments_03_v1.md -> out/03_Response_to_Comments_v1.docx (5 pp): ThP&TS 1-11, DR 3-30, RS 3-20, list of deletions, 4 open points.
