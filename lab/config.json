@@ -52,6 +52,11 @@
         "/media/leonwang/WD5/Theodore/CityScaLES"
       ],
       "cluster": "local"
+    },
+    "grants": {
+      "name": "Bach",
+      "role": "Proposal ideas, grant writing and assistantship applications for Prof. Potsis",
+      "cluster": "local"
     }
   },
   "quality_models": {
