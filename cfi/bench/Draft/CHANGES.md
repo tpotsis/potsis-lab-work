@@ -23,3 +23,12 @@
 
 ## 2026-12-25 cycle 16, 03_Assessment_Criteria, §3.1
 - Removed the "Need:" label from 9 item descriptions (1a-3c); same content rewritten as one plain sentence each. Why: supervisor asked if the label is required. CFI 2027 Innovation Fund guidelines, Infrastructure criterion (p. 23) require "Each requested item and a justification of its need", not a label. Justification kept. Backup: rebase25/03_build_pre_need25dec.md.
+
+## 2026-12-25 cycle 17, 03_Assessment_Criteria, §3.1
+- Cycle 16 edit withdrawn (supervisor did not ask for file edits; source kept in rebase25/03_build_cycle16_rejected.md). Restarted from the v1 source (rebase25/03_build_pre_need25dec.md).
+- Supervisor asked: remove the word "Need", give the need as a summary last sentence of each item, add it to Module 4, highlight every change in yellow. Done for 1a-3c (Need sentence replaced) and 4a, 4b (new sentence). Output out/03_Assessment_Criteria_v1_changes.docx = v1 highlights (mark_changes vs DR.docx) plus the 11 new sentences highlighted in full (tools/hl_sentences.py). 19 pp.
+
+- 25 Dec 2026, 01 Project Summary, research areas paragraph and Objective 1: "under controlled thermal stratification" replaced by "including buoyant releases modelled with helium"; "buoyancy-controlled thermal stratification" removed from the uniqueness claim. Why: DR comment 5 (helium cannot produce stable or unstable stratification), consistent with 03 v1 (D5). Backup rebase25/01_build_pre_strat25dec.md.
+
+## 2026-12-25 cycle 19, final 01 and 03
+- No new text change. Supervisor asked for final versions, nothing pasted by him. Built clean finals from _build and copied the yellow versions: out/final25dec/{01_Project_Summary_final, 01_Project_Summary_final_changes, 03_Assessment_Criteria_final, 03_Assessment_Criteria_final_changes}.docx. Checked: clean and yellow text identical (pandoc plain diff), no "Need" label, stratification only in 03 Theme B future study and state of the art, 01 = 3 pp, 03 = 19 pp. Open bracket: 01 Objective 3 HQP [N].
