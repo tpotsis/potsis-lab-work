@@ -1,0 +1,510 @@
+     FUNDAMENTALS IN BUILDING
+      AERODYNAMICS AND WIND-
+       BUILDING INTERACTION
+
+                  Ted Stathopoulos
+         Professor, Centre for Building Studies
+Department of Building, Civil and Environmental Engineering
+    Concordia University, Montreal, Quebec, Canada
+      Aerodynamics: Bernoulli’s equation
+
+
+
+
+• Bernoulli’s equation is the basis which allows determination of pressures
+
+• Bernoulli’s equation is valid only for laminar flow (without turbulence)
+
+• Equation P + ½ V2 = constant is important, where the second term is
+  called dynamic pressure
+Aerodynamics
+                              Aerodynamics
+
+• Free stream P + 1/2ρV2 = constant, where P is atmospheric ambient pressure, ρ is air
+  density, and V is wind speed
+
+• For ideal conditions of stagnation V1 = 0; P1 = P +½ρV2
+
+• Where V2 < V, P2 > P; inward acting pressure
+
+• Where V2 > V, P2 < P; outward acting pressure
+
+• For turbulent situation (P2 - P) = ½ρV2(C), where C is a coefficient
+                  Aerodynamics
+                                       DP
+• Pressure coefficient       CP =
+                                     1
+                                       rVo2
+                                     2
+P is the pressure induced by wind (above or below
+ambient atmospheric pressure); commonly P is called P
+       P - Po        V 2
+CP =        2
+              =[ 1- ( ) ]
+     1/ 2rVo         Vo
+
+        Pw - Po
+CP =
+   w   1/ 2rVo2
+Pressure coefficient
+Influence of Reynolds number on the pressure
+     distribution around a circular cylinder
+
+
+
+
+                 R e = 8.4*10 6
+
+
+
+
+                 R e = 6.5*10 5
+                                  R e = 6.7*10 5
+                              FD
+• Drag coefficient   CD =
+                            1
+                              rVo2h
+                            2
+                              FL
+• Lift coefficient   CL =
+                            1
+                              rVo2h
+                            2
+                                                                k/d
+                                                            1. 0.002
+                                                            2. 0.007
+                                                            3. 0.020
+               Sub-     Critical   Super-
+                                                            k = grain size of sand
+
+•   Influence of Reynolds number, corner radius and surface roughness on
+    the values for CD for cylinders of square and circular sections, after
+    Scruton (1971)
+Effect of “after-body” on the drag for
+        rectangular cylinders
+   Flow pattern and centre - line pressure distribution - wall of
+height:width = 1:1, in a constant velocity field (after Baines, 1963)
+       Flow pattern and centre-line pressure distribution - wall of
+height:width = 1:1, in a boundary-layer velocity field, after Baines (1963)
+
+
+
+
+                         Standing vortex (high wind
+                         speeds at street level - concern
+                         for pedestrian comfort)
+
+
+                                       Dividing
+                                     streamline
+Pressure distribution on a cube in a           Pressure distribution on a cube in a
+constant velocity field, after Baines (1963)   varied or boundary-layer velocity field,
+                                               after Baines (1963)
+•   Pressures on horizontal roofs
+    (pressures expressed as a
+    percent of dynamic head at roof
+    level), after Jensen (1965)
+          Common features of pressure
+           distributions on buildings
+•   Pressures over the front face are positive but reduce rapidly as the flow
+    accelerates around the sides and upper edge of the face
+
+•   Pressures decrease downwards along the face centre (decreasing
+    velocity in boundary layer); downward flow results in substantial
+    velocities at street level
+
+•   Pressures on the rear face are negative with their absolute value
+    somewhat decreasing downwards
+
+•   Roof and side pressures are mostly negative with very large localized
+    suctions (eaves, corners)
+
+•   Pressure difference between wake and base of windward face cause
+    horizontal flow through arcades or around corners - very difficult to
+    control, particularly for very tall buildings
+ Interaction of building with oncoming wind flow
+
+                                                                      Stagnation point
+
+
+                                                                        Wake region
+                          Upstream face pressure
+                          positive and dependent                         Flow separates from
+                                                                         edges of upstream face
+Height Z
+
+
+
+
+                          on local velocity
+
+
+
+                                                                              Wake pressure negative
+                                                                              relatively constant and
+                                                                              dependent on velocity at
+                                                                              top of building
+
+           Velocity U   High velocities at base of
+                        standing vortex
+
+                                     High velocities in arcade and
+                                     around corner due to flow into
+                                     low pressure wake region
+BLWT of Concordia University
+Comparison of wind tunnel and full-
+         scale results
+
+
+
+
+ Wind load on a house in nature and on a corresponding
+ house in various tunnel tests, after Jensen (1965)
+Measurement of wind pressures acting on components and
+cladding, as well as on main wind force resisting systems
+             Full-scale testing (WERFL)
+
+
+
+
+•   Wind Engineering Research Field Laboratory (WERFL) at Texas Tech University
+•   Flat open terrain: ASCE -7 Exposure C
+•   Metal Building with pressure taps to record surface and internal pressures
+•   50 m high meteorological tower to record wind speed and direction at four plus
+    levels
+•   Barometric, temperature and relative humidity instruments
+           Comparison of wind tunnel and full scale results
+
+
+
+
+•   Wind pressure coefficients on the Texas Tech Experimental Building – full-
+    scale and wind tunnel measurements: (a) wall pressures; (b) corner roof
+    pressures, after Tieleman (1992)
+    Comparison of wind tunnel and full scale results
+
+
+
+
+                           Wind tunnel
+
+
+
+
+•   Pressures measured on west wall at 20.6 m from NW corner, 41st
+    floor, Commerce Court Tower, after Dalgliesh (1975)
+Time dependent wind pressure
+      loads on buildings
+Dynamic amplification for sinusoidal
+           excitation
+Phase angle for sinusoidal excitation
+     Sources of unsteadiness
+•   Unsteadiness due to the flow in the building’s own wake
+    (even in the case of oncoming steady flow); vortex
+    shedding
+
+•   Unsteadiness in the oncoming flow due to the
+    turbulence (gustiness) of the oncoming natural wind or
+    that of the wake of another upstream structure; buffeting
+
+•   Unsteadiness due to the movement of the structure itself
+                              Vortex shedding
+
+
+
+
+•   Von-Karman vortex street suggest that vortices are shed at regular frequency for all
+    shapes
+
+•   Vortex separation applies a small force in the direction normal to wind direction
+
+•   The problem becomes critical to a structure when vortex shedding frequency matches
+    structure’s fundamental frequency
+
+•   Vortex shedding frequency for a shape is related to Strouhal number
+    S = nD/V where n is frequency, D is characteristic width, and V is sustained wind speed
+•   Values of Strouhal number for various shapes are obtained experimentally; values are
+    available in the literature (Simiu and Scanlan, 1996)
+                                          F1' (t )F2' (t )
+• Correlation coefficient       R(q ) =
+                                               F'2
+• F1´(t), F2´(t) = fluctuating shedding forces at two
+  sections 1 and 2 separated by a distance D
+•
+• As   0, R() 1
+                             l ¥
+                              = ò R(q )dq
+• Correlation length         D 0
+• Span-wise correlation of the fluctuating pressure difference across
+  the centerline of a long square-section cylinder for flow normal to a
+  face (Re = 1.0 105)
+• Spectrum of the lift fluctuations on a square-section
+  cylinder for flow normal to a face (Re = 1.0 105)
+Gustiness: fluctuating forces due to
+              gusting
+                                        Cp
+                                             rms
+  Cp       =C p      + gCP     =(1+ g              )CP
+     max      mean       rms            CP           mean
+                                         mean
+
+• g = peak factor; depends on the time interval considered and
+  the form of the probability distribution for the fluctuating
+  pressures (about 4 for an hourly period)
+
+• Measurements of g on a full scale building in Montreal
+  indicate values of g averaging between 4.0 and 4.5; however,
+  some locations recorded extreme peak factors of 6.6
+  Local pressures (cladding loads)
+         and global forces
+
+• Gust effectiveness in terms of   l / H =U / fH
+
+• For high f , i.e. /H <<1, pressures are
+  poorly correlated, affect only small elements
+
+• For low f , i.e. /H >>1, pressures are highly
+  correlated, affect the entire building
+• Consider small structure of area A:
+            CD r
+  FD (t ) =        2
+                 AU (t )              U(t ) =U + u'
+             2
+                         2
+            rU
+   FD =CD A
+             2
+
+  F 'D (t ) =CD ArUu'(t )
+                                  2
+  SF ( f ) =(CD r AU ) Su( f )
+                    2
+               4F
+  SF ( f ) =       2
+                        Su( f )
+               U
+Influence of the size of the disturbance in
+    relation to the size of the building
+
+• Aerodynamic admittance function
+
+           fL 2
+         x( )
+           U
+                          2
+                     4F        2 f A
+        SF ( f ) =       2
+                              x(     )Su( f )
+                     U            U
+• Experimental and theoretical values of aerodynamic admittance
+  for flat plates and prisms normal to the flow (Re = 2  104)
+          Gust response factors
+• Response spectrum
+              1              1
+    Sx( f ) = 2                             SF ( f )
+             k [ 1- ( f )2 ] 2 + 4b 2( f )2
+                      fo               fo
+            1       2
+          = 2 H( f ) SF ( f )
+           k
+                  2
+              F1 2 f A         2
+          =4 2 2 x (   ) H( f ) Su( f )
+            U k      U
+
+    sx    su     SE
+\    x
+       =2( ) B +
+          U      b
+ sx    su     SE
+    =2( ) B +
+  x    U      b
+
+      2  f A
+• S: x (     ), a size reduction factor
+          U
+
+• E: (/4)foS´u(fo), a gust energy factor
+
+ : damping as a fraction of critical
+
+• B: background (low frequency gusts) excitation
+  factor
+         Maximum displacement
+• The expected peak value of xmax during an interval of time
+  may be expressed as:
+
+         xmax = x + x' max =x + gs x
+              g
+  in which     is an average peak factor which depends on
+  the time interval and the form spectrum of x
+
+• g = 3 xto 4=and
+          max
+                  a value
+               G =1+ gr B +
+                            SE3.5 is a fair approximation
+                           of
+         x                  b
+
+
+           2
+      2 u'response
+• G = gust         factor
+    r=
+          U
+• Diagrammatic representation
+  of the evaluation of mean
+  square response
+      Wind loading and response
+
+
+
+
+Graphical representation of the design procedure
+(after Davenport, 1967)
+Building motion in its own wake
+
+• Forces due to the movement of a structure
+
+• Those proportional to the velocity parallel
+  the structural damping forces and cannot
+  be neglected
+
+
+
+• Aerodynamic damping forces
+     Building motion in its own wake
+• For buildings assuming linear first mode of vibration
+
+              3ra CDU( H )
+    b aero =
+             4p (3+ a ) fi rbD
+
+      = density of air
+   b   = equivalent density of building  total mass/total volume
+•   D    = depth of building (direction of wind)
+       = exponent of velocity profile
+            3ra CDU( H )
+  b aero =
+           4p (3+ a ) fi rbD
+
+• For typical values of  /b =0.01, CD = 1.2,
+  D = 30 m, U( H )= 40 m/s, α = 0.25
+  βaero = 1.3 x 10-3 / fi thus it becomes significant for
+  tall buildings for which the natural frequency is low
+
+  For fi = 0.15 Hz, βaero = 0.8%
+       Aerodynamic damping for
+      vibration normal to the wind
+          H               ¶CL ( z)
+           ò rU( z)D( z)[          + CD ( Z )] yi 2( z)dz
+  b aero = 0                ¶a
+                           8p fi M i
+
+                         ¶CL
+• It is possible that          < - CD and aero < -structure
+                          ¶a
+
+• If aero < -structure, the total damping is negative and
+  amplitudes may grow indefinitely: galloping
+Internal Pressures
+                         Internal pressures
+
+                                                                     Pelement = Pext – Pin
+                                                                     Pelement = q(GCp-GCpi)
+
+
+
+    Internal pressure in building with openings in one wall only and
+    other surfaces impermeable
+
+•   Internal pressures are as dynamic as external pressures
+
+•   GCpi is more difficult to determine; it depends upon the location and size of openings
+    including porosity of the envelope
+
+•   Internal pressures have low spatial variations in buildings; effect of partitions
+
+•   Wind standards and codes of practice have difficulties with internal pressure
+    provisions
+    -          mean vs peak pressures
+    -          penetration of building envelope. e.g. from flying debris
+Simultaneous time traces of internal pressures for two
+    different taps, after Stathopoulos et al. (1979)
+Comparison of internal and external pressures,
+       after Stathopoulos et al. (1979)
+
+
+                                              LARGE BUILDING
+                                              POROSITY = 3%
+                                              SIDE WALL OPENING = 2.5% (AT EDGE)
+                                              END WALL OPENING = NONE
+                           NOT SIMULTANEOUS   EXPOSURE = OPEN COUNTRY
+ Tap 9 external                               AZIMUTH = 0 o
+
+
+
+
+                  FULL-SCALE TIME (MINUTES)
+Extreme, mean and rms internal pressure coefficients for various side-wall openings and
+background porosities - large building, open country exposure, after Stathopoulos et al.
+(1979)
+Internal pressure coefficients for single-sided ventilation
+      and different windward wall porosity (A1/Awall)
+
+              0 .8
+
+              0 .6
+
+              0 .4
+                                                                                                    A   1
+
+
+
+              0 .2
+         C p in
+
+
+
+
+                  0
+                      0       10          20              30            40              50
+             -0 .2        W in d w a r d w a l l p o r o s i ty (A 1 /A w a l l ) ( % )
+                                     B L W T , 0 % le a k a g e
+                                     B L W T , 0 . 5 % le a k a g e
+                                     A y n s le y e t a l (1 9 7 7 ), 0 . 5 % le a k a g e
+             -0 .4                   S t a t h o p o u lo s e t a l (1 9 7 9 ) , 0 . 5 % le a k a g e
+                                     L o u e t a l (2 0 0 5 ), 0 . 0 5 % le a k a g e
+                                     L o u e t a l (2 0 0 5 ), 0 . 1 % le a k a g e
+                                     T h e o r e t ic a l, 0 % le a k a g e
+             -0 .6
+Internal pressure coefficients for A1 = A2 and  = 0
+              0 .8
+                                                            P r e s e n t s tu d y   P r e v i o u s s tu d i e s
+
+              0 .6
+
+
+              0 .4
+
+
+              0 .2
+    C p in
+
+
+
+
+                 0
+                     0   5                  10                15                20                 25               30
+
+             -0 .2                W in d w a r d w a ll p o r o s ity (A 1 /A            w a ll)   (% )
+
+                             B L W T , 0 .5 % le a k a g e
+                             T h e o r e tic a l, 0 % le a k a g e
+             -0 .4           M u r a k a m i e t a l ( 1 9 9 1 ) , e x p t.
+                             S a w a c h i e t a l ( 2 0 0 4 ) , e x p t.
+                             K u ra b u c h i e t a l (2 0 0 4 ), L E S
+                             H u e t a l (2 0 0 5 ), R A N S (S S T k -w )
+             -0 .6
+

@@ -1,0 +1,17 @@
+
+## 2026-12-25 (cycle 11)
+- 03, whole file: _build source rebased on the supervisor's commented Word file (DR.docx, 21 Dec, Romanic comments plus supervisor yellow notes), since Word is newer. Old source kept in rebase25/03_build_pre25dec.md.
+- 03 §1.1: rewritten per supervisor answers of 25 Dec. S1 CWE prestandard cited (ASCE, 2026). S2 gap and positioning paragraphs in mild wording, Table 1 and its notes removed, China progress acknowledged without naming one university, Module 4 stated as the main step forward. S3/D3 Catarelli 2020 and Rajasekara Babu 2025 in Pillar 1. D4/R3 Shields 2023 and Humml 2023 in Pillar 2 (Chauhan 2026 left out until supervisor sends it). D5 stratification dropped from Theme B and DAWT metadata; Zheng et al. 2027 (helium, this tunnel) and Marucci and Carpentieri 2020 added. D6/R4 Theme D Romanic wording; R13 Snaiki added to Theme D. D7 Aboutabikh 2019, Le and Caracoglia 2019 and new Breakthrough 2. D11 phase-averaged DAWT. R5 "combinations of urban morphology, inflow condition and wind direction". S11 American spelling in §1.1.
+- References: 10 added, all checked by DOI (Crossref).
+- To do in 03: §1.2 (D10, D11, R8, R9, R19, R20, stratification in Table 3), §2.1 (S7, S8, D15, Table 4 removal), §4.1 (S9), §5.1 (S10, D30), American spelling in the rest, renumber tables after Tables 1 and 4 are removed.
+
+## 2026-12-25 (cycle 12): 03_Assessment_Criteria_v1.docx
+- 03 §1.2: R8 lateral uniformity check by the arms; D10 iterative learning control between runs, 10 to 20 repetitions, synchronized to flap trigger; R5 modular building blocks; R9 validation on unseen wind directions and layouts; D11 phase-averaged DAWT; stratification removed from metadata; typos (constraints, Potsis et al., 2026).
+- 03 §2.1: S7 Thessaloniki 2011 doctorate and CAE Fellowship (no year); D15 Romanic lidar sentence; S8 Table 4 removed, replaced by a competency paragraph (no hiring wording); yellow notes removed.
+- 03 §2.2: grammar (can build, Mila, comma).
+- 03 §3: Module 2 intro and 2c helium now buoyant sources, cites Zheng et al. 2027 (D5); 2a ProCAP continuous-motion acquisition and real-time map (R19); 3b probes above 1 kHz, turbulence statistics kept (R20); Table 3 note and helium row; §3.2 bracket fixed.
+- 03 §4.1: "award." kept, highlight removed (S9). §4.3 stratification removed from metadata.
+- 03 §5.1: D30 derecho 2022, S10 Fiona 2022, 2024 tornado season, June 2026 Prairie storms, IBC 2016 to 2025 trend; 5 references added (IBC 2022, 2023, 2026a, 2026b; Western University 2025).
+- 03 whole: American spelling in body (references keep original titles); tables renumbered 1 to 4; six orphan references removed (CCA 2012, Fritz 2008, Holmes 2014, Moss-Racusin 2012, NASEM 2020, Nielsen 2017; their citing text was already gone in the supervisor's Word file).
+- build_docx.py: justified text in all paragraph styles (title stays centered); pPr placed before rPr in styles; "[Dataset]" no longer highlighted.
+- Output: out/03_Assessment_Criteria_v1.docx, 19 pages of 25.

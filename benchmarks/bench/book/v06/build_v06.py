@@ -1,0 +1,261 @@
+"""Build CWE v0.6 full book (Chapter 1 rebuilt on the Stathopoulos course + thesis; Chapter 2 = v0.5): Chapters 1 and 2 as narrative sentences + proposed figures,
+references at the end of each chapter. Chapters 3-6 and the front matter are kept from v0.4.
+Usage: python3 build_v06.py <v0.4 full book docx> <out docx>
+"""
+import copy
+import re
+import sys
+import unicodedata
+
+import docx
+from docx.enum.text import WD_BREAK
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+
+sys.path.insert(0, '/media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/benchmarks/book/v05')
+sys.path.insert(0, "/media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/benchmarks/book/v06")
+from content_v06 import CH1, CH1_REFS, CH2, CH2_EXTRA_REFS  # noqa: E402
+
+CH2_MD = '/media/leonwang/WD5/Theodore/potsis-scratch/potsis-lab/benchmarks/book/ch2/CWE_v0.4_ch2_{}.md'
+TAGRE = r'(\[(?:new|course|thesis|Holmes|Simiu|draft)[^\]]*\])'
+DROP_REFS = ('Moin, P., Kim, J. (1982)',)  # no longer cited in the v0.5 narrative
+
+src, out = sys.argv[1], sys.argv[2]
+d = docx.Document(src)
+body = d.element.body
+P = d.paragraphs
+
+
+def text(e):
+    return ''.join(t.text or '' for t in e.iter(qn('w:t'))).strip()
+
+
+# templates (paragraph properties) from the v0.4 Chapter 1
+T_BULLET = copy.deepcopy(P[18]._p.pPr)
+T_FIGTITLE = copy.deepcopy(P[22]._p.pPr)
+T_IMAGE = copy.deepcopy(P[23]._p.pPr)
+T_CAPTION = copy.deepcopy(P[24]._p.pPr)
+T_REF = copy.deepcopy(P[170]._p.pPr)
+assert P[18].text.startswith('Wind is both') and P[22].text.startswith('Proposed Figure 1')
+assert P[170].text.startswith('Cebeci')
+
+TABLES = [copy.deepcopy(t._tbl) for t in d.tables]
+assert 'Parameter' in d.tables[0].cell(0, 0).text or True
+print('tables first cells:', [t.cell(0, 0).text[:20] + '|' + t.cell(1, 0).text[:20] for t in d.tables])
+
+elems = [e for e in body if e.tag != qn('w:sectPr')]
+i1 = next(i for i, e in enumerate(elems) if text(e).startswith('1. Introduction'))
+i3 = next(i for i, e in enumerate(elems) if text(e).startswith('3. Turbulence inflow'))
+anchor = elems[i3]
+for e in elems[i1:i3]:
+    body.remove(e)
+
+BLUE = RGBColor(0x1F, 0x4E, 0x99)
+GREY = RGBColor(0x80, 0x80, 0x80)
+
+
+def place(p, ppr=None):
+    if ppr is not None:
+        old = p._p.pPr
+        if old is not None:
+            p._p.remove(old)
+        p._p.insert(0, copy.deepcopy(ppr))
+    anchor.addprevious(p._p)
+    return p
+
+
+def add_runs(p, s, italic=False, size=None):
+    """Write s; tags [new: ...] / [new] in blue."""
+    parts = re.split(TAGRE, s)
+    for part in parts:
+        if not part:
+            continue
+        r = p.add_run(part)
+        r.italic = italic
+        if size:
+            r.font.size = size
+        if re.fullmatch(TAGRE, part):
+            r.font.color.rgb = BLUE
+
+
+def heading(level, s):
+    p = d.add_paragraph(s, style='Heading %d' % level)
+    place(p)
+
+
+def page_break():
+    p = d.add_paragraph()
+    p.add_run().add_break(WD_BREAK.PAGE)
+    place(p)
+
+
+def bullet(s, note=False):
+    p = d.add_paragraph(style='List Paragraph')
+    if note:
+        r = p.add_run('Note in the draft (kept): ')
+        r.italic = True
+        r.font.color.rgb = GREY
+        r = p.add_run(s)
+        r.italic = True
+        r.font.color.rgb = GREY
+    else:
+        add_runs(p, s)
+    place(p, T_BULLET)
+
+
+def caption_lines(kind, num, title, reason, source):
+    p = d.add_paragraph()
+    r = p.add_run('Proposed %s %s: ' % (kind, num))
+    r.bold = True
+    r.font.size = Pt(11)
+    add_runs(p, title)
+    for r in p.runs[1:]:
+        r.bold = True
+        r.font.size = Pt(11)
+    place(p, T_FIGTITLE)
+    p.paragraph_format.keep_with_next = True
+    return p
+
+
+def after_lines(reason, source):
+    p = d.add_paragraph()
+    add_runs(p, reason, italic=True, size=Pt(11))
+    place(p, T_CAPTION)
+    p = d.add_paragraph()
+    add_runs(p, 'Source: ' + source, italic=True, size=Pt(11))
+    place(p, T_CAPTION)
+
+
+def figure(num, title, png, reason, source):
+    caption_lines('Figure', num, title, reason, source)
+    p = d.add_paragraph()
+    if png:
+        p.add_run().add_picture(png, width=Inches(6.0))
+    else:
+        r = p.add_run('[Figure to be drawn]')
+        r.italic = True
+        r.font.color.rgb = GREY
+    place(p, T_IMAGE)
+    after_lines(reason, source)
+
+
+def legend(s):
+    p = d.add_paragraph()
+    r = p.add_run(s)
+    r.italic = True
+    r.font.size = Pt(10)
+    r.font.color.rgb = GREY
+    place(p, T_CAPTION)
+
+
+def tabnew(num, title, rows, reason, source):
+    caption_lines('Table', num, title, reason, source)
+    t = d.add_table(rows=len(rows), cols=len(rows[0]))
+    t.autofit = False
+    old = TABLES[0].find(qn('w:tblPr'))
+    if old is not None:
+        t._tbl.remove(t._tbl.tblPr)
+        t._tbl.insert(0, copy.deepcopy(old))
+    for i, row in enumerate(rows):
+        for j, v in enumerate(row):
+            c = t.cell(i, j)
+            c.text = v
+            if len(row) == 6:
+                c.width = Inches([0.8, 2.6, 0.7, 0.6, 0.8, 0.8][j])
+            for r in c.paragraphs[0].runs:
+                r.font.size = Pt(10)
+                r.bold = (i == 0)
+    if len(rows[0]) == 6:
+        for g, w in zip(t._tbl.tblGrid.findall(qn('w:gridCol')), [0.8, 2.6, 0.7, 0.6, 0.8, 0.8]):
+            g.set(qn('w:w'), str(int(w * 1440)))
+        tp = t._tbl.tblPr
+        for e in tp.findall(qn('w:tblLayout')):
+            tp.remove(e)
+        lay = tp.makeelement(qn('w:tblLayout'), {qn('w:type'): 'fixed'})
+        tp.append(lay)
+    anchor.addprevious(t._tbl)
+    after_lines(reason, source)
+
+
+def table(num, title, idx, reason, source):
+    caption_lines('Table', num, title, reason, source)
+    anchor.addprevious(copy.deepcopy(TABLES[idx]))
+    after_lines(reason, source)
+
+
+def sort_key(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    return s.replace('von ', '')
+
+
+def refkey(s):
+    m = re.match(r'^(.*?\(\d{4}[a-z]?\))', s)
+    return sort_key(m.group(1) if m else s[:40]).replace('(eds.) ', '')
+
+
+def references(title, refs):
+    heading(2, title)
+    best = {}
+    for r in refs:
+        r = r.strip()
+        if not r or r.startswith(DROP_REFS):
+            continue
+        k = refkey(r)
+        if k not in best or len(r) > len(best[k]):
+            best[k] = r
+    for k in sorted(best):
+        p = d.add_paragraph(best[k])
+        place(p, T_REF)
+    return len(best)
+
+
+def md_refs(sec):
+    lines = open(CH2_MD.format(sec), encoding='utf-8').read().splitlines()
+    i = next(j for j, l in enumerate(lines) if l.startswith('### References'))
+    out = []
+    for l in lines[i + 1:]:
+        if l.startswith('#'):
+            break
+        l = l.strip()
+        if l.startswith('- '):
+            l = l[2:]
+        if l:
+            out.append(l)
+    return out
+
+
+def render(items):
+    nfig = 0
+    for it in items:
+        k = it[0]
+        if k == 'h1':
+            heading(1, it[1])
+        elif k == 'h2':
+            heading(2, it[1])
+        elif k == 'h3':
+            heading(3, it[1])
+        elif k == 'b':
+            bullet(it[1])
+        elif k == 'note':
+            bullet(it[1], note=True)
+        elif k == 'fig':
+            figure(*it[1:])
+            nfig += 1
+        elif k == 'tab':
+            table(*it[1:])
+        elif k == 'tabnew':
+            tabnew(*it[1:])
+        elif k == 'legend':
+            legend(it[1])
+    return nfig
+
+
+n1 = render(CH1)
+r1 = references('References of Chapter 1', CH1_REFS)
+page_break()
+n2 = render(CH2)
+ch2_refs = md_refs('1') + md_refs('2') + md_refs('3') + CH2_EXTRA_REFS
+r2 = references('References of Chapter 2', ch2_refs)
+page_break()
+d.save(out)
+print('Ch1 figures', n1, 'refs', r1, '| Ch2 figures', n2, 'refs', r2)

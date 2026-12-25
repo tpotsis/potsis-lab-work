@@ -1,0 +1,323 @@
+    INTRODUCTION TO WIND
+        ENGINEERING
+        WIND CHARACTERISTICS
+
+                 Ted Stathopoulos
+         Professor, Centre for Building Studies
+Department of Building, Civil and Environmental Engineering
+    Concordia University, Montreal, Quebec, Canada
+                    Wind Engineering
+• Wind engineering is best described as the rational treatment of
+  interaction between wind in the atmospheric boundary layer and
+  man and his works on the surface of Earth
+
+• Synthesis of knowledge from
+   fluid mechanics
+   meteorology
+   structural mechanics
+   physiology
+
+• Aerodynamics is of central importance but most applications are
+  non-aeronautical in nature
+
+• Development is relatively recent; sources of information:
+  Proceedings of international conferences, journals.
+ - Seasonal effects (annual march of sun north and south of
+                            equator)
+- Geographical effects (uneven distribution of water and land)
+                  Atmospheric Circulations
+• Wind derives its energy from
+  the sun
+  Solar radiation is strongest at
+  the equator
+  Temperature differences
+                           Pressure belts
+
+    Pressure differences
+
+    Atmospheric circulations
+
+
+•   Additional variations by
+     seasonal effects (annual march of sun north and south of equator)
+     geographical effects (uneven distribution of water and land)
+     rotation of earth (greater speed at equator than near the poles)
+                         Wind Types
+• Great confusion of names; same wind has different names in various
+  countries
+• Secondary circulations
+  The strongest wind is called hurricane (“Hunraken”); 150 - 300 km/h;
+    It belongs to tropical cyclones, which derive all their energy from
+  the latent heat released by the condensation of water vapour (φ = 5° -
+  20°)
+
+  Hurricanes are known as typhoons (Far East) cyclones (Australia,
+  Indian Ocean)
+
+• Extratropical cyclones are produced by mountain barriers or by
+  interaction of air masses along fronts; 30 - 45 km/h
+                        Local Winds
+• Negligible influence on primary and secondary circulations; they
+  may, however, be of high intensity
+
+           Foehn (Alps), Chinook (North America) winds: caused by a
+   mountain ridge
+   (air rises → expands → becomes cooler → descends)
+
+    Jet-effect winds: caused by topographical configurations, e.g.
+   valleys
+
+          Thunderstorms: caused by heavy precipitation (like wall
+   jets)
+
+         Tornadoes:
+   Most powerful winds causing the greatest damage; vortex of air
+   (~300 m in diameter) develops within severe thunderstorms;
+   move 20~25 km predominantly towards NE; funnel-shaped clouds;
+   minimum pressure at the center of the vortex
+Tornadoes
+
+
+
+
+Tornado funnel
+Tornado damage in Rochester, Indiana
+Variation of wind speed with height
+      Variation of wind speed with height
+• Ground obstructions retard the movement of air close to the ground
+  surface, causing a reduction in wind speed.
+
+• At some height above ground, the movement of air is no longer
+  affected by ground obstruction. This height is called gradient height,
+  Zg, which is a function of ground roughness.
+
+• The unobstructed wind speed is called gradient wind speed, Vg. It is
+  constant above gradient height.
+
+• The power law is generally used by engineers to represent variation
+  of wind speed with height. It is an empirical equation.
+
+• The logarithmic law is used by meteorologists. It is based on physics
+  of the boundary layer. It is valid in the bottom 20 to 30% of the
+  boundary layer
+                              Velocity Profiles
+                                                                       
+                                                 VZ           Z 
+• Power Law                                                    
+                                               VZ            Z 
+                                                    G         G
+ZG and  are functions of ground roughness. Typical values of ZG and  are
+given in the following table.
+
+        Values of gradient height, ZG, power law exponents , and the roughness length zo
+   Terrain Terrain description           Gradient Roughness     Mean        Gust
+  category                                height,   length,     speed      speed
+                                            zG         zo      exponent exponent
+                                           (m)        (m)                   
+
+     1     Open sea, ice, tundra,        250        0.001       0.11       0.07
+           desert
+     2     Open country with low         300        0.03        0.15       0.09
+           scrub or scattered trees
+     3     Suburban areas, small         400         0.3        0.25       0.14
+           towns, well wooded areas
+     4     Numerous tall buildings,      500            3       0.36       0.20
+           city centres, well
+           developed industrial
+           areas
+                 Velocity Profiles
+
+• Logarithmic law                        * z
+                            Vz 2.5 u ln
+                                           z0
+• z0 = roughness length
+• u* = friction velocity =  o 1 2 m / s (for
+                           
+  extreme winds)
+ o = shear stress at the ground surface
+• ρ = air density
+                   Topographic effect
+
+
+
+
+• Local abrupt topography affects wind near ground
+
+• Topographic features create wind speed up
+
+• Wind speed-up depends on shape of hill, location of building, and
+  height above ground
+    INTRODUCTION TO WIND
+        ENGINEERING
+             WIND STRUCTURE
+
+                 Ted Stathopoulos
+         Professor, Centre for Building Studies
+Department of Building, Civil and Environmental Engineering
+    Concordia University, Montreal, Quebec, Canada
+Wind turbulence
+                     Wind turbulence
+• Wind speed can be considered as two components; mean wind speed
+  and fluctuating component
+• Fluctuating component (turbulence) caused by convective movement
+  (meteorological) and/or by ground roughness (mechanical turbulence)
+• In boundary layer at high wind speed, it is assumed that mechanical
+  turbulence predominates; this is of interest to engineers
+
+• Turbulence (mechanical) is higher in rougher terrain than in smoother
+  terrain; e.g. suburban vs. flat open terrain
+
+• Turbulence (mechanical) decreases with increasing height above
+  ground
+
+• Turbulence (gust) parameters of importance are:
+  - turbulence intensity (standard deviation of fluctuations normalized
+  by mean wind speed)
+  - gust size (wind snapshot) referred as integral scale
+  - gust frequency
+                          Wind structure
+
+
+
+
+    Tendency of mean wind speed to stay relatively steady over periods of 10 min
+   to an hour is significant → stationarity → basic idea to wind tunnel testing.
+Explanation of steadiness lies in the fact that processes generating the mean flow
+  have time scales >> 1 hour. However, mean speed does vary with time; large
+                    fluctuations cover a period of several days
+Wind structure
+Wind Spectrum, after Van der Hoven (1957)
+Wind Spectrum, after Van der Hoven (1957)
+• Distinctive features of the wind speed spectrum have been found
+  from full-scale measurements:
+
+  1)      Energy appears into two major humps (T = 4 days →
+  movement of large scale pressure systems [T = 1 day → diurnal
+  frequency], T = 1 min → associated with turbulence) separated by a
+  gap (T = 10 min to 1 hour)
+
+  2)      Magnitude of high frequency hump depends on speed of
+  mean
+  flow
+
+  3)      The gap enables a convenient distinction between “mean
+  wind” and “gusts”
+  4)      Choice of an averaging period for mean wind of 1 hr to 10
+  min provides fairly stable mean values (thunderstorms may be an
+  exception).
+                 Gust frequency spectrum
+
+
+
+
+Wind speed fluctuates randomly; it fluctuates at all frequencies (Hz =
+cycles/second)
+• The vertical axis represents energy (relative number) at each frequency
+• The peak is around n = 0.01 (period of 100 seconds)
+• The energy reduces drastically above 1 Hz
+• If the building or structure has fundamental frequency of greater than 1 Hz, gust
+induces negligible dynamic resonance (buffeting) response
+           Gust spectrum equation
+
+
+
+
+where
+L 1200 m
+k = drag coefficient which is dependent on the terrain roughness and
+         has values of about 0.001, 0.005, 0.015 and 0.04 for terrain
+   categories 1-4 respectively
+V10 = mean speed at height of 10 m
+Gust spectrum
+
+
+         Spectrum of turbulence in strong
+         wind (after Davenport 1967)
+
+
+
+
+        Comparison of turbulence in the city
+        and in open country
+    INTRODUCTION TO WIND
+        ENGINEERING
+            WIND CLIMATOLOGY
+
+                 Ted Stathopoulos
+         Professor, Centre for Building Studies
+Department of Building, Civil and Environmental Engineering
+    Concordia University, Montreal, Quebec, Canada
+        Mean wind speed averaging time
+
+
+
+
+•   Value of wind speed varies with averaging time
+•   One hour mean is approximately 60 knots (1 knot = 1.15 miles/hour)
+•   10 minute mean is about 65 knots
+•   2 minute mean is about 75 knots
+•   One minute sustained value 80 knots
+•   Peak (3 second) value is 85 knots
+•   It is important to know the averaging time
+•   For fastest-mile wind speed (distance of one mile) averaging time t =
+    3600/Vfm
+        Relationship between wind speeds averaged over
+        an arbitrary time to the wind speed averaged over
+                              one hour
+
+
+
+
+•   V = wind speed of averaging time t seconds
+•   V3600 = mean hourly wind speed
+•   Non-hurricane wind gust duration curve by Durst (1960)
+•   If sustained wind speed is 120 mph, what is the 3-second wind speed? Sustained wind is
+    one-minute or 60-second average
+                  V3 = (120).(1.53/1.25) = 147 mph
+Wind climate at a site: Weibull
+         distribution
+                      Wind climate at a site
+•   The Weibull distribution can also be used to describe the distribution of wind
+    speed and direction. Climatological data can be gathered and then in each
+    of say sixteen directions a Weibull function fitted. This directional distribution
+    can be expressed as:
+Wind climate at a site
+                Extreme wind climate
+• Annual probability of exceeding specific wind speed
+
+• Fisher-Tippett Type I Extreme Value Distribution
+
+• Annual maximum reference wind speed
+
+• Fisher-Tippett Type I simplified procedure given in Simiu and Scanlan
+  (1996)
+• Data required is annual maximum wind speed for consecutive 10 years
+  or more
+• Mean recurrence interval (MRI) is reciprocal of annual probability of
+  exceeding
+• Annual probability Pa = 0.02 means MRI of 50 years
+
+
+
+
+Where U and 1/ are the mode and dispersion of the Type I distribution
+               Probability for structure
+
+
+• Probability of exceeding reference wind speed during life of a
+  structure
+• Pa = annual probability of exceeding reference wind speed
+  (reciprocal of MRI)
+• n = design life or reference period in years
+• If MRI is 50 years and design life of a building is 50 years, there
+  is a 64% probability that the reference wind speed will be
+  exceeded during the life of the building
+• If MRI is 50 years and life n = 10 years, there is an 18%
+  probability of exceedance
+Probability for structure
+Prediction of Max snow load
+            Design
+Results
+Extreme snow probability
+Extreme snow probability
+

@@ -42,7 +42,10 @@ def set_style(styles, sid, ppr=None, rpr=None):
     new = block
     if ppr is not None:
         new = re.sub(r"<w:pPr>.*?</w:pPr>|<w:pPr\s*/>", "", new, flags=re.S)
-        new = new.replace("</w:style>", "<w:pPr>%s</w:pPr></w:style>" % ppr)
+        if "<w:rPr>" in new:  # pPr must precede rPr (ECMA-376)
+            new = new.replace("<w:rPr>", "<w:pPr>%s</w:pPr><w:rPr>" % ppr, 1)
+        else:
+            new = new.replace("</w:style>", "<w:pPr>%s</w:pPr></w:style>" % ppr)
     if rpr is not None:
         new = re.sub(r"<w:rPr>.*?</w:rPr>|<w:rPr\s*/>", "", new, flags=re.S)
         new = new.replace("</w:style>", "<w:rPr>%s</w:rPr></w:style>" % rpr)
@@ -63,8 +66,13 @@ def make_reference(build_dir):
     # default paragraph spacing: single line, 6 pt after
     styles = styles.replace('<w:spacing w:after="200" />',
                             '<w:spacing w:after="120" w:line="240" w:lineRule="auto" />')
-    styles = set_style(styles, "BodyText", ppr='<w:spacing w:before="0" w:after="120" />')
-    styles = set_style(styles, "Compact", ppr='<w:spacing w:before="0" w:after="0" />',
+    # justified text everywhere (supervisor, 25 Dec 2026); Title stays centred
+    JC = '<w:jc w:val="both" />'
+    styles = set_style(styles, "Normal", ppr='<w:spacing w:after="120" w:line="240" w:lineRule="auto" />' + JC)
+    styles = set_style(styles, "BodyText", ppr='<w:spacing w:before="0" w:after="120" />' + JC)
+    for sid in ("FirstParagraph", "BlockText", "Bibliography", "Abstract"):
+        styles = set_style(styles, sid, ppr='<w:spacing w:before="0" w:after="120" />' + JC)
+    styles = set_style(styles, "Compact", ppr='<w:spacing w:before="0" w:after="0" />' + JC,
                        rpr='<w:sz w:val="22" /><w:szCs w:val="22" />')
     styles = set_style(styles, "Title",
                        ppr='<w:keepNext /><w:keepLines /><w:spacing w:before="0" w:after="120" /><w:jc w:val="center" />',
@@ -78,11 +86,12 @@ def make_reference(build_dir):
     for sid, (before, after, lvl, extra, size) in heads.items():
         styles = set_style(
             styles, sid,
-            ppr='<w:keepNext /><w:keepLines /><w:spacing w:before="%s" w:after="%s" /><w:outlineLvl w:val="%s" />'
-                % (before, after, lvl),
+            ppr=('<w:keepNext /><w:keepLines /><w:spacing w:before="%s" w:after="%s" />' + JC
+                 + '<w:outlineLvl w:val="%s" />') % (before, after, lvl),
             rpr=FONT + extra + '<w:color w:val="000000" /><w:sz w:val="%s" /><w:szCs w:val="%s" />' % (size, size))
     for sid in ("Caption", "ImageCaption", "TableCaption"):
-        styles = set_style(styles, sid, rpr='<w:i /><w:sz w:val="22" /><w:szCs w:val="22" />')
+        styles = set_style(styles, sid, ppr='<w:spacing w:before="0" w:after="120" />' + JC,
+                           rpr='<w:i /><w:sz w:val="22" /><w:szCs w:val="22" />')
     # table borders on the default "Table" style
     borders = ('<w:tblBorders>'
                + "".join('<w:%s w:val="single" w:sz="4" w:space="0" w:color="000000" />' % b
@@ -177,6 +186,8 @@ def highlight_placeholders(doc_xml):
                         cur, cur_hl = "", False
             if cur:
                 segs.append((cur, cur_hl))
+            # "[Dataset]" in a reference is a citation tag, not a placeholder
+            segs = [(t, False if t == "[Dataset]" else h) for t, h in segs]
             if not any(h for _, h in segs):
                 return rm.group(0)
             out = []
