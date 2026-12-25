@@ -20,3 +20,6 @@
 - No text change in 03. Supervisor asked for v1 with all changes highlighted in yellow and a response-to-comments document grouped by DR, RS and ThP&TS.
 - tools/mark_changes.py: word-level diff of review25/DR.docx (commented version) against out/03_Assessment_Criteria_v1.docx; inserted and replaced words highlighted in yellow, gaps of 2 words or less inside changed text filled. Output out/03_Assessment_Criteria_v1_changes.docx (19 pp, about 1,740 of 8,880 words highlighted).
 - review25/response_to_comments_03_v1.md -> out/03_Response_to_Comments_v1.docx (5 pp): ThP&TS 1-11, DR 3-30, RS 3-20, list of deletions, 4 open points.
+
+## 2026-12-25 cycle 16, 03_Assessment_Criteria, §3.1
+- Removed the "Need:" label from 9 item descriptions (1a-3c); same content rewritten as one plain sentence each. Why: supervisor asked if the label is required. CFI 2027 Innovation Fund guidelines, Infrastructure criterion (p. 23) require "Each requested item and a justification of its need", not a label. Justification kept. Backup: rebase25/03_build_pre_need25dec.md.
