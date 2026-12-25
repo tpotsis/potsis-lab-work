@@ -1,0 +1,40 @@
+=== COMMENTS ===
+[3] reda snaiki 2026-12-21T10:37:00Z
+  ANCHOR: this concept has not yet been applied to ABL wind engineering
+  COMMENT: Humml et al. (2023) automated probe placement. Chauhan et al. (2026) used active learning to adjust tunnel roughness. We can probably emphasise how the DAWT links inflow control and robotic sampling.
+
+[4] reda snaiki 2026-12-21T10:50:00Z
+  ANCHOR: Reproduction of downburst outflows and gust fronts in an AB
+  COMMENT: Can we use instead ‘downburst-like outflows’ since I think the grid cannot reproduce the descending jet.
+
+[5] reda snaiki 2026-12-21T11:29:00Z
+  ANCHOR: hundreds of systematically varied morphologies 
+  COMMENT: Does ‘hundreds’ refer to distinct urban morphologies or combinations of morphologies and inflow conditions? Since model changes are manual, we could consider modular building blocks and a test matrix covering plan density, height variability and wind direction.
+
+[7] reda snaiki 2026-12-21T11:33:00Z
+  ANCHOR: ○
+  COMMENT: Should FIU’s downburst simulator qualify as partial active flow control?
+
+[8] reda snaiki 2026-12-21T11:38:00Z
+  ANCHOR: with the five monitoring probes providing the reward at each iteration
+  COMMENT: We can use the robotic arm to verify the lateral uniformity of the inflow across the turntable, as the five monitoring probes are positioned along a single vertical line
+
+[9] reda snaiki 2026-12-21T11:49:00Z
+  ANCHOR: validated by leaving out a subset of probe measurements
+  COMMENT: Can we also consider unseen wind directions (urban layout?) to assess the model’s generalization?
+
+[13] reda snaiki 2026-12-21T11:51:00Z
+  ANCHOR: contributes to Themes B and D 
+  COMMENT: Perhaps my name could also be included under Theme D in Section 1.1 for consistency with this sentence.
+
+[19] reda snaiki 2026-12-21T11:53:00Z
+  ANCHOR: A probe-camera acquisition platform that registers the probe tip position with machine-vision cameras 
+  COMMENT: Given the capabilities of the robotic arms and cameras in Module 3, could we clarify the additional benefits of ProCAP to better justify this investment and avoid any perception of overlap?
+
+[20] reda snaiki 2026-12-21T11:55:00Z
+  ANCHOR: turbulence statistics in complex urban flow
+  COMMENT: Given the maximum sampling rate of 50 Hz and the stated velocity accuracy, could we confirm the probe’s suitability for turbulence and low-speed measurements? We can consider complementary fast-response probes for turbulence measurements.
+
+=== HIGHLIGHTS (merged by paragraph) ===
+
+=== TRACKED CHANGES ===

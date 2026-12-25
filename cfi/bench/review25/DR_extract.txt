@@ -1,0 +1,77 @@
+=== COMMENTS ===
+[3] Djordje Romanic, Dr 2026-12-21T15:01:00Z
+  ANCHOR: the novelty here is their combination with a motorized roughness fetch under closed-loop control
+  COMMENT: The University of Florida already runs a computer-controlled fan array. They gave presentations on their “Flow Field Modulator”  together with an automated roughness fetch. I remember videos of roughness elements “jumping” around to adjust the flow field to a specific profile. I searched online now and Catarelli et al. (2020) “Automation and New Capabilities in the University of Florida NHERI Boundary Layer Wind Tunnel “ describes their setup.I suggest we cite them and place the novelty in combining automated inflow, robotic probing and the wind twin in one loop.
+
+[4] Djordje Romanic, Dr 2026-12-21T15:02:00Z
+  ANCHOR: to the best of the team’s knowledge, this concept has not yet been applied to ABL wind engineering
+  COMMENT: I think it has been. Please see Shields et al. (2023), "Active learning applied to automated physical systems increases the rate of discovery." They used active learning to choose roughness configurations in the University of Florida boundary layer tunnel. I think I also listened to their group’s talk in one of the conferences or online seminars.How about this wording: "Active learning has recently been used to select roughness configurations in a boundary layer wind tunnel (Shields et al., 2023) with an operator launching each run and probes following a fixed vertical sweep. The proposed platform extends this setup to deciding where to measure using robotic arms and assimilating each measurement into the reconstruction."
+
+[5] Djordje Romanic, Dr 2026-12-21T15:04:00Z
+  ANCHOR: under stable, neutral and unstable stratification simulated with helium injection. 
+  COMMENT: I doubt helium injection can archive this. Did you calculate Richardson number of desired unstable case? I did not, but I suggest you do that and then check how much helium one needs to archive that (in)stability profile?Also, how does one use helium for staticallyy stable conditions?
+
+[6] Djordje Romanic, Dr 2026-12-21T15:09:00Z
+  ANCHOR: Reproduction of downburst outflows and gust fronts in an ABL environment and quantification of their interaction with urban roughness and building loads. 
+  COMMENT: I strongly suggest we narrow this down because if we get a reviewer that is from a 3D wind simulator facility, they will object here strongly.  / A straight-line wind tunnel can reproduce the near-surface outflow (nose-shaped profile, rapid ramp-up and decay), but not the downdraft, the stagnation region, the radial divergence or the full 3D primary vortex.  / I suggest his writing: "Reproduction of the near-surface characteristics of downburst outflows and gust fronts, such as the nose-shaped velocity profile and the rapid ramp-up and decay of wind speed. The facility will also enable us to study how urban roughness modifies these outflow features as well as the resulting building loads."
+
+[7] Djordje Romanic, Dr 2026-12-21T15:26:00Z
+  ANCHOR: closed-loop reproduction of non-synoptic events within an ABL tunnel
+  COMMENT: Downburst-like winds have already been produced in conventional or active-blade tunnels. One of the earliest works are Aboutabikh et al. (2019) and Le and Caracoglia (2019). I think both are in JWEIA. More recently, Aldereguia Sanchez et al. (2023) and Yuan et al. (2024), also worked on it. We should cite some of these. I suggest the first two. / What I see as highly new here is automated, repeatable gust ensembles over many urban configurations. Suggested rewording: "Second, automated and repeatable generation of downburst-like outflows over systematically varied urban terrain, which would provide the ensemble statistics of non-stationary wind loads that single experiments cannot."
+
+[8] Djordje Romanic, Dr 2026-12-21T15:29:00Z
+  ANCHOR:  1. Capabilities of the proposed platform compared with representative facilities (● available · ◐ partial · ○ not available)
+  COMMENT: What criterion was used for full vs. half circle. I can’t comment on all of these, but I worked in the WindEEE Dome. Keep in mind they do actually have a robot arm to move measurement devices around. They don’t use it often because it is cumbersome, but we used it few times. I wouldn’t add that here because it can’t be controlled remotely, but something to keep in mind. 
+
+[10] Djordje Romanic, Dr 2026-12-21T15:56:00Z
+  ANCHOR: time-varying flap programs will be identified in order to reproduce the ramp-up and decay of measured downburst and gust front time histories 
+  COMMENT: This took me some time to assess, but I think there is an issue here. At a geometric scale of 1:300 and a velocity scale of 1:2 to 1:3, a 60 s full-scale ramp-up lasts only about 0.4 to 0.6 s in the tunnel. / At this scale and times, I don’t think the probes can correct a gust while it is happening. I think the control must work from run to run. If you think the reviewer will not notice this, then maybe leave it as it is but keep in mind this issue when designing and operating wind tunnel.  / Otherwise, I suggest this wording: "Because the scaled ramp-up is shorter than the travel time from the grid to the turntable, flap programs will be corrected between successive runs (iterative learning control). Each event will be repeated, typically 10 to 20 times, to obtain ensemble-averaged statistics, with all acquisition synchronised to the flap trigger.”
+
+[11] Djordje Romanic 2026-12-21T17:14:00Z
+  ANCHOR: Each validated reconstruction is then archived in the DAWT with its inflow, morphology and stratification metadata.
+  COMMENT: As written, the twin is steady. Kindly note that Theme D needs time.
+
+[15] Djordje Romanic, Dr 2026-12-21T15:58:00Z
+  ANCHOR: The open questions of his group, namely how urban environments and changes in surface roughness modify downburst outflows, are exactly those that Module 1 makes accessible.
+  COMMENT: Suggested addition after this sentence: "His group operates a long-range Doppler lidar in downtown Montreal, whose wind profiles can provide field-measured targets for the inflow control of Pillar 1 and for Theme D."  / This would tie my role to Pillar 1. In Table 4, please also give me an open circle under Environ. and under Turbulence and DA, since my group works a lot on urban boundary layers.
+
+[30] Djordje Romanic, Dr 2026-12-21T16:00:00Z
+  ANCHOR: Improved wind loading data, including for non-synoptic events, will support the revision of the wind provisions of the NBCC, which affects the cost and safety of construction across Canada.
+  COMMENT: A concrete Canadian example would help. So, I suggest this addition: "The derecho of 21 May 2022, which crossed southern Ontario and Quebec and caused fatalities and widespread damage, showed how exposed Canadian communities are to thunderstorm winds whose profiles and time histories differ from the synoptic winds on which conventional design is based."
+
+=== HIGHLIGHTS (merged by paragraph) ===
+
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: Buildings and cities in the atmospheric boundary layer (ABL) are exposed to wind, and design criteria need to be addressed in order to establish safe and economical structures and comfortable, healthy outdoor environments. Since the model law of Jensen (1958) and the statistical framework of Davenport (1961), the ABL wind tunnel has been the reference tool of wind engineering, and the wind provisions of the National Building Code of Canada (NRC, 2020) and of ASCE 7 (ASCE, 2022) rest largely on wind tunnel data, some them collected from the existing Concordia wind tunnel. Also, wind tunnel expe
+  HL: someASCE 2026
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: Although the experimental approach have been primarily stable, there are additional question posed fmot he wind tunnel technology
+  HL: Although the experimental approach have been primarily stable, there are additional question posed fmot he wind tunnel technology
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: the questions asked of wind tunnels have changed, the way experiments are conducted has changed little. 
+  HL: the questions asked of wind tunnels have changed, the way experiments are conducted has changed little
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: From the team’s perspective, three shortcomings limit current ABL facilities. In some cases, 
+  HL: In some cases,
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: Reword with mild terms no table, we have seen what happens in Europe, USA, China they have some aspects of this, we believe that the renovation we propose can some of those components have been utilized but to our knowledge the integration of all of them in one data assimilated with twin has not happened in our knowledge. 
+  HL: Reword with mild terms no table, we have seen what happens in Europe, USA, China they have some aspects of this, we believe that the renovation we propose can some of those components have been utilized but to our knowledge the integration of all of them in one data assimilated with twin has not happened in our knowledge.
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: For China, significant progress in this has been done, but 
+  HL: For China, significant progress in this has been done, but 
+[yellow] §1.1 Research program, innovative aspects and breakthrough potential
+  PARA: Especially module 4 very promising direction… 
+  HL: Especially module 4 very promising direction…
+[yellow] §2.1 Experience, expertise and roles
+  PARA: Prof. Theodore Stathopoulos (Professor, Concordia, Building, Civil and Environmental Engineering; team leader) leads Themes A, C and D. After his PhD at the University of Western Ontario, he joined Concordia in 1979 and co-founded the Building Aerodynamics Laboratory, which houses the wind tunnel upgraded by this project. His modelling of wind load effects on low-rise buildings forms the basis of the wind design of low-rise buildings in the NBCC. His contributions to wind engineering and CWE have been recognized with the Alan G. Davenport Medal of the International Association for Wind Enginee
+  HL: SECOND HONORARY DOCTORAT – FELLOWS OF THE CANADAIN Academy of engineering
+[yellow] §2.1 Experience, expertise and roles
+  PARA: Maybe table is not the best for now – we phrase it like ; these are the critical aspects and we have members o f the team that they cover one or more of those. If we miss somethings, however in these are we intended to increase team by hirings… 
+  HL: Maybe table is not the best for now – we phrase it like ; these are the critical aspects and we have members o f the team that they cover one or more of those. If we miss somethings, however in these are we intended to increase team by hirings…
+[yellow] §4.1 Management, operation and maintenance
+  PARA: The facility will be managed by the two team leaders, with a technical manager responsible for daily operation, safety and maintenance. A facility committee comprising all ten team members will oversee strategic decisions, access policies and research priorities. The committee will meet regularly, maintain a shared calendar and produce detailed progress and operation reports for the facility. At least one early-career researcher and one external user will be invited as standing observers. A safety plan for unattended operation, helium and smoke will be approved by Concordia Environmental Healt
+  HL: award.
+[yellow] §5.1 Relevant benefits and real-world impact
+  PARA: Recent event even after 2022 some extreme event can be included here to improve the reasoning
+  HL: Recent event even after 2022 some extreme event can be included here to improve the reasoning
+=== TRACKED CHANGES ===
