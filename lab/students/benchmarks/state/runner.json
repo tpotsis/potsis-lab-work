@@ -1,11 +1,12 @@
 {
-  "last_sacct": "2026-12-26T14:19:40Z",
-  "last_heartbeat_push": "2026-12-26T14:17:35Z",
+  "last_sacct": "2026-12-26T15:21:06Z",
+  "last_heartbeat_push": "2026-12-26T15:04:27Z",
   "cycles_by_day": {
     "2026-12-24": 1,
-    "2026-12-25": 11
+    "2026-12-25": 11,
+    "2026-12-26": 4
   },
-  "cycle_no": 12,
+  "cycle_no": 16,
   "seen": [
     "20261221-233216-supervisor.md",
     "20261221-233552-supervisor.md",
@@ -53,8 +54,12 @@
     "inflow/20261222-135807-to-benchmarks.md",
     "inflow/20261223-015407-to-benchmarks.md",
     "inflow/20261223-020224-to-benchmarks.md",
-    "inflow/20261223-020649-to-benchmarks.md"
+    "inflow/20261223-020649-to-benchmarks.md",
+    "grants/20261226-144850-to-benchmarks.md",
+    "grants/20261226-145633-to-benchmarks.md",
+    "grants/20261226-145943-to-benchmarks.md",
+    "grants/20261226-150341-to-benchmarks.md"
   ],
   "pending_ended": [],
-  "next_wake": "2026-12-27T19:10:46Z"
+  "next_wake": "2026-12-28T15:04:22Z"
 }
