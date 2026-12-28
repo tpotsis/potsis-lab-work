@@ -55,3 +55,5 @@
 - Full set built: out/c39/*_c39.docx (tools/build_full.sh). In 01 and 03 only the c37 and c39 changes are yellow. Pages (LibreOffice): 01 3, 02 1, 03 22/25, 04 2, 05 3, 06 2, 07 2, 08 5, 09 3.
 
 2026-12-28 | 03 | §1.2 Pillar 1-3 methodology, §1.1 Pillar 2 | Draft only in Draft/drafts/c43_methodology.md (not in _build): principles + methods to be tried, RL out of P2, AL on measurement locations, concentration dropped (supervisor 28 Dec). Fig 5 v3 in out/c43 (not in _build).
+
+- 2026-12-28 (cycle 48), 03, Module 4 intro (section 3.1): added 2 sentences on the interactive HTML model with a [Dropbox link] bracket, after "(Figure 5).". Why: supervisor asked to place the HTML demo link there. Backup ../rebase28/03_build_pre_cycle48.md.

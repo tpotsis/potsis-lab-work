@@ -220,7 +220,7 @@ All items are installed in the existing ABL wind tunnel laboratory, EV.S3-311 (1
 
 *3c. Cameras (\$2,705).* Five cameras (11-506BFS-U3) fixed to the test-section walls. [The cameras verify the robot positions for collision avoidance (Pillar 2) and record multi-view smoke images (Theme C).]{.mark}
 
-**Module 4: Data-Assimilated Wind Twin (\$355,930).** Module 4 connects all modules into a single self-regulating platform [(Figure 5)]{.mark .new}.
+**Module 4: Data-Assimilated Wind Twin (\$355,930).** Module 4 connects all modules into a single self-regulating platform [(Figure 5)]{.mark .new}. [An interactive HTML model was built that displays the four modules and includes a demonstration of the operation of the proposed wind tunnel. It can be downloaded at \[Dropbox link\].]{.mark .c48}
 
 ![](fig5_module4.png){width="6.5in" height="4.2in"}
 
