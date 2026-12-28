@@ -53,3 +53,5 @@
 - 03 Module 4: new Figure 5 (closed-loop diagram, tools/fig_module4.py -> _build/fig5_module4.png, colours of Figure 1), caption and reference "(Figure 5)" in the Module 4 intro.
 - 01: no new change this cycle (c37 changes kept).
 - Full set built: out/c39/*_c39.docx (tools/build_full.sh). In 01 and 03 only the c37 and c39 changes are yellow. Pages (LibreOffice): 01 3, 02 1, 03 22/25, 04 2, 05 3, 06 2, 07 2, 08 5, 09 3.
+
+2026-12-28 | 03 | §1.2 Pillar 1-3 methodology, §1.1 Pillar 2 | Draft only in Draft/drafts/c43_methodology.md (not in _build): principles + methods to be tried, RL out of P2, AL on measurement locations, concentration dropped (supervisor 28 Dec). Fig 5 v3 in out/c43 (not in _build).

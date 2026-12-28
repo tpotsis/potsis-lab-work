@@ -1,0 +1,23 @@
+### 1.2 Approach, methodology and key challenges
+
+**Pillar 1 methodology**
+
+[The inflow will be treated as a control problem. Target states will be defined from the exposure categories of the NBCC and ASCE 7, from analytical expressions and from field-measured profiles, in terms of mean velocity, turbulence intensity, integral length scale and spectra. The five monitoring probes measure the difference between the simulated and the target flow, and the controller adjusts the flaps of the active grid and the roughness elements in order to reduce it. Thus, the configuration that is set today by hand, by trial and error, will be found by the facility itself.]{.mark}
+
+[The search starts from a physically informed initial state, namely morphometric relations for the roughness (Macdonald et al., 1998) and a calibration map of the grid measured during commissioning. It is then refined by learning-based optimization. Reinforcement learning (Sutton and Barto, 2018) and Bayesian optimization are the two families of methods that will be tried, both acting on groups of actuators rather than on each one, so that the problem remains tractable. The robotic arms will verify that the converged inflow is uniform across the turntable. For non-synoptic events, the same principle applies in time: the flap programs are corrected from run to run until the measured ramp-up and decay match the target downburst or gust front histories (e.g., Burlando et al., 2017; Romanic and Hangan, 2020), and each event is repeated, typically 10 to 20 times, in order to obtain ensemble statistics. Helium releases and smoke visualization start only after the inflow has converged, so that every buoyant source is studied under a documented incident flow.]{.mark}
+
+**Pillar 2 methodology**
+
+[The principle of Pillar 2 is that the experiment decides where to measure next. In a conventional campaign, the measurement grid is fixed in advance, and many points sample regions where the flow is already known. Here, after each measurement, a model of the flow and of its uncertainty is updated, and active learning (Settles, 2009) directs the probes to the locations that best capture the various turbulence states of the flow, such as separated shear layers, wakes, recirculation zones and channeling between buildings. Thus, fewer measurements describe the flow field better. Various strategies will be tried, from uncertainty sampling with Gaussian process models to multi-fidelity active learning (Hernandez-Garcia et al., 2024), which can combine measurements of different cost and accuracy, such as ProCAP maps and probe traverses.]{.mark}
+
+[Each campaign starts from a verified inflow (Pillar 1). The selected locations are checked against experimental constraints, such as reach, collision of the two arms and proximity to buildings, with the cameras and a digital replica of the model. One arm can remain fixed as a reference while the other traverses. Models are built from modular building blocks, so that various plan densities, height variabilities and wind directions can be covered with short changeovers. The autonomous campaigns will be validated against conventional manual traverses on the existing benchmark model of downtown Montreal (Potsis et al., 2026).]{.mark}
+
+**Pillar 3 methodology**
+
+[The principle of Pillar 3 is that no single instrument sees the whole flow, but together they constrain it. The probes give accurate but sparse velocity statistics, ProCAP gives dense mean velocity maps, and the smoke images give dense but indirect information on the flow structures. A neural field represents the flow as a continuous function of space and is trained to agree with all observations at once, with the governing equations as soft constraints (Raissi et al., 2020). Methods that will be tried include physics-informed neural networks and neural radiance fields adapted to smoke imagery (Mildenhall et al., 2020).]{.mark}
+
+[The reconstruction is validated on probe measurements left out of training, and on wind directions and urban layouts not used in training. For non-stationary events, phase-averaged reconstructions over the repeated runs, synchronized to the flap trigger, are stored. Each validated reconstruction is archived in the DAWT with its inflow, morphology and wind direction.]{.mark}
+
+### 1.1 Pillar 2, second sentence (reinforcement learning removed)
+
+[Two six-axis robotic arms will position high-precision 14-hole probes throughout the measurement volume. Active learning (Settles, 2009) will select the measurement locations that best capture the various turbulence states of the flow, while machine-vision cameras verify positioning and prevent collisions.]{.mark}

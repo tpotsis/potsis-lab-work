@@ -1,0 +1,22 @@
+On your second point: no, not clearly. I read §1.1 (pillar descriptions) and §1.2 (pillar methodology) in 03. Nothing is edited yet.
+
+Pillar 1
+- §1.1: the target is clear (profiles of mean velocity, TI, length scale and spectra from code exposures, analytical expressions and field data). No method is named. It only says the system "will converge autonomously".
+- §1.2: the method appears in one sentence: "reinforcement learning or Bayesian optimization over a reduced parametrization". It is hedged, and the reward (the 5 probes) is stated but not the error measure.
+
+Pillar 2
+- §1.1: names active learning, and also says reinforcement learning "will optimize the facility settings". That RL sentence is the Pillar 1 task, so RL now sits in Pillar 2 in §1.1 and in Pillar 1 in §1.2, Figure 5 and 4a.
+- §1.2: active learning is named, but not what it learns (which quantity it reduces the uncertainty of) or the surrogate model behind the "expected information gain".
+- The target (which flow quantities, where: pedestrian level, wakes, roofs) is not stated.
+
+Pillar 3
+- §1.1 and §1.2 name neural fields and physics-informed reconstruction (Raissi et al., 2020). Method and output (continuous 3D fields in the DAWT) are clear.
+- Gap: §1.2 says the neural field reconstructs "velocity and concentration fields", but no item measures concentration. The smoke images are qualitative and helium has no sensor in the budget.
+
+My proposal: give each pillar the same three sentences in §1.2: Target (what quantity, against what reference), Method (one named method), Output (what goes to the next pillar or the DAWT). Then §1.1 names the method once in each pillar.
+
+Questions for you:
+1. Pillar 1: RL only, or keep "RL or Bayesian optimization"?
+2. Move the RL sentence out of Pillar 2 in §1.1, so Pillar 2 is active learning only?
+3. Pillar 2: what does active learning target? For example, the uncertainty of mean velocity and TI at pedestrian level, with a Gaussian process surrogate. Is that right?
+4. Pillar 3: drop "concentration", or keep it as qualitative smoke density?
