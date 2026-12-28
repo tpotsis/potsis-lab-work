@@ -16,6 +16,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import threading
 import time
 import traceback
 
@@ -881,7 +882,7 @@ def codex_plan_from_rollout(since):
     return plan
 
 
-def run_claude(st, prompt, cycle_no, quality=None, engine=None):
+def run_claude(st, prompt, cycle_no, quality=None, engine=None, max_turns=None, log_name=None):
     engine = engine or "claude"
     q = model_for(quality, engine)
     if engine == "openai":
@@ -894,19 +895,19 @@ def run_claude(st, prompt, cycle_no, quality=None, engine=None):
         rec["quality"] = quality or CFG.get("default_quality", "high")
         rec["engine"] = "openai"
         return rec
-    rec = _run_claude(st, prompt, cycle_no, q.get("model"), q.get("effort"))
+    rec = _run_claude(st, prompt, cycle_no, q.get("model"), q.get("effort"), max_turns, log_name)
     if rec["outcome"] == "error" and q.get("fallback") and CREDITS_RE.search(rec.get("message", "")):
         fb = q["fallback"]
-        rec = _run_claude(st, prompt, cycle_no, fb.get("model"), fb.get("effort"))
+        rec = _run_claude(st, prompt, cycle_no, fb.get("model"), fb.get("effort"), max_turns, log_name)
         rec["fallback_reason"] = "%s needs usage credits on this plan; ran on %s (effort %s)" % (
             q.get("model"), fb.get("model"), fb.get("effort", "default"))
     rec["quality"] = quality or CFG.get("default_quality", "high")
     return rec
 
 
-def _run_claude(st, prompt, cycle_no, model, effort):
+def _run_claude(st, prompt, cycle_no, model, effort, max_turns=None, log_name=None):
     cmd = [os.path.expanduser(CFG["claude_bin"]), "-p", prompt, "--output-format", "stream-json", "--verbose",
-           "--max-turns", str(CFG["max_turns_per_cycle"]), "--add-dir", st.bench]
+           "--max-turns", str(max_turns or CFG["max_turns_per_cycle"]), "--add-dir", st.bench]
     if model:
         cmd += ["--model", model]
     if effort:
@@ -921,11 +922,12 @@ def _run_claude(st, prompt, cycle_no, model, effort):
         if isinstance(out, bytes):
             out = out.decode(errors="replace")
     end = now()
-    with open(os.path.join(st.log_dir, "cycle-%04d.log" % cycle_no), "w") as f:
+    with open(os.path.join(st.log_dir, log_name or ("cycle-%04d.log" % cycle_no)), "w") as f:
         f.write("CMD exit %s\n--- STDOUT (last 300 lines)\n%s\n--- STDERR\n%s\n" % (
             code, "\n".join(out.splitlines()[-300:]), err))
-    for old in sorted(glob.glob(os.path.join(st.log_dir, "cycle-*.log")))[:-60]:
-        os.remove(old)
+    for pat in ("cycle-*.log", "discuss-*.log"):
+        for old in sorted(glob.glob(os.path.join(st.log_dir, pat)))[:-60]:
+            os.remove(old)
 
     res, plan, loose = {}, None, []
     for line in out.splitlines():
@@ -1003,6 +1005,8 @@ def cycles_24h(st):
     n = 0
     for r in usage_records(st):
         try:
+            if r.get("kind") == "discuss":
+                continue
             if r.get("outcome") in ("ok", "max_turns", "error") and parse_iso(r.get("end") or r["start"]) >= cut:
                 n += 1
         except (KeyError, ValueError):
@@ -1020,6 +1024,122 @@ def set_alert(st, kind, text):
 def log(st, msg):
     with open(os.path.join(st.log_dir, "runner.log"), "a") as f:
         f.write("%s %s\n" % (iso(), msg))
+
+
+# ---------------------------------------------------------------- discussion mode (trial: students with "discuss": true)
+# The supervisor presses Discuss on the site (discuss.json in the data repo). While it is on, the student starts no
+# work cycles: each supervisor message gets a short reply turn within seconds. When it is switched off (or after
+# discuss_idle_hours without a supervisor message) the student posts the agreed plan and starts a cycle on it.
+
+def discuss_capable(st):
+    return bool(CFG["students"].get(st.id, {}).get("discuss"))
+
+
+def poll_s(st):
+    return int(CFG.get("discuss_poll_seconds", 5)) if discuss_capable(st) else CFG["poll_seconds"]
+
+
+def read_discuss(st):
+    d = load_json(os.path.join(st.clone, "discuss.json"), {}) or {}
+    return (d.get("students") or {}).get(st.id) or {}
+
+
+def discussing(st, rs):
+    if not discuss_capable(st):
+        return False
+    d = read_discuss(st)
+    if not d.get("on"):
+        return False
+    try:
+        last = parse_iso(d["since"]) if d.get("since") else now()
+    except ValueError:
+        last = now()
+    if rs.get("last_sup_msg"):
+        last = max(last, parse_iso(rs["last_sup_msg"]))
+    return now() - last < dt.timedelta(hours=float(CFG.get("discuss_idle_hours", 3)))
+
+
+def build_discuss_prompt(st, msgs, cycle_running=False):
+    lines = [
+        "You are %s, the %s student of %s. %s is your supervisor." % (st.name, st.id, CFG["lab_name"], CFG["supervisor"]),
+        "Your bench: %s" % st.bench,
+        "Your lab folder (notebook, reports, thread): %s" % st.data,
+        "",
+        "DISCUSSION MODE is on. The supervisor pressed Discuss on the lab site: you are in a live conversation, "
+        "not in a work cycle. The supervisor is waiting on the site for your answer.",
+    ]
+    if cycle_running:
+        lines.append("Note: one of your work cycles is still running in parallel and will finish on its own. "
+                     "Do not edit the files that cycle is working on.")
+    recent = [m for m in thread_messages(st) if m["id"] not in {x["id"] for x in msgs}][-12:]
+    if recent:
+        lines += ["", "Recent conversation in your thread, for context (oldest first):"]
+        for m in recent:
+            who = CFG["supervisor"] if m.get("from") == "supervisor" else "you"
+            lines.append("--- %s, %s" % (who, m.get("date", "")))
+            lines.append(m["body"].strip()[:1500])
+        lines.append("---")
+    lines += ["", "New messages from %s (oldest first):" % CFG["supervisor"]]
+    for m in msgs:
+        lines.append("--- %s%s" % (m.get("date", ""), " (about report %s)" % m["re"] if m.get("re") else ""))
+        lines.append(m["body"].strip())
+        for fp in m["file_paths"]:
+            lines.append("[attached file] " + fp)
+    lines += [
+        "---",
+        "",
+        "Rules for this reply turn:",
+        "1. Be quick. Read the relevant part of your notebook first, then answer with `lab say` (use --re <report-id> "
+        "when it is about a report). Answer directly and concretely. If something is unclear, ask the supervisor "
+        "your questions now: the point of the discussion is that you have everything you need before the next cycle.",
+        "2. You may read files, check your jobs and running processes, look things up and make a small quick check "
+        "(under about a minute) to answer well. Do NOT start runs, submit or launch jobs, start long analyses, or "
+        "begin the work itself. That waits for the next work cycle.",
+        "3. Keep a section `## Plan for next cycle` at the top of your notebook and update it every turn with what "
+        "was agreed so far (tasks, order, settings, open questions). This is what you will execute when the "
+        "discussion ends.",
+        "4. Then run `lab publish` and stop. Do not change your status headline unless the plan changed it.",
+    ]
+    return "\n".join(lines)
+
+
+def discuss_turn(st, rs, msgs, ctl, cycle_running=False):
+    log(st, "discussion: replying to %d message(s)%s" % (len(msgs), " while a cycle runs" if cycle_running else ""))
+    st.set_status(discussing=True, discuss_replying=True)
+    try:
+        publish(st, "%s: discussion, reading your message" % st.id)
+    except RuntimeError as e:
+        log(st, "publish failed: %s" % e)
+    rec = run_claude(st, build_discuss_prompt(st, msgs, cycle_running), 0, ctl.get("quality"), ctl.get("engine"),
+                     max_turns=int(CFG.get("discuss_max_turns", 25)),
+                     log_name="discuss-%s.log" % now().strftime("%Y%m%d-%H%M%S"))
+    rec.pop("openai_plan", None)
+    plan = rec.pop("plan", None)
+    if plan:
+        st.set_status(plan_usage=plan, plan_usage_at=iso())
+    rec["kind"] = "discuss"
+    with open(st.p("usage.jsonl"), "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    log(st, "discussion: %s, %ss, %s turns" % (rec["outcome"], rec["duration_s"], rec["turns"]))
+    if rec["outcome"] in ("ok", "max_turns"):
+        rs["seen"] = (rs.get("seen", []) + [m["id"] for m in msgs])[-500:]
+        rs["last_sup_msg"] = iso()
+        if st.status().get("paused"):
+            st.set_status(paused=False, blocking_report="")
+    elif rec["outcome"] == "usage_limit":
+        rs["limit_until"] = iso(limit_reset(rec["message"]))
+        set_alert(st, "usage_limit", "usage limit reached during the discussion; retrying after %s UTC" % rs["limit_until"])
+    else:
+        rs["discuss_retry_after"] = iso(now() + dt.timedelta(minutes=5))
+        set_alert(st, "error", "discussion reply failed: %s" % rec["message"])
+    st.set_status(discuss_replying=False)
+    st.save_runner_state(rs)
+    try:
+        publish(st, "%s: discussion reply (%s)" % (st.id, rec["outcome"]))
+        rs["last_heartbeat_push"] = iso()
+    except RuntimeError as e:
+        log(st, "publish failed: %s" % e)
+    return rec
 
 
 def tick(st, rs):
@@ -1048,7 +1168,7 @@ def tick(st, rs):
             heartbeat(st, rs, force=True)
         else:
             heartbeat(st, rs)
-        return CFG["poll_seconds"]
+        return poll_s(st)
     if status.get("deactivated"):
         st.set_status(deactivated=False, deactivated_since="")
         log(st, "reactivated by the supervisor")
@@ -1059,7 +1179,29 @@ def tick(st, rs):
         rs["next_wake"] = req["until"]
         os.remove(os.path.join(st.state_dir, "sleep_request.json"))
 
+    if discuss_capable(st):
+        disc = discussing(st, rs)
+        if disc != bool(rs.get("discuss_on")):
+            log(st, "discussion mode %s" % ("ON" if disc else "OFF"))
+            if not disc:
+                rs["discuss_ended"] = True
+            rs["discuss_on"] = disc
+            st.set_status(discussing=disc, discuss_since=iso() if disc else "")
+            heartbeat(st, rs, force=True)
+        if disc:
+            busy = (rs.get("limit_until") and now() < parse_iso(rs["limit_until"])) or (
+                rs.get("discuss_retry_after") and now() < parse_iso(rs["discuss_retry_after"]))
+            if msgs and not busy:
+                rs.pop("discuss_retry_after", None)
+                discuss_turn(st, rs, msgs, ctl)
+            heartbeat(st, rs)
+            return poll_s(st)
+
     reasons = []
+    if rs.get("discuss_ended"):
+        reasons.append("the supervisor ended DISCUSSION MODE. FIRST post with `lab say` a one-paragraph summary of the "
+                       "plan agreed in the discussion (the `## Plan for next cycle` section at the top of your "
+                       "notebook), then start working on it in this cycle")
     if msgs:
         reasons.append("%d new message(s) from %s" % (len(msgs), CFG["supervisor"]))
     if peers:
@@ -1068,7 +1210,7 @@ def tick(st, rs):
     paused_on = status.get("blocking_report", "") if status.get("paused") and not msgs else ""
     if status.get("paused") and not msgs and not peers:
         heartbeat(st, rs)
-        return CFG["poll_seconds"]
+        return poll_s(st)
     if ended and not paused_on:
         reasons.append("%d job(s) ended" % len(ended))
     if paused_on:
@@ -1087,17 +1229,17 @@ def tick(st, rs):
                            "`lab sleep 48h` (messages and finished jobs still wake you)")
     if not reasons:
         heartbeat(st, rs)
-        return CFG["poll_seconds"]
+        return poll_s(st)
 
     if rs.get("limit_until") and now() < parse_iso(rs["limit_until"]):
         heartbeat(st, rs)
-        return CFG["poll_seconds"]
+        return poll_s(st)
     cap = int(CFG.get("max_cycles_per_day") or 0)
     if cap and cycles_24h(st) >= cap and not msgs:
         set_alert(st, "budget", "daily cycle budget used (%d of %d); waiting for tomorrow or a message"
                   % (cycles_24h(st), CFG["max_cycles_per_day"]))
         heartbeat(st, rs)
-        return CFG["poll_seconds"]
+        return poll_s(st)
 
     cycle_no = rs.get("cycle_no", 0) + 1
     log(st, "cycle %d: %s" % (cycle_no, "; ".join(reasons)))
@@ -1106,8 +1248,45 @@ def tick(st, rs):
     st.set_status(alert=None, cycle_running=True, cycle_started=iso())
     heartbeat(st, rs, force=True)
 
-    rec = run_claude(st, build_prompt(st, rs, reasons, msgs, [] if paused_on else ended, peers, paused_on), cycle_no,
-                     ctl.get("quality"), ctl.get("engine"))
+    prompt = build_prompt(st, rs, reasons, msgs, [] if paused_on else ended, peers, paused_on)
+    if discuss_capable(st) and (ctl.get("engine") or "claude") == "claude":
+        # run the cycle in a thread so that, if the supervisor opens a discussion meanwhile, replies go out at once
+        box = {}
+        th = threading.Thread(target=lambda: box.update(rec=run_claude(st, prompt, cycle_no, ctl.get("quality"), ctl.get("engine"))),
+                              daemon=True)
+        th.start()
+        answered = set(rs.get("seen", [])) | {m["id"] for m in msgs}
+        while th.is_alive():
+            th.join(poll_s(st))
+            if not th.is_alive():
+                break
+            try:
+                # fetch only: a full pull (with autostash) while the cycle edits files happens only once a discussion is on
+                with GitLock(st):
+                    git(st, "fetch", "-q", check=False)
+                r = git(st, "show", "origin/%s:discuss.json" % CFG["branch"], check=False)
+                try:
+                    remote_on = bool(((json.loads(r.stdout) if r.returncode == 0 else {}).get("students") or {}).get(st.id, {}).get("on"))
+                except ValueError:
+                    remote_on = False
+                if remote_on or rs.get("discuss_on"):
+                    pull(st)
+                if remote_on and discussing(st, rs):
+                    if not rs.get("discuss_on"):
+                        log(st, "discussion mode ON (during cycle %d)" % cycle_no)
+                        rs["discuss_on"] = True
+                        st.set_status(discussing=True, discuss_since=iso())
+                    new = supervisor_messages(st, answered)
+                    if new and not (rs.get("discuss_retry_after") and now() < parse_iso(rs["discuss_retry_after"])):
+                        r = discuss_turn(st, rs, new, ctl, cycle_running=True)
+                        if r["outcome"] in ("ok", "max_turns"):
+                            answered |= {m["id"] for m in new}
+            except Exception:
+                log(st, "discussion during cycle failed:\n" + traceback.format_exc())
+        rec = box.get("rec") or {"outcome": "error", "message": "cycle thread ended without a result", "duration_s": 0,
+                                 "turns": 0, "output_tokens": 0, "start": iso(), "end": iso()}
+    else:
+        rec = run_claude(st, prompt, cycle_no, ctl.get("quality"), ctl.get("engine"))
     oplan = rec.pop("openai_plan", None)
     if oplan:
         st.set_status(openai_plan_usage=oplan, openai_plan_usage_at=iso())
@@ -1135,6 +1314,7 @@ def tick(st, rs):
         rs["seen_peer"] = (rs.get("seen_peer", []) + [m["id"] for m in peers])[-500:]
         if not paused_on:
             rs["pending_ended"] = []
+        rs.pop("discuss_ended", None)
         rs.pop("limit_until", None)
         req = load_json(os.path.join(st.state_dir, "sleep_request.json"), None)
         if req:
@@ -1209,7 +1389,7 @@ def cmd_run(args):
                     pass
                 log(st, "runner stopped")
                 return
-            time.sleep(10)
+            time.sleep(max(1, min(5, end - time.time())))
 
 
 # ---------------------------------------------------------------- supervisor tools
@@ -1225,7 +1405,7 @@ def write_lab_json(st):
                            for k, v in (CFG.get("quality_models") or {}).items()},
         "openai_quality_models": {k: {"model": v.get("model"), "label": v.get("label", k)}
                                   for k, v in (CFG.get("openai_quality_models") or {}).items()},
-        "students": [{"id": k, "name": v["name"], "role": v["role"], "cluster": student_cluster(k)} for k, v in CFG["students"].items()],
+        "students": [dict({"id": k, "name": v["name"], "role": v["role"], "cluster": student_cluster(k)}, **({"discuss": True} if v.get("discuss") else {})) for k, v in CFG["students"].items()],
     }
     if load_json(path, None) != want:
         save_json(path, want)

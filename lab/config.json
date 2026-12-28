@@ -38,7 +38,8 @@
     "rom": {
       "name": "George",
       "role": "Reduced-order models and equation discovery (PySR, ICWE17 abstract)",
-      "cluster": "local"
+      "cluster": "local",
+      "discuss": true
     },
     "cfi": {
       "name": "Bonam",

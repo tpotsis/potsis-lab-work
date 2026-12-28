@@ -32,3 +32,24 @@
 
 ## 2026-12-25 cycle 19, final 01 and 03
 - No new text change. Supervisor asked for final versions, nothing pasted by him. Built clean finals from _build and copied the yellow versions: out/final25dec/{01_Project_Summary_final, 01_Project_Summary_final_changes, 03_Assessment_Criteria_final, 03_Assessment_Criteria_final_changes}.docx. Checked: clean and yellow text identical (pandoc plain diff), no "Need" label, stratification only in 03 Theme B future study and state of the art, 01 = 3 pp, 03 = 19 pp. Open bracket: 01 Objective 3 HQP [N].
+
+## 2026-12-28 cycle 35, 03_Assessment_Criteria, rebase
+- Supervisor sent 03_Assessment_Criteria_ThP_v0.docx. It replaces my copy: _build/03 now = pandoc conversion of it (images in _build/media_03_ThP_v0). Old source kept in rebase25/03_build_pre_ThP_v0_28dec.md. No text edits by me. Checks reported to supervisor by lab say.
+
+## 2026-12-28 cycle 37, 03 and 01, Pillar 1 consistency and figure captions (supervisor request)
+- 03 (base ThP_v0; backup rebase28/03_build_pre_cycle37.md). New changes marked {.mark .new} in source.
+  - Theme B: removed repeat of Pillar 1 helium sentence; links to buoyant sources of Pillar 1, keeps Zheng 2027 and stratification outlook.
+  - 1.2 Pillar 1 methodology: sentence on helium and smoke after inflow convergence.
+  - Module 2 intro: pillar mapping of 2a to 2c; Figure 3 reference. 2b: dispersion of buoyant sources (Pillar 1). 2c: Pillar 1 and Theme B.
+  - Table 3: P1 ● for 2c, P1 ○ for 2b.
+  - 2.2 Poullis: reconstruction "from the images of Module 2 (Theme C)".
+  - Figure 2, 3, 4 captions added; references in Module 1, 2, 3 intros.
+- 01 (backup rebase28/01_build_pre_cycle37.md): Pillar 1 renamed + helium/smoke clause; Snaiki in extreme wind theme; HQP [N] -> 40 (sum of 03 Table 4).
+- Delivered out/c37/*_c37_changes.docx (only new changes yellow; tools/build_new_marks.sh, tools/hl_table_cell.py). 03 21 pp, 01 3 pp.
+- Wording list of 20 items sent in report, NOT applied.
+
+## 2026-12-28 cycle 39, 03 wording, Module 4 figure, full version (supervisor: "apply all the wording items, create Module 4 figure, new complete version")
+- 03 (backup rebase28/03_build_pre_cycle39.md): all 20 wording items of report 20261228-1719 applied (tools/apply_c39.py), marked {.mark .new}. Item 19 kept "does not exist elsewhere in Canada", removed "but that no existing Canadian facility can provide". Item 20: "Quebec" everywhere except the French name "Ordre des ingénieurs du Québec".
+- 03 Module 4: new Figure 5 (closed-loop diagram, tools/fig_module4.py -> _build/fig5_module4.png, colours of Figure 1), caption and reference "(Figure 5)" in the Module 4 intro.
+- 01: no new change this cycle (c37 changes kept).
+- Full set built: out/c39/*_c39.docx (tools/build_full.sh). In 01 and 03 only the c37 and c39 changes are yellow. Pages (LibreOffice): 01 3, 02 1, 03 22/25, 04 2, 05 3, 06 2, 07 2, 08 5, 09 3.
