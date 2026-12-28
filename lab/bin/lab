@@ -1466,6 +1466,9 @@ def cmd_monitor(args):
                 at = parse_iso(s["openai_plan_usage_at"])
                 if obest_at is None or at > obest_at:
                     obest, obest_at = s["openai_plan_usage"], at
+        # keep the monitor's own last probe; without this the next 2-min pass fell back to stale student values
+        if getattr(m, "oplan_at", None) and (obest_at is None or m.oplan_at > obest_at):
+            obest, obest_at = m.oplan, m.oplan_at
         oevery = int(CFG.get("openai_plan_refresh_seconds", 600))
         if codex_logged_in() and (obest_at is None or now() - obest_at > dt.timedelta(seconds=oevery - 10)):
             if not getattr(m, "last_oprobe", None) or now() - m.last_oprobe > dt.timedelta(seconds=oevery - 10):
@@ -1473,6 +1476,7 @@ def cmd_monitor(args):
                 oplan, oerr = probe_openai(m)
                 if oplan:
                     obest, obest_at = oplan, now()
+                    m.oplan, m.oplan_at = oplan, obest_at
                 else:
                     log(m, "OpenAI probe failed: %s" % oerr)
         if best and obest:
