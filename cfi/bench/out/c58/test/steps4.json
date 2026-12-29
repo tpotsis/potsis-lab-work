@@ -1,0 +1,6 @@
+[
+ {"wait":2},
+ {"js":"document.querySelectorAll('#moduleIndex button')[2].click();'m3'","wait":12,"shot":"v0"},
+ {"js":"(()=>{const e=document.elementFromPoint(800,500);return e.tagName+'#'+e.id+'.'+e.className})()","mouse":[["drag",800,500,1000,450]],"wait":4,"shot":"v1_drag"},
+ {"mouse":[["wheel",700,400,-500]],"wait":4,"shot":"v2_wheel"}
+]

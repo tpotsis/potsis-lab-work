@@ -1,0 +1,10 @@
+[
+ {"wait":3},
+ {"js":"document.querySelectorAll('#moduleIndex button')[0].click();'m1'","wait":12,"shot":"t1_mod1"},
+ {"js":"(()=>{const r=document.getElementById('height');if(!r)return 'no slider';r.value=20;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));return 'set '+r.value})()","wait":4,"shot":"t2_height20"},
+ {"js":"(()=>{const r=document.getElementById('height');r.value=200;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));return 'set '+r.value})()","wait":4,"shot":"t3_height200"},
+ {"js":"(()=>{const r=document.getElementById('angle');if(!r)return 'no angle';r.value=20;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));return 'angle '+r.value})()","wait":4,"shot":"t4_flaps20"},
+ {"mouse":[["drag",500,350,800,300],["wheel",600,350,-400]],"wait":4,"shot":"t5_orbit_zoom"},
+ {"js":"[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Inlet')?.click();'inlet'","wait":5,"shot":"t6_inlet"},
+ {"js":"document.querySelectorAll('#moduleIndex button')[1].click();'m2'","wait":5,"shot":"t7_mod2"}
+]

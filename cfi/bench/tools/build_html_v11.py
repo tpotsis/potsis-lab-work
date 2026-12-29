@@ -129,6 +129,53 @@ const lab3d=window.lab3d={get ready(){return ready},named,
   for(const o of room){let h=false;for(const t of tg){const d=t.clone().sub(P),L=d.length();ray.set(P,d.normalize());if(ray.intersectBox(o.userData.box,hit)&&hit.distanceTo(P)<L-.05){h=true;break}}o.visible=!h}
   R.render(S,C)
  }};
+// ---- moving parts: prisms (1b), flaps (1a), turntable yaw, smoke/helium sources, robotic arms (3a) ----
+const prisms=[],caps=[],flaps=[],srcT={},armBaked=[[],[]],armGroups=[null,null],armKey=['',''],matC={};let pivot=null,srcClones={smoke:[],helium:[]},stateKey='';
+const REST=[[-.32,-.46,.29],[.27,.28,.22]];
+S.add(new THREE.HemisphereLight(0xffffff,0x9a9a92,.85));const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(-3,-5,7);S.add(sun);
+const lam=c=>{const h=typeof c==='number'?c:((c[0]&255)<<16|(c[1]&255)<<8|(c[2]&255));return matC[h]||(matC[h]=new THREE.MeshLambertMaterial({color:new THREE.Color().setHex(h).convertSRGBToLinear()}))};
+function prim(q){
+ let m;
+ if(q[0]==='t'){const [,a,b,r,c,r2,n]=q,A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),L=d.length();if(L<1e-5)return null;
+  m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r,L,Math.max(8,n)),lam(c));m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+ else{const [,x,y,z,dx,dy,dz,c,ang]=q;m=new THREE.Mesh(new THREE.BoxGeometry(dx,dy,dz),lam(c));m.position.set(x,y,z);m.rotation.y=-ang}
+ return m
+}
+lab3d.update=function(st){
+ if(!ready)return;
+ const k=JSON.stringify([st.r,st.flaps,st.yaw,st.emitters.map(e=>[e.x,e.y,e.ht,e.he]),st.arms.map(a=>a.tip)]);if(k===stateKey)return;stateKey=k;
+ for(const p of prisms){const h=(st.r[p.i]||0)/1000,o=p.o,c=caps[p.i];o.visible=h>0;if(c)c.o.visible=h>0;if(h<=0)continue;
+  o.scale.y=p.sy0*h/p.hb;o.position.y=p.bottom-p.gmin*o.scale.y;if(c)c.o.position.y=c.y0+(h-p.hb)}
+ for(const f of flaps){const a=st.flaps[f.i];if(a==null)continue;f.o.rotation.z=(90-a)*Math.PI/180-f.ang0}
+ if(pivot)pivot.rotation.z=(st.yaw||0)*Math.PI/180;
+ for(const kind of ['smoke','helium']){const T=srcT[kind];if(!T)continue;const list=st.emitters.filter(e=>e.he===(kind==='helium'));const cl=srcClones[kind];
+  while(cl.length<list.length){const g=T.g.clone();S.add(g);cl.push(g)}
+  T.g.visible=false;cl.forEach((g,i)=>{const e=list[i];g.visible=!!e;if(e)g.position.set(e.x-T.x0,e.y-T.y0,e.ht)})}
+ st.arms.forEach((a,i)=>{
+  const rest=a.tip.every((v,j)=>Math.abs(v-REST[i][j])<.003);armBaked[i].forEach(o=>o.visible=rest);
+  if(armGroups[i])armGroups[i].visible=!rest;if(rest)return;
+  const key=JSON.stringify(a.tip);if(key===armKey[i])return;armKey[i]=key;
+  if(armGroups[i]){armGroups[i].traverse(o=>{if(o.geometry)o.geometry.dispose()});S.remove(armGroups[i])}
+  const g=new THREE.Group();for(const q of a.p){const m=prim(q);if(m)g.add(m)}S.add(g);armGroups[i]=g
+ })
+};
+function setupMoving(){
+ for(const [n,o] of Object.entries(named)){
+  let m;
+  if((m=/^Prism (\d+)\.(\d+)$/.exec(n))&&o.isMesh){o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;
+   prisms.push({o,i:(m[1]-1)*6+(m[2]-1),sy0:o.scale.y,gmin:b.min.y,bottom:o.position.y+b.min.y*o.scale.y,hb:(b.max.y-b.min.y)*o.scale.y})}
+  else if((m=/^Cap (\d+)\.(\d+)/.exec(n))&&o.isMesh){caps[(m[1]-1)*6+(m[2]-1)]={o,y0:o.position.y}}
+  else if((m=/^Flap (\d+)\.(\d+)$/.exec(n))&&o.isMesh){o.geometry.computeBoundingBox();const b=o.geometry.boundingBox,hx=(b.max.x-b.min.x)/2,hz=(b.max.y-b.min.y)/2,L=.08,t=.009;
+   const P=o.geometry.attributes.position;let bx=-1e9,by=0;for(let j=0;j<P.count;j++)if(P.getX(j)>bx){bx=P.getX(j);by=P.getY(j)}
+   const a0=Math.abs(Math.atan2(L*hz-t*hx,L*hx-t*hz))*(by<0?-1:1);flaps.push({o,i:(m[1]-1)*10+(m[2]-1),ang0:a0})}
+ }
+ // turntable: Montreal model rotates about the turntable centre
+ const city=named['02-MONTREAL / model'];if(city){pivot=new THREE.Group();S.add(pivot);pivot.attach(city)}
+ for(const [kind,pre,x0,y0] of [['smoke','02B-SMOKE-S1',.79,.075],['helium','02C-HELIUM-H1',.48,-.14]]){
+  const g=new THREE.Group();S.add(g);Object.entries(named).filter(([n,o])=>n.startsWith(pre)&&o.isMesh).forEach(([n,o])=>g.attach(o));srcT[kind]={g,x0,y0}}
+ for(const [n,o] of Object.entries(named))if(o.isMesh){if(/^03[AB]-(ARM|PROBE)-A/.test(n))armBaked[0].push(o);if(/^03[AB]-(ARM|PROBE)-B/.test(n))armBaked[1].push(o)}
+}
+THREE.PropertyBinding.sanitizeNodeName=n=>n; // keep the Blender object names (Prism 01.01, Flap 01.01, ...)
 const dl=new THREE.DRACOLoader();dl.setDecoderConfig({type:'js'});
 dl._loadLibrary=()=>Promise.resolve(document.getElementById('dracoSrc').textContent);
 const gl=new THREE.GLTFLoader();gl.setDRACOLoader(dl);
@@ -141,7 +188,7 @@ gl.parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g=>{
   o.material=m.emissiveMap?new THREE.MeshBasicMaterial({map:m.emissiveMap}):new THREE.MeshBasicMaterial({color:0xc4dbe6,transparent:true,opacity:.13,depthWrite:false});
   if(/^LAB-/.test(o.name)&&!/epoxy|floor/i.test(o.name)){o.userData.box=new THREE.Box3().setFromObject(o);room.push(o)}
  });
- ready=true;try{sceneDirty=true}catch(e){}if(last)lab3d.render(...last);
+ setupMoving();ready=true;try{sceneDirty=true}catch(e){}if(last)lab3d.render(...last);
 },e=>console.log('GLB load failed',e));
 })();
 </script>
@@ -162,12 +209,17 @@ sub1("ui.az=Math.atan2(x+.28,y)/D;", "ui.az=Math.atan2(x+.28,-y)/D;")
 m = re.search(r"\nfunction redraw\(\)\{\n.*?\n\}\n", s, re.S)
 assert m and 'deck();' in m.group(0)
 new_redraw = r'''
+function sceneState(){
+ const fl=[];for(let i=0;i<10;i++)for(let j=0;j<10;j++)fl.push(clamp((s.g[10*i+j]||0)+(s.program==='Steady'||!prof||!prof.m?0:s.amp*programEffect((9.5-i)*30,clock)),0,90));
+ const arms=[0,1].map(i=>{const p=[],T=tube,Bx=box;tube=(a,b,r,c,r2=r,n=12)=>{p.push(['t',a,b,r,c,r2,n])};box=(x,y,z,dx,dy,dz,c,ang=0)=>{p.push(['b',x,y,z,dx,dy,dz,c,ang])};try{robot(i)}finally{tube=T;box=Bx}return {p,tip:tipPoint(i).map(v=>+v.toFixed(4))}});
+ return {r:s.r,flaps:fl.map(v=>+v.toFixed(2)),yaw:s.yaw,emitters,arms}
+}
 function redraw(){
  let box=gl.getBoundingClientRect();Wd=box.width;Hd=box.height;if(!Wd||!Hd)return;
  res=min(2,max(1,devicePixelRatio));pw=round(Wd*res);ph=round(Hd*res);
  if(gl.width!==pw||gl.height!==ph){gl.width=pw;gl.height=ph;frame=document.createElement('canvas');frame.width=pw;frame.height=ph;zbuf=new Float32Array(1)}
  fitCam();ctx.setTransform(res,0,0,res,0,0);ctx.clearRect(0,0,Wd,Hd);
- if(window.lab3d)lab3d.render(cam,Wd,Hd,res);
+ if(window.lab3d){try{lab3d.update(sceneState())}catch(e){console.log('lab3d.update',e)}lab3d.render(cam,Wd,Hd,res)}
  sceneDirty=false;setLabels()
 }
 '''
@@ -179,6 +231,8 @@ _a = "function visible(p,d=.012){let x=floor(p[0]*res),y=floor(p[1]*res);return 
 assert s.count(_a) == 2 and s.find(_a) < s.find('const tunnelFigure=')
 s = s.replace(_a, "function visible(p,d=.012){let x=floor(p[0]*res),y=floor(p[1]*res);return x>=0&&x<pw&&y>=0&&y<ph}", 1)
 
+sub1(" if(cam?.inlet&&s.program!=='Steady'&&ui.motion&&now-lastGrid>175){sceneDirty=true;lastGrid=now}",
+     " if(s.program!=='Steady'&&ui.motion&&now-lastGrid>175){sceneDirty=true;lastGrid=now}")
 # chrome rename already done in v10; version labels
 for a, b in [('Open Concordia_CFI_v10.html', 'Open Concordia_CFI_v11.html'),
              ('<span class="mode">Simulation · V10</span>', '<span class="mode">Simulation · V11</span>'),

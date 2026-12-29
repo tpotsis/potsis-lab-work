@@ -1,0 +1,8 @@
+[
+ {"wait":2},
+ {"js":"document.querySelectorAll('#moduleIndex button')[0].click();'m1'","wait":12},
+ {"mouse":[["click",880,107]],"wait":6,"shot":"u1_mod3"},
+ {"mouse":[["drag",500,350,350,420]],"wait":4,"shot":"u2_mod3_orbit"},
+ {"mouse":[["click",1250,107]],"wait":6,"shot":"u3_mod4"},
+ {"mouse":[["click",880,38]],"wait":4,"shot":"u4_back_landing"}
+]

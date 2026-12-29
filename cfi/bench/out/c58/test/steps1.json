@@ -1,0 +1,11 @@
+[
+ {"wait":3,"shot":"s0_landing"},
+ {"mouse":[["click",660,820]],"wait":12,"js":"","shot":""},
+ {"js":"document.getElementById('scene3gl')?'gl canvas ok':'no gl'","wait":1,"shot":"s1_mod2_from_tile"},
+ {"js":"document.querySelectorAll('#moduleIndex button')[0].click();'m1'","wait":4,"shot":"s2_mod1"},
+ {"js":"(()=>{const r=[...document.querySelectorAll('input[type=range]')].find(e=>e.closest('.row,div')&&e.parentElement.textContent.includes('Base height'));if(!r)return 'no slider';r.value=20;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));return 'set '+r.value})()","wait":4,"shot":"s3_height20"},
+ {"js":"(()=>{const r=[...document.querySelectorAll('input[type=range]')].find(e=>e.parentElement.textContent.includes('Base height'));r.value=200;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));return 'set '+r.value})()","wait":4,"shot":"s4_height200"},
+ {"mouse":[["drag",500,350,800,300],["wheel",600,350,-400]],"wait":4,"shot":"s5_orbit_zoom"},
+ {"js":"document.querySelectorAll('#moduleIndex button')[2].click();'m3'","wait":5,"shot":"s6_mod3"},
+ {"js":"document.querySelectorAll('#moduleIndex button')[3].click();'m4'","wait":5,"shot":"s7_mod4"}
+]
