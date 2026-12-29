@@ -249,9 +249,7 @@ def cmd_status(args):
 def copy_attachment(src, dest_dir):
     if not os.path.isfile(src):
         die("attachment not found: " + src)
-    ext = os.path.splitext(src)[1].lower()
-    if ext not in ATTACH_EXT:
-        die("%s: only %s can be attached (keep raw data on the cluster)" % (src, " ".join(sorted(ATTACH_EXT))))
+    # any file type may be attached (supervisor's decision, 2026-12-29); only the size is limited
     mb = os.path.getsize(src) / 1e6
     if mb > MAX_FILE_MB:
         die("%s is %.1f MB; the limit is %d MB per file (lower the dpi or split it)" % (src, mb, MAX_FILE_MB))
