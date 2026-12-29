@@ -57,3 +57,13 @@
 2026-12-28 | 03 | §1.2 Pillar 1-3 methodology, §1.1 Pillar 2 | Draft only in Draft/drafts/c43_methodology.md (not in _build): principles + methods to be tried, RL out of P2, AL on measurement locations, concentration dropped (supervisor 28 Dec). Fig 5 v3 in out/c43 (not in _build).
 
 - 2026-12-28 (cycle 48), 03, Module 4 intro (section 3.1): added 2 sentences on the interactive HTML model with a [Dropbox link] bracket, after "(Figure 5).". Why: supervisor asked to place the HTML demo link there. Backup ../rebase28/03_build_pre_cycle48.md.
+
+## 2026-12-29 cycle 51, Concordia_Laboratory.blend (v8 -> v9), supervisor request
+- Removed the Concordia sign, maroon bar and "Wind Engineering Laboratory" lettering (bay numbers 01-04 kept).
+- Removed the three wall benches with instruments and the five wall rack cabinets.
+- Control desk enlarged (length x1.75, depth x1.35); monitor recentred.
+- GPU server (4a) moved from under the desk to an open 19-inch rack at the desk's right end: 4U chassis, 1U switch, UPS.
+- Made visible: 1c incident probe rake (was hidden), 2b smoke generator case with duct to S1, 2c helium cylinder on a cart with regulator and line to H1.
+- Realism: whites less glossy, arm colour rings muted, light lens distortion and vignette in the compositor, floor cable covers.
+- Scripts: blender/work/edit_v9.py, edit_v9b.py; render blender/work/render.py (Cycles OptiX, 384 spp, OIDN).
+| 2026-12-29 | figure | Lab render v9 | Added 11 labelled tiles + arrows (tools/label_lab.py) -> out/c52/Concordia_Laboratory_v9_labelled.png | supervisor request cycle 52 |
