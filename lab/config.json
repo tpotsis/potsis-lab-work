@@ -33,7 +33,8 @@
     "benchmarks": {
       "name": "Paul",
       "role": "LES-DT benchmark and case-study library for the book",
-      "cluster": "local"
+      "cluster": "local",
+      "discuss": true
     },
     "rom": {
       "name": "George",
@@ -44,7 +45,8 @@
     "cfi": {
       "name": "Bonam",
       "role": "CFI Innovation Fund 2027 proposal (project 48097, ABL wind tunnel and 3D wind twin)",
-      "cluster": "local"
+      "cluster": "local",
+      "discuss": true
     },
     "jimi": {
       "name": "Jimi",
@@ -52,12 +54,14 @@
       "run_slots": [
         "/media/leonwang/WD5/Theodore/CityScaLES"
       ],
-      "cluster": "local"
+      "cluster": "local",
+      "discuss": true
     },
     "grants": {
       "name": "Bach",
       "role": "Proposal ideas, grant writing and assistantship applications for Prof. Potsis",
-      "cluster": "local"
+      "cluster": "local",
+      "discuss": true
     }
   },
   "quality_models": {
