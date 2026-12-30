@@ -71,3 +71,19 @@
 - 2026-12-29 (cycle 54) | HTML demo | Concordia_CFI_v9.html (out/c54, built by tools/build_html_v9.py from the supervisor's v7) | Landing page = labelled v9 lab render (tiles from tools/label_lab.py, clickable, open the module); in the lab the 3D scene panel shows the same render with the active module's tiles highlighted; landing controls for the old canvas figure hidden (3D/Elevation, Display, PNG, keys H/S); footer OSM attribution; renamed top-level JS constant `chrome` -> `chromeTone` (SyntaxError in Chrome, v7 did not run there). Why: supervisor request 29 Dec ("landing page look like this ... same image to display the modules").
 
 - 2026-12-29 (cycle 56) | HTML demo | Concordia_CFI_v10.html (out/c56, tools/build_html_v10.py from the supervisor's v8) | All v8 functions kept (interactive lab, Diagram, Drawings). Only: Lab view #labImage replaced by v9 render (same camera, 2520x1189, WebP q86); marker 04 x 48.97% -> 52.2% (new monitor); alt text adds smoke, helium, GPU server; V8 labels -> V10; JS const `chrome` -> `chromeTone` outside base64 (declared twice, SyntaxError in Chrome). v9 approach (static photo over the lab scene) dropped. Why: supervisor 29 Dec: keep all functions, only replace the AI-looking picture with the latest render.
+
+## 2026-12-30 cycle 62, 03 rebased on supervisor's v2 + discussion decisions of 30 Dec (supervisor)
+- 03 rebased on 03_Assessment_Criteria_v2.docx (pandoc, media in _build/media_03_v2; old source rebase30/03_build_pre_c62.md). Old highlights stripped; only cycle 62 changes yellow. Script tools/apply_c62.py.
+- 03 rename: Pillar(s) -> Major functionality/functionalities 1-3; Theme(s) -> Research capacity/capacities A-E, everywhere incl. 1.2 headings, Table 1 rows, Table 3 legend and header (P1-P3 -> F1-F3), 4a, 4b, Fig 5 caption. Fig 5 box titles renamed (tools/fig_module4_v4.py -> _build/fig5_module4_v4.png). Kept: "three pillars of Concordia's EDI action plan" (2.3), CFI's "research capacity" (Objective 2). Table 1 now a pipe table (wider first column); Table 3 F2/F3 columns widened.
+- 03 1.1: Breakthrough potential first outcome -> "to the team's knowledge, one of the first experimental databases"; positioning -> "among the first to combine all four modules" + modular sentence (adoptable by other Canadian facilities, software shared openly).
+- 03 2.1: new ECR paragraph (Snaiki, Hernandez-Garcia, Wong) after the bios (source drafts/c62_ecr.md) + draft team schematic (tools/fig_team_schematic.py -> _build/fig_team_schematic_v1.png), caption "Figure [X]".
+- 03 2.2: RWDI / Volt-Age Impact sentence at start of the engineering firms bullet (title verified on concordia.ca Volt-Age Impact projects page).
+- 03 5.1: modular sentence added to Economic benefits.
+- 01 (backup rebase30/01_build_pre_c62.md): "three interconnected pillars" -> "major functionalities"; "various research areas" -> "five research capacities"; old c37/c39 highlights removed.
+- 05: no pillar or theme terms, no change.
+- Built out/c62/03_Assessment_Criteria_c62_changes.docx (23/25 pp) and 01_Project_Summary_c62_changes.docx (3 pp) with tools/build_c62.sh.
+
+- 2026-12-30 (c63) | 03 | 2.1 team schematic | New v2 figure (tools/fig_team_schematic_v2.py; out/c63/fig_team_schematic_v2.png/.pdf): black and white, Times-metric serif, square boxes, measured wrapping (fixes "Module 1Active" overlaps), ECR as dagger; content unchanged from v1 except full names (ETS, generative flow networks, DAWT spelled out). Why: supervisor found v1 poor, AI-looking, coloured. Not yet placed in 03.
+
+## 2026-12-30 (cycle 64)
+- 03, section 2.1, team schematic: ECR mark changed from dagger to asterisk (supervisor: the dagger reads as a death mark). tools/fig_team_schematic_v3.py, out/c64/fig_team_schematic_v3.png/.pdf, copy in _build. No .md text used the dagger.
