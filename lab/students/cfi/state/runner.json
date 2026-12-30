@@ -1,14 +1,15 @@
 {
-  "last_sacct": "2026-12-30T01:21:46Z",
-  "last_heartbeat_push": "2026-12-30T01:22:24Z",
+  "last_sacct": "2026-12-30T02:22:09Z",
+  "last_heartbeat_push": "2026-12-30T02:22:58Z",
   "cycles_by_day": {
     "2026-12-24": 8,
     "2026-12-25": 12,
     "2026-12-26": 3,
     "2026-12-28": 26,
-    "2026-12-29": 11
+    "2026-12-29": 11,
+    "2026-12-30": 1
   },
-  "cycle_no": 60,
+  "cycle_no": 61,
   "seen": [
     "20261222-155609-supervisor.md",
     "20261222-193552-supervisor.md",
@@ -63,7 +64,7 @@
   ],
   "seen_peer": [],
   "pending_ended": [],
-  "next_wake": "2026-12-31T19:39:11Z",
-  "discuss_on": true,
+  "next_wake": "2027-01-01T02:22:53Z",
+  "discuss_on": false,
   "last_sup_msg": "2026-12-30T00:52:22Z"
 }
