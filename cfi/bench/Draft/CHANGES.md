@@ -87,3 +87,5 @@
 
 ## 2026-12-30 (cycle 64)
 - 03, section 2.1, team schematic: ECR mark changed from dagger to asterisk (supervisor: the dagger reads as a death mark). tools/fig_team_schematic_v3.py, out/c64/fig_team_schematic_v3.png/.pdf, copy in _build. No .md text used the dagger.
+
+- 2026-12-31 | 03 (figure only) | 2.1 team schematic | v4 circular diagram (tools/fig_team_circles_v4.py), colour per research capacity, at supervisor request. Not yet placed in the .md.
